@@ -6,28 +6,28 @@
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
   <title>群組行事曆</title>
-  <link rel="stylesheet" href="styles.css?v=2.8">
+  <link rel="stylesheet" href="styles.css?v=3.0.1">
   <link rel="preconnect" href="https://telegram.org">
   <link rel="preconnect" href="https://script.google.com">
   <script id="telegram-sdk" src="https://telegram.org/js/telegram-web-app.js" async onload="this.dataset.state='loaded'" onerror="this.dataset.state='failed'"></script>
-  <script src="config.js?v=2.8" defer></script>
-  <script src="transport.js?v=2.8" defer></script>
-  <script src="model.js?v=2.8" defer></script>
-  <script src="app.js?v=2.8" defer></script>
+  <script src="config.js?v=3.0" defer></script>
+  <script src="transport.js?v=3.0" defer></script>
+  <script src="model.js?v=3.0" defer></script>
+  <script src="app.js?v=3.0" defer></script>
 </head>
 <body>
 <main class="shell">
-  <header class="app-chrome">
+  <header class="app-chrome"><div class="header-art" aria-hidden="true"><img src="assets/rilakkuma-calendar-header-v1.webp" alt="" decoding="async" fetchpriority="low" draggable="false"></div>
     <button id="refresh" class="icon-button" disabled aria-label="重新整理"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M19 12a7 7 0 1 1-2-5l3 3"/></svg></button>
     <nav class="month-navigation" aria-label="切換月份">
       <button id="prev-month" class="icon-button" disabled aria-label="上一個月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-      <button id="month-caption" class="month-caption" disabled aria-label="回到今天"><span id="month-number"></span><span id="month-year"></span></button>
+      <button id="month-caption" class="month-caption" disabled aria-label="回到今天"><span id="month-year"></span><span>年</span><span id="month-number"></span><span>月</span></button>
       <button id="next-month" class="icon-button" disabled aria-label="下一個月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
     </nav>
     <button id="add" class="icon-button" disabled aria-label="新增行程"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   </header>
   <div id="status" role="status" aria-live="polite" hidden></div>
-  <section class="calendar-panel" aria-label="月份行事曆"><div class="theme-bear" aria-hidden="true"><img src="assets/rilakkuma-theme-preview.png" width="720" height="1232" alt="" decoding="async" draggable="false"></div><div id="month-grid" class="month-grid" aria-busy="true"></div></section>
+  <section class="calendar-panel" aria-label="月份行事曆"><div class="theme-bear" aria-hidden="true"><img src="assets/rilakkuma-theme-preview.png" width="720" height="1232" alt="" decoding="async" loading="lazy" fetchpriority="low" draggable="false"></div><div id="month-grid" class="month-grid" aria-busy="true"></div></section>
   <section id="day-panel" class="day-panel" aria-labelledby="day-title">
     <div class="day-heading"><h2 id="day-title"></h2></div>
     <div id="events" class="day-events" aria-live="polite"></div>
@@ -37,10 +37,13 @@
   <div class="dialog-heading"><h2 id="editor-title">新增行程</h2><button type="button" id="close" class="icon-button" aria-label="關閉"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <div class="form-content">
     <label>行程名稱 <span class="required">*</span><input name="title" required maxlength="120" placeholder="輸入行程名稱"></label>
-    <div class="form-row"><label>開始日期 <span class="required">*</span><input name="startDate" type="date" min="1900-01-01" max="9999-12-31" required></label><label>結束日期 <span class="required">*</span><input name="endDate" type="date" min="1900-01-01" max="9999-12-31" required></label></div>
     <label class="checkbox"><input name="allDay" type="checkbox" checked>全天活動</label>
-    <div id="time-field" hidden><label>開始時間<input name="time" type="time" disabled></label></div>
-    <fieldset><legend>參與成員 <span class="required">*</span><div id="participants" class="participants"></div></fieldset>
+    <div class="form-row">
+      <div class="date-block"><label>開始日期 <span class="required">*</span><input name="startDate" type="date" min="1900-01-01" max="9999-12-31" required></label><div class="time-entry" hidden><label>開始時間<input name="time" type="time" disabled></label></div></div>
+      <div class="date-block"><label>結束日期 <span class="required">*</span><input name="endDate" type="date" min="1900-01-01" max="9999-12-31" required></label><div class="time-entry" hidden><label>結束時間<input name="endTime" type="time" disabled></label></div></div>
+    </div>
+    <p id="time-range-hint" class="helper" hidden>這筆舊行程未設定結束時間，請補上後儲存。</p>
+    <fieldset><legend>參與成員（單選） <span class="required">*</span><p id="owner-hint" class="helper" hidden>這是舊版多人行程，請選擇一個所屬行事曆後儲存。</p><div id="participants" class="participants"></div></fieldset>
     <label>備註<textarea name="note" rows="2" maxlength="1000" placeholder="地點或其他細節"></textarea></label>
     <p id="form-error" role="alert"></p>
   </div>

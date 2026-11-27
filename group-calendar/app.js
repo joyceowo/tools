@@ -6,8 +6,8 @@ const form = $('event-form');
 let tg = window.Telegram?.WebApp;
 function applyTheme() {
   // A single Rilakkuma theme, independent of Telegram or device appearance.
-  if (typeof tg?.setHeaderColor === 'function') tg.setHeaderColor('#fff1c7');
-  if (typeof tg?.setBackgroundColor === 'function') tg.setBackgroundColor('#fffcf8');
+  if (typeof tg?.setHeaderColor === 'function') tg.setHeaderColor('#fff2d4');
+  if (typeof tg?.setBackgroundColor === 'function') tg.setBackgroundColor('#fffdf8');
 }
 async function telegramReady() {
   if (window.Telegram?.WebApp) return window.Telegram.WebApp;
@@ -72,13 +72,15 @@ function renderDay() {
   dailyEvents.forEach(event => {
     const card = node('button', 'event-card'); card.type = 'button'; card.disabled = state.mutating;
     card.setAttribute('aria-label', '編輯 ' + event.Title);
+    const time = node('span', 'event-time', event.Time || '全天');
+    if(event.EndTime)time.append(node('span','event-end-time',event.EndTime));
+    const band = node('span', 'event-owner-color');
+    band.style.background = model.eventPalette(event.Members.map(id=>findMember(id).Color)).background;
     const body = node('span', 'event-body'); body.append(node('strong', 'event-title', event.Title));
-    const date = event.StartDate === event.EndDate ? compactDate(event.StartDate) : compactDate(event.StartDate) + ' — ' + compactDate(event.EndDate);
-    body.append(node('span', 'event-date', date + ' · ' + (event.Time || '全天')));
-    const people = node('span', 'event-people'); event.Members.forEach(id => { const m = findMember(id); people.append(memberLabel(m, !m.Available)); }); body.append(people);
-    if (event.Note) body.append(node('span', 'event-note', event.Note));
-    card.style.borderInlineStart='5px solid '+findMember(event.Members[0]).Color;
-    card.append(body); card.addEventListener('click', () => openEditor(event)); container.append(card);
+    const info = event.Members.map(id=>findMember(id).Name).join('、') + (event.StartDate===event.EndDate?'':' · '+compactDate(event.StartDate)+' — '+compactDate(event.EndDate));
+    body.append(node('span','event-summary',info));
+    const arrow = node('span','event-arrow','›'); arrow.setAttribute('aria-hidden','true');
+    card.append(time,band,body,arrow); card.addEventListener('click', () => openEditor(event)); container.append(card);
   });
 }
 function renderMonth() {
@@ -86,9 +88,9 @@ function renderMonth() {
   const weekdays = node('div', 'weekdays'); weekdays.setAttribute('aria-hidden', 'true');
   ['日','一','二','三','四','五','六'].forEach(day => weekdays.append(node('span', 'weekday', day)));
   grid.append(weekdays);
-  const weeks = model.monthWeeks(state.month, state.pool);
+  const weeks = model.monthWeeks(state.month, model.memberCalendarEvents(state.pool));
   grid.parentElement.style.setProperty('--weeks',String(weeks.length));
-  const lanes = Math.max(1, Math.min(3, Math.floor(((grid.clientHeight - weekdays.offsetHeight) / weeks.length - 36) / 20)));
+  const lanes = Math.max(1, Math.min(3, Math.floor(((grid.clientHeight - weekdays.offsetHeight) / weeks.length - 32) / 18)));
   grid.style.setProperty('--lanes', String(lanes));
   weeks.forEach(week => {
     const row = node('div', 'calendar-week');
@@ -111,7 +113,7 @@ function renderMonth() {
       const bar = node('button', 'calendar-event' + (e.StartDate < segment.start ? ' continued-start' : '') + (e.EndDate > segment.end ? ' continued-end' : ''));
       bar.type = 'button'; bar.disabled = !state.connected || state.mutating;
       bar.style.gridColumn = segment.column + ' / span ' + segment.span; bar.style.gridRow = String(segment.lane + 2);
-      const info = e.Title + '，' + e.StartDate + ' 至 ' + e.EndDate + '，' + (e.Time || '全天') + '，' + e.Members.map(id => findMember(id).Name).join('、');
+      const info = e.Title + '，' + e.StartDate + ' 至 ' + e.EndDate + '，' + (e.Time ? e.Time+(e.EndTime?' ～ '+e.EndTime:'') : '全天') + '，' + e.Members.map(id => findMember(id).Name).join('、');
       bar.title = info; bar.setAttribute('aria-label', '查看 ' + info);
       bar.append(node('span', 'calendar-event-title', e.Title));
       const stripe = node('span', 'calendar-colors');
@@ -135,7 +137,7 @@ function blockAccess(error) {
   $('editor').close();render();message(error.message,true);return true;
 }
 function acceptSnapshot(result) {
-  if (result.schemaVersion !== 2 || !Array.isArray(result.events) || !result.coverage) throw new Error('後端版本尚未更新，請先部署新版 Apps Script，再重新開啟行事曆。');
+  if (result.schemaVersion !== 3 || !Array.isArray(result.events) || !result.coverage) throw new Error('後端版本尚未更新，請先部署新版 Apps Script，再重新開啟行事曆。');
   state.pool=result.events;state.coverage=result.coverage;state.members=result.members;state.updatedAt=Date.now();
 }
 async function load(force = false) {
@@ -161,13 +163,16 @@ function openEditor(event = null) {
   const defaultDate=state.selectedDate;
   form.elements.startDate.value=event?.StartDate||defaultDate;form.elements.startDate.dataset.previous=form.elements.startDate.value;
   form.elements.endDate.value=event?.EndDate||defaultDate;form.elements.endDate.min=form.elements.startDate.value;
-  form.elements.time.value=event?.Time||'';form.elements.allDay.checked=!event?.Time;form.elements.time.disabled=form.elements.allDay.checked;$('time-field').hidden=form.elements.allDay.checked;
+  form.elements.time.value=event?.Time||'';form.elements.endTime.value=event?.EndTime||'';form.elements.allDay.checked=!event?.Time;syncTimeFields();
+  $('time-range-hint').hidden=!event?.Time||!!event?.EndTime;
   form.elements.note.value=event?.Note||'';
   $('delete').hidden=!event;$('delete').disabled=false;$('save').disabled=false;
-  const selected=new Set(event?event.Members:[state.me.UserID]);$('participants').replaceChildren();
-  state.members.filter(m=>m.Available||selected.has(m.UserID)).forEach(m=>{
-    const label=node('label','participant'),input=document.createElement('input');input.type='checkbox';input.name='participant';input.value=m.UserID;input.checked=selected.has(m.UserID);
-    if(!m.Available)input.addEventListener('change',()=>{if(!input.checked)input.disabled=true;});
+  const existing = new Set(event ? event.Members : []);
+  const selected = event ? (event.Members.length===1 ? event.Members[0] : '') : state.me.UserID;
+  $('participants').replaceChildren();
+  $('owner-hint').hidden = !event || event.Members.length===1;
+  state.members.filter(m=>m.Available||existing.has(m.UserID)).forEach(m=>{
+    const label=node('label','participant'),input=document.createElement('input');input.type='radio';input.name='participant';input.value=m.UserID;input.checked=selected===m.UserID;input.required=true;
     label.append(input,memberLabel(m,!m.Available));$('participants').append(label);
   });$('editor').showModal();
 }
@@ -182,10 +187,13 @@ async function mutate(action) {
   const event=state.editing,extra=event?{eventId:event.EventID,version:event.UpdatedAt}:{};
   if(action==='save'){
     const ids=Array.from(form.querySelectorAll('input[name=participant]:checked'),e=>e.value);
-    if(!ids.length){$('form-error').textContent='請至少選擇一位參與成員。';return;}
+    if(ids.length!==1){$('form-error').textContent='請選擇一個所屬行事曆。';return;}
     if(form.elements.endDate.value<form.elements.startDate.value){$('form-error').textContent='結束日期不可早於開始日期。';return;}
-    if(!form.elements.allDay.checked&&!form.elements.time.value){$('form-error').textContent='請指定開始時間，或勾選全天活動。';return;}
-    extra.event={Title:form.elements.title.value,StartDate:form.elements.startDate.value,EndDate:form.elements.endDate.value,Time:form.elements.allDay.checked?'':form.elements.time.value,Members:ids,Note:form.elements.note.value};
+    if(!form.elements.allDay.checked){
+      if(!form.elements.time.value||!form.elements.endTime.value){$('form-error').textContent='請設定開始與結束時間。';return;}
+      if(form.elements.endDate.value+'T'+form.elements.endTime.value<=form.elements.startDate.value+'T'+form.elements.time.value){$('form-error').textContent='結束日期時間必須晚於開始日期時間。';return;}
+    }
+    extra.event={Title:form.elements.title.value,StartDate:form.elements.startDate.value,EndDate:form.elements.endDate.value,Time:form.elements.allDay.checked?'':form.elements.time.value,EndTime:form.elements.allDay.checked?'':form.elements.endTime.value,Members:ids,Note:form.elements.note.value};
   }else if(!window.confirm('確定刪除「'+event.Title+'」？刪除後無法復原。'))return;
   editorBusy(true);$('form-error').textContent='';let result,conflict=false;
   try{result=await api(action,extra);}
@@ -202,7 +210,12 @@ async function mutate(action) {
 }
 form.addEventListener('submit',e=>{e.preventDefault();if(form.reportValidity())mutate('save');});
 $('delete').addEventListener('click',()=>mutate('delete'));
-form.elements.allDay.addEventListener('change',()=>{form.elements.time.disabled=form.elements.allDay.checked;$('time-field').hidden=form.elements.allDay.checked;});
+function syncTimeFields() {
+  const allDay=form.elements.allDay.checked;
+  for(const name of ['time','endTime']){form.elements[name].disabled=allDay;form.elements[name].required=!allDay;}
+  form.querySelectorAll('.time-entry').forEach(el=>{el.hidden=allDay;});
+}
+form.elements.allDay.addEventListener('change',syncTimeFields);
 form.elements.startDate.addEventListener('change',()=>{
   form.elements.endDate.min=form.elements.startDate.value;
   if(!form.elements.endDate.value||form.elements.endDate.value===form.elements.startDate.dataset.previous||form.elements.endDate.value<form.elements.startDate.value)form.elements.endDate.value=form.elements.startDate.value;
