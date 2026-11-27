@@ -39,8 +39,10 @@ function controls() {
   $('refresh').classList.toggle('loading', state.booting || state.fetching);
   $('add').disabled = !state.connected || state.fetching || state.mutating;
   const step = 1;
-  $('prev-month').disabled ||= state.month < model.monthAdd('1901-01', step);
-  $('next-month').disabled ||= state.month > model.monthAdd('9998-12', -step);
+  if(typeof model?.monthAdd==='function'&&state.month){
+    $('prev-month').disabled ||= state.month < model.monthAdd('1901-01', step);
+    $('next-month').disabled ||= state.month > model.monthAdd('9998-12', -step);
+  }
 }
 async function api(action, extra = {}) { return transport.call({action, initData: tg.initData, ...extra}); }
 function memberLabel(member, unavailable = false) {
@@ -83,12 +85,21 @@ function renderDay() {
     card.append(time,band,body,arrow); card.addEventListener('click', () => openEditor(event)); container.append(card);
   });
 }
+function validateFrontend_() {
+  if (!model || ['monthAdd','range','select','covered','monthWeeks','eventPalette'].some(name=>typeof model[name]!=='function')) {
+    throw new Error('前端檔案版本不一致，請同步更新 index.html、app.js、model.js 後重新開啟。');
+  }
+}
+function calendarOwnerEvents_(events) {
+  // Older deployed models lack this optional helper. Preserve the same rendering behavior.
+  return typeof model.memberCalendarEvents==='function' ? model.memberCalendarEvents(events) : events.flatMap(event=>event.Members.map(id=>({...event,Members:[id]})));
+}
 function renderMonth() {
   const grid = $('month-grid'); grid.replaceChildren();
   const weekdays = node('div', 'weekdays'); weekdays.setAttribute('aria-hidden', 'true');
   ['日','一','二','三','四','五','六'].forEach(day => weekdays.append(node('span', 'weekday', day)));
   grid.append(weekdays);
-  const weeks = model.monthWeeks(state.month, model.memberCalendarEvents(state.pool));
+  const weeks = model.monthWeeks(state.month, calendarOwnerEvents_(state.pool));
   grid.parentElement.style.setProperty('--weeks',String(weeks.length));
   const lanes = Math.max(1, Math.min(3, Math.floor(((grid.clientHeight - weekdays.offsetHeight) / weeks.length - 32) / 18)));
   grid.style.setProperty('--lanes', String(lanes));
@@ -251,10 +262,10 @@ window.addEventListener('resize',()=>{if(state.connected)renderMonth();});
 function refreshIfVisible(){if(!document.hidden&&!$('editor').open&&state.connected&&!state.fetching&&!state.mutating&&Date.now()-state.updatedAt>=FRESH_MS)load(true);}
 document.addEventListener('visibilitychange',refreshIfVisible);setInterval(refreshIfVisible,FRESH_MS);
 (async()=>{
-  state.today=todayTaipei();state.month=state.today.slice(0,7);state.selectedDate=state.today;render();
   try{
+    state.today=todayTaipei();state.month=state.today.slice(0,7);state.selectedDate=state.today;validateFrontend_();render();
     tg=await telegramReady();applyTheme();
-    if(!tg?.initData)throw new Error('請從 Telegram 的 Mini App 入口開啟行事曆；一般瀏覽器無法登入。');
+    if(!tg?.initData)return;
     tg.ready();tg.expand();message('正在連接行事曆…');
     transport=window.CALENDAR_TRANSPORT||new window.CalendarTransport(window.CALENDAR_CONFIG.backendUrl);
     await transport.ready;message('正在讀取行程…');

@@ -46,7 +46,9 @@
     const stops = colors.map((c, i) => c + ' ' + i * 100 / colors.length + '% ' + (i + 1) * 100 / colors.length + '%').join(',');
     return {background: colors.length === 1 ? colors[0] : 'linear-gradient(to right,' + stops + ')', foreground, labelBackground, stripe: 'linear-gradient(to right,' + stops + ')'};
   }
-  const model = {monthAdd, addDays, range, overlaps, covered, compare, select, monthWeeks, eventPalette};
+  // Display legacy shared events in each owner's color without mutating stored rows.
+  const memberCalendarEvents = events => events.flatMap(event => event.Members.map(id => ({...event, Members: [id]})));
+  const model = {monthAdd, addDays, range, overlaps, covered, compare, select, monthWeeks, eventPalette, memberCalendarEvents};
   if (typeof module !== 'undefined' && module.exports) module.exports = model;
   else root.CalendarModel = Object.freeze(model);
 })(typeof window !== 'undefined' ? window : globalThis);

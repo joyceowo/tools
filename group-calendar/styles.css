@@ -153,7 +153,7 @@ dialog::backdrop { background: #00000080; }
 
 /* Dedicated calendar illustration: no chat preview crop or third-party image request. */
 .app-chrome::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg,#edc788,#f7e6bd,#edc788); pointer-events: none; }
-.theme-bear { position: absolute; bottom: 0; right: 0; width: min(64%, 280px); aspect-ratio: 720 / 640; overflow: hidden; pointer-events: none; user-select: none; z-index: 0; }
+.theme-bear { position: absolute; opacity: .60; bottom: 0; right: 0; width: min(64%, 280px); aspect-ratio: 720 / 640; overflow: hidden; pointer-events: none; user-select: none; z-index: 0; }
 .theme-bear img { position: absolute; display: block; width: 100%; height: auto; top: -75%; left: 0; max-width: none; }
 .calendar-week { border-color: #eadcc799; }
 .calendar-day { border-right-color: #eadcc777; }
