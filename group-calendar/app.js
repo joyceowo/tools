@@ -1,7 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const model = window.CalendarModel;
-const state = {month: '', selectedDate: '', events: [], pool: [], coverage: null, updatedAt: 0, members: [], me: null, editing: null, fetching: false, mutating: false, connected: false};
+const state = {month: '', selectedDate: '', events: [], pool: [], coverage: null, updatedAt: 0, members: [], me: null, editing: null, fetching: false, mutating: false, connected: false, booting: true};
 const form = $('event-form');
 let tg = window.Telegram?.WebApp;
 function applyTheme() {
@@ -28,10 +28,15 @@ function todayTaipei() {
   const p = type => parts.find(x => x.type === type).value;
   return p('year') + '-' + p('month') + '-' + p('day');
 }
-function message(text, error = false) { $('status').textContent = text; $('status').classList.toggle('error', error); }
+function message(text, error = false) {
+  $('status').textContent = text; $('status').hidden = !error;
+  $('status').classList.toggle('error', error);
+}
+
 function controls() {
   document.querySelectorAll('.month-navigation button').forEach(el => { el.disabled = !state.connected || state.mutating; });
   $('refresh').disabled = !state.connected || state.fetching || state.mutating;
+  $('refresh').classList.toggle('loading', state.booting || state.fetching);
   $('add').disabled = !state.connected || state.fetching || state.mutating;
   const step = 1;
   $('prev-month').disabled ||= state.month < model.monthAdd('1901-01', step);
@@ -52,14 +57,16 @@ function monthLabel(month) { const [y,m] = month.split('-'); return y + ' 年 ' 
 function interval() { state.today = todayTaipei(); return model.range('month', state.month, state.today); }
 function render() {
   state.events = model.select(state.pool, interval());
-  $('count').textContent = state.events.length + ' 筆行程';
-  $('view-title').textContent = displayDate(state.selectedDate);
-  $('month-caption').textContent = monthLabel(state.month);
+  $('month-number').textContent = String(Number(state.month.slice(5)));
+  $('month-year').textContent = state.month.slice(0,4);
+  $('month-caption').setAttribute('aria-label', monthLabel(state.month) + '，回到今天');
+  $('month-grid').setAttribute('aria-busy', String(state.fetching || !state.connected));
+  renderDay(); renderMonth(); controls();
+}
+function renderDay() {
+  $('day-title').textContent = displayDate(state.selectedDate);
   const container = $('events'); container.replaceChildren();
-  const dailyEvents = model.select(state.events, {start: state.selectedDate, end: state.selectedDate});
-  if (!dailyEvents.length) {
-    const empty = node('div', 'empty'); empty.append(node('h3', '', state.fetching ? '正在載入行程' : '這一天沒有行程'), node('p', '', '點選其他日期，或新增這一天的行程。')); container.append(empty);
-  }
+  const dailyEvents = model.select(state.pool, {start: state.selectedDate, end: state.selectedDate});
   dailyEvents.forEach(event => {
     const card = node('button', 'event-card'); card.type = 'button'; card.disabled = state.mutating;
     card.setAttribute('aria-label', '編輯 ' + event.Title);
@@ -70,14 +77,16 @@ function render() {
     if (event.Note) body.append(node('span', 'event-note', event.Note));
     card.append(body); card.addEventListener('click', () => openEditor(event)); container.append(card);
   });
-  renderMonth(); controls();
 }
 function renderMonth() {
   const grid = $('month-grid'); grid.replaceChildren();
   const weekdays = node('div', 'weekdays'); weekdays.setAttribute('aria-hidden', 'true');
   ['日','一','二','三','四','五','六'].forEach(day => weekdays.append(node('span', 'weekday', day)));
   grid.append(weekdays);
-  model.monthWeeks(state.month, state.pool).forEach(week => {
+  const weeks = model.monthWeeks(state.month, state.pool);
+  const lanes = Math.max(1, Math.min(3, Math.floor(((grid.clientHeight - weekdays.offsetHeight) / weeks.length - 48) / 24)));
+  grid.style.setProperty('--lanes', String(lanes));
+  weeks.forEach(week => {
     const row = node('div', 'calendar-week');
     week.days.forEach((date, index) => {
       const inMonth = date.slice(0, 7) === state.month;
@@ -88,12 +97,16 @@ function renderMonth() {
       cell.setAttribute('aria-pressed', String(date === state.selectedDate));
       if (date === state.today) cell.setAttribute('aria-current', 'date');
       cell.append(node('span', 'day-number', String(Number(date.slice(8)))));
-      const hidden = week.segments.filter(s => s.lane >= 3 && s.start <= date && s.end >= date).length;
+      const hidden = week.segments.filter(s => s.lane >= lanes && s.start <= date && s.end >= date).length;
       if (hidden) cell.append(node('span', 'day-more', '+' + hidden));
-      cell.addEventListener('click', () => { state.selectedDate = date; state.month = date.slice(0, 7); load(); });
+      cell.addEventListener('click', () => {
+        state.selectedDate = date; state.month = date.slice(0, 7); load();
+        if (count) { renderDay(); $('day-sheet').showModal(); }
+        else openEditor();
+      });
       row.append(cell);
     });
-    week.segments.filter(s => s.lane < 3).forEach(segment => {
+    week.segments.filter(s => s.lane < lanes).forEach(segment => {
       const e = segment.event;
       const bar = node('button', 'calendar-event' + (e.StartDate < segment.start ? ' continued-start' : '') + (e.EndDate > segment.end ? ' continued-end' : ''));
       bar.type = 'button'; bar.disabled = !state.connected || state.mutating;
@@ -112,7 +125,7 @@ function renderMonth() {
 function blockAccess(error) {
   if (!['AUTH','AUTH_EXPIRED','APPROVAL_REQUIRED','DISABLED'].includes(error.code)) return false;
   state.connected=false;state.pool=[];state.events=[];state.members=[];state.coverage=null;state.me=null;
-  $('editor').close();render();message(error.message,true);return true;
+  $('editor').close();$('day-sheet').close();render();message(error.message,true);return true;
 }
 function acceptSnapshot(result) {
   if (result.schemaVersion !== 2 || !Array.isArray(result.events) || !result.coverage) throw new Error('後端版本尚未更新，請先部署新版 Apps Script，再重新開啟行事曆。');
@@ -135,6 +148,7 @@ async function load(force = false) {
 }
 function openEditor(event = null) {
   if (!state.connected || state.fetching || state.mutating) return;
+  $('day-sheet').close();
   state.editing=event;form.reset();$('form-error').textContent='';
   $('editor-title').textContent=event?'編輯行程':'新增行程';
   form.elements.title.value=event?.Title||'';
@@ -191,16 +205,36 @@ form.elements.startDate.addEventListener('change',()=>{
 for(const id of ['close'])$(id).addEventListener('click',()=>{if(!state.mutating)$('editor').close();});
 $('editor').addEventListener('cancel',e=>{if(state.mutating)e.preventDefault();});
 $('add').addEventListener('click',()=>openEditor());$('refresh').addEventListener('click',()=>load(true));
-for(const [id,direction]of [['prev-month',-1],['next-month',1]])$(id).addEventListener('click',()=>{
+$('day-add').addEventListener('click',()=>openEditor());
+$('day-close').addEventListener('click',()=>$('day-sheet').close());
+$('month-caption').addEventListener('click',()=>{
+  if(!state.connected||state.mutating)return;
+  state.today=todayTaipei();state.selectedDate=state.today;state.month=state.today.slice(0,7);load();
+});
+function changeMonth(direction) {
   if(!state.connected||state.mutating)return;
   state.month=model.monthAdd(state.month,direction);
   const last=model.range('month',state.month,state.today).end;
   state.selectedDate=state.month+'-'+state.selectedDate.slice(8);if(state.selectedDate>last)state.selectedDate=last;load();
+}
+for(const [id,direction]of [['prev-month',-1],['next-month',1]])$(id).addEventListener('click',()=>changeMonth(direction));
+let gesture = null, suppressClickUntil = 0;
+$('month-grid').addEventListener('pointerdown',e=>{if(e.pointerType==='touch')gesture={x:e.clientX,y:e.clientY,time:Date.now()};});
+$('month-grid').addEventListener('pointerup',e=>{
+  if(!gesture)return;
+  const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y,elapsed=Date.now()-gesture.time;gesture=null;
+  if(Math.abs(dx)>60&&Math.abs(dy)<45&&elapsed<700){
+    const next=model.monthAdd(state.month,dx<0?1:-1);
+    if(next>='1901-01'&&next<='9998-12'){suppressClickUntil=Date.now()+400;changeMonth(dx<0?1:-1);}
+  }
 });
+$('month-grid').addEventListener('pointercancel',()=>{gesture=null;});
+$('month-grid').addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();}},true);
+window.addEventListener('resize',()=>{if(state.connected)renderMonth();});
 function refreshIfVisible(){if(!document.hidden&&!$('editor').open&&state.connected&&!state.fetching&&!state.mutating&&Date.now()-state.updatedAt>=FRESH_MS)load(true);}
 document.addEventListener('visibilitychange',refreshIfVisible);setInterval(refreshIfVisible,FRESH_MS);
 (async()=>{
-  state.today=todayTaipei();state.month=state.today.slice(0,7);state.selectedDate=state.today;controls();
+  state.today=todayTaipei();state.month=state.today.slice(0,7);state.selectedDate=state.today;render();
   try{
     tg=await telegramReady();applyTheme();
     if(!tg?.initData)throw new Error('請從 Telegram 的 Mini App 入口開啟行事曆；一般瀏覽器無法登入。');
@@ -208,9 +242,9 @@ document.addEventListener('visibilitychange',refreshIfVisible);setInterval(refre
     transport=window.CALENDAR_TRANSPORT||new window.CalendarTransport(window.CALENDAR_CONFIG.backendUrl);
     await transport.ready;message('正在讀取行程…');
     const result=await api('bootstrap',{month:state.month});
-    if(result.approvalRequired){$('identity').textContent='帳號等待核准或已停用';$('events').replaceChildren(node('div','empty','請管理者在 Google Sheets 的 Members 工作表將您的 Active 設為 TRUE，完成後關閉並重新開啟行事曆。'));message('帳號尚未核准或已停用，請聯絡管理者。');return;}
+    if(result.approvalRequired){message('帳號尚未核准或已停用，請聯絡管理者。',true);return;}
     acceptSnapshot(result);state.me=result.me;state.connected=true;
-    $('identity').textContent=result.me.Name+' · 台灣時間';render();message('資料已同步 · 台灣時間');
-  }catch(e){message(e.message,true);}finally{controls();}
+    render();message('資料已同步 · 台灣時間');
+  }catch(e){message(e.message,true);}finally{state.booting=false;controls();}
 })();
 
