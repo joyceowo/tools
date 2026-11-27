@@ -6,14 +6,14 @@
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
   <title>群組行事曆</title>
-  <link rel="stylesheet" href="styles.css?v=2.5">
+  <link rel="stylesheet" href="styles.css?v=2.7">
   <link rel="preconnect" href="https://telegram.org">
   <link rel="preconnect" href="https://script.google.com">
   <script id="telegram-sdk" src="https://telegram.org/js/telegram-web-app.js" async onload="this.dataset.state='loaded'" onerror="this.dataset.state='failed'"></script>
-  <script src="config.js?v=2.5" defer></script>
-  <script src="transport.js?v=2.5" defer></script>
-  <script src="model.js?v=2.5" defer></script>
-  <script src="app.js?v=2.5" defer></script>
+  <script src="config.js?v=2.7" defer></script>
+  <script src="transport.js?v=2.7" defer></script>
+  <script src="model.js?v=2.7" defer></script>
+  <script src="app.js?v=2.7" defer></script>
 </head>
 <body>
 <main class="shell">
@@ -27,7 +27,7 @@
     <button id="add" class="icon-button" disabled aria-label="新增行程"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   </header>
   <div id="status" role="status" aria-live="polite" hidden></div>
-  <section class="calendar-panel" aria-label="月份行事曆"><div id="month-grid" class="month-grid" aria-busy="true"></div></section>
+  <section class="calendar-panel" aria-label="月份行事曆"><div class="theme-bear" aria-hidden="true"><img src="assets/rilakkuma-theme-preview.png" width="720" height="1232" alt="" decoding="async" draggable="false"></div><div id="month-grid" class="month-grid" aria-busy="true"></div></section>
 </main>
 <dialog id="day-sheet" class="day-sheet" aria-labelledby="day-title">
   <div class="dialog-heading"><h2 id="day-title"></h2><div class="sheet-actions"><button id="day-add" class="icon-button" aria-label="新增當日行程"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="day-close" class="icon-button" aria-label="關閉當日行程"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div>

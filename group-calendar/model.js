@@ -30,7 +30,23 @@
     }
     return weeks;
   }
-  const model = {monthAdd, addDays, range, overlaps, covered, compare, select, monthWeeks};
+  function eventPalette(input) {
+    const colors = input.map(c => /^#[a-f\d]{6}$/i.test(c) ? c : '#475569');
+    if (!colors.length) colors.push('#475569');
+    const luminance = color => {
+      const rgb = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16) / 255)
+        .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+      return rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722;
+    };
+    const values = colors.map(luminance);
+    const black = Math.min(...values.map(v => (v + .05) / .05));
+    const white = Math.min(...values.map(v => 1.05 / (v + .05)));
+    const labelBackground = Math.max(black, white) < 4.5 ? '#fffaf0' : 'transparent';
+    const foreground = labelBackground !== 'transparent' || black >= white ? '#000000' : '#ffffff';
+    const stops = colors.map((c, i) => c + ' ' + i * 100 / colors.length + '% ' + (i + 1) * 100 / colors.length + '%').join(',');
+    return {background: colors.length === 1 ? colors[0] : 'linear-gradient(to right,' + stops + ')', foreground, labelBackground, stripe: 'linear-gradient(to right,' + stops + ')'};
+  }
+  const model = {monthAdd, addDays, range, overlaps, covered, compare, select, monthWeeks, eventPalette};
   if (typeof module !== 'undefined' && module.exports) module.exports = model;
   else root.CalendarModel = Object.freeze(model);
 })(typeof window !== 'undefined' ? window : globalThis);

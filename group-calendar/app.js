@@ -5,9 +5,9 @@ const state = {month: '', selectedDate: '', events: [], pool: [], coverage: null
 const form = $('event-form');
 let tg = window.Telegram?.WebApp;
 function applyTheme() {
-  // A single sea-blue theme, independent of Telegram or device appearance.
-  if (typeof tg?.setHeaderColor === 'function') tg.setHeaderColor('#96dfed');
-  if (typeof tg?.setBackgroundColor === 'function') tg.setBackgroundColor('#f4fcfd');
+  // A single Rilakkuma theme, independent of Telegram or device appearance.
+  if (typeof tg?.setHeaderColor === 'function') tg.setHeaderColor('#fff1c7');
+  if (typeof tg?.setBackgroundColor === 'function') tg.setBackgroundColor('#fffcf8');
 }
 async function telegramReady() {
   if (window.Telegram?.WebApp) return window.Telegram.WebApp;
@@ -75,6 +75,7 @@ function renderDay() {
     body.append(node('span', 'event-date', date + ' · ' + (event.Time || '全天')));
     const people = node('span', 'event-people'); event.Members.forEach(id => { const m = findMember(id); people.append(memberLabel(m, !m.Available)); }); body.append(people);
     if (event.Note) body.append(node('span', 'event-note', event.Note));
+    card.style.borderInlineStart='5px solid '+findMember(event.Members[0]).Color;
     card.append(body); card.addEventListener('click', () => openEditor(event)); container.append(card);
   });
 }
@@ -84,7 +85,7 @@ function renderMonth() {
   ['日','一','二','三','四','五','六'].forEach(day => weekdays.append(node('span', 'weekday', day)));
   grid.append(weekdays);
   const weeks = model.monthWeeks(state.month, state.pool);
-  const lanes = Math.max(1, Math.min(3, Math.floor(((grid.clientHeight - weekdays.offsetHeight) / weeks.length - 48) / 24)));
+  const lanes = Math.max(1, Math.min(3, Math.floor(((grid.clientHeight - weekdays.offsetHeight) / weeks.length - 42) / 44)));
   grid.style.setProperty('--lanes', String(lanes));
   weeks.forEach(week => {
     const row = node('div', 'calendar-week');
@@ -113,10 +114,13 @@ function renderMonth() {
       bar.style.gridColumn = segment.column + ' / span ' + segment.span; bar.style.gridRow = String(segment.lane + 2);
       const info = e.Title + '，' + e.StartDate + ' 至 ' + e.EndDate + '，' + (e.Time || '全天') + '，' + e.Members.map(id => findMember(id).Name).join('、');
       bar.title = info; bar.setAttribute('aria-label', '編輯 ' + info);
-      bar.append(node('span', 'calendar-event-title', e.Title));
+      const balancedTitle=segment.span===1&&/^[\u3400-\u9fff]{4,6}$/.test(e.Title)?e.Title.slice(0,Math.ceil(e.Title.length/2))+'\n'+e.Title.slice(Math.ceil(e.Title.length/2)):e.Title;
+      bar.append(node('span', 'calendar-event-title', balancedTitle));
       const stripe = node('span', 'calendar-colors');
-      const colors = e.Members.map(id => findMember(id).Color);
-      stripe.style.background = 'linear-gradient(to right,' + colors.map((color, i) => color + ' ' + (i * 100 / colors.length) + '% ' + ((i + 1) * 100 / colors.length) + '%').join(',') + ')';
+      const palette = model.eventPalette(e.Members.map(id => findMember(id).Color));
+      bar.style.background = palette.background; bar.style.color = palette.foreground;
+      bar.style.setProperty('--event-label-background', palette.labelBackground);
+      stripe.style.background = palette.stripe;
       bar.append(stripe);bar.addEventListener('click', () => openEditor(e));row.append(bar);
     });
     grid.append(row);
