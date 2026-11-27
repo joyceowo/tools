@@ -6,32 +6,49 @@
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
   <title>群組行事曆</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="config.js" defer></script>
-  <script src="transport.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2.2">
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="config.js?v=2.2" defer></script>
+  <script src="transport.js?v=2.2" defer></script>
+  <script src="model.js?v=2.2" defer></script>
+  <script src="app.js?v=2.2" defer></script>
 </head>
 <body>
 <main class="shell">
-  <header class="topbar"><div><p class="eyebrow">SHARED CALENDAR</p><h1>群組行事曆<span class="brand-dot"></span></h1><p id="identity" class="muted">一起安排，輕鬆掌握。</p></div><button id="refresh" class="icon-button" disabled aria-label="重新整理">↻</button></header>
-  <section class="intro"><div><span class="tag">Asia / Taipei</span><h2>把重要的日子<br>留給彼此。</h2><p>共同行程，每位成員都有自己的顏色。</p></div><div class="date-stamp"><span id="stamp-month">—</span><strong id="stamp-day">—</strong><span>TAIPEI</span></div></section>
+  <div class="app-chrome">
+    <header class="topbar">
+      <div><h1>群組行事曆</h1><p id="identity" class="muted">共用行程 · 台灣時間</p></div>
+      <button id="refresh" class="icon-button" disabled aria-label="重新整理"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M19 12a7 7 0 1 1-2-5l3 3"/></svg></button>
+    </header>
+    <section aria-label="行程查詢" class="filters">
+      <div class="tabs" role="group" aria-label="查詢範圍"><button data-mode="recent" class="selected" aria-pressed="true">近期 30 天</button><button data-mode="month" aria-pressed="false">月份行程</button><button data-mode="half" aria-pressed="false">連續半年</button></div>
+      <div id="month-navigation" class="month-navigation" hidden>
+        <button id="prev-month" class="icon-button" aria-label="上一個月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+        <span id="month-caption" aria-live="polite"></span>
+        <button id="next-month" class="icon-button" aria-label="下一個月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+      </div>
+      <div class="filter-row"><label for="member">參與成員</label><select id="member"><option value="">全部成員</option></select></div>
+    </section>
+  </div>
   <div id="status" role="status" aria-live="polite">正在準備行事曆…</div>
-  <section aria-label="行程查詢" class="filters">
-    <div class="tabs" role="group" aria-label="查詢範圍"><button data-mode="recent" class="selected" aria-pressed="true">近期 30 天</button><button data-mode="month" aria-pressed="false">指定月份</button><button data-mode="half" aria-pressed="false">連續半年</button></div>
-    <div class="filter-row"><label id="month-label" hidden>起始月份<input id="month" type="month" min="1900-01" max="9999-06"></label><label>參與成員<select id="member"><option value="">全部成員</option></select></label></div>
+  <section class="plans" aria-labelledby="view-title">
+    <div class="section-title"><div class="section-heading"><h2 id="view-title">近期行程</h2><span id="count" class="count">0 筆</span></div><button id="add" class="primary" disabled>新增行程</button></div>
+    <div id="month-grid" class="month-grid" hidden></div>
+    <div id="events" aria-live="polite"><div class="empty"><h3>準備載入行程</h3><p>請從 Telegram 開啟行事曆。</p></div></div>
   </section>
-  <section><div class="section-title"><div><p id="range-label" class="eyebrow">UPCOMING</p><h2>近期行程 <span id="count" class="count">0</span></h2></div><button id="add" class="primary" disabled>＋ 新增行程</button></div><div id="month-grid" class="month-grid" hidden></div><div id="events" aria-live="polite"><div class="empty"><span>◷</span><h3>準備載入共同行程</h3><p>請從 Telegram 開啟行事曆。</p></div></div></section>
-  <footer>以台灣時間顯示 · 每月 1 日彙整當月行程</footer>
 </main>
 <dialog id="editor" aria-labelledby="editor-title"><form id="event-form">
-  <div class="dialog-heading"><h2 id="editor-title">新增行程</h2><button type="button" id="close" class="icon-button" aria-label="關閉">×</button></div>
-  <label>行程名稱 <span class="required">*</span><input name="title" required maxlength="120" placeholder="這次要一起做什麼？"></label>
-  <div class="form-row"><label>日期 <span class="required">*</span><input name="date" type="date" min="1900-01-01" max="9999-12-31" required></label><label>時間<input name="time" type="time" disabled></label></div>
-  <label class="checkbox"><input name="allDay" type="checkbox" checked>全天行程</label>
-  <fieldset><legend>參與成員 <span class="required">*</span></legend><p class="muted small">可選擇多位；新成員須先開啟行事曆，並由管理者核准。</p><div id="participants" class="participants"></div></fieldset>
-  <label>備註<textarea name="note" rows="3" maxlength="1000" placeholder="地點、集合方式或其他細節"></textarea></label>
-  <p id="form-error" role="alert"></p>
-  <div class="dialog-actions"><button type="button" id="delete" class="danger" hidden>刪除行程</button><button type="button" id="cancel">取消</button><button type="submit" class="primary" id="save">儲存行程</button></div>
+  <div class="dialog-heading"><h2 id="editor-title">新增行程</h2><button type="button" id="close" class="icon-button" aria-label="關閉"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="form-content">
+    <label>行程名稱 <span class="required">*</span><input name="title" required maxlength="120" placeholder="輸入行程名稱"></label>
+    <div class="form-row"><label>開始日期 <span class="required">*</span><input name="startDate" type="date" min="1900-01-01" max="9999-12-31" required></label><label>結束日期 <span class="required">*</span><input name="endDate" type="date" min="1900-01-01" max="9999-12-31" required></label></div>
+    <p class="helper">單日選相同日期；多日包含起訖當天。</p>
+    <label class="checkbox"><input name="allDay" type="checkbox" checked>全天活動</label>
+    <div id="time-field" hidden><label>開始時間<input name="time" type="time" disabled aria-describedby="time-help"></label><p id="time-help" class="helper">以開始日期當天為準。</p></div>
+    <fieldset><legend>參與成員 <span class="required">*</span><p class="helper">可選擇多位成員。</p><div id="participants" class="participants"></div></fieldset>
+    <label>備註<textarea name="note" rows="2" maxlength="1000" placeholder="地點或其他細節"></textarea></label>
+    <p id="form-error" role="alert"></p>
+  </div>
+  <div class="dialog-actions"><button type="button" id="delete" class="danger" hidden>刪除行程</button><button type="submit" class="primary" id="save">儲存行程</button></div>
 </form></dialog>
 </body></html>
