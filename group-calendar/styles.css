@@ -217,3 +217,32 @@ input:not([type=checkbox]):not([type=radio]), textarea { background: #fffefb; }
   .month-navigation>.icon-button { width: 32px; flex-basis: 32px; }
   #month-caption { min-width: 100px; }
 }
+
+/* Reference-image header: cleaned desserts, live cocoa typography and icons. */
+.app-chrome { background: #fffcf8; color: #3d1d0e; padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 8px; border-bottom-color: #e8dccb; }
+.app-chrome::before { display: none; }
+.header-art { inset: 0; opacity: 1; }
+.header-art img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+#month-caption { background: transparent; font-size: 20px; font-weight: 500; min-width: 112px; border-radius: 0; }
+#month-year, #month-number { font-size: 20px; font-weight: 500; color: #3d1d0e; }
+.app-chrome .icon-button { color: #3d1d0e; }
+.app-chrome .icon-button svg { width: 24px; height: 24px; stroke-width: 1.8; }
+/* Fade participant fills only; keep labels fully opaque and readable. */
+.calendar-event::before { content: ""; position: absolute; inset: 0 0 3px; background: var(--event-fill, transparent); opacity: .35; pointer-events: none; }
+.calendar-event-title { position: relative; z-index: 1; background: transparent; }
+.calendar-colors, .event-owner-color, .member-dot { opacity: .35; }
+@media (max-width: 350px) {
+  #month-caption { min-width: 108px; }
+}
+
+/* Keep the reference motifs above the live title rather than behind its characters. */
+.app-chrome { padding-top: max(22px, env(safe-area-inset-top)); padding-bottom: 6px; }
+.header-art img { object-position: center 80%; }
+.app-chrome .icon-button { padding: 6px; border: 0; }
+.app-chrome .icon-button svg { flex-shrink: 0; }
+
+/* Keep the reference header weight and contrast even in an unauthenticated local preview. */
+#month-caption, #month-year, #month-number { font-size: 22px; font-weight: 600; }
+#month-caption { min-width: 122px; }
+.app-chrome .icon-button svg { width: 24px; height: 24px; stroke-width: 2; }
+.app-chrome button:disabled, .calendar-day:disabled { opacity: 1; }

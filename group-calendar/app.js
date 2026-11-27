@@ -6,7 +6,7 @@ const form = $('event-form');
 let tg = window.Telegram?.WebApp;
 function applyTheme() {
   // A single Rilakkuma theme, independent of Telegram or device appearance.
-  if (typeof tg?.setHeaderColor === 'function') tg.setHeaderColor('#fff2d4');
+  if (typeof tg?.setHeaderColor === 'function') tg.setHeaderColor('#fffcf8');
   if (typeof tg?.setBackgroundColor === 'function') tg.setBackgroundColor('#fffdf8');
 }
 async function telegramReady() {
@@ -79,8 +79,7 @@ function renderDay() {
     const band = node('span', 'event-owner-color');
     band.style.background = model.eventPalette(event.Members.map(id=>findMember(id).Color)).background;
     const body = node('span', 'event-body'); body.append(node('strong', 'event-title', event.Title));
-    const info = event.Members.map(id=>findMember(id).Name).join('、') + (event.StartDate===event.EndDate?'':' · '+compactDate(event.StartDate)+' — '+compactDate(event.EndDate));
-    body.append(node('span','event-summary',info));
+    if(event.StartDate!==event.EndDate)body.append(node('span','event-summary',compactDate(event.StartDate)+' — '+compactDate(event.EndDate)));
     const arrow = node('span','event-arrow','›'); arrow.setAttribute('aria-hidden','true');
     card.append(time,band,body,arrow); card.addEventListener('click', () => openEditor(event)); container.append(card);
   });
@@ -129,7 +128,8 @@ function renderMonth() {
       bar.append(node('span', 'calendar-event-title', e.Title));
       const stripe = node('span', 'calendar-colors');
       const palette = model.eventPalette(e.Members.map(id => findMember(id).Color));
-      bar.style.background = palette.background; bar.style.color = palette.foreground;
+      bar.style.background = 'transparent'; bar.style.color = '#493a30';
+      bar.style.setProperty('--event-fill', palette.background);
       bar.style.setProperty('--event-label-background', palette.labelBackground);
       stripe.style.background = palette.stripe;
       bar.append(stripe);bar.addEventListener('click', () => selectDate(segment.start));row.append(bar);
