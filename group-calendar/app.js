@@ -1,7 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const model = window.CalendarModel;
-const state = {month: '', selectedDate: '', events: [], pool: [], coverage: null, updatedAt: 0, members: [], me: null, editing: null, fetching: false, mutating: false, connected: false, booting: true};
+const state = {month: '', selectedDate: '', events: [], pool: [], coverage: null, updatedAt: 0, members: [], me: null, editing: null, fetching: false, mutating: false, connected: false, booting: true, previewing: false, verifying: false, sessionAvailable: false, cacheEpoch: 0, cacheReadUser: null, lastAttempt: 0};
 const form = $('event-form');
 let tg = window.Telegram?.WebApp;
 function applyTheme() {
@@ -21,6 +21,8 @@ async function telegramReady() {
   return window.Telegram?.WebApp;
 }
 let transport;
+const snapshotCache = window.CalendarSnapshotCache;
+let snapshotKey = null;
 const FRESH_MS = 60000;
 function node(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 function todayTaipei() {
@@ -28,15 +30,15 @@ function todayTaipei() {
   const p = type => parts.find(x => x.type === type).value;
   return p('year') + '-' + p('month') + '-' + p('day');
 }
-function message(text, error = false) {
-  $('status').textContent = text; $('status').hidden = !error;
+function message(text, error = false, visible = false) {
+  $('status').textContent = text; $('status').hidden = !error && !visible;
   $('status').classList.toggle('error', error);
 }
 
 function controls() {
-  document.querySelectorAll('.month-navigation button').forEach(el => { el.disabled = !state.connected || state.mutating; });
-  $('refresh').disabled = !state.connected || state.fetching || state.mutating;
-  $('refresh').classList.toggle('loading', state.booting || state.fetching);
+  document.querySelectorAll('.month-navigation button').forEach(el => { el.disabled = !(state.connected || state.previewing) || state.mutating; });
+  $('refresh').disabled = !state.sessionAvailable || state.booting || state.verifying || state.fetching || state.mutating;
+  $('refresh').classList.toggle('loading', state.booting || state.verifying || state.fetching);
   $('add').disabled = !state.connected || state.fetching || state.mutating;
   const step = 1;
   if(typeof model?.monthAdd==='function'&&state.month){
@@ -68,11 +70,11 @@ function render() {
 function renderDay() {
   $('day-title').textContent = displayDate(state.selectedDate);
   const container = $('events'); container.replaceChildren();
-  if(!state.connected)return;
+  if(!state.connected&&!state.previewing)return;
   const dailyEvents = model.select(state.pool, {start: state.selectedDate, end: state.selectedDate});
-  if(!dailyEvents.length)container.append(node('p','day-empty','無行程'));
+  if(!dailyEvents.length)container.append(node('p','day-empty',state.previewing&&!model.covered(state.coverage,{start:state.selectedDate,end:state.selectedDate})?'此日期尚未快取':'無行程'));
   dailyEvents.forEach(event => {
-    const card = node('button', 'event-card'); card.type = 'button'; card.disabled = state.mutating;
+    const card = node('button', 'event-card'); card.type = 'button'; card.disabled = state.mutating || !state.connected;
     card.setAttribute('aria-label', '編輯 ' + event.Title);
     const time = node('span', 'event-time', event.Time || '全天');
     if(event.EndTime)time.append(node('span','event-end-time',event.EndTime));
@@ -100,7 +102,7 @@ function renderMonth() {
   grid.append(weekdays);
   const weeks = model.monthWeeks(state.month, calendarOwnerEvents_(state.pool));
   grid.parentElement.style.setProperty('--weeks',String(weeks.length));
-  const lanes = Math.max(1, Math.min(3, Math.floor(((grid.clientHeight - weekdays.offsetHeight) / weeks.length - 32) / 18)));
+  const lanes = Math.max(1, Math.min(3, Math.floor(((grid.clientHeight - weekdays.offsetHeight) / weeks.length - 24) / 24)));
   grid.style.setProperty('--lanes', String(lanes));
   weeks.forEach(week => {
     const row = node('div', 'calendar-week');
@@ -108,7 +110,7 @@ function renderMonth() {
       const inMonth = date.slice(0, 7) === state.month;
       const count = state.pool.filter(e => e.StartDate <= date && e.EndDate >= date).length;
       const cell = node('button', 'calendar-day' + (!inMonth ? ' outside' : '') + (date === state.today ? ' today' : '') + (date === state.selectedDate ? ' selected' : ''));
-      cell.type = 'button'; cell.style.gridColumn = String(index + 1); cell.disabled = !state.connected || state.mutating;
+      cell.type = 'button'; cell.style.gridColumn = String(index + 1); cell.disabled = !(state.connected || state.previewing) || state.mutating;
       cell.setAttribute('aria-label', displayDate(date) + '，' + count + ' 筆行程');
       cell.setAttribute('aria-pressed', String(date === state.selectedDate));
       if (date === state.today) cell.setAttribute('aria-current', 'date');
@@ -121,7 +123,7 @@ function renderMonth() {
     week.segments.filter(s => s.lane < lanes).forEach(segment => {
       const e = segment.event;
       const bar = node('button', 'calendar-event' + (e.StartDate < segment.start ? ' continued-start' : '') + (e.EndDate > segment.end ? ' continued-end' : ''));
-      bar.type = 'button'; bar.disabled = !state.connected || state.mutating;
+      bar.type = 'button'; bar.disabled = !(state.connected || state.previewing) || state.mutating;
       bar.style.gridColumn = segment.column + ' / span ' + segment.span; bar.style.gridRow = String(segment.lane + 2);
       const info = e.Title + '，' + e.StartDate + ' 至 ' + e.EndDate + '，' + (e.Time ? e.Time+(e.EndTime?' ～ '+e.EndTime:'') : '全天') + '，' + e.Members.map(id => findMember(id).Name).join('、');
       bar.title = info; bar.setAttribute('aria-label', '查看 ' + info);
@@ -138,13 +140,15 @@ function renderMonth() {
   });
 }
 function selectDate(date) {
-  if(!state.connected||state.mutating)return;
+  if(!(state.connected||state.previewing)||state.mutating)return;
   state.selectedDate=date;state.month=date.slice(0,7);load();
   $('events').scrollTop=0;
 }
 function blockAccess(error) {
   if (!['AUTH','AUTH_EXPIRED','APPROVAL_REQUIRED','DISABLED'].includes(error.code)) return false;
-  state.connected=false;state.pool=[];state.events=[];state.members=[];state.coverage=null;state.me=null;
+  state.cacheEpoch++;state.previewing=false;state.connected=false;
+  if(snapshotKey)snapshotCache?.remove(snapshotKey).catch(()=>{});
+  state.pool=[];state.events=[];state.members=[];state.coverage=null;state.me=null;
   $('editor').close();render();message(error.message,true);return true;
 }
 function acceptSnapshot(result) {
@@ -152,7 +156,8 @@ function acceptSnapshot(result) {
   state.pool=result.events;state.coverage=result.coverage;state.members=result.members;state.updatedAt=Date.now();
 }
 async function load(force = false) {
-  if (!state.connected || state.mutating) return;
+  if (state.mutating) return;
+  if(!state.connected){if(state.previewing)render();return;}
   render();
   if (!force && model.covered(state.coverage,interval()) && Date.now()-state.updatedAt<FRESH_MS) return;
   if (state.fetching) return;
@@ -160,7 +165,7 @@ async function load(force = false) {
   let succeeded=false;
   try {
     const result=await api('list',{query:{mode:'window',month:state.month}});
-    acceptSnapshot(result);succeeded=true;message('資料已同步 · 台灣時間');
+    acceptSnapshot(result);persistSnapshot();succeeded=true;message('資料已同步 · 台灣時間');
   } catch(e) { if (!blockAccess(e)) message(e.message,true); }
   finally { state.fetching=false; if(state.connected)render();controls(); }
   // The user may navigate beyond the requested window while the request is in flight.
@@ -196,6 +201,7 @@ function editorBusy(busy) {
 }
 async function mutate(action) {
   const event=state.editing,extra=event?{eventId:event.EventID,version:event.UpdatedAt}:{};
+  if(!state.connected)return;
   if(action==='save'){
     const ids=Array.from(form.querySelectorAll('input[name=participant]:checked'),e=>e.value);
     if(ids.length!==1){$('form-error').textContent='請選擇一個所屬行事曆。';return;}
@@ -214,7 +220,7 @@ async function mutate(action) {
     const id=action==='save'?result.event.EventID:event.EventID;
     state.pool=state.pool.filter(e=>e.EventID!==id);
     if(action==='save')state.pool.push(result.event);
-    $('editor').close();render();
+    $('editor').close();render();persistSnapshot();
     if(result.notification&&result.notification.status!=='sent')message(result.notification.message,true);
     else message(action==='save'?'行程已儲存，已通知群組':'行程已刪除');
   }else if(conflict){$('save').disabled=true;$('delete').disabled=true;await load(true);}
@@ -234,13 +240,13 @@ form.elements.startDate.addEventListener('change',()=>{
 });
 for(const id of ['close'])$(id).addEventListener('click',()=>{if(!state.mutating)$('editor').close();});
 $('editor').addEventListener('cancel',e=>{if(state.mutating)e.preventDefault();});
-$('add').addEventListener('click',()=>openEditor());$('refresh').addEventListener('click',()=>load(true));
+$('add').addEventListener('click',()=>openEditor());$('refresh').addEventListener('click',()=>state.connected?load(true):verifySession());
 $('month-caption').addEventListener('click',()=>{
-  if(!state.connected||state.mutating)return;
+  if(!(state.connected||state.previewing)||state.mutating)return;
   state.today=todayTaipei();state.selectedDate=state.today;state.month=state.today.slice(0,7);load();
 });
 function changeMonth(direction) {
-  if(!state.connected||state.mutating)return;
+  if(!(state.connected||state.previewing)||state.mutating)return;
   state.month=model.monthAdd(state.month,direction);
   const last=model.range('month',state.month,state.today).end;
   state.selectedDate=state.month+'-'+state.selectedDate.slice(8);if(state.selectedDate>last)state.selectedDate=last;load();
@@ -258,21 +264,59 @@ $('month-grid').addEventListener('pointerup',e=>{
 });
 $('month-grid').addEventListener('pointercancel',()=>{gesture=null;});
 $('month-grid').addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();}},true);
-window.addEventListener('resize',()=>{if(state.connected)renderMonth();});
-function refreshIfVisible(){if(!document.hidden&&!$('editor').open&&state.connected&&!state.fetching&&!state.mutating&&Date.now()-state.updatedAt>=FRESH_MS)load(true);}
+window.addEventListener('resize',()=>{if(state.connected||state.previewing)renderMonth();});
+function persistSnapshot() {
+  if(!state.connected||!state.me||!snapshotKey||!snapshotCache)return;
+  snapshotCache.save(snapshotKey,state.me.UserID,{schemaVersion:3,me:state.me,members:state.members,events:state.pool,coverage:state.coverage}).catch(()=>{});
+}
+function restoreSnapshot(userId) {
+  if(!snapshotCache||!userId||state.cacheReadUser===userId)return;
+  if(state.cacheReadUser&&state.cacheReadUser!==userId){state.cacheEpoch++;state.previewing=false;state.pool=[];state.members=[];state.coverage=null;}
+  state.cacheReadUser=userId;
+  const epoch=state.cacheEpoch,cacheKey=snapshotCache.key(window.CALENDAR_CONFIG.backendUrl,userId);
+  if(!cacheKey)return;snapshotKey=cacheKey;
+  snapshotCache.load(cacheKey,userId).then(cached=>{
+    if(!cached||state.connected||epoch!==state.cacheEpoch)return;
+    state.pool=cached.snapshot.events;state.members=cached.snapshot.members;state.me=cached.snapshot.me;state.coverage=cached.snapshot.coverage;
+    state.updatedAt=cached.savedAt;state.previewing=true;render();
+    message(state.verifying||state.booting?'上次行程（唯讀），正在驗證與同步…':'上次行程（唯讀），尚未完成同步',false,true);
+  }).catch(()=>{});
+}
+async function verifySession() {
+  if(state.verifying||!tg?.initData)return;
+  state.verifying=true;state.lastAttempt=Date.now();controls();let succeeded=false;
+  try {
+    message(state.previewing?'上次行程（唯讀），正在驗證與同步…':'正在連接行事曆…',false,state.previewing);
+    transport=transport||window.CALENDAR_TRANSPORT||new window.CalendarTransport(window.CALENDAR_CONFIG.backendUrl);
+    await transport.ready;
+    const result=await api('bootstrap',{month:state.month});
+    if(result.approvalRequired){const error=new Error('帳號尚未核准或已停用，請聯絡管理者。');error.code='APPROVAL_REQUIRED';throw error;}
+    acceptSnapshot(result);
+    if(!result.me?.UserID||result.me.Active!==true)throw new Error('身分資料不完整，請重新開啟行事曆。');
+    state.cacheEpoch++;state.me=result.me;state.connected=true;state.previewing=false;
+    snapshotKey=snapshotCache?.key(window.CALENDAR_CONFIG.backendUrl,result.me.UserID)||null;
+    render();persistSnapshot();message('資料已同步 · 台灣時間');succeeded=true;
+  } catch(error) {
+    if(!blockAccess(error))message(state.previewing?'暫時無法同步，顯示上次行程（唯讀）。'+error.message:error.message,true);
+    if(transport?.frame&&!transport.peer){transport.frame.remove();if(window.CALENDAR_TRANSPORT===transport)window.CALENDAR_TRANSPORT=null;transport=null;}
+  } finally {state.verifying=false;controls();}
+  if(succeeded&&!model.covered(state.coverage,interval()))await load();
+}
+function refreshIfVisible(){
+  if(document.hidden||$('editor').open||state.fetching||state.mutating||state.verifying||state.booting)return;
+  if(state.connected&&Date.now()-state.updatedAt>=FRESH_MS)load(true);
+  else if(state.previewing&&state.sessionAvailable&&Date.now()-state.lastAttempt>=FRESH_MS)verifySession();
+}
 document.addEventListener('visibilitychange',refreshIfVisible);setInterval(refreshIfVisible,FRESH_MS);
 (async()=>{
   try{
     state.today=todayTaipei();state.month=state.today.slice(0,7);state.selectedDate=state.today;validateFrontend_();render();
+    snapshotCache?.registerShell();
+    restoreSnapshot(snapshotCache?.identityHint(tg,window.location.hash));
     tg=await telegramReady();applyTheme();
     if(!tg?.initData)return;
-    tg.ready();tg.expand();message('正在連接行事曆…');
-    transport=window.CALENDAR_TRANSPORT||new window.CalendarTransport(window.CALENDAR_CONFIG.backendUrl);
-    await transport.ready;message('正在讀取行程…');
-    const result=await api('bootstrap',{month:state.month});
-    if(result.approvalRequired){message('帳號尚未核准或已停用，請聯絡管理者。',true);return;}
-    acceptSnapshot(result);state.me=result.me;state.connected=true;
-    render();message('資料已同步 · 台灣時間');
-  }catch(e){message(e.message,true);}finally{state.booting=false;controls();}
+    state.sessionAvailable=true;tg.ready();tg.expand();
+    restoreSnapshot(snapshotCache?.identityHint(tg,window.location.hash));
+    await verifySession();
+  }catch(error){message(error.message,true);}finally{state.booting=false;controls();}
 })();
-

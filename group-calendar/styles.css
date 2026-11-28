@@ -64,12 +64,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .member-label { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: inherit; line-height: 1.5; font-weight: 400; }
 .member-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 .event-note { display: block; margin-top: 8px; font-size: 16px; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
-.calendar-panel { position: relative; isolation: isolate; overflow: hidden; display: flex; flex: 0 0 auto; height: clamp(252px, 36dvh, 340px); min-height: calc(var(--weeks, 5) * 50px + 32px); background: var(--paper); }
+.calendar-panel { position: relative; isolation: isolate; overflow: hidden; display: flex; flex: 0 0 auto; height: clamp(252px, 36dvh, 340px); min-height: calc(var(--weeks, 5) * 48px + 32px); background: var(--paper); }
 .month-grid { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; min-height: 0; touch-action: pan-y; overflow-y: auto; }
 .weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: #fff9ed; border-block: 1px solid var(--line); }
 .weekday { padding: 3px 0; text-align: center; font-size: 16px; color: var(--muted); }
 .weekday:first-child { color: #ac605b; }
-.calendar-week { display: grid; flex: 1; min-height: 50px; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 20px repeat(var(--lanes, 2), 18px) minmax(12px,1fr); position: relative; border-bottom: 1px solid var(--line); isolation: isolate; }
+.calendar-week { display: grid; flex: 1; min-height: 48px; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 20px repeat(var(--lanes, 2), 24px) minmax(4px,1fr); position: relative; border-bottom: 1px solid var(--line); isolation: isolate; }
 .calendar-week:last-child { border-bottom: 0; }
 .calendar-day { grid-row: 1 / -1; align-self: stretch; min-height: 0; border: 0; border-right: 1px solid #eee3d5; border-radius: 0; padding: 2px 4px; background: transparent; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; text-align: left; position: relative; font-size: 16px; }
 .calendar-day:nth-child(7) { border-right: 0; }
@@ -79,9 +79,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .calendar-day.today .day-number { border-radius: 50%; color: #64462d; background: #f3d59b; }
 .day-number { font-size: 17px; font-weight: 300; font-variant-numeric: tabular-nums; display: inline-flex; min-width: 20px; height: 20px; align-items: center; justify-content: center; line-height: 1; }
 .day-more { position: absolute; right: 4px; bottom: 2px; color: var(--accent); background: #fff0d9; font-size: 16px; line-height: 1.2; z-index: 1; }
-.calendar-event { align-self: start; min-height: 18px; height: 18px; padding: 0 1px 3px; margin: 0 1px; border: 0; border-radius: 3px; background: var(--accent); color: #fff; text-align: center; min-width: 0; position: relative; overflow: hidden; z-index: 1; font-size: clamp(9px, calc(100vw / 35 - .8px), 12px); font-weight: 400; line-height: 15px; }
+.calendar-event { align-self: start; min-height: 22px; height: 22px; padding: 0 1px 3px; margin: 0 1px; border: 0; border-radius: 3px; background: var(--accent); color: #fff; text-align: center; min-width: 0; position: relative; overflow: hidden; z-index: 1; font-size: 13px; font-weight: 500; line-height: 18px; }
 .calendar-event:hover:enabled { filter: brightness(.95); }
-.calendar-event-title { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: inherit; line-height: 15px; letter-spacing: -.1px; background: var(--event-label-background, transparent); border-radius: 2px; }
+.calendar-event-title { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: inherit; line-height: 18px; letter-spacing: 0; background: var(--event-label-background, transparent); border-radius: 2px; }
 .calendar-colors { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
 .continued-start { border-top-left-radius: 0; border-bottom-left-radius: 0; }
 .continued-end { border-top-right-radius: 0; border-bottom-right-radius: 0; }
@@ -246,3 +246,9 @@ input:not([type=checkbox]):not([type=radio]), textarea { background: #fffefb; }
 #month-caption { min-width: 122px; }
 .app-chrome .icon-button svg { width: 24px; height: 24px; stroke-width: 2; }
 .app-chrome button:disabled, .calendar-day:disabled { opacity: 1; }
+
+/* Cached event previews stay readable but cannot open an editor before verification. */
+.event-card:disabled { opacity: 1; cursor: default; }
+
+/* More-count sits beside the date, keeping event text larger without raising every week. */
+.day-more { top: 2px; right: 2px; bottom: auto; font-size: 11px; line-height: 16px; padding-inline: 2px; }
