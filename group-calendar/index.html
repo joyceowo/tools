@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="zh-Hant" data-calendar-build="4.0.6">
+<html lang="zh-Hant" data-calendar-build="4.0.8">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
   <title>群組行事曆</title>
-  <link rel="stylesheet" href="styles.css?v=4.0.6">
+  <link rel="stylesheet" href="styles.css?v=4.0.8">
   <link rel="preconnect" href="https://telegram.org">
   <link rel="preconnect" href="https://script.google.com">
   <script id="telegram-sdk" src="https://telegram.org/js/telegram-web-app.js" async onload="this.dataset.state='loaded'" onerror="this.dataset.state='failed'"></script>
-  <script src="config.js?v=4.0.6" defer></script>
-  <script src="transport.js?v=4.0.6" defer></script>
-  <script src="model.js?v=4.0.6" defer></script>
-  <script src="cache.js?v=4.0.6" defer></script>
-  <script src="app.js?v=4.0.6" defer></script>
+  <script src="config.js?v=4.0.8" defer></script>
+  <script src="transport.js?v=4.0.8" defer></script>
+  <script src="model.js?v=4.0.8" defer></script>
+  <script src="cache.js?v=4.0.8" defer></script>
+  <script src="app.js?v=4.0.8" defer></script>
 </head>
 <body>
 <main class="shell">
@@ -50,4 +50,16 @@
   </div>
   <div class="dialog-actions"><button type="button" id="delete" class="danger" hidden>刪除行程</button><button type="submit" class="primary" id="save">儲存行程</button></div>
 </form></dialog>
+<dialog id="delete-confirm" aria-labelledby="delete-confirm-title" aria-describedby="delete-confirm-description">
+  <form method="dialog">
+    <div class="dialog-heading"><h2 id="delete-confirm-title">刪除行程</h2></div>
+    <div class="delete-confirm-content"><p>確定刪除「<strong id="delete-event-title"></strong>」？</p><p id="delete-confirm-description">刪除後無法復原。</p></div>
+    <div class="dialog-actions"><button value="cancel" autofocus>取消</button><button value="delete" class="confirm-danger">確定刪除</button></div>
+  </form>
+</dialog>
+<dialog id="operation-problem" aria-labelledby="operation-problem-title" aria-describedby="operation-problem-text">
+  <div class="dialog-heading"><h2 id="operation-problem-title">操作未完成</h2></div>
+  <div class="delete-confirm-content"><p id="operation-problem-text"></p></div>
+  <div class="dialog-actions"><button id="restore-draft" type="button" hidden>返回編輯</button><form method="dialog"><button autofocus>關閉</button></form></div>
+</dialog>
 </body></html>

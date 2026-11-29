@@ -277,3 +277,13 @@ input:not([type=checkbox]):not([type=radio]), textarea { background: #fffefb; }
 .calendar-event { min-height: 18px; height: 18px; line-height: 15px; text-align: left; }
 .calendar-event-title { line-height: 15px; }
 .day-more { top: 2px; bottom: auto; font-size: 12px; line-height: 18px; }
+
+.calendar-day, .calendar-event { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#delete-confirm, #operation-problem { width: min(400px, calc(100% - 32px)); height: auto; max-height: calc(100dvh - 32px); margin: auto; border: 1px solid var(--line); border-radius: 16px; }
+#delete-confirm .dialog-heading, #operation-problem .dialog-heading { position: static; padding: 16px 18px; }
+.delete-confirm-content { padding: 18px; overflow-wrap: anywhere; }
+.delete-confirm-content p { margin: 0; }
+#delete-confirm-description { margin-top: 8px; color: var(--muted); }
+#delete-confirm .dialog-actions, #operation-problem .dialog-actions { position: static; padding: 12px 18px; }
+.confirm-danger { background: var(--error); border-color: var(--error); color: #fff; }
+.confirm-danger:hover:enabled { background: #8d2929; }

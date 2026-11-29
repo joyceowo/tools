@@ -36,7 +36,7 @@ function message(text, error = false) {
 }
 
 function controls() {
-  document.querySelectorAll('.month-navigation button').forEach(el => { el.disabled = !(state.connected || state.previewing) || state.mutating; });
+  document.querySelectorAll('.month-navigation button').forEach(el => { el.disabled = !(state.connected || state.previewing); });
   $('refresh').disabled = !state.sessionAvailable || state.booting || state.verifying || state.fetching || state.mutating;
   $('refresh').classList.toggle('loading', state.booting || state.verifying || state.fetching);
   $('add').disabled = !state.connected || state.fetching || state.mutating;
@@ -110,7 +110,8 @@ function renderMonth() {
       const inMonth = date.slice(0, 7) === state.month;
       const count = state.pool.filter(e => e.StartDate <= date && e.EndDate >= date).length;
       const cell = node('button', 'calendar-day' + (!inMonth ? ' outside' : '') + (date === state.today ? ' today' : '') + (date === state.selectedDate ? ' selected' : ''));
-      cell.type = 'button'; cell.style.gridColumn = String(index + 1); cell.disabled = !(state.connected || state.previewing) || state.mutating;
+      cell.setAttribute('data-date', date);
+      cell.type = 'button'; cell.style.gridColumn = String(index + 1); cell.disabled = !(state.connected || state.previewing);
       cell.setAttribute('aria-label', displayDate(date) + '，' + count + ' 筆行程');
       cell.setAttribute('aria-pressed', String(date === state.selectedDate));
       if (date === state.today) cell.setAttribute('aria-current', 'date');
@@ -123,7 +124,7 @@ function renderMonth() {
     week.segments.filter(s => s.lane < lanes).forEach(segment => {
       const e = segment.event;
       const bar = node('button', 'calendar-event' + (e.StartDate < segment.start ? ' continued-start' : '') + (e.EndDate > segment.end ? ' continued-end' : ''));
-      bar.type = 'button'; bar.disabled = !(state.connected || state.previewing) || state.mutating;
+      bar.type = 'button'; bar.disabled = !(state.connected || state.previewing);
       bar.style.gridColumn = segment.column + ' / span ' + segment.span; bar.style.gridRow = String(segment.lane + 2);
       const info = e.Title + '，' + e.StartDate + ' 至 ' + e.EndDate + '，' + (e.Time ? e.Time+(e.EndTime?' ～ '+e.EndTime:'') : '全天') + '，' + e.Members.map(id => findMember(id).Name).join('、');
       bar.title = info; bar.setAttribute('aria-label', '查看 ' + info);
@@ -146,7 +147,7 @@ function renderMonth() {
   });
 }
 function selectDate(date) {
-  if(!(state.connected||state.previewing)||state.mutating)return;
+  if(!(state.connected||state.previewing))return;
   state.selectedDate=date;state.month=date.slice(0,7);load();
   $('events').scrollTop=0;
 }
@@ -155,6 +156,7 @@ function blockAccess(error) {
   state.cacheEpoch++;state.previewing=false;state.connected=false;
   if(snapshotKey)snapshotCache?.remove(snapshotKey).catch(()=>{});
   state.pool=[];state.events=[];state.members=[];state.coverage=null;state.me=null;
+  if($('delete-confirm').open)$('delete-confirm').close('cancel');
   $('editor').close();render();message(error.message,true);return true;
 }
 function acceptSnapshot(result) {
@@ -162,7 +164,7 @@ function acceptSnapshot(result) {
   state.pool=result.events;state.coverage=result.coverage;state.members=result.members;state.updatedAt=Date.now();
 }
 async function load(force = false) {
-  if (state.mutating) return;
+  if (state.mutating) { render(); return; }
   if(!state.connected){if(state.previewing)render();return;}
   render();
   if (!force && model.covered(state.coverage,interval()) && Date.now()-state.updatedAt<FRESH_MS) return;
@@ -177,20 +179,21 @@ async function load(force = false) {
   // The user may navigate beyond the requested window while the request is in flight.
   if (succeeded && !model.covered(state.coverage,interval())) await load();
 }
-function openEditor(event = null) {
+function openEditor(event = null, draft = null) {
   if (!state.connected || state.fetching || state.mutating) return;
+  const values=draft||event;
   state.editing=event;form.reset();$('form-error').textContent='';
   $('editor-title').textContent=event?'編輯行程':'新增行程';
-  form.elements.title.value=event?.Title||'';
+  form.elements.title.value=values?.Title||'';
   const defaultDate=state.selectedDate;
-  form.elements.startDate.value=event?.StartDate||defaultDate;form.elements.startDate.dataset.previous=form.elements.startDate.value;
-  form.elements.endDate.value=event?.EndDate||defaultDate;form.elements.endDate.min=form.elements.startDate.value;
-  form.elements.time.value=event?.Time||'';form.elements.endTime.value=event?.EndTime||'';form.elements.allDay.checked=!event?.Time;syncTimeFields();
-  $('time-range-hint').hidden=!event?.Time||!!event?.EndTime;
-  form.elements.note.value=event?.Note||'';
+  form.elements.startDate.value=values?.StartDate||defaultDate;form.elements.startDate.dataset.previous=form.elements.startDate.value;
+  form.elements.endDate.value=values?.EndDate||defaultDate;form.elements.endDate.min=form.elements.startDate.value;
+  form.elements.time.value=values?.Time||'';form.elements.endTime.value=values?.EndTime||'';form.elements.allDay.checked=!values?.Time;syncTimeFields();
+  $('time-range-hint').hidden=!values?.Time||!!values?.EndTime;
+  form.elements.note.value=values?.Note||'';
   $('delete').hidden=!event;$('delete').disabled=false;$('save').disabled=false;
-  const existing = new Set(event ? event.Members : []);
-  const selected = event ? (event.Members.length===1 ? event.Members[0] : '') : state.me.UserID;
+  const existing = new Set(values ? values.Members : []);
+  const selected = values ? (values.Members.length===1 ? values.Members[0] : '') : state.me.UserID;
   $('participants').replaceChildren();
   $('owner-hint').hidden = !event || event.Members.length===1;
   state.members.filter(m=>m.Available||existing.has(m.UserID)).forEach(m=>{
@@ -205,9 +208,27 @@ function editorBusy(busy) {
     else{el.disabled=el.dataset.wasDisabled==='true';delete el.dataset.wasDisabled;}
   });controls();
 }
+function confirmEventDeletion(event) {
+  const dialog = $('delete-confirm');
+  $('delete-event-title').textContent = event.Title;
+  dialog.returnValue = '';
+  return new Promise(resolve => {
+    dialog.addEventListener('close', () => resolve(dialog.returnValue === 'delete'), {once: true});
+    dialog.showModal();
+  });
+}
+function operationProblem(title, text, recover = null) {
+  message(text,true);
+  $('operation-problem-title').textContent=title;
+  $('operation-problem-text').textContent=text;
+  const restore=$('restore-draft');
+  restore.hidden=!recover;
+  restore.onclick=()=>{ $('operation-problem').close(); recover?.(); };
+  if(!$('operation-problem').open)$('operation-problem').showModal();
+}
 async function mutate(action) {
   const event=state.editing,extra=event?{eventId:event.EventID,version:event.UpdatedAt}:{};
-  if(!state.connected)return;
+  if(!state.connected||state.mutating)return;
   if(action==='save'){
     const ids=Array.from(form.querySelectorAll('input[name=participant]:checked'),e=>e.value);
     if(ids.length!==1){$('form-error').textContent='請選擇一個所屬行事曆。';return;}
@@ -217,19 +238,44 @@ async function mutate(action) {
       if(form.elements.endDate.value+'T'+form.elements.endTime.value<=form.elements.startDate.value+'T'+form.elements.time.value){$('form-error').textContent='結束日期時間必須晚於開始日期時間。';return;}
     }
     extra.event={Title:form.elements.title.value,StartDate:form.elements.startDate.value,EndDate:form.elements.endDate.value,Time:form.elements.allDay.checked?'':form.elements.time.value,EndTime:form.elements.allDay.checked?'':form.elements.endTime.value,Members:ids,Note:form.elements.note.value};
-  }else if(!window.confirm('確定刪除「'+event.Title+'」？刪除後無法復原。'))return;
-  editorBusy(true);$('form-error').textContent='';let result,conflict=false;
+  }else {
+    if(!event||!await confirmEventDeletion(event))return;
+    if(!state.connected||state.mutating||state.editing!==event)return;
+  }
+  const pendingId=event?.EventID||'pending:'+Date.now();
+  const draft=extra.event;
+  editorBusy(true);$('form-error').textContent='';
+  $('editor').close();
+  state.pool=state.pool.filter(e=>e.EventID!==pendingId);
+  if(action==='save')state.pool.push({...event,...draft,EventID:pendingId,UpdatedAt:event?.UpdatedAt||''});
+  message();render();
+  let result,failure;
   try{result=await api(action,extra);}
-  catch(e){$('form-error').textContent=e.message;conflict=e.code==='CONFLICT';blockAccess(e);}
-  finally{editorBusy(false);}
+  catch(error){failure=error;}
+  // Never persist an optimistic event or restore private data after access is denied.
+  state.pool=state.pool.filter(e=>e.EventID!==pendingId);
   if(result){
-    const id=action==='save'?result.event.EventID:event.EventID;
-    state.pool=state.pool.filter(e=>e.EventID!==id);
     if(action==='save')state.pool.push(result.event);
-    $('editor').close();render();persistSnapshot();
-    if(result.notification&&result.notification.status!=='sent')message(result.notification.message,true);
-    else message(action==='save'?'行程已儲存，已通知群組':'行程已刪除');
-  }else if(conflict){$('save').disabled=true;$('delete').disabled=true;await load(true);}
+  }else if(event){state.pool.push(event);}
+  editorBusy(false);
+  if(result){
+    render();persistSnapshot();
+    if(result.notification&&result.notification.status!=='sent')operationProblem('群組通知異常',result.notification.message);
+    if(state.coverage&&!model.covered(state.coverage,interval()))await load();
+  }else{
+    const denied=blockAccess(failure);
+    if(!denied)render();
+    const uncertain=!failure.code||failure.code==='INTERNAL';
+    const recover=!denied&&!uncertain&&failure.code!=='CONFLICT'&&action==='save'&&state.connected
+      ? ()=>openEditor(event,draft) : null;
+    operationProblem(uncertain?'操作結果尚未確認':'操作未完成',
+      uncertain?'「'+(draft?.Title||event.Title)+'」的操作結果尚未確認。請重新整理確認行程後再決定是否重試。'+failure.message
+        :failure.message,recover);
+    if(!denied&&(failure.code==='CONFLICT'||uncertain)){
+      state.updatedAt=0;
+      await load(true);
+    }
+  }
 }
 form.addEventListener('submit',e=>{e.preventDefault();if(form.reportValidity())mutate('save');});
 $('delete').addEventListener('click',()=>mutate('delete'));
@@ -271,19 +317,50 @@ for(const id of ['close'])$(id).addEventListener('click',()=>{if(!state.mutating
 $('editor').addEventListener('cancel',e=>{if(state.mutating)e.preventDefault();});
 $('add').addEventListener('click',()=>openEditor());$('refresh').addEventListener('click',()=>state.connected?load(true):verifySession());
 $('month-caption').addEventListener('click',()=>{
-  if(!(state.connected||state.previewing)||state.mutating)return;
+  if(!(state.connected||state.previewing))return;
   state.today=todayTaipei();state.selectedDate=state.today;state.month=state.today.slice(0,7);load();
 });
 function changeMonth(direction) {
-  if(!(state.connected||state.previewing)||state.mutating)return;
+  if(!(state.connected||state.previewing))return;
   state.month=model.monthAdd(state.month,direction);
   const last=model.range('month',state.month,state.today).end;
   state.selectedDate=state.month+'-'+state.selectedDate.slice(8);if(state.selectedDate>last)state.selectedDate=last;load();
 }
 for(const [id,direction]of [['prev-month',-1],['next-month',1]])$(id).addEventListener('click',()=>changeMonth(direction));
 let gesture = null, suppressClickUntil = 0;
-$('month-grid').addEventListener('pointerdown',e=>{if(e.pointerType==='touch')gesture={x:e.clientX,y:e.clientY,time:Date.now()};});
+let datePress = null;
+function cancelDatePress() {
+  if(datePress)clearTimeout(datePress.timer);
+  datePress=null;
+}
+function pointerDate(e) {
+  const cell=e.target?.closest('.calendar-day');
+  if(cell)return cell.getAttribute('data-date');
+  const bar=e.target?.closest('.calendar-event');
+  if(!bar)return null;
+  const row=bar.parentElement,bounds=row.getBoundingClientRect();
+  const column=Math.max(0,Math.min(6,Math.floor((e.clientX-bounds.left)/(bounds.width/7))));
+  return row.querySelectorAll('.calendar-day')[column]?.getAttribute('data-date')||null;
+}
+$('month-grid').addEventListener('pointerdown',e=>{
+  cancelDatePress();
+  if(e.pointerType==='touch')gesture={x:e.clientX,y:e.clientY,time:Date.now()};
+  if(e.isPrimary===false||e.button>0||!state.connected||state.fetching||state.mutating)return;
+  const date=pointerDate(e);if(!date)return;
+  const press={x:e.clientX,y:e.clientY,pointerId:e.pointerId,fired:false,timer:null};
+  datePress=press;
+  press.timer=setTimeout(()=>{
+    if(datePress!==press||!state.connected||state.fetching||state.mutating)return;
+    press.fired=true;gesture=null;suppressClickUntil=Date.now()+800;
+    state.selectedDate=date;state.month=date.slice(0,7);render();openEditor();
+  },600);
+});
+$('month-grid').addEventListener('pointermove',e=>{
+  if(datePress&&(e.pointerId!==datePress.pointerId||Math.hypot(e.clientX-datePress.x,e.clientY-datePress.y)>10))cancelDatePress();
+});
 $('month-grid').addEventListener('pointerup',e=>{
+  if(datePress?.fired)suppressClickUntil=Date.now()+400;
+  cancelDatePress();
   if(!gesture)return;
   const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y,elapsed=Date.now()-gesture.time;gesture=null;
   if(Math.abs(dx)>60&&Math.abs(dy)<45&&elapsed<700){
@@ -291,11 +368,15 @@ $('month-grid').addEventListener('pointerup',e=>{
     if(next>='1901-01'&&next<='9998-12'){suppressClickUntil=Date.now()+400;changeMonth(dx<0?1:-1);}
   }
 });
-$('month-grid').addEventListener('pointercancel',()=>{gesture=null;});
+$('month-grid').addEventListener('pointercancel',()=>{gesture=null;cancelDatePress();});
+$('month-grid').addEventListener('scroll',cancelDatePress);
+$('month-grid').addEventListener('contextmenu',e=>{if(e.target?.closest('.calendar-day, .calendar-event'))e.preventDefault();});
 $('month-grid').addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();}},true);
+window.addEventListener('pointerup',cancelDatePress);
+window.addEventListener('blur',()=>{gesture=null;cancelDatePress();});
 window.addEventListener('resize',()=>{if(state.connected||state.previewing)renderMonth();});
 function persistSnapshot() {
-  if(!state.connected||!state.me||!snapshotKey||!snapshotCache)return;
+  if(!state.connected||state.mutating||!state.me||!snapshotKey||!snapshotCache)return;
   snapshotCache.save(snapshotKey,state.me.UserID,{schemaVersion:3,me:state.me,members:state.members,events:state.pool,coverage:state.coverage}).catch(()=>{});
 }
 function restoreSnapshot(userId) {
