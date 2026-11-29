@@ -1,0 +1,92 @@
+[
+  {
+    "brand": "50 嵐",
+    "file": "50lan.png",
+    "source": "https://order.nidin.shop/menu/1569",
+    "originalUrl": "https://ap-south-1.linodeobjects.com/nidin-production-v3/store/icons/b_43_icon_20200413_112628_af13c.png",
+    "verifiedAt": "2026-11-30",
+    "sha256": "329a9e00b7ec402f31d10d4894d76e82e824179b0472f45ed7236f936c8cde6b",
+    "bytes": 16168
+  },
+  {
+    "brand": "三富便當",
+    "file": "sunfood.jpg",
+    "source": "https://order.nidin.shop/menu/4015",
+    "originalUrl": "https://ap-south-1.linodeobjects.com/nidin-production-v3/store/icons/s_4015_icon_20220602_133846_4443d.jpg",
+    "verifiedAt": "2026-11-30",
+    "sha256": "a9d7d8013d2997ef19e4eb50cc185347d818ac188110a2c60776d86d85fedad2",
+    "bytes": 16642
+  },
+  {
+    "brand": "早安美芝城",
+    "file": "macu.png",
+    "source": "https://order.nidin.shop/menu/7420",
+    "originalUrl": "https://ap-south-1.linodeobjects.com/nidin-production-v3/store/icons/b_255_icon_20260731_145108_db1a5.png",
+    "verifiedAt": "2026-11-30",
+    "sha256": "c520e375d9bf2bde3fb3ddd9acd0a9ade70b596e8b4304f6075f126d7435e731",
+    "bytes": 18190
+  },
+  {
+    "brand": "明德素食園",
+    "file": "mingde.jpg",
+    "source": "https://order.nidin.shop/menu/25921",
+    "originalUrl": "https://ap-south-1.linodeobjects.com/nidin-production-v3/store/icons/s_25921_icon_20250809_155615_d682e.jpg",
+    "verifiedAt": "2026-11-30",
+    "sha256": "1968ef5134b6f35b56b09e51eab0c97b555f5414a1f3621815847e2f0f0982bb",
+    "bytes": 19997
+  },
+  {
+    "brand": "麥當勞",
+    "file": "mcdonalds.png",
+    "source": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+    "originalUrl": "https://www.mcdonalds.com/content/dam/sites/tw/menu/FullMenuLogo.png",
+    "verifiedAt": "2026-11-30",
+    "bytes": 35238,
+    "sha256": "e8737acea309f2ac1a02148c6464dd96c3850d430a628c03d09e15b3a6bbbebf"
+  },
+  {
+    "brand": "呷尚寶",
+    "file": "jsp.png",
+    "source": "https://iding.tw/store/e75018ad",
+    "originalUrl": "https://weiby-breakfast-store.s3-us-west-2.amazonaws.com/Weiby_Breakfast_Store_16074091673EADBF/logo.png",
+    "verifiedAt": "2026-11-30",
+    "sha256": "f01b34968815f34bb3d25b2be5777400b807db215d93877938346b40455f232e",
+    "bytes": 740604
+  },
+  {
+    "brand": "蛋白盒子",
+    "file": "proteinbox.jpg",
+    "source": "https://order.ocard.co/theproteinbox/m3OdJm",
+    "originalUrl": "https://assets.ocard.co/brand/c2217e03b3079ac3f541271c0a5ba152_m.jpg",
+    "verifiedAt": "2026-11-30",
+    "sha256": "f1bf51e67778e911a6011351597e5a059027941bf7d96b9fabcfe150b7f80ec0",
+    "bytes": 13214
+  },
+  {
+    "brand": "舉手漢堡",
+    "file": "hands-up.png",
+    "source": "https://morning-web.cinpos.com/store/d75c4328a7b294d64d85f248011bcd29?orderType=TO_GO",
+    "originalUrl": "https://d2vh6eyifabky4.cloudfront.net/d75c4328a7b294d64d85f248011bcd29/images/display/display-1733799128.png",
+    "verifiedAt": "2026-11-30",
+    "bytes": 169578,
+    "sha256": "5139607bc538c742d6baf9aaf2dc86083a2aa14bd511c1ef6551dc703022dd34"
+  },
+  {
+    "brand": "八方雲集",
+    "file": "8way.svg",
+    "source": "https://ezorder.8way.com.tw/0734",
+    "originalUrl": "https://ezorder.8way.com.tw/assets/logo-55688890-D3C4FG0H.svg",
+    "verifiedAt": "2026-11-30",
+    "bytes": 163437,
+    "sha256": "4cf6cfb5037d303b10ee3d826380a75cdcc29c7fab596ac3ad48bc559bf68d47"
+  },
+  {
+    "brand": "輕靚美",
+    "file": "jing-beauty.webp",
+    "source": "https://www.jing-beauty.com/pages/store",
+    "originalUrl": "https://shoplineimg.com/65e5a15ecfdad60050da93a1/65f1525a56599c0020694d3b/450x.webp?source_format=png",
+    "verifiedAt": "2026-11-30",
+    "sha256": "379029d50c864346e6d8147ea5267df46a44c467ad569a69853bf3734d44a870",
+    "bytes": 13026
+  }
+]

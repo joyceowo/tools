@@ -15,3 +15,21 @@
 .store-card .service-options{margin:16px 0}
 .service-filters label{font-weight:500;color:#303b2a}
 .service-filters select{border-color:#8b927e;color:#303b2a;background-color:#fffdf7}
+
+/* Local merchant logos share the same fallback in details, cards and map pins. */
+.brand-visual{position:relative;display:grid;place-items:center;width:100%;height:100%;overflow:hidden;flex-shrink:0}
+.brand-logo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6px;opacity:0;pointer-events:none}
+.brand-visual.logo-loaded{background:#fff}
+.logo-loaded>.brand-logo-img{opacity:1}
+.logo-loaded>.brand-fallback{visibility:hidden}
+.food-tile>.brand-visual{border-radius:inherit}
+.card-logo{width:48px;height:48px;border:1px solid var(--line);border-radius:12px;background:#e9dfcd;color:var(--olive)}
+.card-logo .icon{width:25px;height:25px}
+.card-logo .brand-logo-img{padding:4px}
+.store-card .card-heading{gap:12px}
+.store-pin .pin-shape{width:46px;height:50px;border-radius:50% 50% 50% 7px}
+.store-pin .brand-visual{transform:rotate(45deg);width:36px;height:36px;border-radius:50%}
+.store-pin .brand-logo-img{padding:3px}
+.store-pin .brand-visual>.icon{transform:none;width:23px;height:23px}
+.store-pin.is-selected .pin-shape{width:52px;height:56px;margin-left:-3px;margin-top:-6px}
+.store-pin.is-selected .brand-visual{width:42px;height:42px}

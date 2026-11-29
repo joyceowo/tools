@@ -27,6 +27,18 @@ function allowedMethod(method) {
 function methodsFor(store) { const service=$('#service').value; return (store.ordering??[]).filter(allowedMethod).filter(method=>service==='all'||method.services.includes(service)); }
 function hasCoordinates(store) { return Array.isArray(store.coordinates)&&store.coordinates.length===2&&store.coordinates.every(Number.isFinite)&&Math.abs(store.coordinates[0])<=90&&Math.abs(store.coordinates[1])<=180; }
 function categoryIcon(store) { return ({'早餐':'breakfast','便當':'box','麵食':'noodles','漢堡':'burger','飲料':'drink'})[store.categories?.[0] ?? store.category] || 'box'; }
+function brandVisual(store, extraClass='') {
+  const visual=element('span',`brand-visual ${extraClass}`.trim());visual.setAttribute('aria-hidden','true');
+  const fallback=icon(categoryIcon(store));fallback.classList.add('brand-fallback');visual.append(fallback);
+  const logo=store.logo?.url;
+  if(typeof logo==='string' && /^assets\/logos\/[a-z0-9-]+\.(png|jpe?g|webp|svg)$/.test(logo)) {
+    const img=element('img','brand-logo-img');img.alt='';img.decoding='async';
+    img.addEventListener('load',()=>visual.classList.add('logo-loaded'),{once:true});
+    img.addEventListener('error',()=>{visual.classList.remove('logo-loaded');img.remove();},{once:true});
+    img.src=logo;visual.append(img);
+  }
+  return visual;
+}
 function serviceBadges(store) {
   const services=new Set(methodsFor(store).flatMap(method=>method.services));
   const group=element('div','service-options');group.setAttribute('role','group');group.setAttribute('aria-label','提供的訂餐服務');
@@ -42,7 +54,7 @@ function emptyState(container,title,message) { const box=element('div','empty-st
 function renderDetail(store) {
   if(!store){emptyState(detail,activeView==='favorites'?'還沒有符合的收藏':'沒有符合的店家','試試其他分類或店名。');return;}
   detail.replaceChildren(); const top=element('div','detail-top');
-  const tile=element('div',`food-tile ${categoryIcon(store)==='drink'?'drinks':categoryIcon(store)==='breakfast'?'breakfast':''}`);tile.setAttribute('aria-hidden','true');tile.append(icon(categoryIcon(store)));
+  const tile=element('div',`food-tile ${categoryIcon(store)==='drink'?'drinks':categoryIcon(store)==='breakfast'?'breakfast':''}`);tile.setAttribute('aria-hidden','true');tile.append(brandVisual(store));
   const title=element('div','detail-title');title.append(element('h3','',store.name),element('p','detail-branch',store.branch));const category=element('div','detail-category',(store.categories??[store.category]).join('・'));title.append(category);top.append(tile,title,favoriteButton(store));
   const address=element('p','address-line');address.append(icon('pin'),element('span','',store.address||'地址整理中'));
   const section=element('div','ordering-section');const heading=element('h2','','訂餐方式');heading.prepend(icon('cart'));const actions=element('div','order-actions');orderingLinks(store,actions);section.append(heading,actions,element('p','order-caption','取餐時間、外送範圍與可訂品項，請以店家點餐頁為準。'));
@@ -51,11 +63,11 @@ function renderDetail(store) {
   detail.append(section);
 }
 function selectStore(store,move=true) { selectedId=store.id;renderDetail(store);renderMarkers(false); if(map&&move&&hasCoordinates(store))map.setView(store.coordinates,16); }
-function createCard(store) { const card=element('article','store-card');card.classList.toggle('is-selected',store.id===selectedId);const head=element('div','card-heading');const titles=element('div');titles.append(element('h3','',store.name),element('span','',store.branch));head.append(titles,favoriteButton(store));const actions=element('div','order-actions');orderingLinks(store,actions);const locate=element('button','card-locate','在地圖查看');locate.type='button';locate.prepend(icon('pin'));locate.addEventListener('click',()=>{selectedId=store.id;setView('map');selectStore(store);window.scrollTo({top:0,behavior:'smooth'});});card.append(head,element('p','',store.address),serviceBadges(store),actions,locate);return card; }
+function createCard(store) { const card=element('article','store-card');card.classList.toggle('is-selected',store.id===selectedId);const head=element('div','card-heading');const titles=element('div');titles.append(element('h3','',store.name),element('span','',store.branch));head.append(brandVisual(store,'card-logo'),titles,favoriteButton(store));const actions=element('div','order-actions');orderingLinks(store,actions);const locate=element('button','card-locate','在地圖查看');locate.type='button';locate.prepend(icon('pin'));locate.addEventListener('click',()=>{selectedId=store.id;setView('map');selectStore(store);window.scrollTo({top:0,behavior:'smooth'});});card.append(head,element('p','',store.address),serviceBadges(store),actions,locate);return card; }
 function fitResults() { const points=currentResults.filter(hasCoordinates).map(store=>store.coordinates);if(map&&points.length){const desktop=window.matchMedia('(min-width: 651px)').matches;map.fitBounds(L.latLngBounds(points),{paddingTopLeft:desktop?[440,60]:[45,45],paddingBottomRight:[55,55],maxZoom:16});} }
 function renderMarkers(fit=true) {
   if(!map||!markers)return; markers.clearLayers();
-  for(const store of currentResults.filter(hasCoordinates)){const markerIcon=L.divIcon({className:`store-pin ${store.id===selectedId?'is-selected':''}`,html:`<span class="pin-shape">${icon(categoryIcon(store)).outerHTML}</span>`,iconSize:[36,44],iconAnchor:[18,44]});const marker=L.marker(store.coordinates,{icon:markerIcon,title:`${store.name} ${store.branch??''}`,alt:`${store.name} ${store.branch??''}`}).addTo(markers);const label=element('span','',`${store.name} ${store.branch??''}`);marker.bindTooltip(label,{className:'store-label',direction:'top',offset:[0,-45],permanent:store.id===selectedId});marker.on('click',()=>selectStore(store,false));}
+  for(const store of currentResults.filter(hasCoordinates)){const pin=element('span','pin-shape');pin.append(brandVisual(store));const markerIcon=L.divIcon({className:`store-pin ${store.id===selectedId?'is-selected':''}`,html:pin,iconSize:[46,54],iconAnchor:[23,54]});const marker=L.marker(store.coordinates,{icon:markerIcon,title:`${store.name} ${store.branch??''}`,alt:`${store.name} ${store.branch??''}`}).addTo(markers);const label=element('span','',`${store.name} ${store.branch??''}`);marker.bindTooltip(label,{className:'store-label',direction:'top',offset:[0,-55],permanent:store.id===selectedId});marker.on('click',()=>selectStore(store,false));}
   if(fit)fitResults();
 }
 function render(fit=true) {
