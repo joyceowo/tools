@@ -102,7 +102,7 @@ function renderMonth() {
   grid.append(weekdays);
   const weeks = model.monthWeeks(state.month, calendarOwnerEvents_(state.pool));
   grid.parentElement.style.setProperty('--weeks',String(weeks.length));
-  const lanes = Math.max(1, Math.min(3, Math.floor(((grid.clientHeight - weekdays.offsetHeight) / weeks.length - 24) / 24)));
+  const lanes = 3;
   grid.style.setProperty('--lanes', String(lanes));
   weeks.forEach(week => {
     const row = node('div', 'calendar-week');
@@ -200,7 +200,7 @@ function openEditor(event = null) {
 }
 function editorBusy(busy) {
   state.mutating=busy;$('editor').dataset.busy=String(busy);
-  form.querySelectorAll('button,input,textarea').forEach(el=>{
+  form.querySelectorAll('button,input,select,textarea').forEach(el=>{
     if(busy){el.dataset.wasDisabled=String(el.disabled);el.disabled=true;}
     else{el.disabled=el.dataset.wasDisabled==='true';delete el.dataset.wasDisabled;}
   });controls();
@@ -233,9 +233,32 @@ async function mutate(action) {
 }
 form.addEventListener('submit',e=>{e.preventDefault();if(form.reportValidity())mutate('save');});
 $('delete').addEventListener('click',()=>mutate('delete'));
+function initTimePickers() {
+  form.querySelectorAll('.time-picker').forEach(picker => {
+    const field = form.elements[picker.dataset.timeField];
+    const hour = picker.querySelector('.time-hour'), minute = picker.querySelector('.time-minute');
+    for (const [select, count, placeholder] of [[hour, 24, '時'], [minute, 60, '分']]) {
+      const empty = node('option', '', placeholder); empty.value = ''; select.append(empty);
+      for (let i = 0; i < count; i++) {
+        const value = String(i).padStart(2, '0'), option = node('option', '', value);
+        option.value = value; select.append(option);
+      }
+    }
+    const update = () => { field.value = hour.value && minute.value ? hour.value + ':' + minute.value : ''; };
+    hour.addEventListener('change', update); minute.addEventListener('change', update);
+  });
+}
+initTimePickers();
 function syncTimeFields() {
   const allDay=form.elements.allDay.checked;
   for(const name of ['time','endTime']){form.elements[name].disabled=allDay;form.elements[name].required=!allDay;}
+  form.querySelectorAll('.time-picker').forEach(picker => {
+    const [hour = '', minute = ''] = form.elements[picker.dataset.timeField].value.split(':');
+    for (const [selector, value] of [['.time-hour', hour], ['.time-minute', minute]]) {
+      const select = picker.querySelector(selector);
+      select.value = value; select.disabled = allDay; select.required = !allDay;
+    }
+  });
   form.querySelectorAll('.time-entry').forEach(el=>{el.hidden=allDay;});
 }
 form.elements.allDay.addEventListener('change',syncTimeFields);

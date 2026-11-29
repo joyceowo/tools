@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="zh-Hant" data-calendar-build="4.0.3">
+<html lang="zh-Hant" data-calendar-build="4.0.6">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
   <title>群組行事曆</title>
-  <link rel="stylesheet" href="styles.css?v=4.0.3">
+  <link rel="stylesheet" href="styles.css?v=4.0.6">
   <link rel="preconnect" href="https://telegram.org">
   <link rel="preconnect" href="https://script.google.com">
   <script id="telegram-sdk" src="https://telegram.org/js/telegram-web-app.js" async onload="this.dataset.state='loaded'" onerror="this.dataset.state='failed'"></script>
-  <script src="config.js?v=4.0.3" defer></script>
-  <script src="transport.js?v=4.0.3" defer></script>
-  <script src="model.js?v=4.0.3" defer></script>
-  <script src="cache.js?v=4.0.3" defer></script>
-  <script src="app.js?v=4.0.3" defer></script>
+  <script src="config.js?v=4.0.6" defer></script>
+  <script src="transport.js?v=4.0.6" defer></script>
+  <script src="model.js?v=4.0.6" defer></script>
+  <script src="cache.js?v=4.0.6" defer></script>
+  <script src="app.js?v=4.0.6" defer></script>
 </head>
 <body>
 <main class="shell">
@@ -40,8 +40,8 @@
     <label>行程名稱 <span class="required">*</span><input name="title" required maxlength="120" placeholder="輸入行程名稱"></label>
     <label class="all-day-toggle"><span>全天行程</span><input name="allDay" type="checkbox" role="switch" checked></label>
     <div class="form-row">
-      <div class="date-block"><label>開始日期 <span class="required">*</span><input name="startDate" type="date" min="1900-01-01" max="9999-12-31" required></label><div class="time-entry" hidden><label>開始時間<input name="time" type="time" disabled></label></div></div>
-      <div class="date-block"><label>結束日期 <span class="required">*</span><input name="endDate" type="date" min="1900-01-01" max="9999-12-31" required></label><div class="time-entry" hidden><label>結束時間<input name="endTime" type="time" disabled></label></div></div>
+      <div class="date-block"><label>開始日期 <span class="required">*</span><input name="startDate" type="date" min="1900-01-01" max="9999-12-31" required></label><div class="time-entry" hidden><label id="time-label">開始時間</label><div class="time-picker" data-time-field="time" role="group" aria-labelledby="time-label"><input name="time" type="hidden" hidden disabled><select class="time-hour" aria-label="開始小時" disabled></select><span aria-hidden="true">:</span><select class="time-minute" aria-label="開始分鐘" disabled></select></div></div></div>
+      <div class="date-block"><label>結束日期 <span class="required">*</span><input name="endDate" type="date" min="1900-01-01" max="9999-12-31" required></label><div class="time-entry" hidden><label id="endTime-label">結束時間</label><div class="time-picker" data-time-field="endTime" role="group" aria-labelledby="endTime-label"><input name="endTime" type="hidden" hidden disabled><select class="time-hour" aria-label="結束小時" disabled></select><span aria-hidden="true">:</span><select class="time-minute" aria-label="結束分鐘" disabled></select></div></div></div>
     </div>
     <p id="time-range-hint" class="helper" hidden>這筆舊行程未設定結束時間，請補上後儲存。</p>
     <fieldset><legend>參與成員（單選） <span class="required">*</span><p id="owner-hint" class="helper" hidden>這是舊版多人行程，請選擇一個所屬行事曆後儲存。</p><div id="participants" class="participants"></div></fieldset>
