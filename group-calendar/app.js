@@ -167,11 +167,11 @@ async function load(force = false) {
   render();
   if (!force && model.covered(state.coverage,interval()) && Date.now()-state.updatedAt<FRESH_MS) return;
   if (state.fetching) return;
-  state.fetching=true;controls();message(state.pool.length ? '目前顯示已載入資料，正在同步…' : '正在讀取行程…');
+  state.fetching=true;controls();message();
   let succeeded=false;
   try {
     const result=await api('list',{query:{mode:'window',month:state.month}});
-    acceptSnapshot(result);persistSnapshot();succeeded=true;message('資料已同步 · 台灣時間');
+    acceptSnapshot(result);persistSnapshot();succeeded=true;message();
   } catch(e) { if (!blockAccess(e)) message(e.message,true); }
   finally { state.fetching=false; if(state.connected)render();controls(); }
   // The user may navigate beyond the requested window while the request is in flight.
@@ -285,14 +285,14 @@ function restoreSnapshot(userId) {
     if(!cached||state.connected||epoch!==state.cacheEpoch)return;
     state.pool=cached.snapshot.events;state.members=cached.snapshot.members;state.me=cached.snapshot.me;state.coverage=cached.snapshot.coverage;
     state.updatedAt=cached.savedAt;state.previewing=true;render();
-    message(state.verifying||state.booting?'上次行程（唯讀），正在驗證與同步…':'上次行程（唯讀），尚未完成同步',false,true);
+    message();
   }).catch(()=>{});
 }
 async function verifySession() {
   if(state.verifying||!tg?.initData)return;
   state.verifying=true;state.lastAttempt=Date.now();controls();let succeeded=false;
   try {
-    message(state.previewing?'上次行程（唯讀），正在驗證與同步…':'正在連接行事曆…',false,state.previewing);
+    message();
     transport=transport||window.CALENDAR_TRANSPORT||new window.CalendarTransport(window.CALENDAR_CONFIG.backendUrl);
     await transport.ready;
     const result=await api('bootstrap',{month:state.month});
@@ -301,7 +301,7 @@ async function verifySession() {
     if(!result.me?.UserID||result.me.Active!==true)throw new Error('身分資料不完整，請重新開啟行事曆。');
     state.cacheEpoch++;state.me=result.me;state.connected=true;state.previewing=false;
     snapshotKey=snapshotCache?.key(window.CALENDAR_CONFIG.backendUrl,result.me.UserID)||null;
-    render();persistSnapshot();message('資料已同步 · 台灣時間');succeeded=true;
+    render();persistSnapshot();message();succeeded=true;
   } catch(error) {
     if(!blockAccess(error))message(state.previewing?'暫時無法同步，顯示上次行程（唯讀）。'+error.message:error.message,true);
     if(transport?.frame&&!transport.peer){transport.frame.remove();if(window.CALENDAR_TRANSPORT===transport)window.CALENDAR_TRANSPORT=null;transport=null;}

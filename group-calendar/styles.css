@@ -265,3 +265,6 @@ input:not([type=checkbox]):not([type=radio]), textarea { background: #fffefb; }
 .all-day-toggle input:focus-visible { outline: 2px solid #79542e; outline-offset: 3px; }
 .all-day-toggle input:disabled { opacity: .5; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .all-day-toggle input, .all-day-toggle input::before { transition: none; } }
+
+/* Background loading must never reserve space for a status banner. */
+#status:not(.error) { display: none !important; }
