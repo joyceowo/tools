@@ -328,11 +328,8 @@ function changeMonth(direction) {
 }
 for(const [id,direction]of [['prev-month',-1],['next-month',1]])$(id).addEventListener('click',()=>changeMonth(direction));
 let gesture = null, suppressClickUntil = 0;
-let datePress = null;
-function cancelDatePress() {
-  if(datePress)clearTimeout(datePress.timer);
-  datePress=null;
-}
+let lastDateTap = null, tapPointer = null, ignoreNextDateTap = false;
+function resetDateTap() { lastDateTap=null;tapPointer=null; }
 function pointerDate(e) {
   const cell=e.target?.closest('.calendar-day');
   if(cell)return cell.getAttribute('data-date');
@@ -343,37 +340,42 @@ function pointerDate(e) {
   return row.querySelectorAll('.calendar-day')[column]?.getAttribute('data-date')||null;
 }
 $('month-grid').addEventListener('pointerdown',e=>{
-  cancelDatePress();
-  if(e.pointerType==='touch')gesture={x:e.clientX,y:e.clientY,time:Date.now()};
-  if(e.isPrimary===false||e.button>0||!state.connected||state.fetching||state.mutating)return;
-  const date=pointerDate(e);if(!date)return;
-  const press={x:e.clientX,y:e.clientY,pointerId:e.pointerId,fired:false,timer:null};
-  datePress=press;
-  press.timer=setTimeout(()=>{
-    if(datePress!==press||!state.connected||state.fetching||state.mutating)return;
-    press.fired=true;gesture=null;suppressClickUntil=Date.now()+800;
-    state.selectedDate=date;state.month=date.slice(0,7);render();openEditor();
-  },600);
+  ignoreNextDateTap=false;
+  if(e.isPrimary===false||e.button>0){resetDateTap();return;}
+  tapPointer={x:e.clientX,y:e.clientY,time:Date.now()};
+  if(e.pointerType==='touch')gesture={...tapPointer};
 });
 $('month-grid').addEventListener('pointermove',e=>{
-  if(datePress&&(e.pointerId!==datePress.pointerId||Math.hypot(e.clientX-datePress.x,e.clientY-datePress.y)>10))cancelDatePress();
+  if(tapPointer&&Math.hypot(e.clientX-tapPointer.x,e.clientY-tapPointer.y)>10){
+    resetDateTap();ignoreNextDateTap=true;
+  }
 });
 $('month-grid').addEventListener('pointerup',e=>{
-  if(datePress?.fired)suppressClickUntil=Date.now()+400;
-  cancelDatePress();
+  if(tapPointer&&Date.now()-tapPointer.time>500){lastDateTap=null;ignoreNextDateTap=true;}
+  tapPointer=null;
   if(!gesture)return;
   const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y,elapsed=Date.now()-gesture.time;gesture=null;
   if(Math.abs(dx)>60&&Math.abs(dy)<45&&elapsed<700){
     const next=model.monthAdd(state.month,dx<0?1:-1);
-    if(next>='1901-01'&&next<='9998-12'){suppressClickUntil=Date.now()+400;changeMonth(dx<0?1:-1);}
+    if(next>='1901-01'&&next<='9998-12'){resetDateTap();suppressClickUntil=Date.now()+400;changeMonth(dx<0?1:-1);}
   }
 });
-$('month-grid').addEventListener('pointercancel',()=>{gesture=null;cancelDatePress();});
-$('month-grid').addEventListener('scroll',cancelDatePress);
+$('month-grid').addEventListener('pointercancel',()=>{gesture=null;resetDateTap();});
+$('month-grid').addEventListener('scroll',resetDateTap);
 $('month-grid').addEventListener('contextmenu',e=>{if(e.target?.closest('.calendar-day, .calendar-event'))e.preventDefault();});
-$('month-grid').addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();}},true);
-window.addEventListener('pointerup',cancelDatePress);
-window.addEventListener('blur',()=>{gesture=null;cancelDatePress();});
+$('month-grid').addEventListener('click',e=>{
+  if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();return;}
+  if(ignoreNextDateTap){ignoreNextDateTap=false;lastDateTap=null;return;}
+  const date=pointerDate(e);
+  if(e.detail===0||!date||!state.connected||state.fetching||state.mutating){lastDateTap=null;return;}
+  const now=Date.now();
+  // Track the date, since selecting it replaces the calendar's button elements.
+  if(lastDateTap?.date===date&&now-lastDateTap.time<=400){
+    resetDateTap();e.preventDefault();e.stopPropagation();
+    state.selectedDate=date;state.month=date.slice(0,7);render();openEditor();
+  }else{lastDateTap={date,time:now};}
+},true);
+window.addEventListener('blur',()=>{gesture=null;resetDateTap();});
 window.addEventListener('resize',()=>{if(state.connected||state.previewing)renderMonth();});
 function persistSnapshot() {
   if(!state.connected||state.mutating||!state.me||!snapshotKey||!snapshotCache)return;

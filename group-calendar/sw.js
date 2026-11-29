@@ -1,6 +1,6 @@
 /* Atomic, scope-limited shell cache. Private RPC responses and Telegram SDK are never cached here. */
 'use strict';
-const BUILD = '4.0.10';
+const BUILD = '4.0.11';
 const BASE = new URL('./',self.location.href);
 const PREFIX = 'calendar-shell:' + BASE.pathname + ':';
 const CACHE = PREFIX + BUILD;

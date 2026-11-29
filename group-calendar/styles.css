@@ -131,7 +131,7 @@ dialog::backdrop { background: #00000080; }
 
 
 .day-panel { display: flex; flex-direction: column; flex: 1; min-height: 0; border-top: 1px solid #d8bd96; background: var(--paper); }
-.day-heading { flex: 0 0 auto; padding: 10px 14px; background: #fff7e7; border-bottom: 1px solid var(--line); }
+.day-heading { flex: 0 0 auto; padding: 7px 12px; background: #fff7e7; border-bottom: 1px solid var(--line); }
 .day-heading h2 { font-size: 16px; line-height: 1.4; font-weight: 400; }
 .day-events { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .day-empty { padding: 18px 14px; color: var(--muted); font-size: 16px; }
@@ -176,13 +176,13 @@ input:not([type=checkbox]):not([type=radio]), textarea { background: #fffefb; }
 }
 
 /* Compact daily timeline leaves more room for the selected day's events. */
-.event-card { display: grid; grid-template-columns: 48px 6px minmax(0,1fr) 14px; align-items: center; gap: 10px; padding: 7px 12px; min-height: 64px; }
-.event-time { font-size: 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.event-owner-color { display: block; width: 6px; height: 100%; min-height: 42px; border-radius: 3px; }
+.event-card { display: grid; grid-template-columns: 44px 4px minmax(0,1fr) 12px; align-items: center; gap: 8px; padding: 4px 10px; min-height: 44px; }
+.event-time { line-height: 1.2; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.event-owner-color { display: block; width: 4px; height: 100%; min-height: 28px; border-radius: 3px; }
 .event-body { overflow: hidden; }
-.event-title { font-size: 17px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.event-summary { display: block; margin-top: 2px; font-size: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.event-arrow { color: var(--muted); font-size: 22px; font-weight: 300; }
+.event-title { font-size: 16px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.event-summary { display: block; margin-top: 1px; font-size: 14px; line-height: 1.2; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.event-arrow { color: var(--muted); font-size: 18px; font-weight: 300; }
 .participant { border: 1px solid var(--line); border-radius: 9px; padding: 5px 9px; }
 .participant:has(input:checked) { border-color: var(--accent); background: var(--soft); }
 
@@ -208,7 +208,7 @@ input:not([type=checkbox]):not([type=radio]), textarea { background: #fffefb; }
 .calendar-day.today .day-number { background: #9b6a32; color: #ffffff; }
 
 .time-entry { margin-top: 14px; }
-.event-end-time { display: block; margin-top: 2px; font-size: 16px; line-height: 1.4; }
+.event-end-time { display: block; margin-top: 1px; font-size: 14px; line-height: 1.2; }
 @media (max-width: 350px) {
   .app-chrome { grid-template-columns: 36px minmax(0,1fr) 36px; padding-inline: 2px; }
   .month-navigation>.icon-button { width: 32px; flex-basis: 32px; }
@@ -284,3 +284,5 @@ input:not([type=checkbox]):not([type=radio]), textarea { background: #fffefb; }
 #delete-confirm .dialog-actions, #operation-problem .dialog-actions { position: static; padding: 12px 18px; }
 .confirm-danger { background: var(--error); border-color: var(--error); color: #fff; }
 .confirm-danger:hover:enabled { background: #8d2929; }
+
+.month-grid { touch-action: pan-y pinch-zoom; }
