@@ -1,0 +1,1317 @@
+{
+  "region": "新北市新店附近",
+  "mapCenter": [
+    24.971,
+    121.531
+  ],
+  "mapZoom": 13,
+  "stores": [
+    {
+      "id": "mcdonalds",
+      "name": "麥當勞",
+      "branch": "新店北新一",
+      "category": "速食",
+      "address": "新北市新店區北新路二段102號",
+      "coordinates": [
+        24.9747747,
+        121.5431063
+      ],
+      "ordering": [
+        {
+          "label": "官方 APP（自取／歡樂送）",
+          "type": "app",
+          "url": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "serviceScope": "brand",
+          "verifiedAt": "2026-11-29",
+          "source": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "deliveryConfirmed": true,
+            "evidence": "再次開啟官方APP下載頁，確認立即下載APP連結、自取與歡樂送說明；官方歡樂送2.0頁確認須使用APP，依送達地址安排配送門市。",
+            "scope": "brand",
+            "pageExists": true
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.mcdonalds.com/tw/zh-tw/location//2-102-----0400-0500/1030022.html",
+      "sources": [
+        "https://www.mcdonalds.com/tw/zh-tw/location//2-102-----0400-0500/1030022.html",
+        "https://www.mcdonalds.com/tw/zh-tw/restaurant-locator.html",
+        "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "漢堡",
+        "早餐"
+      ],
+      "deliveryNotes": "歡樂送須使用官方 APP；依送達地址由系統安排配送門市，不保證由此分店配送。官方可能安排第三方代送，訂餐與售後仍由麥當勞受理。"
+    },
+    {
+      "id": "mcdonalds-beixin-2",
+      "name": "麥當勞",
+      "branch": "新店北新二",
+      "category": "速食",
+      "address": "新北市新店區北新路三段51號",
+      "coordinates": [
+        24.98059995,
+        121.541786
+      ],
+      "ordering": [
+        {
+          "label": "官方 APP（自取／歡樂送）",
+          "type": "app",
+          "url": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "serviceScope": "brand",
+          "verifiedAt": "2026-11-29",
+          "source": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "deliveryConfirmed": true,
+            "evidence": "再次開啟官方APP下載頁，確認立即下載APP連結、自取與歡樂送說明；官方歡樂送2.0頁確認須使用APP，依送達地址安排配送門市。",
+            "scope": "brand",
+            "pageExists": true
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.mcdonalds.com/tw/zh-tw/location//3-51-----0300-0400/1030133.html",
+      "sources": [
+        "https://www.mcdonalds.com/tw/zh-tw/location//3-51-----0300-0400/1030133.html",
+        "https://www.mcdonalds.com/tw/zh-tw/restaurant-locator.html",
+        "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "漢堡",
+        "早餐"
+      ],
+      "deliveryNotes": "歡樂送須使用官方 APP；依送達地址由系統安排配送門市，不保證由此分店配送。官方可能安排第三方代送，訂餐與售後仍由麥當勞受理。"
+    },
+    {
+      "id": "mcdonalds-beixin-3",
+      "name": "麥當勞",
+      "branch": "新店北新三",
+      "category": "速食",
+      "address": "新北市新店區北新路一段329號",
+      "coordinates": [
+        24.9694693,
+        121.54139415
+      ],
+      "ordering": [
+        {
+          "label": "官方 APP（自取／歡樂送）",
+          "type": "app",
+          "url": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "serviceScope": "brand",
+          "verifiedAt": "2026-11-29",
+          "source": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "deliveryConfirmed": true,
+            "evidence": "再次開啟官方APP下載頁，確認立即下載APP連結、自取與歡樂送說明；官方歡樂送2.0頁確認須使用APP，依送達地址安排配送門市。",
+            "scope": "brand",
+            "pageExists": true
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.mcdonalds.com/tw/zh-tw/location///329/1030600.html",
+      "sources": [
+        "https://www.mcdonalds.com/tw/zh-tw/location///329/1030600.html",
+        "https://www.mcdonalds.com/tw/zh-tw/restaurant-locator.html",
+        "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "漢堡",
+        "早餐"
+      ],
+      "deliveryNotes": "歡樂送須使用官方 APP；依送達地址由系統安排配送門市，不保證由此分店配送。官方可能安排第三方代送，訂餐與售後仍由麥當勞受理。"
+    },
+    {
+      "id": "mcdonalds-zhongzheng-2",
+      "name": "麥當勞",
+      "branch": "新店中正二",
+      "category": "速食",
+      "address": "新北市新店區中正路506號1樓",
+      "coordinates": [
+        24.982917,
+        121.533884
+      ],
+      "ordering": [
+        {
+          "label": "官方 APP（自取／歡樂送）",
+          "type": "app",
+          "url": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "serviceScope": "brand",
+          "verifiedAt": "2026-11-29",
+          "source": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "deliveryConfirmed": true,
+            "evidence": "再次開啟官方APP下載頁，確認立即下載APP連結、自取與歡樂送說明；官方歡樂送2.0頁確認須使用APP，依送達地址安排配送門市。",
+            "scope": "brand",
+            "pageExists": true
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.mcdonalds.com/tw/zh-tw/location//506-1/1030490.html",
+      "sources": [
+        "https://www.mcdonalds.com/tw/zh-tw/location//506-1/1030490.html",
+        "https://www.mcdonalds.com/tw/zh-tw/restaurant-locator.html",
+        "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "漢堡",
+        "早餐"
+      ],
+      "deliveryNotes": "歡樂送須使用官方 APP；依送達地址由系統安排配送門市，不保證由此分店配送。官方可能安排第三方代送，訂餐與售後仍由麥當勞受理。"
+    },
+    {
+      "id": "mcdonalds-zhongzheng-3",
+      "name": "麥當勞",
+      "branch": "新店中正三",
+      "category": "速食",
+      "address": "新北市新店區中正路331號",
+      "coordinates": [
+        24.975055,
+        121.535866
+      ],
+      "ordering": [
+        {
+          "label": "官方 APP（自取／歡樂送）",
+          "type": "app",
+          "url": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "serviceScope": "brand",
+          "verifiedAt": "2026-11-29",
+          "source": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "deliveryConfirmed": true,
+            "evidence": "再次開啟官方APP下載頁，確認立即下載APP連結、自取與歡樂送說明；官方歡樂送2.0頁確認須使用APP，依送達地址安排配送門市。",
+            "scope": "brand",
+            "pageExists": true
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.mcdonalds.com/tw/zh-tw/location//331-----0330-0500/1030510.html",
+      "sources": [
+        "https://www.mcdonalds.com/tw/zh-tw/location//331-----0330-0500/1030510.html",
+        "https://www.mcdonalds.com/tw/zh-tw/restaurant-locator.html",
+        "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "漢堡",
+        "早餐"
+      ],
+      "deliveryNotes": "歡樂送須使用官方 APP；依送達地址由系統安排配送門市，不保證由此分店配送。官方可能安排第三方代送，訂餐與售後仍由麥當勞受理。"
+    },
+    {
+      "id": "mcdonalds-zhongxing",
+      "name": "麥當勞",
+      "branch": "新店中興",
+      "category": "速食",
+      "address": "新北市新店區中興路三段1之4號",
+      "coordinates": [
+        24.97605492,
+        121.5467476
+      ],
+      "ordering": [
+        {
+          "label": "官方 APP（自取／歡樂送）",
+          "type": "app",
+          "url": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "serviceScope": "brand",
+          "verifiedAt": "2026-11-29",
+          "source": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "deliveryConfirmed": true,
+            "evidence": "再次開啟官方APP下載頁，確認立即下載APP連結、自取與歡樂送說明；官方歡樂送2.0頁確認須使用APP，依送達地址安排配送門市。",
+            "scope": "brand",
+            "pageExists": true
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.mcdonalds.com/tw/zh-tw/location/1-4/1030385.html",
+      "sources": [
+        "https://www.mcdonalds.com/tw/zh-tw/location/1-4/1030385.html",
+        "https://www.mcdonalds.com/tw/zh-tw/restaurant-locator.html",
+        "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "漢堡",
+        "早餐"
+      ],
+      "deliveryNotes": "歡樂送須使用官方 APP；依送達地址由系統安排配送門市，不保證由此分店配送。官方可能安排第三方代送，訂餐與售後仍由麥當勞受理。"
+    },
+    {
+      "id": "mcdonalds-ankang",
+      "name": "麥當勞",
+      "branch": "新店安康",
+      "category": "速食",
+      "address": "新北市新店區安德街1號1樓",
+      "coordinates": [
+        24.96218787,
+        121.5119836
+      ],
+      "ordering": [
+        {
+          "label": "官方 APP（自取／歡樂送）",
+          "type": "app",
+          "url": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "serviceScope": "brand",
+          "verifiedAt": "2026-11-29",
+          "source": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "deliveryConfirmed": true,
+            "evidence": "再次開啟官方APP下載頁，確認立即下載APP連結、自取與歡樂送說明；官方歡樂送2.0頁確認須使用APP，依送達地址安排配送門市。",
+            "scope": "brand",
+            "pageExists": true
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.mcdonalds.com/tw/zh-tw/location//1-1-----0330-0500/1030197.html",
+      "sources": [
+        "https://www.mcdonalds.com/tw/zh-tw/location//1-1-----0330-0500/1030197.html",
+        "https://www.mcdonalds.com/tw/zh-tw/restaurant-locator.html",
+        "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "漢堡",
+        "早餐"
+      ],
+      "deliveryNotes": "歡樂送須使用官方 APP；依送達地址由系統安排配送門市，不保證由此分店配送。官方可能安排第三方代送，訂餐與售後仍由麥當勞受理。"
+    },
+    {
+      "id": "50lan",
+      "name": "50 嵐",
+      "branch": "新店北新店",
+      "category": "飲料",
+      "address": "新北市新店區北新路三段66號",
+      "coordinates": [
+        24.9803305,
+        121.5421762
+      ],
+      "ordering": [
+        {
+          "label": "你訂",
+          "type": "website",
+          "url": "https://order.nidin.shop/menu/1569",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "deliveryConfirmed": true,
+            "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
+            "deliveryThreshold": "滿250元，3公里內。"
+          },
+          "verifiedAt": "2026-11-29"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://order.nidin.shop/menu/1569",
+      "sources": [
+        "https://order.nidin.shop/menu/1569"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "飲料"
+      ],
+      "deliveryNotes": "滿250元，3公里內。實際時段、金額與可送地址以你訂頁面判定為準。"
+    },
+    {
+      "id": "50lan-zhongzheng",
+      "name": "50 嵐",
+      "branch": "新店中正店",
+      "category": "飲料",
+      "address": "新北市新店區中正路55號",
+      "coordinates": [
+        24.9698147,
+        121.5445114
+      ],
+      "ordering": [
+        {
+          "label": "你訂",
+          "type": "website",
+          "url": "https://order.nidin.shop/menu/1769",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "deliveryConfirmed": true,
+            "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
+            "deliveryThreshold": "滿250元，2公里內；每日18:00後不提供外送。"
+          },
+          "verifiedAt": "2026-11-29"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://order.nidin.shop/menu/1769",
+      "sources": [
+        "https://order.nidin.shop/menu/1769"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "飲料"
+      ],
+      "deliveryNotes": "滿250元，2公里內；每日18:00後不提供外送。實際時段、金額與可送地址以你訂頁面判定為準。"
+    },
+    {
+      "id": "50lan-bitan",
+      "name": "50 嵐",
+      "branch": "碧潭店",
+      "category": "飲料",
+      "address": "新北市新店區光明街3號",
+      "coordinates": [
+        24.959106,
+        121.538236
+      ],
+      "ordering": [
+        {
+          "label": "你訂",
+          "type": "website",
+          "url": "https://order.nidin.shop/menu/1711",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "deliveryConfirmed": true,
+            "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
+            "deliveryThreshold": "滿250元可送3公里內；滿1000元可送3.1至12公里。"
+          },
+          "verifiedAt": "2026-11-29"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://order.nidin.shop/menu/1711",
+      "sources": [
+        "https://order.nidin.shop/menu/1711"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "飲料"
+      ],
+      "deliveryNotes": "滿250元可送3公里內；滿1000元可送3.1至12公里。實際時段、金額與可送地址以你訂頁面判定為準。"
+    },
+    {
+      "id": "50lan-gengxin",
+      "name": "50 嵐",
+      "branch": "耕莘店",
+      "category": "飲料",
+      "address": "新北市新店區中正路351-3號",
+      "coordinates": [
+        24.9759938,
+        121.5350987
+      ],
+      "ordering": [
+        {
+          "label": "你訂",
+          "type": "website",
+          "url": "https://order.nidin.shop/menu/1755",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "deliveryConfirmed": true,
+            "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
+            "deliveryThreshold": "滿250元，3公里內。"
+          },
+          "verifiedAt": "2026-11-29"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://order.nidin.shop/menu/1755",
+      "sources": [
+        "https://order.nidin.shop/menu/1755"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "飲料"
+      ],
+      "deliveryNotes": "滿250元，3公里內。實際時段、金額與可送地址以你訂頁面判定為準。"
+    },
+    {
+      "id": "50lan-baoqiao",
+      "name": "50 嵐",
+      "branch": "寶橋店",
+      "category": "飲料",
+      "address": "新北市新店區寶橋路224號",
+      "coordinates": [
+        24.9786112,
+        121.5513924
+      ],
+      "ordering": [
+        {
+          "label": "你訂",
+          "type": "website",
+          "url": "https://order.nidin.shop/menu/1759",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "deliveryConfirmed": true,
+            "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
+            "deliveryThreshold": "滿250元，3公里內。"
+          },
+          "verifiedAt": "2026-11-29"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://order.nidin.shop/menu/1759",
+      "sources": [
+        "https://order.nidin.shop/menu/1759"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "飲料"
+      ],
+      "deliveryNotes": "滿250元，3公里內。實際時段、金額與可送地址以你訂頁面判定為準。"
+    },
+    {
+      "id": "50lan-minquan",
+      "name": "50 嵐",
+      "branch": "新店民權店",
+      "category": "飲料",
+      "address": "新北市新店區民權路123號1樓",
+      "coordinates": [
+        24.9826929,
+        121.5356977
+      ],
+      "ordering": [
+        {
+          "label": "你訂",
+          "type": "website",
+          "url": "https://order.nidin.shop/menu/1689",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "deliveryConfirmed": true,
+            "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
+            "deliveryThreshold": "滿250元，3公里內。"
+          },
+          "verifiedAt": "2026-11-29"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://order.nidin.shop/menu/1689",
+      "sources": [
+        "https://order.nidin.shop/menu/1689"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "飲料"
+      ],
+      "deliveryNotes": "滿250元，3公里內。實際時段、金額與可送地址以你訂頁面判定為準。"
+    },
+    {
+      "id": "50lan-ankang",
+      "name": "50 嵐",
+      "branch": "安康店",
+      "category": "飲料",
+      "address": "新北市新店區安康路二段169號",
+      "coordinates": [
+        24.9592295,
+        121.5098632
+      ],
+      "ordering": [
+        {
+          "label": "你訂",
+          "type": "website",
+          "url": "https://order.nidin.shop/menu/1709",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "deliveryConfirmed": true,
+            "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
+            "deliveryThreshold": "滿250元，3公里內。"
+          },
+          "verifiedAt": "2026-11-29"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://order.nidin.shop/menu/1709",
+      "sources": [
+        "https://order.nidin.shop/menu/1709"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "飲料"
+      ],
+      "deliveryNotes": "滿250元，3公里內。實際時段、金額與可送地址以你訂頁面判定為準。"
+    },
+    {
+      "id": "hands-up-burger",
+      "name": "舉手漢堡",
+      "branch": "新店創始店",
+      "category": "漢堡",
+      "address": "新北市新店區中興路一段156號1樓",
+      "coordinates": [
+        24.9638761,
+        121.5425874
+      ],
+      "ordering": [
+        {
+          "label": "官方訂餐",
+          "type": "qrcode",
+          "url": "https://morning-api.cinpos.com/name-card/scan/qrcode/024070",
+          "resolvedUrl": "https://morning-web.cinpos.com/store/d75c4328a7b294d64d85f248011bcd29?orderType=TO_GO",
+          "source": "https://www.facebook.com/handsupburger/posts/pfbid02VvMzQvzHFyn5LWVbUgRjsrBZM83ZVvARRNMnhYcRRdahk1JK2gfAtFY6CexE6NPfl",
+          "qrImageSource": "https://www.facebook.com/photo/?fbid=848190887112867&set=pcb.848189060446383",
+          "verifiedAt": "2026-11-29",
+          "services": [
+            "pickup"
+          ]
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "sources": [
+        "https://www.foodpanda.com.tw/restaurant/a5iw/ju-shou-han-bao-xin-dian-chuang-shi-dian",
+        "https://www.google.com/maps/search/?api=1&query=%E8%88%89%E6%89%8B%E6%BC%A2%E5%A0%A1%20%E6%96%B0%E5%BA%97%E5%89%B5%E5%A7%8B%E5%BA%97",
+        "https://morning-web.cinpos.com/store/d75c4328a7b294d64d85f248011bcd29",
+        "https://www.facebook.com/handsupburger/posts/pfbid02VvMzQvzHFyn5LWVbUgRjsrBZM83ZVvARRNMnhYcRRdahk1JK2gfAtFY6CexE6NPfl",
+        "https://www.facebook.com/photo/?fbid=848190887112867&set=pcb.848189060446383",
+        "https://morning-api.cinpos.com/name-card/scan/qrcode/024070",
+        "https://morning-web.cinpos.com/store/d75c4328a7b294d64d85f248011bcd29?orderType=TO_GO"
+      ],
+      "notes": "從官方 Facebook 2024-02-25 線上點餐貼文的新店中興店圖片解碼取得 QR Code 網址，已確認導向早點 Morning 新店店。地址為中興路一段156號1F、電話0930093895、食品業者登錄字號F-200175213-00000-3。點餐是否開放依店家平台當下營業狀態為準。",
+      "coordinateSource": "https://www.google.com/maps/search/?api=1&query=%E8%88%89%E6%89%8B%E6%BC%A2%E5%A0%A1%20%E6%96%B0%E5%BA%97%E5%89%B5%E5%A7%8B%E5%BA%97",
+      "services": [
+        "pickup"
+      ],
+      "categories": [
+        "早餐",
+        "漢堡"
+      ]
+    },
+    {
+      "id": "jsp-beixin",
+      "name": "呷尚寶",
+      "branch": "北新店",
+      "category": "早餐",
+      "address": "新北市新店區中興路一段283號",
+      "coordinates": [
+        24.9684647,
+        121.5452761
+      ],
+      "phone": "02-2910-2998",
+      "ordering": [
+        {
+          "label": "微碧愛點餐",
+          "type": "website",
+          "url": "https://iding.tw/store/e75018ad",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-29"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.google.com/maps/place/呷尚寶北新店/data=!4m7!3m6!1s0x346801e77c7f5a55:0xa9271e897cf48f0e!8m2!3d24.9684647!4d121.5452761!16s%2Fg%2F11nh6kpl3p",
+      "sources": [
+        "https://iding.tw/store/e75018ad",
+        "https://www.google.com/maps/place/呷尚寶北新店/data=!4m7!3m6!1s0x346801e77c7f5a55:0xa9271e897cf48f0e!8m2!3d24.9684647!4d121.5452761!16s%2Fg%2F11nh6kpl3p"
+      ],
+      "notes": "訂餐頁明確提供自取與預訂；門市頁地址略寫中興路283號，已與地圖核對為中興路一段283號。",
+      "services": [
+        "pickup"
+      ],
+      "categories": [
+        "早餐"
+      ]
+    },
+    {
+      "id": "jsp-daxin",
+      "name": "呷尚寶",
+      "branch": "大新店",
+      "category": "早餐",
+      "address": "新北市新店區二十張路62號1樓",
+      "coordinates": [
+        24.9802088,
+        121.5367658
+      ],
+      "phone": "02-8667-2626",
+      "ordering": [
+        {
+          "label": "微碧愛點餐",
+          "type": "website",
+          "url": "https://iding.tw/store/d461b152",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-29"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.google.com/maps/place/JSP呷尚寶早餐店/data=!4m7!3m6!1s0x34680202a90ed3d7:0x17b73e94b9b0db86!8m2!3d24.9802088!4d121.5367658!16s%2Fg%2F11c0p_d05w",
+      "sources": [
+        "https://iding.tw/store/d461b152",
+        "https://www.google.com/maps/place/JSP呷尚寶早餐店/data=!4m7!3m6!1s0x34680202a90ed3d7:0x17b73e94b9b0db86!8m2!3d24.9802088!4d121.5367658!16s%2Fg%2F11c0p_d05w"
+      ],
+      "notes": "訂餐頁明確提供自取與預訂；地址採門市頁62號1樓，地圖商家標示62-64號。",
+      "services": [
+        "pickup"
+      ],
+      "categories": [
+        "早餐"
+      ]
+    },
+    {
+      "id": "sunfood-sanmin",
+      "name": "三富便當",
+      "branch": "新店三民店",
+      "category": "便當",
+      "address": "新北市新店區三民路99號1樓",
+      "coordinates": [
+        24.9717699,
+        121.535266
+      ],
+      "phone": "02-2910-0835",
+      "ordering": [
+        {
+          "label": "你訂",
+          "type": "website",
+          "url": "https://order.nidin.shop/menu/4015",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-29"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://order.nidin.shop/menu/4015",
+      "sources": [
+        "https://order.nidin.shop/menu/4015"
+      ],
+      "notes": "訂餐資訊明確列出自取時段，提供7日內預訂。查核時為公休日，僅接受預訂；實際接單與取餐時間以門市頁為準。",
+      "services": [
+        "pickup"
+      ],
+      "categories": [
+        "便當"
+      ]
+    },
+    {
+      "id": "bonbox-dafeng",
+      "name": "楽坡 BON BOX",
+      "branch": "新店大豐店",
+      "category": "便當",
+      "address": "新北市新店區大豐路6-1號",
+      "coordinates": [
+        24.9804251,
+        121.5413833
+      ],
+      "phone": "0906-763-368",
+      "ordering": [
+        {
+          "label": "官方訂餐",
+          "type": "website",
+          "url": "https://shop.ichefpos.com/store/Tqyo5Zs2/ordering",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "verifiedAt": "2026-11-29",
+          "verification": {
+            "method": "browser",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "checkedAt": "2026-11-29",
+            "deliveryConfirmed": true,
+            "deliveryEvidence": "已開啟門市的外送選項並核對店家所列門檻。",
+            "deliveryThreshold": "3公里內滿600元、3.1至6公里滿1000元、6.1公里以上滿2000元；建議提前1至2天預訂，18:00後不提供外送。依人力與可送地址由店家確認。"
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.google.com/maps/place/楽坡BonBox新店大豐店/data=!4m6!3m5!1s0x34680194a8a0f8ef:0xcebb2108dc46a3ce!8m2!3d24.9804251!4d121.5413833!16s%2Fg%2F11r_wnbxs1",
+      "sources": [
+        "https://shop.ichefpos.com/store/Tqyo5Zs2/ordering",
+        "https://shop.ichefpos.com/store/Tqyo5Zs2/information",
+        "https://www.google.com/maps/place/楽坡BonBox新店大豐店/data=!4m6!3m5!1s0x34680194a8a0f8ef:0xcebb2108dc46a3ce!8m2!3d24.9804251!4d121.5413833!16s%2Fg%2F11r_wnbxs1"
+      ],
+      "notes": "訂餐頁提供外帶預約，已確認可選取餐日期與時間；地址及電話與門市資訊頁、地圖相符。",
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "categories": [
+        "便當"
+      ],
+      "deliveryNotes": "3公里內滿600元、3.1至6公里滿1000元、6.1公里以上滿2000元；建議提前1至2天預訂，18:00後不提供外送。依人力與可送地址由店家確認。"
+    },
+    {
+      "id": "mian-kuang-kuang-zhonghua",
+      "name": "麵匡匡",
+      "branch": "新店中華店",
+      "category": "麵食",
+      "address": "新北市新店區中華路89號",
+      "coordinates": [
+        24.9689664,
+        121.5391199
+      ],
+      "phone": "02-8919-3698",
+      "ordering": [
+        {
+          "label": "快一點訂餐",
+          "type": "website",
+          "url": "https://order.quickclick.cc/tw/food/P_MXemK9lmm/",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-29"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.google.com/maps/place/麵匡匡拉麵食堂新店中華店/data=!4m6!3m5!1s0x346801c1ce61636d:0xd7b22cea66d5c600!8m2!3d24.9689664!4d121.5391199!16s%2Fg%2F11vs4pyyrd",
+      "sources": [
+        "https://order.quickclick.cc/tw/food/P_MXemK9lmm/",
+        "https://www.google.com/maps/place/麵匡匡拉麵食堂新店中華店/data=!4m6!3m5!1s0x346801c1ce61636d:0xd7b22cea66d5c600!8m2!3d24.9689664!4d121.5391199!16s%2Fg%2F11vs4pyyrd"
+      ],
+      "notes": "訂餐頁取餐方式標示自取。查核時暫不開放點餐，是否接單依門市當下開放狀態為準。",
+      "services": [
+        "pickup"
+      ],
+      "categories": [
+        "麵食"
+      ]
+    },
+    {
+      "id": "xiaole-noodles",
+      "name": "小樂精緻麵食館",
+      "branch": null,
+      "category": "麵食",
+      "address": "新北市新店區寶橋路67號",
+      "coordinates": [
+        24.975225,
+        121.545282
+      ],
+      "phone": "02-2910-3237",
+      "ordering": [
+        {
+          "label": "官方訂餐",
+          "type": "website",
+          "url": "https://shop.ichefpos.com/store/0BqporUv/ordering",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-29"
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.google.com/maps/place/小樂精緻麵食館/data=!4m6!3m5!1s0x346801f0fe1447d3:0x3ae98cff4d47e607!8m2!3d24.975225!4d121.545282!16s%2Fg%2F11b6xrd4gs",
+      "sources": [
+        "https://shop.ichefpos.com/store/0BqporUv/ordering",
+        "https://shop.ichefpos.com/store/0BqporUv/information",
+        "https://www.google.com/maps/place/小樂精緻麵食館/data=!4m6!3m5!1s0x346801f0fe1447d3:0x3ae98cff4d47e607!8m2!3d24.975225!4d121.545282!16s%2Fg%2F11b6xrd4gs"
+      ],
+      "notes": "店家點餐公告明確說明依顧客填寫時間取餐，完成訂單需保留畫面供現場核對。20:00至20:30請改電話訂餐；實際線上接單時段以門市頁為準。",
+      "services": [
+        "pickup"
+      ],
+      "categories": [
+        "麵食"
+      ]
+    },
+    {
+      "id": "xiaobitan-mei-er-mei",
+      "name": "小碧潭美而美",
+      "branch": null,
+      "category": "早餐",
+      "address": "新北市新店區中央路129號",
+      "coordinates": [
+        24.9739247,
+        121.5306633
+      ],
+      "phone": "02-2218-2819",
+      "categories": [
+        "早餐"
+      ],
+      "services": [
+        "pickup"
+      ],
+      "coordinateSource": "https://www.google.com/maps/place/瑞麟美而美小碧潭店/data=!4m6!3m5!1s0x346802193002c22f:0xd66dd352fc93d4e0!8m2!3d24.9739247!4d121.5306633!16s%2Fg%2F11dxmph2nt",
+      "sources": [
+        "https://iding.tw/store/5510e717",
+        "https://www.google.com/maps/place/瑞麟美而美小碧潭店/data=!4m6!3m5!1s0x346802193002c22f:0xd66dd352fc93d4e0!8m2!3d24.9739247!4d121.5306633!16s%2Fg%2F11dxmph2nt"
+      ],
+      "verifiedAt": "2026-11-29",
+      "notes": "再次開啟門市點餐頁，店名相符，顯示自取及下一個可選取餐時間；門市詳情地址中央路129號、電話0222182819與地圖相符。",
+      "ordering": [
+        {
+          "label": "微碧愛點餐",
+          "type": "website",
+          "url": "https://iding.tw/store/5510e717",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-29",
+          "verification": {
+            "method": "browser",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "evidence": "再次開啟門市點餐頁，店名相符，顯示自取及下一個可選取餐時間；門市詳情地址中央路129號、電話0222182819與地圖相符。",
+            "observedState": "可預約自取"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mingde-minquan",
+      "name": "明德素食園",
+      "branch": "新店民權店",
+      "category": "便當",
+      "address": "新北市新店區民權路137號1樓",
+      "coordinates": [
+        24.9825484,
+        121.5348148
+      ],
+      "phone": "02-8218-7858",
+      "categories": [
+        "便當"
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "coordinateSource": "https://order.nidin.shop/menu/25921",
+      "sources": [
+        "https://order.nidin.shop/menu/25921"
+      ],
+      "verifiedAt": "2026-11-29",
+      "notes": "再次開啟門市訂餐頁；訂購資訊的怎取餐頁籤列出自取、可預訂30日及取餐時段。座標採門市地址所附導航連結。",
+      "ordering": [
+        {
+          "label": "你訂",
+          "type": "website",
+          "url": "https://order.nidin.shop/menu/25921",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "verifiedAt": "2026-11-29",
+          "verification": {
+            "method": "browser",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "evidence": "再次開啟門市訂餐頁；訂購資訊的怎取餐頁籤列出自取、可預訂30日及取餐時段。座標採門市地址所附導航連結。",
+            "observedState": "已結束當日接單；提供預訂",
+            "checkedAt": "2026-11-29",
+            "deliveryConfirmed": true,
+            "deliveryEvidence": "已開啟門市的外送選項並核對店家所列門檻。",
+            "deliveryThreshold": "滿300元，6公里內；外送時段約11:00至13:30，實際接單與地址以你訂頁面判定為準。"
+          }
+        }
+      ],
+      "deliveryNotes": "滿300元，6公里內；外送時段約11:00至13:30，實際接單與地址以你訂頁面判定為準。"
+    },
+    {
+      "id": "xiaole-gengxin",
+      "name": "小樂精緻麵食館",
+      "branch": "耕莘店",
+      "category": "麵食",
+      "address": "新北市新店區民族路180號",
+      "coordinates": [
+        24.9763002,
+        121.5369912
+      ],
+      "phone": "0965-069-359",
+      "categories": [
+        "麵食"
+      ],
+      "services": [
+        "pickup"
+      ],
+      "coordinateSource": "https://www.google.com/maps/place/小樂精緻麵食館耕莘店/data=!4m6!3m5!1s0x3468020277014d7d:0x3cbc2427a53aea6b!8m2!3d24.9763002!4d121.5369912!16s%2Fg%2F11c5434vhd",
+      "sources": [
+        "https://shop.ichefpos.com/store/uhO7c1y4/ordering",
+        "https://www.google.com/maps/place/小樂精緻麵食館耕莘店/data=!4m6!3m5!1s0x3468020277014d7d:0x3cbc2427a53aea6b!8m2!3d24.9763002!4d121.5369912!16s%2Fg%2F11c5434vhd",
+        "https://shop.ichefpos.com/store/uhO7c1y4/information"
+      ],
+      "verifiedAt": "2026-11-29",
+      "notes": "再次開啟耕莘門市點餐頁，店家明確公告在家點餐按填寫時間取餐並保留訂餐畫面供核對；餐廳資訊頁列民族路180號、電話0965069359。",
+      "ordering": [
+        {
+          "label": "官方訂餐",
+          "type": "website",
+          "url": "https://shop.ichefpos.com/store/uhO7c1y4/ordering",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-29",
+          "verification": {
+            "method": "browser",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "evidence": "再次開啟耕莘門市點餐頁，店家明確公告在家點餐按填寫時間取餐並保留訂餐畫面供核對；餐廳資訊頁列民族路180號、電話0965069359。",
+            "observedState": "打烊中，明日11:30開始；目前不接受訂餐"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dafeng-breakfast",
+      "name": "新店大豐早餐",
+      "branch": null,
+      "category": "早餐",
+      "categories": [
+        "早餐"
+      ],
+      "address": "新北市新店區民族路161號",
+      "coordinates": [
+        24.9766437,
+        121.5376656
+      ],
+      "phone": "02-8911-9875",
+      "services": [
+        "pickup"
+      ],
+      "ordering": [
+        {
+          "label": "微碧愛點餐",
+          "type": "website",
+          "url": "https://iding.tw/store/3a4fed38",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-29",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "evidence": "再次開啟點餐頁，確認自取頁籤及可選的明日05:30自取時間；門市詳情地址民族路161號、電話0289119875與地圖商家相符。",
+            "observedState": "店休中；提供下一營業日自取時段"
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.google.com/maps/place/大豐早餐店/data=!4m6!3m5!1s0x346801f62d963077:0x807e410e014b7180!8m2!3d24.9766437!4d121.5376656!16s%2Fg%2F11c6lwtc47",
+      "sources": [
+        "https://iding.tw/store/3a4fed38",
+        "https://www.google.com/maps/place/大豐早餐店/data=!4m6!3m5!1s0x346801f62d963077:0x807e410e014b7180!8m2!3d24.9766437!4d121.5376656!16s%2Fg%2F11c6lwtc47"
+      ],
+      "notes": "再次開啟點餐頁，確認自取頁籤及可選的明日05:30自取時間；門市詳情地址民族路161號、電話0289119875與地圖商家相符。"
+    },
+    {
+      "id": "macu-guangming",
+      "name": "早安美芝城",
+      "branch": "新店光明概念店",
+      "category": "早餐",
+      "categories": [
+        "早餐"
+      ],
+      "address": "新北市新店區光明街62號",
+      "coordinates": [
+        24.9597537,
+        121.5387677
+      ],
+      "phone": "02-8914-7385",
+      "services": [
+        "pickup"
+      ],
+      "ordering": [
+        {
+          "label": "你訂",
+          "type": "website",
+          "url": "https://order.nidin.shop/menu/7420",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-29",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "evidence": "再次開啟門市頁確認店名、地址與電話；訂購資訊→怎取餐列出自取及今日／明日預訂；座標採門市所附導航連結。",
+            "observedState": "今日結束訂購，開放預訂"
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://order.nidin.shop/menu/7420",
+      "sources": [
+        "https://order.nidin.shop/menu/7420"
+      ],
+      "notes": "再次開啟門市頁確認店名、地址與電話；訂購資訊→怎取餐列出自取及今日／明日預訂；座標採門市所附導航連結。"
+    },
+    {
+      "id": "proteinbox-beixin",
+      "name": "蛋白盒子",
+      "branch": "新店北新店",
+      "category": "便當",
+      "categories": [
+        "便當"
+      ],
+      "address": "新北市新店區北新路一段219號",
+      "coordinates": [
+        24.9653054,
+        121.5403524
+      ],
+      "phone": "02-8914-5074",
+      "services": [
+        "pickup"
+      ],
+      "ordering": [
+        {
+          "label": "Ocard 線上點餐",
+          "type": "website",
+          "url": "https://order.ocard.co/theproteinbox/m3OdJm",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-29",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "evidence": "再次開啟Ocard門市訂餐頁，明確顯示外帶自取與可選預約日期、時間；店家資訊地址北新路一段219號、電話0289145074與地圖商家相符。",
+            "observedState": "可預約外帶自取"
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.google.com/maps/place/蛋白盒子健康低卡餐盒新店北新店/data=!4m6!3m5!1s0x346801abd68c3d2f:0x13ed49ecc8cac919!8m2!3d24.9653054!4d121.5403524!16s%2Fg%2F11l2hmxhkw",
+      "sources": [
+        "https://order.ocard.co/theproteinbox/m3OdJm",
+        "https://www.google.com/maps/place/蛋白盒子健康低卡餐盒新店北新店/data=!4m6!3m5!1s0x346801abd68c3d2f:0x13ed49ecc8cac919!8m2!3d24.9653054!4d121.5403524!16s%2Fg%2F11l2hmxhkw"
+      ],
+      "notes": "再次開啟Ocard門市訂餐頁，明確顯示外帶自取與可選預約日期、時間；店家資訊地址北新路一段219號、電話0289145074與地圖商家相符。"
+    },
+    {
+      "id": "8way-kangmin",
+      "name": "八方雲集",
+      "branch": "新店康民店",
+      "category": "麵食",
+      "categories": [
+        "麵食"
+      ],
+      "address": "新北市新店區安民街14號",
+      "coordinates": [
+        24.9644435,
+        121.5155841
+      ],
+      "phone": "02-2211-6836",
+      "services": [
+        "pickup"
+      ],
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://ezorder.8way.com.tw/0734",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-29",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-29",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "evidence": "再次開啟官方網域門市點餐頁，標題明確標示線上訂餐外帶自取，地址安民街14號、電話0222116836與地圖相符；點選餐點後系統回應已過營業時間、目前無法提供點餐服務，依開放時段使用。",
+            "observedState": "查核時已過營業時間，點餐功能暫停"
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-29",
+      "coordinateSource": "https://www.google.com/maps/place/八方雲集新店康民店/data=!4m7!3m6!1s0x346803968ae85fd1:0x428ac33c0d5865a7!8m2!3d24.9644435!4d121.5155841!16s%2Fg%2F11n_xr86f2",
+      "sources": [
+        "https://ezorder.8way.com.tw/0734",
+        "https://www.google.com/maps/place/八方雲集新店康民店/data=!4m7!3m6!1s0x346803968ae85fd1:0x428ac33c0d5865a7!8m2!3d24.9644435!4d121.5155841!16s%2Fg%2F11n_xr86f2"
+      ],
+      "notes": "再次開啟官方網域門市點餐頁，標題明確標示線上訂餐外帶自取，地址安民街14號、電話0222116836與地圖相符；點選餐點後系統回應已過營業時間、目前無法提供點餐服務，依開放時段使用。"
+    }
+  ],
+  "coverage": {
+    "district": "新北市新店區",
+    "brands": [
+      "麥當勞",
+      "50 嵐",
+      "舉手漢堡",
+      "呷尚寶",
+      "三富便當",
+      "楽坡 BON BOX",
+      "麵匡匡",
+      "小樂精緻麵食館",
+      "小碧潭美而美",
+      "明德素食園",
+      "新店大豐早餐",
+      "早安美芝城",
+      "蛋白盒子",
+      "八方雲集"
+    ],
+    "checkedAt": "2026-11-29",
+    "counts": {
+      "麥當勞": 7,
+      "50 嵐": 7,
+      "舉手漢堡": 1,
+      "呷尚寶": 2,
+      "三富便當": 1,
+      "楽坡 BON BOX": 1,
+      "麵匡匡": 1,
+      "小樂精緻麵食館": 2,
+      "小碧潭美而美": 1,
+      "明德素食園": 1,
+      "新店大豐早餐": 1,
+      "早安美芝城": 1,
+      "蛋白盒子": 1,
+      "八方雲集": 1
+    },
+    "note": "原三品牌15家，加上已查核的早餐、便當與麵食13家，共28家；僅收錄已核對門市，不代表新店區完整名單。",
+    "total": 28
+  },
+  "listingPolicy": {
+    "allowedServices": [
+      "pickup",
+      "store-delivery"
+    ],
+    "description": "僅收錄線上訂餐自取或由店家受理訂單與售後的官方外送；不提供第三方外送平台訂餐入口。官方外送可能委託代送。",
+    "verificationRequirements": [
+      "逐一開啟實際訂餐頁，確認門市及取餐服務；HTTP成功或搜尋摘要不能單獨作為收錄依據。",
+      "排除僅供瀏覽菜單、未提供訂餐或已失效的網址；打烊時須有明確自取服務說明或預訂選項。",
+      "記錄查核日期、服務證據與當時狀態；實際是否接單依店家頁當下顯示為準。"
+    ]
+  }
+}
