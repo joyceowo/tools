@@ -30,8 +30,8 @@ function todayTaipei() {
   const p = type => parts.find(x => x.type === type).value;
   return p('year') + '-' + p('month') + '-' + p('day');
 }
-function message(text, error = false, visible = false) {
-  $('status').textContent = text; $('status').hidden = !error && !visible;
+function message(text, error = false) {
+  $('status').textContent = error ? text : ''; $('status').hidden = !error;
   $('status').classList.toggle('error', error);
 }
 
@@ -134,7 +134,13 @@ function renderMonth() {
       bar.style.setProperty('--event-fill', palette.background);
       bar.style.setProperty('--event-label-background', palette.labelBackground);
       stripe.style.background = palette.stripe;
-      bar.append(stripe);bar.addEventListener('click', () => selectDate(segment.start));row.append(bar);
+      bar.append(stripe);bar.addEventListener('click', click => {
+        // Use the week columns so margins on the event bar cannot shift the date.
+        const bounds = row.getBoundingClientRect();
+        const column = click.detail === 0 ? segment.column - 1 : Math.floor((click.clientX - bounds.left) / (bounds.width / 7));
+        const index = Math.max(segment.column - 1, Math.min(segment.column + segment.span - 2, column));
+        selectDate(week.days[index]);
+      });row.append(bar);
     });
     grid.append(row);
   });

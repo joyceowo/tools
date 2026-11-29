@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="zh-Hant" data-calendar-build="4.0.1">
+<html lang="zh-Hant" data-calendar-build="4.0.2">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
   <title>群組行事曆</title>
-  <link rel="stylesheet" href="styles.css?v=4.0.1">
+  <link rel="stylesheet" href="styles.css?v=4.0.2">
   <link rel="preconnect" href="https://telegram.org">
   <link rel="preconnect" href="https://script.google.com">
   <script id="telegram-sdk" src="https://telegram.org/js/telegram-web-app.js" async onload="this.dataset.state='loaded'" onerror="this.dataset.state='failed'"></script>
-  <script src="config.js?v=4.0.1" defer></script>
-  <script src="transport.js?v=4.0.1" defer></script>
-  <script src="model.js?v=4.0.1" defer></script>
-  <script src="cache.js?v=4.0.1" defer></script>
-  <script src="app.js?v=4.0.1" defer></script>
+  <script src="config.js?v=4.0.2" defer></script>
+  <script src="transport.js?v=4.0.2" defer></script>
+  <script src="model.js?v=4.0.2" defer></script>
+  <script src="cache.js?v=4.0.2" defer></script>
+  <script src="app.js?v=4.0.2" defer></script>
 </head>
 <body>
 <main class="shell">
@@ -38,7 +38,7 @@
   <div class="dialog-heading"><h2 id="editor-title">新增行程</h2><button type="button" id="close" class="icon-button" aria-label="關閉"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <div class="form-content">
     <label>行程名稱 <span class="required">*</span><input name="title" required maxlength="120" placeholder="輸入行程名稱"></label>
-    <label class="checkbox"><input name="allDay" type="checkbox" checked>全天活動</label>
+    <label class="all-day-toggle"><span>全天行程</span><input name="allDay" type="checkbox" role="switch" checked></label>
     <div class="form-row">
       <div class="date-block"><label>開始日期 <span class="required">*</span><input name="startDate" type="date" min="1900-01-01" max="9999-12-31" required></label><div class="time-entry" hidden><label>開始時間<input name="time" type="time" disabled></label></div></div>
       <div class="date-block"><label>結束日期 <span class="required">*</span><input name="endDate" type="date" min="1900-01-01" max="9999-12-31" required></label><div class="time-entry" hidden><label>結束時間<input name="endTime" type="time" disabled></label></div></div>

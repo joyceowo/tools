@@ -252,3 +252,16 @@ input:not([type=checkbox]):not([type=radio]), textarea { background: #fffefb; }
 
 /* More-count sits beside the date, keeping event text larger without raising every week. */
 .day-more { top: 2px; right: 2px; bottom: auto; font-size: 11px; line-height: 16px; padding-inline: 2px; }
+
+/* Keep today and the selected date visually distinct, including when both apply. */
+.calendar-day.today:not(.selected) .day-number { background: transparent; color: #a77b48; box-shadow: inset 0 0 0 1px #b58751; border-radius: 50%; }
+.calendar-day.selected { background: #faedcfcc; box-shadow: none; }
+.calendar-day.selected .day-number { background: #ac824d; color: #fff; border-radius: 50%; }
+.all-day-toggle { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; cursor: pointer; }
+.all-day-toggle input { appearance: none; width: 44px; height: 26px; border: 1px solid #b9b0a3; border-radius: 999px; background: #d2cbc1; position: relative; cursor: pointer; transition: background .15s; }
+.all-day-toggle input::before { content: ""; position: absolute; width: 20px; height: 20px; top: 2px; left: 2px; background: #fff; border-radius: 50%; box-shadow: 0 1px 2px #0002; transition: transform .15s; }
+.all-day-toggle input:checked { background: #b28a55; border-color: #b28a55; }
+.all-day-toggle input:checked::before { transform: translateX(18px); }
+.all-day-toggle input:focus-visible { outline: 2px solid #79542e; outline-offset: 3px; }
+.all-day-toggle input:disabled { opacity: .5; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .all-day-toggle input, .all-day-toggle input::before { transition: none; } }
