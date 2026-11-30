@@ -1,0 +1,48 @@
+[
+  {
+    "match_id": "census-d8baae78a7c86c",
+    "name": "蘇杭餐廳大坪林店",
+    "category": "中式料理",
+    "address": "新北市新店區民權路25號2樓",
+    "coordinates": [24.9827454, 121.5410093],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/蘇杭餐廳+大坪林店/data=!4m7!3m6!1s0x346801f93e7a7479:0x8cb80b27b68ce31c!8m2!3d24.9827454!4d121.5410093!16s%2Fg%2F1tk20ntz!19sChIJeXR6PvkBaDQRHOOMticLuIw",
+    "source_urls": ["https://www.google.com/maps/search/大坪林站+餐廳/", "https://suhung.oddle.me/zh_TW", "https://suhung.oddle.me/zh_TW/stores"],
+    "ordering_urls": ["https://suhung.oddle.me/zh_TW"],
+    "pickup": "已確認：選到大坪林門市、當日自取日期及可選時段",
+    "delivery": "已確認：官方門市列外送時段；個別地址適用待試算",
+    "system": "Oddle",
+    "service_fee": "未確認（未登入或進入結帳）",
+    "delivery_fee": "未確認（首頁公告滿1000元免運、配送6公里，實際依地址試算）",
+    "min_order": "未確認（免運門檻不等於最低消費）",
+    "status": "已確認官方線上自取；官方列店家外送，個別地址及費用待確認",
+    "qualification": "confirmed",
+    "evidence": ["root以CUA實際讀取Google Maps搜尋及蘇杭大坪林商家詳情，地址民權路25號2樓，商家預約連結直接指向suhung.oddle.me。", "官方Oddle可讀商品、價格及商品選項。按增加後進入取餐方式選擇，選自取→蘇杭-大坪林店→下一步，畫面為2026年11月30日、該門市地址及可選時段12:30–12:45起。未送出訂單、未登入、未付款。", "官方stores頁展開大坪林店，分列自取與外送/宅配的每週時段。未輸入私人配送地址，不宣稱全部6公里內地址皆可配送。", "點餐系統服務設定已驗證；即時接單仍依使用者所選日期及系統回應。"],
+    "checked_at": "2026-11-30"
+  },
+  {
+    "match_id": "census-6fd773b372ee72",
+    "name": "P&P House義式鄉村料理",
+    "address": "新北市新店區民權路42巷6弄2號",
+    "coordinates": [24.9832368, 121.540401],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/P%26P+HOUSE+義式鄉村料理/data=!4m7!3m6!1s0x3442a909a84c0485:0xd52bc3324b3e6028!8m2!3d24.9832368!4d121.540401!16s%2Fg%2F1tkdzng9!19sChIJhQRMqAmpQjQRKGA-SzLDK9U",
+    "source_urls": ["https://www.google.com/maps/search/大坪林站+餐廳/"],
+    "status": "待確認：Maps名稱、地址及座標已讀；自主點餐尚待操作驗證",
+    "evidence": "root實際讀Maps搜尋結果有此店與線上點餐入口；入口本身不代表平台符合條件，保留候選快一點網址待驗。",
+    "checked_at": "2026-11-30", "qualification": "pending"
+  },
+  {
+    "id": "maps-creative-pasta-dapinglin",
+    "name": "Creative Pasta 創義麵 大坪林店",
+    "category": "義大利麵", "address": "新北市新店區民權路73號",
+    "coordinates": [24.982823, 121.5386068],
+    "coordinates_verified": true, "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/Creative+Pasta+創義麵+大坪林店/data=!4m7!3m6!1s0x346801f8ec44b67b:0x5606a1e77d5da69d!8m2!3d24.982823!4d121.5386068!16s%2Fg%2F11dflc37hv!19sChIJe7ZE7PgBaDQRnaZdfeehBlY",
+    "source_urls": ["https://www.google.com/maps/search/大坪林站+餐廳/"],
+    "status": "待確認：Maps候選，尚未查核自主點餐", "qualification": "pending",
+    "evidence": "實際讀Maps一般餐廳搜尋結果，有店名、地址、定位及線上點餐入口；尚未驗證提供者及取餐方式。", "checked_at": "2026-11-30"
+  }
+]

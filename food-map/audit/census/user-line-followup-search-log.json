@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-11-30",
+  "count": 3,
+  "events": [
+    {
+      "match_id": "jing-beauty-zhuangjing",
+      "checked_at": "2026-11-30",
+      "queries": [
+        "\"輕靚美\" \"莊敬\" \"LINE\"",
+        "site:jing-beauty.com \"537\" line"
+      ],
+      "opened_urls": [
+        "https://lin.ee/k2ZjqOH",
+        "https://www.jing-beauty.com/pages/healthy-box",
+        "https://www.jing-beauty.com/pages/store",
+        "https://www.facebook.com/jinglighterbeauty"
+      ],
+      "result": "舊證據有短鏈但沒有明確ID，本輪兩次實開短鏈均工具不可存取；食記搜尋摘錄將同短鏈與本店地址相連，僅作輔助，官方分店頁未提供可讀LINE鏈。官方Facebook實開Cache miss。",
+      "limitations": "LINE工具不可存取、Facebook Cache miss，未登入，未送單/付款/傳訊。"
+    },
+    {
+      "match_id": "maps-xinglou-porkrice",
+      "checked_at": "2026-11-30",
+      "queries": [
+        "\"興樓古早排骨飯\" \"LINE\"",
+        "\"興樓古早排骨飯\" \"421\" 訂餐 -site:ubereats.com -site:foodpanda.com.tw",
+        "\"興樓古早排骨飯\" site:facebook.com LINE"
+      ],
+      "opened_urls": [
+        "https://lin.ee/wBjdmaH",
+        "https://mibaoma.tw/xinglou/",
+        "https://line.me/R/ti/p/@607tphbz",
+        "https://page.line.me/607tphbz"
+      ],
+      "result": "由實讀食記點擊lin.ee連結，web回轉址目的https://line.me/R/ti/p/@607tphbz不可存取；ID來自真實轉址觀察，非猜短碼。再開目的地與依該ID建立的公開profile形式均工具不可存取。不能由轉址ID斷言本店LINE可自主點餐。",
+      "limitations": "LINE目標與公開profile不可存取；公開profile網址僅由已觀察ID構成，不是官方來源明列。未登入/送單/付款/傳訊。"
+    },
+    {
+      "match_id": "maps-weiyi-jpfood",
+      "checked_at": "2026-11-30",
+      "queries": [
+        "\"威益食堂\" \"LINE\"",
+        "\"威益食堂\" \"檳榔\" 訂餐 -site:ubereats.com -site:foodpanda.com.tw",
+        "\"威益食堂\" \"lin.ee\""
+      ],
+      "opened_urls": [
+        "https://lin.ee/vXgi3e2",
+        "https://www.chickpt.com.tw/company/bAn5Ek96NmvW"
+      ],
+      "result": "母表已有官方FB/LINE短鏈導流歷史，iCHEF前輪打烊不接受訂餐；本輪LINE與精確地址/lin.ee反搜未得本店可靠新ID或入口，兩次開短鏈工具不可存取。搜尋其餘不相關招募LINE結果均排除，沒有拿招聘聯絡帳號當本店點餐。",
+      "limitations": "LINE工具不可存取，未新操作iCHEF；未登入/送單/付款/傳訊。"
+    }
+  ]
+}

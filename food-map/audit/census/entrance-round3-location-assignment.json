@@ -1,0 +1,297 @@
+[
+  {
+    "id": "hands-up-burger",
+    "name": "舉手漢堡",
+    "branch": "新店創始店",
+    "category": "漢堡",
+    "address": "新北市新店區中興路一段156號1樓",
+    "coordinates": null,
+    "ordering": [
+      {
+        "label": "官方訂餐",
+        "type": "qrcode",
+        "url": "https://morning-api.cinpos.com/name-card/scan/qrcode/024070",
+        "resolvedUrl": "https://morning-web.cinpos.com/store/d75c4328a7b294d64d85f248011bcd29?orderType=TO_GO",
+        "source": "https://www.facebook.com/handsupburger/posts/pfbid02VvMzQvzHFyn5LWVbUgRjsrBZM83ZVvARRNMnhYcRRdahk1JK2gfAtFY6CexE6NPfl",
+        "qrImageSource": "https://www.facebook.com/photo/?fbid=848190887112867&set=pcb.848189060446383",
+        "verifiedAt": "2026-11-29",
+        "services": [
+          "pickup"
+        ]
+      }
+    ],
+    "verifiedAt": "2026-11-29",
+    "sources": [
+      "https://www.foodpanda.com.tw/restaurant/a5iw/ju-shou-han-bao-xin-dian-chuang-shi-dian",
+      "https://www.google.com/maps/search/?api=1&query=%E8%88%89%E6%89%8B%E6%BC%A2%E5%A0%A1%20%E6%96%B0%E5%BA%97%E5%89%B5%E5%A7%8B%E5%BA%97",
+      "https://morning-web.cinpos.com/store/d75c4328a7b294d64d85f248011bcd29",
+      "https://www.facebook.com/handsupburger/posts/pfbid02VvMzQvzHFyn5LWVbUgRjsrBZM83ZVvARRNMnhYcRRdahk1JK2gfAtFY6CexE6NPfl",
+      "https://www.facebook.com/photo/?fbid=848190887112867&set=pcb.848189060446383",
+      "https://morning-api.cinpos.com/name-card/scan/qrcode/024070",
+      "https://morning-web.cinpos.com/store/d75c4328a7b294d64d85f248011bcd29?orderType=TO_GO"
+    ],
+    "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+    "coordinateSource": null,
+    "services": [
+      "pickup"
+    ],
+    "categories": [
+      "早餐",
+      "漢堡"
+    ],
+    "logo": {
+      "url": "assets/logos/hands-up.png",
+      "source": "https://morning-web.cinpos.com/store/d75c4328a7b294d64d85f248011bcd29?orderType=TO_GO",
+      "originalUrl": "https://d2vh6eyifabky4.cloudfront.net/d75c4328a7b294d64d85f248011bcd29/images/display/display-1733799128.png",
+      "verifiedAt": "2026-11-30"
+    },
+    "previousNotes": [
+      "從官方 Facebook 2024-02-25 線上點餐貼文的新店中興店圖片解碼取得 QR Code 網址，已確認導向早點 Morning 新店店。地址為中興路一段156號1F、電話0930093895、食品業者登錄字號F-200175213-00000-3。點餐是否開放依店家平台當下營業狀態為準。"
+    ],
+    "latestOrderingReview": {
+      "status": "confirmed",
+      "checkedAt": "2026-11-30",
+      "evidence": "主代理核對門市中興路一段156號1F，開烤煎蛋堡35元商品規格，選自取門市與2026-12-01 06:35後確認；未提供個資、未提交訂單。",
+      "sources": [
+        "https://morning-api.cinpos.com/name-card/scan/qrcode/024070"
+      ]
+    }
+  },
+  {
+    "id": "mian-kuang-kuang-zhonghua",
+    "name": "麵匡匡",
+    "branch": "新店中華店",
+    "category": "麵食",
+    "address": "新北市新店區中華路89號",
+    "coordinates": null,
+    "phone": "02-8919-3698",
+    "ordering": [
+      {
+        "label": "快一點訂餐",
+        "type": "website",
+        "url": "https://order.quickclick.cc/tw/food/P_MXemK9lmm/",
+        "services": [
+          "pickup"
+        ],
+        "verifiedAt": "2026-11-29"
+      }
+    ],
+    "verifiedAt": "2026-11-29",
+    "coordinateSource": null,
+    "sources": [
+      "https://order.quickclick.cc/tw/food/P_MXemK9lmm/",
+      "https://www.google.com/maps/place/麵匡匡拉麵食堂新店中華店/data=!4m6!3m5!1s0x346801c1ce61636d:0xd7b22cea66d5c600!8m2!3d24.9689664!4d121.5391199!16s%2Fg%2F11vs4pyyrd"
+    ],
+    "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+    "services": [
+      "pickup"
+    ],
+    "categories": [
+      "麵食"
+    ],
+    "logo": {
+      "url": "assets/logos/mkk.png",
+      "source": "https://www.mkkramen.com/",
+      "originalUrl": "https://www.mkkramen.com/images/common/logo.png",
+      "verifiedAt": "2026-11-30"
+    },
+    "previousNotes": [
+      "訂餐頁取餐方式標示自取。查核時暫不開放點餐，是否接單依門市當下開放狀態為準。"
+    ],
+    "latestOrderingReview": {
+      "status": "confirmed",
+      "checkedAt": "2026-11-30",
+      "evidence": "主代理核對新店中華店商店資訊新北市新店區中華路89號；自取時間選17:00按確認，開果韻海鮮輕拉麵135元，可見規格與加入購物車。頁首明示2026-11-30 17:00（今日），未送單。",
+      "sources": [
+        "https://order.quickclick.cc/tw/food/P_MXemK9lmm/"
+      ]
+    }
+  },
+  {
+    "id": "xiaole-gengxin",
+    "name": "小樂精緻麵食館",
+    "branch": "耕莘店",
+    "category": "麵食",
+    "address": "新北市新店區民族路180號",
+    "coordinates": null,
+    "phone": "0965-069-359",
+    "categories": [
+      "麵食"
+    ],
+    "services": [
+      "pickup"
+    ],
+    "coordinateSource": null,
+    "sources": [
+      "https://shop.ichefpos.com/store/uhO7c1y4/ordering",
+      "https://www.google.com/maps/place/小樂精緻麵食館耕莘店/data=!4m6!3m5!1s0x3468020277014d7d:0x3cbc2427a53aea6b!8m2!3d24.9763002!4d121.5369912!16s%2Fg%2F11c5434vhd",
+      "https://shop.ichefpos.com/store/uhO7c1y4/information"
+    ],
+    "verifiedAt": "2026-11-29",
+    "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+    "ordering": [
+      {
+        "label": "官方訂餐",
+        "type": "website",
+        "url": "https://shop.ichefpos.com/store/uhO7c1y4/ordering",
+        "services": [
+          "pickup"
+        ],
+        "verifiedAt": "2026-11-29",
+        "verification": {
+          "method": "browser",
+          "pageExists": true,
+          "merchantMatches": true,
+          "pickupConfirmed": true,
+          "evidence": "再次開啟耕莘門市點餐頁，店家明確公告在家點餐按填寫時間取餐並保留訂餐畫面供核對；餐廳資訊頁列民族路180號、電話0965069359。",
+          "observedState": "打烊中，明日11:30開始；目前不接受訂餐"
+        }
+      }
+    ],
+    "previousNotes": [
+      "再次開啟耕莘門市點餐頁，店家明確公告在家點餐按填寫時間取餐並保留訂餐畫面供核對；餐廳資訊頁列民族路180號、電話0965069359。"
+    ],
+    "latestOrderingReview": {
+      "status": "confirmed",
+      "checkedAt": "2026-11-30",
+      "evidence": "主代理核民族路180號及0965069359；即時外帶預估30-45分鐘，開蛋炒飯80元及加大/無蔥/辣包規格、加入購物車控制；公告在家點餐依填寫取餐時間，現場單須另告櫃檯。未送單。",
+      "sources": [
+        "https://shop.ichefpos.com/store/uhO7c1y4/ordering",
+        "https://shop.ichefpos.com/store/uhO7c1y4/information"
+      ]
+    }
+  },
+  {
+    "id": "proteinbox-beixin",
+    "name": "蛋白盒子",
+    "branch": "新店北新店",
+    "category": "便當",
+    "categories": [
+      "便當"
+    ],
+    "address": "新北市新店區北新路一段219號",
+    "coordinates": null,
+    "phone": "02-8914-5074",
+    "services": [
+      "pickup"
+    ],
+    "ordering": [
+      {
+        "label": "Ocard 線上點餐",
+        "type": "website",
+        "url": "https://order.ocard.co/theproteinbox/m3OdJm",
+        "services": [
+          "pickup"
+        ],
+        "verifiedAt": "2026-11-29",
+        "verification": {
+          "method": "browser",
+          "checkedAt": "2026-11-29",
+          "pageExists": true,
+          "merchantMatches": true,
+          "pickupConfirmed": true,
+          "evidence": "再次開啟Ocard門市訂餐頁，明確顯示外帶自取與可選預約日期、時間；店家資訊地址北新路一段219號、電話0289145074與地圖商家相符。",
+          "observedState": "可預約外帶自取"
+        }
+      }
+    ],
+    "verifiedAt": "2026-11-29",
+    "coordinateSource": null,
+    "sources": [
+      "https://order.ocard.co/theproteinbox/m3OdJm",
+      "https://www.google.com/maps/place/蛋白盒子健康低卡餐盒新店北新店/data=!4m6!3m5!1s0x346801abd68c3d2f:0x13ed49ecc8cac919!8m2!3d24.9653054!4d121.5403524!16s%2Fg%2F11l2hmxhkw"
+    ],
+    "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+    "logo": {
+      "url": "assets/logos/proteinbox.jpg",
+      "source": "https://order.ocard.co/theproteinbox/m3OdJm",
+      "originalUrl": "https://assets.ocard.co/brand/c2217e03b3079ac3f541271c0a5ba152_m.jpg",
+      "verifiedAt": "2026-11-30"
+    },
+    "previousNotes": [
+      "再次開啟Ocard門市訂餐頁，明確顯示外帶自取與可選預約日期、時間；店家資訊地址北新路一段219號、電話0289145074與地圖商家相符。"
+    ],
+    "latestOrderingReview": {
+      "status": "confirmed",
+      "checkedAt": "2026-11-30",
+      "evidence": "主代理核對新店北新店北新路一段219號、02-8914-5074；選外帶自取預約訂單，11/30今天16:30；開香煎黑胡椒雞胸餐盒125元並選飯正常，加入購物車按鈕可用。未提交訂單。",
+      "sources": [
+        "https://order.ocard.co/theproteinbox/m3OdJm"
+      ]
+    }
+  },
+  {
+    "id": "lecoucou-xindian",
+    "name": "穀咕咕 MealBox",
+    "branch": "新店總店",
+    "category": "便當",
+    "categories": [
+      "便當"
+    ],
+    "address": "新北市新店區北新路三段65巷14號1樓",
+    "coordinates": null,
+    "phone": "02-2918-8922",
+    "services": [
+      "pickup",
+      "store-delivery"
+    ],
+    "ordering": [
+      {
+        "label": "官方線上訂餐",
+        "type": "website",
+        "url": "https://lecoucou.oddle.me/zh_TW",
+        "services": [
+          "pickup",
+          "store-delivery"
+        ],
+        "verifiedAt": "2026-11-30",
+        "verification": {
+          "method": "browser",
+          "checkedAt": "2026-11-30",
+          "pageExists": true,
+          "merchantMatches": true,
+          "pickupConfirmed": true,
+          "evidence": "已從Oddle店家介紹進入餐廳專屬訂餐頁並確認餐點選購入口；商店頁列新店總店地址、電話，以及自取與外送服務時段，自取每日11:30至14:00。地址及電話與地圖商家相符。",
+          "observedState": "專屬訂餐頁可瀏覽餐點選購；實際可選日期與時段以店家為準",
+          "deliveryConfirmed": true
+        }
+      }
+    ],
+    "verifiedAt": "2026-11-30",
+    "coordinateSource": null,
+    "sources": [
+      "https://lecoucou.oddle.me/zh_TW",
+      "https://www.google.com/maps/place/穀穀LeCouCouCafe穀咕咕MealBox/data=!4m6!3m5!1s0x34680138fcaaa4cf:0xc07111f1bc51dc1e!8m2!3d24.9811175!4d121.5408022!16s%2Fg%2F11h4fj46vn",
+      "https://lecoucou.oddle.me/zh_TW/stores",
+      "https://tw-eats.oddle.me/menus/lecoucou"
+    ],
+    "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+    "referenceDistance": {
+      "reference": "捷運大坪林站",
+      "meters": 206,
+      "method": "haversine-straight-line",
+      "referenceCoordinates": [
+        24.982899,
+        121.541351
+      ]
+    },
+    "deliveryNotes": "店家專屬訂餐頁提供外送；可送地址、取送時段、最低金額與運費依訂餐頁確認為準。",
+    "logo": {
+      "url": "assets/logos/lecoucou.webp",
+      "source": "https://lecoucou.oddle.me/zh_TW/stores",
+      "originalUrl": "https://lecoucou.oddle.me/_next/image?url=https%3A%2F%2Fucarecdn.com%2F844071d0-fd24-4688-a3fc-026c9be3910c%2F-%2Fcrop%2F601x600%2F0%2C13%2F-%2Fformat%2Fauto%2F-%2Fresize%2F240x%2F&w=384&q=75",
+      "verifiedAt": "2026-11-30"
+    },
+    "previousNotes": [
+      "已從Oddle店家介紹進入餐廳專屬訂餐頁並確認餐點選購入口；商店頁列新店總店地址、電話，以及自取與外送服務時段，自取每日11:30至14:00。地址及電話與地圖商家相符。"
+    ],
+    "latestOrderingReview": {
+      "status": "confirmed",
+      "checkedAt": "2026-11-30",
+      "evidence": "主代理核對門市北新路三段65巷14號1樓，開客家紫蘇梅佐雞球169元商品規格，選自取門市與2026-11-30 17:00–17:15後確認；未提供個資、未提交訂單。",
+      "sources": [
+        "https://lecoucou.oddle.me/zh_TW"
+      ]
+    }
+  }
+]

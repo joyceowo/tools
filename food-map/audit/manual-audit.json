@@ -1,0 +1,794 @@
+[
+  {
+    "id": "maps-fuding",
+    "name": "福鼎湯包店",
+    "categories": [
+      "中式料理",
+      "水餃"
+    ],
+    "address": "新北市新店區二十張路22巷5號",
+    "coordinates": [
+      24.9820045,
+      121.5381389
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/新店江陵里餐廳/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/新店江陵里餐廳/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證"
+  },
+  {
+    "id": "maps-wagyushabu",
+    "name": "和牛涮 新店民權店",
+    "categories": [
+      "火鍋",
+      "日式料理"
+    ],
+    "address": "新北市新店區民權路100號2樓",
+    "coordinates": [
+      24.9831375,
+      121.5362962
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/新店江陵里餐廳/",
+      "https://inline.app/order/-MM-iYDHB1_BTKd0cy5Q:inline-live-2/-OfP015AM8pv-QvvN5TG"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/新店江陵里餐廳/",
+    "status": "暫停接單",
+    "evidence": "Google Maps點餐供應商列inline取貨；實際商家頁地址為民權路100號2樓，顯示『目前暫不開放線上訂餐』『當日無可選餐點』，說明營業時間開始後才接單。未確認目前可完成訂購。",
+    "checked_at": "2026-11-30",
+    "current_review": true,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "營業時段再查可選日期及餐點；確認可用前不加入網站",
+    "ordering_urls": [
+      "https://inline.app/order/-MM-iYDHB1_BTKd0cy5Q:inline-live-2/-OfP015AM8pv-QvvN5TG"
+    ],
+    "platform_clues": {
+      "other": [
+        "https://inline.app/order/-MM-iYDHB1_BTKd0cy5Q:inline-live-2/-OfP015AM8pv-QvvN5TG"
+      ]
+    }
+  },
+  {
+    "id": "maps-zhangweiji",
+    "name": "奇味番茄牛肉麵《張瑋記》大坪林店",
+    "categories": [
+      "麵店"
+    ],
+    "address": "新北市新店區二十張路22巷1號",
+    "coordinates": [
+      24.9820343,
+      121.5383463
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/新店江陵里餐廳/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/新店江陵里餐廳/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證"
+  },
+  {
+    "id": "maps-lazybrunch",
+    "name": "藍懶 LazyBrunch 大坪林",
+    "categories": [
+      "早午餐"
+    ],
+    "address": "新北市新店區民權路90巷20號",
+    "coordinates": [
+      24.9837232,
+      121.5361377
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/新店江陵里餐廳/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/新店江陵里餐廳/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證"
+  },
+  {
+    "id": "maps-xiangkou",
+    "name": "巷口見麵",
+    "categories": [
+      "麵店"
+    ],
+    "address": "新北市新店區二十張路40號",
+    "coordinates": [
+      24.9813782,
+      121.5379396
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/新店江陵里餐廳/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/新店江陵里餐廳/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證"
+  },
+  {
+    "id": "maps-chickenboss",
+    "name": "雞老闆 桶仔雞 景美店",
+    "categories": [
+      "燒烤"
+    ],
+    "address": "臺北市文山區景文街27號",
+    "coordinates": [
+      24.9924972,
+      121.5413774
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/景美夜市餐飲/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/景美夜市餐飲/",
+    "status": "未確認",
+    "evidence": "已開啟Google Maps點餐供應商選擇頁；取貨欄僅列Uber Eats與foodpanda。尚未開啟兩平台實際菜單或找到店家自營點餐，不能判定官方服務不存在。",
+    "checked_at": "2026-11-30",
+    "current_review": true,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "繼續查找官方網站及LINE；兩個第三方平台目前只確認有入口",
+    "platform_clues": {
+      "ubereats": [
+        "https://www.ubereats.com/tw/store/雞老闆桶仔雞-景美店/GUQgJP_GUMuIuAbc0bwEJg?diningMode=PICKUP"
+      ],
+      "foodpanda": [
+        "https://www.foodpanda.com.tw/restaurant/pnx6/ji-lao-ban-tong-zi-ji-tai-bei-jing-mei-dian"
+      ]
+    }
+  },
+  {
+    "id": "maps-something",
+    "name": "Something Cafe & Bistro",
+    "categories": [
+      "咖啡廳"
+    ],
+    "address": "臺北市文山區景美街102號",
+    "coordinates": [
+      24.9893479,
+      121.5414031
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/景美夜市餐飲/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/景美夜市餐飲/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證"
+  },
+  {
+    "id": "maps-devilchicken",
+    "name": "魔王狂爆雞排 景美夜市店",
+    "categories": [
+      "炸物"
+    ],
+    "address": "臺北市文山區景美街9號",
+    "coordinates": [
+      24.9925978,
+      121.5416234
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/景美夜市餐飲/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/景美夜市餐飲/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證"
+  },
+  {
+    "id": "maps-nightawake",
+    "name": "夜無眠 #景美吃飽再睡",
+    "categories": [
+      "其他餐飲類別"
+    ],
+    "address": "臺北市文山區景後街131號1樓",
+    "coordinates": [
+      24.9905261,
+      121.5423849
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/景美夜市餐飲/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/景美夜市餐飲/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證"
+  },
+  {
+    "id": "maps-zhengbbq",
+    "name": "景美鄭家炭烤",
+    "categories": [
+      "燒烤"
+    ],
+    "address": "臺北市文山區景文街51號",
+    "coordinates": [
+      24.9917198,
+      121.5414055
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/景美夜市餐飲/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/景美夜市餐飲/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證"
+  },
+  {
+    "id": "maps-leihong",
+    "name": "蕾烘咖啡",
+    "categories": [
+      "咖啡廳"
+    ],
+    "address": "新北市新店區民權路74號",
+    "coordinates": [
+      24.9832059,
+      121.5383932
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證"
+  },
+  {
+    "id": "maps-locallocal",
+    "name": "Local Local Coffee 咖啡再地",
+    "categories": [
+      "咖啡廳",
+      "早餐",
+      "便當"
+    ],
+    "address": "新北市新店區民權路42巷18號",
+    "coordinates": [
+      24.9835522,
+      121.5400076
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/",
+      "https://shop.ichefpos.com/store/1fMl8tFa/ordering",
+      "https://shop.ichefpos.com/store/1fMl8tFa/information"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/",
+    "status": "未確認",
+    "evidence": "Google Maps商家網站直接連至iCHEF；實際頁列早餐套餐、輕食餐盒與咖啡菜單；餐廳資訊頁核對民權路42巷18號及02-8914-7550。當下顯示『打烊中，07:30開始營業，不接受訂餐』；未顯示可選自取/外送流程，因此兩種服務仍未確認。",
+    "checked_at": "2026-11-30",
+    "current_review": true,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "營業時段重查自取/外送選項及可用結帳流程",
+    "ordering_urls": [
+      "https://shop.ichefpos.com/store/1fMl8tFa/ordering"
+    ],
+    "platform_clues": {
+      "ichef": [
+        "https://shop.ichefpos.com/store/1fMl8tFa/ordering"
+      ]
+    }
+  },
+  {
+    "id": "maps-tianyutang",
+    "name": "天玉糖咖啡",
+    "categories": [
+      "咖啡廳"
+    ],
+    "address": "新北市新店區二十張路22巷7號",
+    "coordinates": [
+      24.9820322,
+      121.5380505
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證"
+  },
+  {
+    "id": "maps-komeda",
+    "name": "客美多咖啡 新店大坪林店",
+    "categories": [
+      "咖啡廳"
+    ],
+    "address": "新北市新店區民權路93號1樓",
+    "coordinates": [
+      24.9827271,
+      121.5372143
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證",
+    "match_id": "osm-node-2563901888"
+  },
+  {
+    "id": "maps-blablabla",
+    "name": "Coffee blablabla 大坪林店",
+    "categories": [
+      "咖啡廳"
+    ],
+    "address": "新北市新店區民權路26號",
+    "coordinates": [
+      24.9830784,
+      121.5410747
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證",
+    "match_id": "osm-node-2962648504"
+  },
+  {
+    "id": "maps-onceagain",
+    "name": "Once Again Cafe 再來咖啡新店店",
+    "categories": [
+      "咖啡廳"
+    ],
+    "address": "新北市新店區北新路三段105巷11-1號",
+    "coordinates": [
+      24.982021,
+      121.540577
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證"
+  },
+  {
+    "id": "maps-drinkeat",
+    "name": "DrinkEat Coffee Roasters 君飲咖啡",
+    "categories": [
+      "咖啡廳"
+    ],
+    "address": "新北市新店區二十張路40-1號",
+    "coordinates": [
+      24.98097,
+      121.5375387
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證",
+    "match_id": "osm-node-2667124118"
+  },
+  {
+    "id": "maps-buttercake",
+    "name": "Butter Cake Café 奶油蛋糕咖啡廳",
+    "categories": [
+      "咖啡廳",
+      "甜點"
+    ],
+    "address": "新北市新店區北新路三段105巷11號",
+    "coordinates": [
+      24.9819398,
+      121.5407401
+    ],
+    "sources": [
+      "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/"
+    ],
+    "google_maps_url": "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/",
+    "status": "未確認",
+    "evidence": "已讀取Google Maps搜尋結果的店名、地址及商家位置；尚未逐店完成點餐能力查核。分類以搜尋結果為線索，非完整菜單分類。",
+    "checked_at": "2026-11-30",
+    "current_review": false,
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "website_listed": false,
+    "next_step": "已發現；待逐店開啟官方與各點餐平台驗證"
+  },
+  {
+    "id": "mkk-jingmei",
+    "match_id": "mkk-jingmei",
+    "name": "麵匡匡拉麵食堂",
+    "branch": "捷運景美店",
+    "categories": [
+      "麵店",
+      "日式料理"
+    ],
+    "address": "臺北市文山區景文街21號",
+    "coordinates": [
+      24.9926961,
+      121.5413547
+    ],
+    "sources": [
+      "https://www.mkkramen.com/",
+      "https://order-rc.quickclick.cc/tw/portals/mkk",
+      "https://order-rc.quickclick.cc/tw/food/P_Yr8BzZYRW/?p=mkk",
+      "https://www.openstreetmap.org/node/2790771505"
+    ],
+    "official_website": "https://www.mkkramen.com/",
+    "ordering_urls": [
+      "https://order-rc.quickclick.cc/tw/food/P_Yr8BzZYRW/?p=mkk"
+    ],
+    "platform_clues": {
+      "quickclick": [
+        "https://order-rc.quickclick.cc/tw/food/P_Yr8BzZYRW/?p=mkk"
+      ]
+    },
+    "pickup": "已確認",
+    "store_delivery": "未確認",
+    "status": "已確認",
+    "evidence": "由品牌官網『線上訂餐』進入快一點總頁，再開啟該分店實際訂餐頁；確認分店地址、餐點與價格、取餐方式自取及2026/11/30的11:00起可選時段。分店實際取餐設定只有內用與自取；總頁的外送標籤不作為此分店外送證據。未送出訂單或付款。",
+    "checked_at": "2026-11-30",
+    "current_review": true,
+    "website_listed": true,
+    "next_step": "已收錄網站；定期複查網址、時段與服務條件"
+  },
+  {
+    "id": "mkk-wanlong",
+    "match_id": "mkk-wanlong",
+    "name": "麵匡匡拉麵食堂",
+    "branch": "台北萬隆店",
+    "categories": [
+      "麵店",
+      "日式料理"
+    ],
+    "address": "臺北市文山區羅斯福路五段218巷17號",
+    "coordinates": [
+      25.002001,
+      121.5378605
+    ],
+    "sources": [
+      "https://www.mkkramen.com/",
+      "https://order-rc.quickclick.cc/tw/portals/mkk",
+      "https://order-rc.quickclick.cc/tw/food/P_L7AbDwYW7/?p=mkk",
+      "https://www.google.com/maps/place/麵匡匡拉麵食堂+台北萬隆店/data=!4m6!3m5!1s0x3442abc76b23bc9b:0xd3cc46494ee678f0!8m2!3d25.002001!4d121.5378605!16s%2Fg%2F11y76r4h09"
+    ],
+    "official_website": "https://www.mkkramen.com/",
+    "ordering_urls": [
+      "https://order-rc.quickclick.cc/tw/food/P_L7AbDwYW7/?p=mkk"
+    ],
+    "platform_clues": {
+      "quickclick": [
+        "https://order-rc.quickclick.cc/tw/food/P_L7AbDwYW7/?p=mkk"
+      ]
+    },
+    "pickup": "已確認",
+    "store_delivery": "未確認",
+    "status": "已確認",
+    "evidence": "由品牌官網『線上訂餐』進入快一點總頁，再開啟該分店實際訂餐頁；確認分店地址、餐點與價格、取餐方式自取及2026/11/30的11:00起可選時段。分店實際取餐設定只有內用與自取；總頁的外送標籤不作為此分店外送證據。未送出訂單或付款。",
+    "checked_at": "2026-11-30",
+    "current_review": true,
+    "website_listed": true,
+    "next_step": "已收錄網站；定期複查網址、時段與服務條件"
+  },
+  {
+    "id": "mkk-baoyi",
+    "match_id": "mkk-baoyi",
+    "name": "麵匡匡拉麵食堂",
+    "branch": "木柵保儀店",
+    "categories": [
+      "麵店",
+      "日式料理"
+    ],
+    "address": "臺北市文山區保儀路73號",
+    "coordinates": [
+      24.9869994,
+      121.5685427
+    ],
+    "sources": [
+      "https://www.mkkramen.com/",
+      "https://order-rc.quickclick.cc/tw/portals/mkk",
+      "https://order-rc.quickclick.cc/tw/food/P_yyENZ7rzM/?p=mkk",
+      "https://www.openstreetmap.org/node/13141006311"
+    ],
+    "official_website": "https://www.mkkramen.com/",
+    "ordering_urls": [
+      "https://order-rc.quickclick.cc/tw/food/P_yyENZ7rzM/?p=mkk"
+    ],
+    "platform_clues": {
+      "quickclick": [
+        "https://order-rc.quickclick.cc/tw/food/P_yyENZ7rzM/?p=mkk"
+      ]
+    },
+    "pickup": "已確認",
+    "store_delivery": "已確認",
+    "status": "已確認",
+    "evidence": "由品牌官網『線上訂餐』進入快一點總頁，再開啟該分店實際訂餐頁；確認分店地址、餐點與價格、取餐方式自取及2026/11/30的11:00起可選時段。另實際切換外送，顯示完整地址輸入與滿302元且10項商品以上免運、最遠5公里條件；特定地址是否可送仍由系統判定。未送出訂單或付款。",
+    "checked_at": "2026-11-30",
+    "current_review": true,
+    "website_listed": true,
+    "next_step": "已收錄網站；定期複查網址、時段與服務條件"
+  },
+  {
+    "id": "review-small-suhung",
+    "match_id": "osm-node-2919811074",
+    "name": "小蔬杭上海風蔬食飲茶",
+    "status": "未確認",
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "current_review": true,
+    "checked_at": "2026-11-30",
+    "sources": [
+      "https://greenlife.oddle.me/zh_TW",
+      "https://greenlife.oddle.me/zh_TW/stores"
+    ],
+    "platform_clues": {
+      "oddle": [
+        "https://greenlife.oddle.me/zh_TW"
+      ]
+    },
+    "evidence": "開啟官網連出的Oddle頁，可見訂購與自取/外送說明，但商店頁僅列台大二活店（大安區羅斯福路四段85號2樓），不是CSV的新店北新路三段105巷2號。不能把品牌可點餐推定為此分店可點餐。",
+    "next_step": "繼續核對新店分店是否仍營業及是否有自己的點餐入口；目前不收錄"
+  },
+  {
+    "id": "osm-node-3835317073",
+    "match_id": "osm-node-3835317073",
+    "name": "拉亞漢堡",
+    "branch": "北市木新店",
+    "categories": [
+      "早餐",
+      "麵店"
+    ],
+    "address": "臺北市文山區木新路三段308號1樓",
+    "coordinates": [
+      24.9809507,
+      121.5572131
+    ],
+    "official_website": "https://istore.laya.com.tw/brands/d8ab3a44/stores",
+    "sources": [
+      "https://istore.laya.com.tw/brands/d8ab3a44/stores",
+      "https://www.laya.com.tw/news-detail/20261001/",
+      "https://iding.tw/store/b53371b5"
+    ],
+    "ordering_urls": [
+      "https://iding.tw/store/b53371b5"
+    ],
+    "status": "已確認",
+    "pickup": "已確認",
+    "store_delivery": "未確認",
+    "evidence": "開啟微碧實際分店頁，核對木新路三段308號1F及02-8661-2968；自取分頁已選取，顯示11/30當日可訂時間，餐點有可選按鈕（部分品項售完）。店家詳情列週一線上訂購06:50–13:30。",
+    "checked_at": "2026-11-30",
+    "current_review": true,
+    "website_listed": true,
+    "next_step": "已收錄；定期複查。線上預約自取；部分餐點可能售完，取餐時間依訂餐頁為準。"
+  },
+  {
+    "id": "osm-node-3809467542",
+    "match_id": "osm-node-3809467542",
+    "name": "Q Burger",
+    "branch": "新店中興店",
+    "categories": [
+      "早餐",
+      "漢堡"
+    ],
+    "address": "新北市新店區中興路三段156號1樓",
+    "coordinates": [
+      24.9806264,
+      121.5445956
+    ],
+    "official_website": "https://www.qburger.com.tw/article/40-%E3%80%90%E6%96%B0%E5%BA%97%E4%B8%AD%E8%88%88%E5%BA%97-0",
+    "sources": [
+      "https://www.qburger.com.tw/article/40-%E3%80%90%E6%96%B0%E5%BA%97%E4%B8%AD%E8%88%88%E5%BA%97-0",
+      "https://www.qburger.com.tw/",
+      "https://apps.apple.com/tw/app/q-burger%E7%B7%9A%E4%B8%8A%E8%A8%82%E9%A4%90/id6738704034"
+    ],
+    "ordering_urls": [
+      "https://apps.apple.com/tw/app/q-burger%E7%B7%9A%E4%B8%8A%E8%A8%82%E9%A4%90/id6738704034"
+    ],
+    "status": "已確認",
+    "pickup": "已確認",
+    "store_delivery": "未確認",
+    "evidence": "本次開啟官方分店文章，核對中興路三段156號1樓，明載APP點餐快取；開啟文章提供的iOS下載連結，實際到達仍有效的Q Burger線上訂餐App Store頁，開發者為饗樂餐飲。屬官方分店服務說明與下載入口查核；未登入APP，未確認分店即時接單與可選品項。",
+    "checked_at": "2026-11-30",
+    "current_review": true,
+    "website_listed": true,
+    "next_step": "已收錄；定期複查。須下載官方 APP 並選擇新店中興店；此入口為 iOS，Android 下載方式可參閱官方網站。分店接單與品項請以 APP 為準。"
+  },
+  {
+    "id": "osm-node-9613222163",
+    "match_id": "osm-node-9613222163",
+    "name": "福勝亭",
+    "branch": "新店店",
+    "categories": [
+      "便當",
+      "麵店"
+    ],
+    "address": "新北市新店區北新路三段113號2樓",
+    "coordinates": [
+      24.9823201,
+      121.5412797
+    ],
+    "official_website": "https://www.tonkatsu.com.tw/",
+    "sources": [
+      "https://www.tonkatsu.com.tw/",
+      "https://online.order.erptaiwan.com/TonKatsu/"
+    ],
+    "ordering_urls": [
+      "https://online.order.erptaiwan.com/TonKatsu/"
+    ],
+    "status": "已確認",
+    "pickup": "已確認",
+    "store_delivery": "未確認",
+    "evidence": "從福勝亭官網核對線上訂購連結；實際選擇新北市→新店區→新店店，系統顯示北新路三段113號2樓與02-2916-1348。以非會員進入當日外帶自取餐點選單，列日式味噌烏龍麵定食170元等可選品項；購物車仍空白，沒有提交訂單、付款。對外保存通用入口，未保存暫存訂餐識別碼。",
+    "checked_at": "2026-11-30",
+    "current_review": true,
+    "website_listed": true,
+    "next_step": "已收錄；定期複查。進入官方系統後選新北市／新店區／新店店。線上訂餐11:00–20:00，須線上付款並以訂單確認簡訊為準。"
+  },
+  {
+    "id": "osm-node-3522835293",
+    "match_id": "osm-node-3522835293",
+    "name": "少點鹽健康餐盒專賣",
+    "branch": "文山萬隆店",
+    "categories": [
+      "便當"
+    ],
+    "address": "臺北市文山區羅斯福路五段186號",
+    "coordinates": [
+      25.0039338,
+      121.5384149
+    ],
+    "official_website": "https://www.healthittaipei.com.tw/page/news/show.aspx?kind=8&num=48&lang=TW",
+    "sources": [
+      "https://www.healthittaipei.com.tw/page/news/show.aspx?kind=8&num=48&lang=TW",
+      "https://www.healthittaipei.com.tw/page/about/index.aspx?kind=3&lang=TW",
+      "https://www.healthittaipei.com.tw/page/cart/help.aspx",
+      "https://lin.ee/hA7TbNJ"
+    ],
+    "ordering_urls": [
+      "https://lin.ee/hA7TbNJ"
+    ],
+    "status": "已確認",
+    "pickup": "未確認",
+    "store_delivery": "已確認（品牌公告；需門市確認）",
+    "evidence": "開啟官方萬隆店頁核對羅斯福路五段186號，明確標『訂餐在這』並提供該LINE；實際開啟短連結可到LINE加好友頁。官網明示品牌配送0–3公里滿600元免運，購物須知區分現做便當的大台北配送與冷凍宅配，需填地點及日期時間。本次未登入LINE、未取得店家回覆，未驗證LINE內自助菜單與即時接單；僅收錄官方明示的LINE受理及品牌外送，未確認自取。",
+    "checked_at": "2026-11-30",
+    "current_review": true,
+    "website_listed": true,
+    "next_step": "已收錄；定期複查。由官方門市頁提供的 LINE 洽詢訂餐，需店家回覆確認；不是已驗證可立即結帳的自助菜單。"
+  },
+  {
+    "id": "review-brands-osm-node-2772751587",
+    "match_id": "osm-node-2772751587",
+    "name": "十里安手麵",
+    "status": "未確認",
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "current_review": true,
+    "checked_at": "2026-11-30",
+    "sources": [
+      "https://www.shihliannoodle.com.tw/"
+    ],
+    "evidence": "實際開啟CSV官網線索，瀏覽器回報ERR_NAME_NOT_RESOLVED，無法取得網頁；不能因此推定店家歇業或沒有其他訂餐方式。",
+    "next_step": "查找目前官方社群與有效的新訂餐入口"
+  },
+  {
+    "id": "review-brands-osm-node-13937542926",
+    "match_id": "osm-node-13937542926",
+    "name": "梁社漢排骨",
+    "status": "暫停接單",
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "current_review": true,
+    "checked_at": "2026-11-30",
+    "sources": [
+      "https://www.google.com/maps/search/梁社漢排骨新店建國店/",
+      "https://order.quickclick.cc/tw/portals/buygood/",
+      "https://ezorder.8way.com.tw/231002,9"
+    ],
+    "evidence": "舊快一點總頁建國店標暫不供應；Google Maps目前提供ezorder.8way官方網域入口，分店頁核對建國路114號，有餐點但當下明示『暫時停止點餐，目前無法提供點餐服務』。不作為可用訂餐店上架。",
+    "next_step": "於營業時段重查新官方系統；勿用舊總頁的外送標籤推定可接單"
+  },
+  {
+    "id": "review-brands-osm-node-11392563202",
+    "match_id": "osm-node-11392563202",
+    "name": "禾牧麵食料理",
+    "status": "未確認",
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "current_review": true,
+    "checked_at": "2026-11-30",
+    "sources": [
+      "https://www.google.com/maps/search/禾牧麵食料理/"
+    ],
+    "evidence": "核對Google Maps景美街118號商家及線上點餐選擇頁，取貨目前只列Uber Eats。尚未找到店家官方自取或店家外送入口；不代表不存在其他服務。",
+    "next_step": "繼續找官方網站／LINE的有效訂餐入口"
+  },
+  {
+    "id": "review-brands-osm-node-2307723073",
+    "match_id": "osm-node-2307723073",
+    "name": "麥味登",
+    "status": "未確認",
+    "pickup": "未確認",
+    "store_delivery": "未確認",
+    "current_review": true,
+    "checked_at": "2026-11-30",
+    "sources": [
+      "https://weborder.youngqin.com.tw/Login.aspx?ReturnUrl=/",
+      "https://www.mwd.com.tw/index.php?code=list&ids=832"
+    ],
+    "evidence": "研究時實際讀取原網站線索，重新導向『加盟店訂購網』，屬加盟端後台。品牌官方APP說明支援取餐但僅限指定門市，尚未取得北市文山木柵店適用證據。",
+    "next_step": "需確認該店列於消費者APP可點門市；不要使用加盟後台連結"
+  }
+]

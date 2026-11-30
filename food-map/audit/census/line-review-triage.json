@@ -1,0 +1,1153 @@
+{
+  "checked_at": "2026-11-30",
+  "count": 53,
+  "decision_counts": {
+    "no_positive_clue": 33,
+    "existing_entrance": 5,
+    "known_id_needs_validation": 8,
+    "other_branch": 7
+  },
+  "strict_positive_missing_entrance_count": 0,
+  "limitations": [
+    "53筆多數僅因搜尋敘述出現LINE而入選；不代表評論提LINE訂餐。",
+    "不能從現有完整證據湊出10–15家真正缺ID/入口的正面樣本；已提供11家分層工作候選，含3家本輪已查及3家低信心備查，須避免重查或冒充正面線索。",
+    "known_id_needs_validation包括已有ID候選或官方LINE短鏈可追溯、仍待核分店/用途者；不是已確認可下單。"
+  ],
+  "records": [
+    {
+      "match_id": "osm-node-2667124122",
+      "name": "Subway",
+      "address": "231新北市新店區民權路23號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "只有搜尋LINE關鍵字、店內如何點餐與UE/FP，沒有民權23號本店可LINE點餐的正面陳述。",
+      "urls": [
+        "https://subway.com.tw/",
+        "https://www.subway.com.tw/how-to-order",
+        "https://www.subway.com.tw/",
+        "https://www.subway.com.tw/stores"
+      ],
+      "local_evidence_files": [
+        "parallel-south-findings.json",
+        "entrance-round2-root-findings.json",
+        "entrance-round3-1-findings.json",
+        "entrance-round3-root-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-9207746621",
+      "name": "小木屋鬆餅",
+      "address": "231新北市新店區民權路13號",
+      "decision": "existing_entrance",
+      "qualification": "pending",
+      "reason": "完整前輪證據已有民權13號你訂14848分店入口；本輪受限於動態/登入後時段。品牌LINE FAQ不是缺入口的新評論線索。",
+      "urls": [
+        "https://restaurant-88540.business.site/",
+        "https://order.nidin.shop/brand/shinemood/",
+        "https://order.nidin.shop/menu/14848",
+        "https://shinemood2006.com/shop.php?c=4",
+        "https://page.line.me/145hcmis",
+        "https://shinemood2006.com/news_detail.php?id=2022"
+      ],
+      "local_evidence_files": [
+        "parallel-south-findings.json",
+        "entrance-round2-root-findings.json",
+        "entrance-round3-2-findings.json",
+        "entrance-round3-root-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-9256386973",
+      "name": "宣私房小廚",
+      "address": "231新北市新店區民權路61號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「宣私房小廚」（231新北市新店區民權路61號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://restaurant-36621.business.site/"
+      ],
+      "local_evidence_files": [
+        "parallel-west-findings.json",
+        "entrance-round2-root-findings.json",
+        "entrance-round3-1-findings.json",
+        "entrance-round3-root-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-4160758328",
+      "name": "瑞義意麵",
+      "address": "231新北市新店區中興路三段218號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「瑞義意麵」（231新北市新店區中興路三段218號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [],
+      "local_evidence_files": [
+        "parallel-south-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-12722696203",
+      "name": "佳香豆漿",
+      "address": "231新北市新店區寶安街4巷2號一樓",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「佳香豆漿」（231新北市新店區寶安街4巷2號一樓）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [],
+      "local_evidence_files": [
+        "parallel-south-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-2839793663",
+      "name": "韓蔬‧大發",
+      "address": "231新北市新店區北新路三段90號",
+      "decision": "known_id_needs_validation",
+      "qualification": "pending",
+      "reason": "已有@810msdxo公開候選；須核分店身分及外帶流程，現有線索主要訂位/內用QR，不屬缺LINE ID。",
+      "urls": [
+        "https://line.me/R/ti/p/%40810msdxo",
+        "https://www.foodyas.com/TW/Xinbei/513391058526646/%E9%9F%93%E8%94%AC%E5%A4%A7%E7%99%BC-%ED%95%9C%EC%B1%84%EB%8C%80%EB%B0%95"
+      ],
+      "local_evidence_files": [
+        "parallel-south-findings.json",
+        "entrance-round2-root-findings.json",
+        "entrance-round3-1-findings.json",
+        "entrance-round3-root-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-4834782544",
+      "name": "老王炸烤",
+      "address": "231新北市新店區北新路三段78號",
+      "decision": "other_branch",
+      "qualification": "pending",
+      "reason": "LINE可點餐敘述來源是三重食記/各店概述，未可靠對應北新三段78號；不能套用本分店。",
+      "urls": [
+        "https://www.instagram.com/mrwangbbq/"
+      ],
+      "local_evidence_files": [
+        "parallel-south-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3662465218",
+      "name": "炸老大",
+      "address": "231新北市新店區北新路三段54號",
+      "decision": "known_id_needs_validation",
+      "qualification": "pending",
+      "reason": "外部轉載已有北新店候選@383xxfty，缺官方身分及現行流程核實，不是完全沒有ID線索。",
+      "urls": [
+        "https://www.facebook.com/zld.sd/",
+        "https://tag.gotoformosa.com/%E6%96%B0%E5%BA%97%E7%82%B8%E8%80%81%E5%A4%A7-1"
+      ],
+      "local_evidence_files": [
+        "parallel-south-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-4384258993",
+      "name": "小頭目熱炒鵝肉燒烤海鮮",
+      "address": "231新北市新店區民權路83號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「小頭目熱炒鵝肉燒烤海鮮」（231新北市新店區民權路83號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [],
+      "local_evidence_files": [
+        "parallel-west-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "maps-wagyushabu",
+      "name": "和牛涮 新店民權店",
+      "address": "新北市新店區民權路100號2樓",
+      "decision": "existing_entrance",
+      "qualification": "pending",
+      "reason": "已有分店inline order專屬入口且核民權100號2樓；營業/人機驗證限制，不屬LINE入口缺漏。",
+      "urls": [
+        "https://inline.app/order/-MM-iYDHB1_BTKd0cy5Q:inline-live-2/-OfP015AM8pv-QvvN5TG",
+        "https://inline.app/order/-MM-iYDHB1_BTKd0cy5Q:inline-live-2/-OfP015AM8pv-QvvN5TG?language=zh-tw",
+        "https://www.wagyushabu.com.tw/store_detail.php?store=17"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json",
+        "entrance-round2-root-findings.json",
+        "entrance-round3-3-findings.json",
+        "entrance-round3-root-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3503443032",
+      "name": "穀香雞肉飯",
+      "address": "116臺北市文山區景美街100號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「穀香雞肉飯」（116臺北市文山區景美街100號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://www.instagram.com/guxiang100/"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-4774166262",
+      "name": "麻辣天后炒香鍋",
+      "address": "台北市文山區景美街141號",
+      "decision": "known_id_needs_validation",
+      "qualification": "pending",
+      "reason": "舊食記景美141號已有@161gucqu；需核官方身分、現行LINE用途與點餐時段，舊優惠不是現況。",
+      "urls": [
+        "https://curiyoshi.com/post-231110275/",
+        "https://page.line.me/161gucqu"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-12063232595",
+      "name": "豆花姨",
+      "address": "116臺北市文山區景行里19鄰景後街190之1號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「豆花姨」（116臺北市文山區景行里19鄰景後街190之1號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://goodeat.tw/food/dou-hua-yi-jingmei/"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-2170239680",
+      "name": "永和豆漿",
+      "address": "116臺北市文山區景文街106號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「永和豆漿」（116臺北市文山區景文街106號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://ifoodie.tw/restaurant/6a9038ee927f80a8386dcf5a-%E6%99%AF%E7%BE%8E%E6%B0%B8%E5%92%8C%E8%B1%86%E6%BC%BF%E5%A4%A7%E7%8E%8B"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-4512469696",
+      "name": "老酒霸",
+      "address": "116臺北市文山區羅斯福路六段455巷23號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「老酒霸」（116臺北市文山區羅斯福路六段455巷23號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://serv.gcis.nat.gov.tw/moeadsBF/cmpy/reportAction.do?fileName=379100000Gchange11211.pdf&method=report&reportClass=bms&subPath=11211"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3929888478",
+      "name": "麥味登",
+      "address": "臺北市文山區羅斯福路六段455巷21號1樓",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「麥味登」（臺北市文山區羅斯福路六段455巷21號1樓）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://www.easycard.com.tw/_upload/files/MWD2025.pdf"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3767530302",
+      "name": "串門兒麻辣串串",
+      "address": "116台北市文山區景文街131號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「串門兒麻辣串串」（116台北市文山區景文街131號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://taiwanjiedao.openalfa.com/%E8%A1%97%E9%81%93/%E6%99%AF%E6%96%87%E8%A1%97-%E6%99%AF%E8%A1%8C%E9%87%8C"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3929888362",
+      "name": "Trouble Maker手工鬆餅專賣店",
+      "address": "116台北市文山區羅斯福路六段455巷12號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「Trouble Maker手工鬆餅專賣店」（116台北市文山區羅斯福路六段455巷12號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://news.ustv.com.tw/food/shop/8564"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-4007798837",
+      "name": "首爾食堂",
+      "address": "116台北市文山區景後街149巷5號",
+      "decision": "other_branch",
+      "qualification": "pending",
+      "reason": "完整紀錄主要命中其他地區/不同店，尚無景後149巷5號本店的正面LINE陳述；不採跨店命中。",
+      "urls": [],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-4524318931",
+      "name": "爆漿卡通雞蛋糕",
+      "address": "116台北市文山區景後街139號",
+      "decision": "other_branch",
+      "qualification": "pending",
+      "reason": "同名LINE社群可預訂未核景後139號；無法證明屬本店，列跨店/身分未對應，不把同名當本店正面線索。",
+      "urls": [
+        "https://openchat.line.me/tw/cover/aQOTdsQlJ-FWwrA_gJNfRdEFpyprOtCIrzM4-dHc2lSEbsL3gHfszhskHNY"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3767530299",
+      "name": "義興樓",
+      "address": "116台北市文山區景文街121號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「義興樓」（116台北市文山區景文街121號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://tag.gotoformosa.com/%E6%99%AF%E7%BE%8E%E5%A4%9C%E5%B8%82%2B%E9%9B%B2%E5%8D%97%E8%8F%9C-1"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-4524318932",
+      "name": "洞之家",
+      "address": "116台北市文山區景後街137號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「洞之家」（116台北市文山區景後街137號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://taiwanjiedao.openalfa.com/%E8%A1%97%E9%81%93/%E6%99%AF%E5%BE%8C%E8%A1%97-%E6%99%AF%E7%BE%8E-%E6%99%AF%E7%BE%8E%E9%87%8C-%E6%96%87%E5%B1%B1%E5%8D%80"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-4524318933",
+      "name": "大橋頭魯肉飯",
+      "address": "116台北市文山區景後街135號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「大橋頭魯肉飯」（116台北市文山區景後街135號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://ihappy.tw/place/3740"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-4524318935",
+      "name": "一家麵店",
+      "address": "116台北市文山區景後街131號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「一家麵店」（116台北市文山區景後街131號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://taiwanjiedao.openalfa.com/%E8%A1%97%E9%81%93/%E6%99%AF%E8%88%88%E8%B7%AF-%E6%99%AF%E7%BE%8E-%E6%99%AF%E8%A1%8C%E9%87%8C-%E6%96%87%E5%B1%B1%E5%8D%80"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-4512469695",
+      "name": "開口笑早餐店",
+      "address": "11671臺北市文山區育英街3號",
+      "decision": "other_branch",
+      "qualification": "pending",
+      "reason": "完整紀錄命中其他地區/不同店名，未對應育英3號本店；不是本店可LINE點餐證據。",
+      "urls": [],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "maps-nightawake",
+      "name": "夜無眠 #景美吃飽再睡",
+      "address": "臺北市文山區景後街131號1樓",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「夜無眠 #景美吃飽再睡」（臺北市文山區景後街131號1樓）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://www.dcard.tw/f/shu/p/259696468/b/2"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3316663083",
+      "name": "陶媽溫州大餛飩",
+      "address": "11671臺北市文山區育英街5號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「陶媽溫州大餛飩」（11671臺北市文山區育英街5號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://eatzap.app/eat/tw/taipei/109576-%E9%99%B6%E5%AA%BD%E6%BA%AB%E5%B7%9E%E5%A4%A7%E9%A4%9B%EF%BF%BD/"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-11392563203",
+      "name": "燈籠滷味(創始店)",
+      "address": "臺北市文山區景美街75號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「燈籠滷味(創始店)」（臺北市文山區景美街75號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://www.bizlion.com.tw/Eat/en/WhatEat/StoreIntro?storeId=8108"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "jing-beauty-zhuangjing",
+      "name": "輕靚美",
+      "address": "新北市新店區中正路537號1樓",
+      "decision": "known_id_needs_validation",
+      "qualification": "pending",
+      "reason": "官方分店及業主線上點餐陳述確有，但既有短鏈已由主代理轉到@378teord，屬待核身分ID線索；2026-11-30評論已查，不重列缺入口。",
+      "urls": [
+        "https://lin.ee/k2ZjqOH",
+        "https://www.jing-beauty.com/pages/store",
+        "https://mymarcy.tw/jing-beauty/",
+        "https://www.google.com/search?q=輕靚美+莊敬+中正537+評論#lrd=0x34680379fe1975a5:0xe8dd2cd7ee0235c5,1,,,,&rft=點餐",
+        "https://www.jing-beauty.com/pages/healthy-box",
+        "https://anney94649.pixnet.net/blog/posts/3050960716",
+        "https://www.facebook.com/jinglighterbeauty"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json",
+        "entrance-round2-root-findings.json",
+        "entrance-round3-3-findings.json",
+        "entrance-round3-root-findings.json",
+        "user-followup-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-8661092706",
+      "name": "豆花姨",
+      "address": "台北市文山區景美街42號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「豆花姨」（台北市文山區景美街42號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://taiwan-streets.openalfa.com/wenshan-district/other"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3182115426",
+      "name": "粥粥頌",
+      "address": "116臺北市文山區景文街101之6號一樓",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「粥粥頌」（116臺北市文山區景文街101之6號一樓）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://www.tcma.gov.taipei/News_Content.aspx?n=D81414742FB7E486&s=B417311652D3B067&sms=0B56E97B3D6098E6"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-12205319824",
+      "name": "梘尾冰店",
+      "address": "116臺北市文山區景行里19鄰景後街166號",
+      "decision": "other_branch",
+      "qualification": "pending",
+      "reason": "主要命中其他地區/不同店名，未對應景後166號；沒有本店LINE點餐正面線索。",
+      "urls": [],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3157780063",
+      "name": "池上木片便當",
+      "address": "11674臺北市文山區羅斯福路六段300號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「池上木片便當」（11674臺北市文山區羅斯福路六段300號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://zisong.tw/index.html?city=%E5%8F%B0%E5%8C%97%E5%B8%82&district=%E6%96%87%E5%B1%B1%E5%8D%80"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "maps-xinglou-porkrice",
+      "name": "興樓古早排骨飯",
+      "address": "新北市新店區中正路421號",
+      "decision": "known_id_needs_validation",
+      "qualification": "pending",
+      "reason": "本店Google評論提可LINE點餐屬正面線索，但主代理已找到短鏈轉址@607tphbz；仍待核身分，2026-11-30評論已查，不再當缺ID。",
+      "urls": [
+        "https://lin.ee/wBjdmaH",
+        "https://www.google.com/search?q=興樓古早排骨飯+新店+評論#lrd=0x346803f077dde315:0xdd0bbc3956b2f99,1,,,,&rft=line",
+        "https://mibaoma.tw/xinglou/",
+        "https://www.gomaji.com/store/213134"
+      ],
+      "local_evidence_files": [
+        "parallel-west-findings.json",
+        "entrance-round2-root-findings.json",
+        "entrance-round3-1-findings.json",
+        "entrance-round3-root-findings.json",
+        "user-followup-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-4384259007",
+      "name": "早點",
+      "address": "116台北市文山區景後街109號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「早點」（116台北市文山區景後街109號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://blog.footinder.app/%E5%8F%B0%E5%8C%97%E5%B8%82%E6%96%87%E5%B1%B1%E5%8D%80-2/651d298612537994a7cb1168/"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3812406119",
+      "name": "紅蕃茄精緻早午餐",
+      "address": "11670臺北市文山區車前路31號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「紅蕃茄精緻早午餐」（11670臺北市文山區車前路31號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://footinder.com.tw/%E5%8F%B0%E5%8C%97%E5%B8%82%E6%96%87%E5%B1%B1%E5%8D%80/35857/"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-4384259213",
+      "name": "銅板美食涼麵王",
+      "address": "116台北市文山區景後街103之3號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「銅板美食涼麵王」（116台北市文山區景後街103之3號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://taipei.gotoformosa.com/area/403-40-1"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3794607286",
+      "name": "喫尤平價鐵板燒",
+      "address": "116臺北市文山區景文街73號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「喫尤平價鐵板燒」（116臺北市文山區景文街73號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://footinder.com.tw/%E5%8F%B0%E5%8C%97%E5%B8%82%E6%96%87%E5%B1%B1%E5%8D%80/8373/",
+        "https://www.chiyou.com.tw/副本-分頁-公館店"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3794607148",
+      "name": "蛋白盒子",
+      "address": "11670臺北市文山區景文街44號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「蛋白盒子」（11670臺北市文山區景文街44號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "maps-zhengbbq",
+      "name": "景美鄭家炭烤",
+      "address": "臺北市文山區景文街51號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「景美鄭家炭烤」（臺北市文山區景文街51號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://ifoodie.tw/restaurant/55a4aae4c03a1002ad8ad583-%E6%99%AF%E7%BE%8E%E9%84%AD%E5%AE%B6%E7%A2%B3%E7%83%A4"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3157785561",
+      "name": "客拉客台式自助餐",
+      "address": "11674臺北市文山區羅斯福路六段264號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「客拉客台式自助餐」（11674臺北市文山區羅斯福路六段264號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://th.openrice.com/zh/taipei/r-%E5%AE%A2%E6%8B%89%E5%AE%A2%E8%87%AA%E5%8A%A9%E9%A4%90-%E6%96%87%E5%B1%B1%E5%8D%80-%E5%8F%B0%E7%81%A3%E8%8F%9C-%E5%85%B6%E4%BB%96%E8%87%AA%E5%8A%A9%E9%A4%90-r312713"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3740347526",
+      "name": "全美素食",
+      "address": "116台北市文山區羅斯福路六段262號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「全美素食」（116台北市文山區羅斯福路六段262號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://yiai.merit-times.com/lifestyle/restaurants/912"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3740341264",
+      "name": "御馥西點麵包",
+      "address": "11674臺北市文山區羅斯福路六段258號",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「御馥西點麵包」（11674臺北市文山區羅斯福路六段258號）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://www.iyp.com.tw/0229317241"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3521865793",
+      "name": "美術系壽司景美店",
+      "address": "116台北市文山區景文街43號",
+      "decision": "existing_entrance",
+      "qualification": "pending",
+      "reason": "已有美術系Oddle分店入口，stores核景美景文43號；待動態操作，不屬缺LINE入口。",
+      "urls": [
+        "https://fineartsushi.oddle.me/zh_TW",
+        "https://zisong.tw/district/wenshan.html",
+        "https://fineartsushi.oddle.me/zh_TW/stores"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3033096976",
+      "name": "迷客夏",
+      "address": "116066臺北市文山區景中街1號一樓",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "完整本地紀錄對「迷客夏」（116066臺北市文山區景中街1號一樓）僅記曾以LINE/訂餐作搜尋詞，沒有記錄本店有人聲稱可LINE點餐；不把搜尋策略當正面線索。",
+      "urls": [
+        "https://www.milksha.com/"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-9775314372",
+      "name": "星島海南雞飯",
+      "address": "新北市新店區中正路139號1樓",
+      "decision": "known_id_needs_validation",
+      "qualification": "pending",
+      "reason": "官方導流@605mrtxr候選早已存在；本輪主代理評論只見LINE Pay與內用QR，不等於LINE外帶點餐，也不是缺ID。",
+      "urls": [
+        "https://page.line.me/605mrtxr",
+        "https://www.0227651805.com/shop",
+        "https://www.0227651805.com/",
+        "https://www.google.com/search?q=星島海南雞飯+新店+中正139+評論"
+      ],
+      "local_evidence_files": [
+        "parallel-south-findings.json",
+        "entrance-round2-root-findings.json",
+        "entrance-round3-2-findings.json",
+        "entrance-round3-root-findings.json",
+        "user-followup-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "maps-daily-zhonghua",
+      "name": "達利早餐",
+      "address": "新北市新店區中華路68號1樓",
+      "decision": "existing_entrance",
+      "qualification": "pending",
+      "reason": "已有中華68號專屬快一點21570，點我要點餐轉LINE登入；既有入口受登入限制，明確排除此輪缺入口類別。",
+      "urls": [
+        "https://eats.quickclick.cc/togo/21570?p=daliybreakfast",
+        "https://portal.dailybreakfast.com.tw/",
+        "https://needmorefood.com/info/%E9%81%94%E5%88%A9%E6%97%A9%E9%A4%90.html"
+      ],
+      "local_evidence_files": [
+        "parallel-west-findings.json",
+        "entrance-round2-root-findings.json",
+        "entrance-round3-2-findings.json",
+        "entrance-round3-root-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "maps-subway-district-office",
+      "name": "SUBWAY新店區公所店",
+      "address": "新北市新店區北新路一段337號1樓",
+      "decision": "no_positive_clue",
+      "qualification": "pending",
+      "reason": "未證實LINE集點入口能下單，Maps只列foodpanda且官網為店內步驟；沒有本店LINE訂餐正面陳述。",
+      "urls": [],
+      "local_evidence_files": [
+        "parallel-south-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-4834782526",
+      "name": "東發排骨飯",
+      "address": "231新北市新店區中興路一段281號",
+      "decision": "other_branch",
+      "qualification": "pending",
+      "reason": "實開LINE結果落在彰化王功店，木新店電話外送亦不同分店；均不能套用新店中興281號。",
+      "urls": [],
+      "local_evidence_files": [
+        "parallel-south-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-8113776260",
+      "name": "張家小館",
+      "address": "新北市新店區中興路一段265號",
+      "decision": "other_branch",
+      "qualification": "pending",
+      "reason": "可LINE點餐的AI摘要引用虎尾張家麵食館，並非新店中興265號；排除跨店摘要。",
+      "urls": [],
+      "local_evidence_files": [
+        "parallel-south-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "maps-pastaio-xindian",
+      "name": "PASTAIO",
+      "address": "新北市新店區北新路一段78號",
+      "decision": "existing_entrance",
+      "qualification": "pending",
+      "reason": "主代理本輪已確認新店2026聖誕套餐Google表單外帶，限制與日期已記；inline其他分店不套用，非缺LINE入口。",
+      "urls": [
+        "https://docs.google.com/forms/d/e/1FAIpQLSdpFav8_3d6Wen3neGRtvyxCscPmnfg2_6ccVmhqTjMr21qlQ/viewform",
+        "https://inline.app/order/-MIO72OwII3MuR3lD6XC:inline-live-1?language=zh-tw",
+        "https://forms.gle/tDvpsHNTxiKXNRH37",
+        "https://linktr.ee/pastaiotaipei",
+        "https://docs.google.com/forms/d/e/1FAIpQLSdpFav8_3d6Wen3neGRtvyxCscPmnfg2_6ccVmhqTjMr21qlQ/viewform?usp=send_form"
+      ],
+      "local_evidence_files": [
+        "parallel-south-findings.json",
+        "entrance-round2-root-findings.json",
+        "entrance-round3-1-findings.json",
+        "entrance-round3-root-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "maps-bloom-zhongxing",
+      "name": "綻放手作早午餐",
+      "address": "新北市新店區中興路一段189號",
+      "decision": "known_id_needs_validation",
+      "qualification": "pending",
+      "reason": "官方導流已取得新店中興會員@649jpoxu及餐盒聯繫@133wiahi；會員/客製聯繫不等於自助下單，缺用途驗證而非缺ID。",
+      "urls": [
+        "https://lin.ee/1xtHhL1",
+        "https://linkgoods.com/bloom",
+        "https://line.me/R/ti/p/%40649jpoxu?oat_content=url&ts=10011355",
+        "https://page.line.me/133wiahi",
+        "https://page.line.me/649jpoxu"
+      ],
+      "local_evidence_files": [
+        "parallel-south-findings.json",
+        "entrance-round2-root-findings.json",
+        "entrance-round3-1-findings.json",
+        "entrance-round3-root-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    },
+    {
+      "match_id": "osm-node-3522835293",
+      "name": "少點鹽健康餐盒專賣",
+      "address": "臺北市文山區羅斯福路五段186號",
+      "decision": "known_id_needs_validation",
+      "qualification": "pending",
+      "reason": "官方萬隆186號門市公告已明確標lin.ee/hA7TbNJ為訂餐入口；缺LINE內身分/流程，不是沒有可追溯入口。枚舉分類採既有LINE入口待核。",
+      "urls": [
+        "https://lin.ee/hA7TbNJ",
+        "https://www.healthittaipei.com.tw/page/news/show.aspx?lang=TW&num=48"
+      ],
+      "local_evidence_files": [
+        "parallel-north-findings.json",
+        "entrance-round2-root-findings.json",
+        "entrance-round3-2-findings.json",
+        "entrance-round3-root-findings.json"
+      ],
+      "checked_at": "2026-11-30",
+      "method": "人工逐筆讀取凍結53筆及必要完整本地來源；未操作browser、未登入、未傳訊；未將摘要升級服務"
+    }
+  ],
+  "browser_work_candidates": [
+    {
+      "rank": 1,
+      "match_id": "osm-node-3662465218",
+      "name": "炸老大",
+      "address": "231新北市新店區北新路三段54號",
+      "decision": "known_id_needs_validation",
+      "already_reviewed_this_followup": false,
+      "positive_missing_entrance": false,
+      "purpose": "先核既有LINE ID/入口的分店身分及用途；非補缺入口正面樣本",
+      "browser_search_terms": [
+        "line",
+        "點餐",
+        "訂餐",
+        "加好友"
+      ],
+      "sources": [
+        "https://www.facebook.com/zld.sd/",
+        "https://tag.gotoformosa.com/%E6%96%B0%E5%BA%97%E7%82%B8%E8%80%81%E5%A4%A7-1"
+      ]
+    },
+    {
+      "rank": 2,
+      "match_id": "osm-node-4774166262",
+      "name": "麻辣天后炒香鍋",
+      "address": "台北市文山區景美街141號",
+      "decision": "known_id_needs_validation",
+      "already_reviewed_this_followup": false,
+      "positive_missing_entrance": false,
+      "purpose": "先核既有LINE ID/入口的分店身分及用途；非補缺入口正面樣本",
+      "browser_search_terms": [
+        "line",
+        "點餐",
+        "訂餐",
+        "加好友"
+      ],
+      "sources": [
+        "https://curiyoshi.com/post-231110275/",
+        "https://page.line.me/161gucqu"
+      ]
+    },
+    {
+      "rank": 3,
+      "match_id": "osm-node-2839793663",
+      "name": "韓蔬‧大發",
+      "address": "231新北市新店區北新路三段90號",
+      "decision": "known_id_needs_validation",
+      "already_reviewed_this_followup": false,
+      "positive_missing_entrance": false,
+      "purpose": "先核既有LINE ID/入口的分店身分及用途；非補缺入口正面樣本",
+      "browser_search_terms": [
+        "line",
+        "點餐",
+        "訂餐",
+        "加好友"
+      ],
+      "sources": [
+        "https://line.me/R/ti/p/%40810msdxo",
+        "https://www.foodyas.com/TW/Xinbei/513391058526646/%E9%9F%93%E8%94%AC%E5%A4%A7%E7%99%BC-%ED%95%9C%EC%B1%84%EB%8C%80%EB%B0%95"
+      ]
+    },
+    {
+      "rank": 4,
+      "match_id": "maps-bloom-zhongxing",
+      "name": "綻放手作早午餐",
+      "address": "新北市新店區中興路一段189號",
+      "decision": "known_id_needs_validation",
+      "already_reviewed_this_followup": false,
+      "positive_missing_entrance": false,
+      "purpose": "先核既有LINE ID/入口的分店身分及用途；非補缺入口正面樣本",
+      "browser_search_terms": [
+        "line",
+        "點餐",
+        "訂餐",
+        "加好友"
+      ],
+      "sources": [
+        "https://lin.ee/1xtHhL1",
+        "https://linkgoods.com/bloom",
+        "https://line.me/R/ti/p/%40649jpoxu?oat_content=url&ts=10011355",
+        "https://page.line.me/133wiahi",
+        "https://page.line.me/649jpoxu"
+      ]
+    },
+    {
+      "rank": 5,
+      "match_id": "osm-node-3522835293",
+      "name": "少點鹽健康餐盒專賣",
+      "address": "臺北市文山區羅斯福路五段186號",
+      "decision": "known_id_needs_validation",
+      "already_reviewed_this_followup": false,
+      "positive_missing_entrance": false,
+      "purpose": "先核既有LINE ID/入口的分店身分及用途；非補缺入口正面樣本",
+      "browser_search_terms": [
+        "line",
+        "點餐",
+        "訂餐",
+        "加好友"
+      ],
+      "sources": [
+        "https://lin.ee/hA7TbNJ",
+        "https://www.healthittaipei.com.tw/page/news/show.aspx?lang=TW&num=48"
+      ]
+    },
+    {
+      "rank": 6,
+      "match_id": "jing-beauty-zhuangjing",
+      "name": "輕靚美",
+      "address": "新北市新店區中正路537號1樓",
+      "decision": "known_id_needs_validation",
+      "already_reviewed_this_followup": true,
+      "positive_missing_entrance": false,
+      "purpose": "本輪主代理已做評論，除非新證據勿重複",
+      "browser_search_terms": [
+        "line",
+        "點餐",
+        "訂餐",
+        "加好友"
+      ],
+      "sources": [
+        "https://lin.ee/k2ZjqOH",
+        "https://www.jing-beauty.com/pages/store",
+        "https://mymarcy.tw/jing-beauty/",
+        "https://www.google.com/search?q=輕靚美+莊敬+中正537+評論#lrd=0x34680379fe1975a5:0xe8dd2cd7ee0235c5,1,,,,&rft=點餐",
+        "https://www.jing-beauty.com/pages/healthy-box",
+        "https://anney94649.pixnet.net/blog/posts/3050960716",
+        "https://www.facebook.com/jinglighterbeauty"
+      ]
+    },
+    {
+      "rank": 7,
+      "match_id": "maps-xinglou-porkrice",
+      "name": "興樓古早排骨飯",
+      "address": "新北市新店區中正路421號",
+      "decision": "known_id_needs_validation",
+      "already_reviewed_this_followup": true,
+      "positive_missing_entrance": false,
+      "purpose": "本輪主代理已做評論，除非新證據勿重複",
+      "browser_search_terms": [
+        "line",
+        "點餐",
+        "訂餐",
+        "加好友"
+      ],
+      "sources": [
+        "https://lin.ee/wBjdmaH",
+        "https://www.google.com/search?q=興樓古早排骨飯+新店+評論#lrd=0x346803f077dde315:0xdd0bbc3956b2f99,1,,,,&rft=line",
+        "https://mibaoma.tw/xinglou/",
+        "https://www.gomaji.com/store/213134"
+      ]
+    },
+    {
+      "rank": 8,
+      "match_id": "osm-node-9775314372",
+      "name": "星島海南雞飯",
+      "address": "新北市新店區中正路139號1樓",
+      "decision": "known_id_needs_validation",
+      "already_reviewed_this_followup": true,
+      "positive_missing_entrance": false,
+      "purpose": "本輪主代理已做評論，除非新證據勿重複",
+      "browser_search_terms": [
+        "line",
+        "點餐",
+        "訂餐",
+        "加好友"
+      ],
+      "sources": [
+        "https://page.line.me/605mrtxr",
+        "https://www.0227651805.com/shop",
+        "https://www.0227651805.com/",
+        "https://www.google.com/search?q=星島海南雞飯+新店+中正139+評論"
+      ]
+    },
+    {
+      "rank": 9,
+      "match_id": "osm-node-3503443032",
+      "name": "穀香雞肉飯",
+      "address": "116臺北市文山區景美街100號",
+      "decision": "no_positive_clue",
+      "already_reviewed_this_followup": false,
+      "positive_missing_entrance": false,
+      "purpose": "低信心備查：目前沒有本店正面LINE陳述，不列入正面缺入口數",
+      "browser_search_terms": [
+        "line",
+        "點餐",
+        "訂餐",
+        "加好友"
+      ],
+      "sources": [
+        "https://www.instagram.com/guxiang100/"
+      ]
+    },
+    {
+      "rank": 10,
+      "match_id": "osm-node-4384258993",
+      "name": "小頭目熱炒鵝肉燒烤海鮮",
+      "address": "231新北市新店區民權路83號",
+      "decision": "no_positive_clue",
+      "already_reviewed_this_followup": false,
+      "positive_missing_entrance": false,
+      "purpose": "低信心備查：目前沒有本店正面LINE陳述，不列入正面缺入口數",
+      "browser_search_terms": [
+        "line",
+        "點餐",
+        "訂餐",
+        "加好友"
+      ],
+      "sources": []
+    },
+    {
+      "rank": 11,
+      "match_id": "osm-node-9256386973",
+      "name": "宣私房小廚",
+      "address": "231新北市新店區民權路61號",
+      "decision": "no_positive_clue",
+      "already_reviewed_this_followup": false,
+      "positive_missing_entrance": false,
+      "purpose": "低信心備查：目前沒有本店正面LINE陳述，不列入正面缺入口數",
+      "browser_search_terms": [
+        "line",
+        "點餐",
+        "訂餐",
+        "加好友"
+      ],
+      "sources": [
+        "https://restaurant-36621.business.site/"
+      ]
+    }
+  ]
+}

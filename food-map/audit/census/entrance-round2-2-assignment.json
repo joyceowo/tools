@@ -1,0 +1,326 @@
+{
+  "checked_at": "2026-11-30",
+  "records": [
+    {
+      "ID": "osm-node-2667124121",
+      "店家名稱": "茶湯會",
+      "地址": "231新北市新店區民權路23-1號",
+      "候選點餐網址": "https://tw.tp-tea.com/ | https://page.line.me/bua8730m?openQrModal=true | https://page.line.me/bua8730m/profile/img | https://page.line.me/bua8730m/report | https://liff.line.me/1654867680-wGKa63aV/?utm_source=LINE&utm_medium=referral&utm_campaign=oa_profile_footer",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-2839793704",
+      "店家名稱": "拾汣茶屋",
+      "地址": "新北市新店區北新路三段152號1樓",
+      "候選點餐網址": "https://store.dudooeat.com/order/store/65fdf815de1845478b4b08c0a6469960 | https://www.19teahouse.com/ | https://store.dudooeat.com/order/branding/1513 | https://store.dudooeat.com/order/myMemberCards | https://store.dudooeat.com/order/myOrders | https://store.dudooeat.com/order/myCoupons",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "confirmed"
+    },
+    {
+      "ID": "osm-node-9376359557",
+      "店家名稱": "一手私藏世界紅茶",
+      "地址": "231新北市新店區民權路21-1號",
+      "候選點餐網址": "https://www.itsotea.com | https://lin.ee/jHRULic | https://page.line.me/enb5236h?oat_content=url&openQrModal=true#signboard-1376712964580593 | https://page.line.me/enb5236h?oat_content=url&openQrModal=true#signboard-77910183663556 | https://page.line.me/enb5236h?oat_content=url&openQrModal=true#showcase-77909704508246 | https://page.line.me/enb5236h?oat_content=url&openQrModal=true#basicInfo-2060874303681191 | https://page.line.me/enb5236h/showcase/77909704508246 | https://page.line.me/enb5236h/showcase/77909704508246/item/1645079937134350 | https://page.line.me/enb5236h/showcase/77909704508246/item/1645079937134351 | https://page.line.me/enb5236h/showcase/77909704508246/item/1645079937134352 | https://page.line.me/enb5236h/showcase/77909704508246/item/1645079937134353 | https://page.line.me/enb5236h/showcase/77909704508246/item/1645079937134354 | https://page.line.me/enb5236h/showcase/77909704508246/item/1645079937134355 | https://order.nidin.shop/ubrand/itsotea | https://liff.line.me/1654867680-wGKa63aV/?utm_source=LINE&utm_medium=referral&utm_campaign=oa_profile_footer",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "主代理瀏覽器複查此動態候選，核對分店商品與自取時段；不得以空殼確認",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-9613222163",
+      "店家名稱": "福勝亭",
+      "地址": "新北市新店區北新路三段113號2樓",
+      "候選點餐網址": "https://online.order.erptaiwan.com/TonKatsu/ | https://www.tonkatsu.com.tw/ | https://online.order.erptaiwan.com/TonKatsu/home/OrderSearch | https://online.order.erptaiwan.com/TonKatsu/#carousel-header",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "開啟匹配候選，補查剩餘階段；動態點餐交主代理，店名地址不足者先定位身分",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-9207746621",
+      "店家名稱": "小木屋鬆餅",
+      "地址": "231新北市新店區民權路13號",
+      "候選點餐網址": "https://restaurant-88540.business.site/",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "主代理核對分店、商品、取餐方式及日期時段；其餘階段續查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-2772752603",
+      "店家名稱": "摩斯漢堡",
+      "地址": "231新北市新店區民權路45號",
+      "候選點餐網址": "https://www.mos.com.tw/",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "主代理依序查未完成階段，動態入口核對分店與有效取餐方式/時段",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-9256386973",
+      "店家名稱": "宣私房小廚",
+      "地址": "231新北市新店區民權路61號",
+      "候選點餐網址": "https://restaurant-36621.business.site/",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "開啟匹配候選，補查剩餘階段；動態點餐交主代理，店名地址不足者先定位身分",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-2839793663",
+      "店家名稱": "韓蔬‧大發",
+      "地址": "231新北市新店區北新路三段90號",
+      "候選點餐網址": "https://line.me/R/ti/p/%40810msdxo",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "主代理核對分店、商品、取餐方式及日期時段；其餘階段續查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "bonbox-dafeng",
+      "店家名稱": "楽坡 BON BOX",
+      "地址": "新北市新店區大豐路6-1號",
+      "候選點餐網址": "https://shop.ichefpos.com/store/Tqyo5Zs2/ordering",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-12185478402",
+      "店家名稱": "功夫豬",
+      "地址": "231新北市新店區二十張路30號",
+      "候選點餐網址": "https://portal.umeshop.ai/store/12732794621901406208/359959859552190464",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "待確認：主代理已開啟動態入口",
+      "後續查核工作": "主代理瀏覽器核對ume分店、地址、商品與取餐時段；舊LINE候選須重新確認 | 核對現行店名地址與可操作商品/自取流程",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "maps-wagyushabu",
+      "店家名稱": "和牛涮 新店民權店",
+      "地址": "新北市新店區民權路100號2樓",
+      "候選點餐網址": "https://inline.app/order/-MM-iYDHB1_BTKd0cy5Q:inline-live-2/-OfP015AM8pv-QvvN5TG | https://inline.app/order/-MM-iYDHB1_BTKd0cy5Q:inline-live-2/-OfP015AM8pv-QvvN5TG?language=zh-tw",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "重試失敗搜尋並續查Maps、官方社群與平台；分店入口交主代理操作",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "jk-brunch",
+      "店家名稱": "JK早午餐",
+      "地址": "新北市新店區寶中路49-1號",
+      "候選點餐網址": "https://iding.tw/store/d378465d",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "dafeng-breakfast",
+      "店家名稱": "新店大豐早餐",
+      "地址": "新北市新店區民族路161號",
+      "候選點餐網址": "https://iding.tw/store/3a4fed38",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "開啟匹配候選，補查剩餘階段；動態點餐交主代理，店名地址不足者先定位身分",
+      "本輪納入判定": "confirmed"
+    },
+    {
+      "ID": "xiaole-gengxin",
+      "店家名稱": "小樂精緻麵食館",
+      "地址": "新北市新店區民族路180號",
+      "候選點餐網址": "https://shop.ichefpos.com/store/uhO7c1y4/ordering",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "主代理瀏覽器核對本分店商品、取餐方式與有效時段；既有網站記錄不因JS空殼直接刪除",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "mcdonalds-zhongxing",
+      "店家名稱": "麥當勞",
+      "地址": "新北市新店區中興路三段1之4號",
+      "候選點餐網址": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "mcdonalds-zhongzheng-3",
+      "店家名稱": "麥當勞",
+      "地址": "新北市新店區中正路331號",
+      "候選點餐網址": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "開啟匹配候選，補查剩餘階段；動態點餐交主代理，店名地址不足者先定位身分",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "maps-pinpin-breakfast",
+      "店家名稱": "品品早餐店",
+      "地址": "新北市新店區中正路692號",
+      "候選點餐網址": "https://shop.ichefpos.com/store/7Nl2D5_J/ordering",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "重試失敗搜尋並續查Maps、官方社群與平台；分店入口交主代理操作",
+      "本輪納入判定": "confirmed"
+    },
+    {
+      "ID": "osm-node-2529318113",
+      "店家名稱": "丐幫滷味 木柵分舵",
+      "地址": "116003臺北市文山區木柵路一段164號",
+      "候選點餐網址": "https://page.line.me/xat.0000134650.gh2",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "重試失敗搜尋並續查Maps、官方社群與平台；分店入口交主代理操作",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-2621123969",
+      "店家名稱": "吉野家",
+      "地址": "新北市新店區中正路126號",
+      "候選點餐網址": "https://yoshinoya.nidin.shop/menu/2057",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "待確認：主代理已開啟動態入口",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查 | 查官方目前門市點餐入口",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-3860006657",
+      "店家名稱": "石川日式食堂",
+      "地址": "116台北市文山區景華街60號",
+      "候選點餐網址": "https://shop.ichefpos.com/store/yleumvJR/ordering",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "待確認：主代理已開啟動態入口",
+      "後續查核工作": "主代理先複查已知動態入口；尚未執行的Maps與官方社群、平台反搜階段持續待查 | 營業時段重查可操作自取選項",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "50lan-zhongzheng",
+      "店家名稱": "50 嵐",
+      "地址": "新北市新店區中正路55號",
+      "候選點餐網址": "https://order.nidin.shop/menu/1769",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-8385313702",
+      "店家名稱": "八方雲集",
+      "地址": "新北市新店區中正路7號",
+      "候選點餐網址": "https://ezorder.8way.com.tw/1144",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "jsp-beixin",
+      "店家名稱": "呷尚寶",
+      "地址": "新北市新店區中興路一段283號",
+      "候選點餐網址": "https://iding.tw/store/e75018ad",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "confirmed"
+    },
+    {
+      "ID": "osm-node-2355618188",
+      "店家名稱": "八方雲集",
+      "地址": "新北市新店區北新路一段255號",
+      "候選點餐網址": "https://ezorder.8way.com.tw/0744",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "開啟匹配候選，補查剩餘階段；動態點餐交主代理，店名地址不足者先定位身分",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-7699355956",
+      "店家名稱": "五星級K炸雞店",
+      "地址": "",
+      "候選點餐網址": "https://page.line.me/acw8999i",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "重試失敗搜尋並續查Maps、官方社群與平台；分店入口交主代理操作",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-9247745721",
+      "店家名稱": "無骨鹽酥雞",
+      "地址": "",
+      "候選點餐網址": "https://menupapa.com/menu/10874?isMenupapa=Y",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "重試失敗搜尋並續查Maps、官方社群與平台；分店入口交主代理操作",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-7818765784",
+      "店家名稱": "起家雞",
+      "地址": "台北市文山區辛亥路四段238號",
+      "候選點餐網址": "https://order.ocard.co/cheogajip_taiwan/?utm_source=official_website&utm_medium=floating_button&utm_campaign=online_order",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "主代理先複查已知動態入口；尚未執行的Maps與官方社群、平台反搜階段持續待查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "50lan-bitan",
+      "店家名稱": "50 嵐",
+      "地址": "新北市新店區光明街3號",
+      "候選點餐網址": "https://order.nidin.shop/menu/1711",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "開啟匹配候選，補查剩餘階段；動態點餐交主代理，店名地址不足者先定位身分",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "census-6fd773b372ee72",
+      "店家名稱": "P&P House義式鄉村料理",
+      "地址": "新北市新店區民權路42巷6弄2號",
+      "候選點餐網址": "https://eats.quickclick.cc/togo/3187?p=gofoodie_office",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "待確認：主代理已開啟動態入口",
+      "後續查核工作": "主代理先複查已知動態入口；尚未執行的Maps與官方社群、平台反搜階段持續待查 | 合法存取下續核取餐時段與服務；免運門檻不等於最低消費",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "maps-forward-kitchen",
+      "店家名稱": "前進餐館中",
+      "地址": "新北市新店區中正路54巷15號",
+      "候選點餐網址": "https://idin.today/store/558",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "待確認：主代理已開啟動態入口",
+      "後續查核工作": "主代理核對分店、商品、取餐方式及日期時段；其餘階段續查 | 後續重試或官方其他入口",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "maps-charcoal-lab",
+      "店家名稱": "Charcoal Lab 炭火實驗室",
+      "地址": "新北市新店區永新街72號1樓",
+      "候選點餐網址": "https://shop.ichefpos.com/store/X96A-P-1/ordering",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "待確認：主代理已開啟動態入口",
+      "後續查核工作": "主代理瀏覽器複查此動態候選，核對分店商品與自取時段；不得以空殼確認 | 週三營業時段重查取餐選項",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "maps-daily-zhonghua",
+      "店家名稱": "達利早餐",
+      "地址": "新北市新店區中華路68號1樓",
+      "候選點餐網址": "https://eats.quickclick.cc/togo/21570?p=daliybreakfast | https://portal.dailybreakfast.com.tw/",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "待確認：主代理已開啟動態入口",
+      "後續查核工作": "主代理瀏覽器從官方入口搜尋新店中華門市，核對地址、商品與取餐時段，未驗證前pending | 營業時段或合法公開流程續查，未登入不推定無服務",
+      "本輪納入判定": "pending"
+    }
+  ],
+  "count": 32
+}

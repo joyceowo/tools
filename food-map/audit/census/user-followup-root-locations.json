@@ -1,0 +1,65 @@
+[
+  {
+    "match_id": "maps-hakka-luwei-xindian",
+    "source_kind": "government_address",
+    "coordinateSource": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+    "identity_sources": [
+      "https://www.facebook.com/1024love0126/",
+      "https://trade.1111.com.tw/Comp_Info?vNo=262573"
+    ],
+    "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+    "checked_at": "2026-11-30",
+    "raw_coordinate_record": {
+      "type": "government_address",
+      "url": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "dataset": "新北市政府民政局門牌位置數值資料11511",
+      "dataset_page": "https://data.gov.tw/dataset/168887",
+      "metadata_updated_at": "2026-11-10 14:17",
+      "sourceCRS": "EPSG:3826",
+      "targetCRS": "EPSG:4326",
+      "raw_row": {
+        "countycode": "65000",
+        "areacode": "65000060",
+        "village": "新德里",
+        "neighbor": "009",
+        "street、road、section": "北新路一段",
+        "area": "",
+        "lane": "２９７巷",
+        "alley": "",
+        "number": "８號",
+        "x_3826": "304624.558057",
+        "y_3826": "2762315.1120590"
+      },
+      "data_row_number_excluding_header": 1082554,
+      "matching_rows": 1,
+      "rows_scanned": 1995627,
+      "conversion": {
+        "tool": "pyproj 3.8.0",
+        "operation": "Inverse of Taiwan 2-degree TM zone 121 + TWD97 to WGS 84 (1) (with axis order normalized for visualization)",
+        "always_xy": true,
+        "input_order": "easting,northing",
+        "output_order": "latitude,longitude"
+      },
+      "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+      "checkedAt": "2026-11-30"
+    },
+    "attribution": "新北市政府民政局・新北市門牌位置數值資料11511（政府資料開放授權條款第1版，經坐標轉換）。",
+    "qualification": "confirmed",
+    "coordinates": [
+      24.9677567,
+      121.5410124
+    ],
+    "evidence": "主代理複核官方Facebook店址北新路一段297巷8號與政府區碼/路段/巷/門牌精確一致；完整政府CSV唯一匹配。由原始EPSG3826 X/Y另執行pyproj3.8.0→EPSG4326 always_xy，與代理轉換一致；僅核門牌位置，點餐能力仍pending，不合併鄰近OSM異名。",
+    "projection_review": {
+      "status": "main_review_complete",
+      "tool": "pyproj3.8.0",
+      "source_crs": "EPSG:3826",
+      "target_crs": "EPSG:4326",
+      "always_xy": true,
+      "coordinates_before_rounding": [
+        24.96775674744588,
+        121.54101239896377
+      ]
+    }
+  }
+]

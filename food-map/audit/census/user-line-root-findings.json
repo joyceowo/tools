@@ -1,0 +1,156 @@
+[
+  {
+    "match_id": "maps-xinglou-porkrice",
+    "name": "興樓古早排骨飯",
+    "address": "新北市新店區中正路421號",
+    "source_urls": [
+      "https://www.google.com/search?q=興樓古早排骨飯+新店+評論#lrd=0x346803f077dde315:0xdd0bbc3956b2f99,1,,,,&rft=line",
+      "https://lin.ee/wBjdmaH",
+      "https://mibaoma.tw/xinglou/",
+      "https://www.gomaji.com/store/213134"
+    ],
+    "ordering_urls": [
+      "https://lin.ee/wBjdmaH"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "review_method": "browser_review",
+    "status": "待查核：已搜尋Google評論，尚未取得可驗證自主取餐流程",
+    "evidence": "主代理Google搜尋評論面板核中正421號，搜line有2則結果，其中kelly chen一年前提可用LINE點餐，Wei三年前提加好友，均未附URL或ID。另實開既有短連wBjdmaH，確實轉到@607tphbz加入好友QR頁；公開頁未顯示店名地址及商品時段，ID作轉址線索。",
+    "access_limits": "僅公開評論與加入好友頁；未登入、未加好友、未傳訊或送單",
+    "next_step": "核對LINE帳號分店歸屬及實際自主選餐、有效取餐日期時間；待查不當成已確認點餐",
+    "ordering_mode": "未確認：LINE人工接單或自助系統待核",
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "stages": {
+      "reviews_photos": {
+        "status": "checked",
+        "reason": "在Google搜尋評論面板查line；主代理Google搜尋評論面板核中正421號，搜line有2則結果，其中kelly chen一年前提可用LINE點餐，Wei三年前提加好友，均未附URL或ID。另實開既有短連wBjdmaH，確實轉到@607tphbz加入好友QR頁；公開頁未顯示店名地址及商品時段，ID作轉址線索。",
+        "sources": [
+          "https://www.google.com/search?q=興樓古早排骨飯+新店+評論#lrd=0x346803f077dde315:0xdd0bbc3956b2f99,1,,,,&rft=line"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "line_id_candidate": "@607tphbz",
+    "resolved_url": "https://line.me/R/ti/p/@607tphbz"
+  },
+  {
+    "match_id": "jing-beauty-zhuangjing",
+    "name": "輕靚美",
+    "address": "新北市新店區中正路537號1樓",
+    "source_urls": [
+      "https://www.google.com/search?q=輕靚美+莊敬+中正537+評論#lrd=0x34680379fe1975a5:0xe8dd2cd7ee0235c5,1,,,,&rft=點餐",
+      "https://lin.ee/k2ZjqOH",
+      "https://www.jing-beauty.com/pages/store",
+      "https://www.jing-beauty.com/pages/healthy-box",
+      "https://anney94649.pixnet.net/blog/posts/3050960716",
+      "https://www.facebook.com/jinglighterbeauty"
+    ],
+    "ordering_urls": [
+      "https://lin.ee/k2ZjqOH"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "review_method": "browser_review",
+    "status": "待查核：已搜尋Google評論，尚未取得可驗證自主取餐流程",
+    "evidence": "主代理評論面板核莊敬店537號，搜line及https無結果；搜點餐讀Mandy Hsu兩年前評論及業主回應，業主稱可線上點餐外帶外送，但沒有網址/ID。實開既有短連k2ZjqOH轉@378teord加入好友QR頁；未顯示本分店選餐時段，不以付款/集點敘述升級服務。",
+    "access_limits": "僅公開評論與加入好友頁；未登入、未加好友、未傳訊或送單",
+    "next_step": "核對LINE帳號分店歸屬及實際自主選餐、有效取餐日期時間；待查不當成已確認點餐",
+    "ordering_mode": "未確認：LINE人工接單或自助系統待核",
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "stages": {
+      "reviews_photos": {
+        "status": "checked",
+        "reason": "在Google搜尋評論面板查line、點餐、https；主代理評論面板核莊敬店537號，搜line及https無結果；搜點餐讀Mandy Hsu兩年前評論及業主回應，業主稱可線上點餐外帶外送，但沒有網址/ID。實開既有短連k2ZjqOH轉@378teord加入好友QR頁；未顯示本分店選餐時段，不以付款/集點敘述升級服務。",
+        "sources": [
+          "https://www.google.com/search?q=輕靚美+莊敬+中正537+評論#lrd=0x34680379fe1975a5:0xe8dd2cd7ee0235c5,1,,,,&rft=點餐"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "line_id_candidate": "@378teord",
+    "resolved_url": "https://line.me/R/ti/p/@378teord"
+  },
+  {
+    "match_id": "maps-weiyi-jpfood",
+    "name": "威益食堂",
+    "address": "新北市新店區檳榔路9之1號",
+    "source_urls": [
+      "https://www.google.com/search?q=威益食堂+檳榔9+評論#lrd=0x3468018bbcd3c1c1:0x76fa05eaa23fa3de,1,,,,&rft=點餐",
+      "https://lin.ee/vXgi3e2",
+      "https://www.chickpt.com.tw/company/bAn5Ek96NmvW",
+      "https://www.iyp.com.tw/tax/95144344"
+    ],
+    "ordering_urls": [
+      "https://lin.ee/vXgi3e2"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "review_method": "browser_review",
+    "status": "待查核：已搜尋Google評論，尚未取得可驗證自主取餐流程",
+    "evidence": "主代理評論面板核檳榔9之1，搜line沒有結果；搜點餐僅內用QR點餐及服務敘述，未得外帶自主網址。實開既有短連vXgi3e2轉@496dhlys加入好友QR頁；公開頁不顯示分店或自主流程，不因內用QR推定自取。",
+    "access_limits": "僅公開評論與加入好友頁；未登入、未加好友、未傳訊或送單",
+    "next_step": "核對LINE帳號分店歸屬及實際自主選餐、有效取餐日期時間；待查不當成已確認點餐",
+    "ordering_mode": "未確認：LINE人工接單或自助系統待核",
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "stages": {
+      "reviews_photos": {
+        "status": "checked",
+        "reason": "在Google搜尋評論面板查line、點餐；主代理評論面板核檳榔9之1，搜line沒有結果；搜點餐僅內用QR點餐及服務敘述，未得外帶自主網址。實開既有短連vXgi3e2轉@496dhlys加入好友QR頁；公開頁不顯示分店或自主流程，不因內用QR推定自取。",
+        "sources": [
+          "https://www.google.com/search?q=威益食堂+檳榔9+評論#lrd=0x3468018bbcd3c1c1:0x76fa05eaa23fa3de,1,,,,&rft=點餐"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "line_id_candidate": "@496dhlys",
+    "resolved_url": "https://line.me/R/ti/p/@496dhlys"
+  },
+  {
+    "match_id": "osm-node-9775314372",
+    "name": "星島海南雞飯",
+    "address": "新北市新店區中正路139號",
+    "source_urls": [
+      "https://www.google.com/search?q=星島海南雞飯+新店+中正139+評論",
+      "https://page.line.me/605mrtxr"
+    ],
+    "ordering_urls": [
+      "https://page.line.me/605mrtxr"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "review_method": "browser_review",
+    "status": "待查核：已搜尋Google評論，尚未取得可驗證自主取餐流程",
+    "evidence": "主代理Google評論面板核新店中正139號，搜line結果主要是LINE Pay付款與內用掃碼點餐。K H、Rich Lin評論未提供LINE點餐URL或ID；不將LINE Pay當LINE訂餐證據。原LINE候選不升級服務。",
+    "access_limits": "僅公開評論與加入好友頁；未登入、未加好友、未傳訊或送單",
+    "next_step": "核對LINE帳號分店歸屬及實際自主選餐、有效取餐日期時間；待查不當成已確認點餐",
+    "ordering_mode": "未確認：LINE人工接單或自助系統待核",
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "stages": {
+      "reviews_photos": {
+        "status": "checked",
+        "reason": "在Google搜尋評論面板查line；主代理Google評論面板核新店中正139號，搜line結果主要是LINE Pay付款與內用掃碼點餐。K H、Rich Lin評論未提供LINE點餐URL或ID；不將LINE Pay當LINE訂餐證據。原LINE候選不升級服務。",
+        "sources": [
+          "https://www.google.com/search?q=星島海南雞飯+新店+中正139+評論"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  }
+]

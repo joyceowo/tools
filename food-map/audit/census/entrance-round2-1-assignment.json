@@ -1,0 +1,326 @@
+{
+  "checked_at": "2026-11-30",
+  "records": [
+    {
+      "ID": "osm-node-2839793696",
+      "店家名稱": "WooTea五桐號",
+      "地址": "231新北市新店區北新路三段156號一樓",
+      "候選點餐網址": "https://www.wootea.com/ | https://line.me/R/ti/p/%40764rjimr | https://order.nidin.shop/brand/wootea",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "主代理核對分店、商品、取餐方式及日期時段；其餘階段續查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "census-d8baae78a7c86c",
+      "店家名稱": "蘇杭餐廳",
+      "地址": "新北市新店區民權路25號2樓",
+      "候選點餐網址": "https://suhung.oddle.me/zh_TW",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "開啟匹配候選，補查剩餘階段；動態點餐交主代理，店名地址不足者先定位身分",
+      "本輪納入判定": "confirmed"
+    },
+    {
+      "ID": "osm-node-7689995448",
+      "店家名稱": "源士林粥品",
+      "地址": "231新北市新店區民權路30號",
+      "候選點餐網址": "http://www.0800040040.com.tw/",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "主代理先複查已知動態入口；尚未執行的Maps與官方社群、平台反搜階段持續待查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-2839793679",
+      "店家名稱": "新北市農會文山茶推廣中心",
+      "地址": "231新北市新店區北新路三段148號",
+      "候選點餐網址": "https://www.tea4u.org.tw/ | https://lin.ee/L9B6kGr | https://line.me/ | https://line.me | https://www.line.me/ | https://www.line.me/en/#mainService | https://www.line.me/en/#communication | https://www.line.me/en/#allProduct | https://www.line.me/en/ | https://www.line.me/ja/ | https://www.line.me/ko/ | https://www.line.me/tw/ | https://www.line.me/th/ | https://www.line.me/id/",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-2919811074",
+      "店家名稱": "小蔬杭上海風蔬食飲茶",
+      "地址": "231新北市新店區北新路三段105巷2號",
+      "候選點餐網址": "https://www.suhung.com.tw/news.php?type=6&ntype=2 | https://suhung.oddle.me/zh_TW | https://suhung365.oddle.me/zh_TW | https://greenlife.oddle.me/ | https://page.line.me/xrt8635l | https://page.line.me/ekc4571i | https://suhung.oddle.me/zh_TW/stores | https://suhung.oddle.me/zh_TW/product/8a8190ce6ab4c825016ab523a6886fff | https://suhung.oddle.me/zh_TW/product/8a81947f6777b452016777e2fc542e0b | https://suhung.oddle.me/#8a8191366ad885fb016ad88eb98c0614 | https://suhung.oddle.me/#8a81923375051c9e0175077fc8a078ba | https://suhung.oddle.me/#8a81947f6777b452016777e2e6352dfb | https://suhung.oddle.me/#8a8190ce6ab4c825016ab51a8d0b61cf | https://suhung.oddle.me/#8a8190ce6ab4c825016ab5236a956fb5 | https://suhung.oddle.me/#8a8190417518a73a01751b810c5e7c02 | https://suhung.oddle.me/#8a81929a6ad47837016ad63b5e972899 | https://suhung.oddle.me/#8a81929a6ad47837016ad7da21dc6aea | https://suhung.oddle.me/#8a81929a6ad47837016ad7debbe46d5c | https://suhung.oddle.me/#8a8194d1756c4c3501756df583db68ad | https://suhung.oddle.me/en_TW | https://oddle.me/tw | https://suhung365.oddle.me/zh_TW/stores | https://suhung365.oddle.me/zh_TW/product/8a8191b17d4a3d14017d4bed699370a8 | https://suhung365.oddle.me/zh_TW/product/8a8191b17d4a3d14017d4bf10588735a | https://suhung365.oddle.me/zh_TW/product/8a8191b17d4a3d14017d4bfb010d7bca | https://suhung365.oddle.me/zh_TW/product/8a8194637d4be022017d4bef3a010a7e | https://suhung365.oddle.me/zh_TW/product/8a818f417d4adfb3017d4bf8aa625cc6 | https://suhung365.oddle.me/#8a818d7f7d2b3f63017d2cbfcb101f1e | https://suhung365.oddle.me/#8a818d7f7d2b3f63017d2cbfd8d01f24 | https://suhung365.oddle.me/#8a8194637d4be022017d4be85d41055d | https://suhung365.oddle.me/#8a8197907d4affbc017d4bed21a631d4 | https://suhung365.oddle.me/#8a818f417d4adfb3017d4bf5f7865a53 | https://suhung365.oddle.me/#8a8191b17d4a3d14017d4bf988de7a90 | https://suhung365.oddle.me/#8a818d7f7d2b3f63017d2cbfe5641f29 | https://suhung365.oddle.me/en_TW | https://greenlife.oddle.me/zh_TW | https://greenlife.oddle.me/zh_TW/stores | https://suhung.oddle.me/zh_TW/ | https://smallsuhung.oddle.me/zh_TW/product/8a8197b9707b674501707f4e5346535b | https://greenlife.oddle.me/#8a8197b9707b674501707f4e53445340 | https://greenlife.oddle.me/#8a8197b9707b674501707f4e53445343 | https://greenlife.oddle.me/#8a8197b9707b674501707f4e53445344 | https://greenlife.oddle.me/#8a8197b9707b674501707f4e53445342 | https://greenlife.oddle.me/#8a8197b9707b674501707f4e53445341 | https://greenlife.oddle.me/#8a8197b9707b674501707f4e53445345 | https://greenlife.oddle.me/#8a81937c7a050c79017a0583e8003091 | https://greenlife.oddle.me/en_TW",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "開啟匹配候選，補查剩餘階段；動態點餐交主代理，店名地址不足者先定位身分",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-9221345594",
+      "店家名稱": "紅葉蛋糕",
+      "地址": "231新北市新店區民權路5號",
+      "候選點餐網址": "https://www.hongyehcake.com.tw/collections/%E9%96%80%E5%B8%82%E8%87%AA%E5%8F%96 | https://www.hongyeh-cake.com.tw/ | https://lin.ee/WKjpkqo | https://www.hongyehcake.com.tw/account/orders | https://line.me/zh-hant/ | https://page.line.me/036fwpgx?oat_content=url&openQrModal=true#showcase-1048854574275365 | https://page.line.me/036fwpgx?oat_content=url&openQrModal=true#basicInfo-2061803400410915 | https://page.line.me/036fwpgx/showcase/1048854574275365 | https://liff.line.me/1654867680-wGKa63aV/?utm_source=LINE&utm_medium=referral&utm_campaign=oa_profile_footer | https://www.hongyehcake.com.tw/products/earlgraycake-pickup",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "待確認：主代理已開啟動態入口",
+      "後續查核工作": "主代理核對分店、商品、取餐方式及日期時段；其餘階段續查 | 核對其他商品是否有新店門市自取選項",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-3780638675",
+      "店家名稱": "頤品大飯店新店北新館",
+      "地址": "231新北市新店區北新路三段207號1樓",
+      "候選點餐網址": "https://www.ldchotels.com/zh-hant/hotels/gala-de-chine/",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "重試失敗搜尋並續查Maps、官方社群與平台；分店入口交主代理操作",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "lecoucou-xindian",
+      "店家名稱": "穀咕咕 MealBox",
+      "地址": "新北市新店區北新路三段65巷14號1樓",
+      "候選點餐網址": "https://lecoucou.oddle.me/zh_TW | https://lecoucou.oddle.me/zh_TW/stores | https://lecoucou.oddle.me/#8a818d2d6bf98ac2016bff2e485a46ad | https://lecoucou.oddle.me/#8a81943c75b98b940175ba60f2d44c82 | https://lecoucou.oddle.me/#8a818d1b70ed02ea0170ee65a9b86968 | https://lecoucou.oddle.me/#8a818d2d6bf98ac2016bfff34274144f | https://lecoucou.oddle.me/#8a818d2d6bf98ac2016bfff9d483194e | https://lecoucou.oddle.me/en_TW | https://oddle.me/tw",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "開啟匹配候選，補查剩餘階段；動態點餐交主代理，店名地址不足者先定位身分",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-2961064555",
+      "店家名稱": "水巷茶弄",
+      "地址": "231新北市新店區北新路三段80號",
+      "候選點餐網址": "https://www.eathere.com.tw/MaceWebPhone/storelist.php?ChainID=3544735",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "待確認：主代理已開啟動態入口",
+      "後續查核工作": "主代理核對分店、商品、取餐方式及日期時段；其餘階段續查 | 取得合法可公開驗證的北新分店點餐流程",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "50lan",
+      "店家名稱": "50 嵐",
+      "地址": "新北市新店區北新路三段66號",
+      "候選點餐網址": "https://order.nidin.shop/menu/1569",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-3809467542",
+      "店家名稱": "Q Burger",
+      "地址": "新北市新店區中興路三段156號1樓",
+      "候選點餐網址": "https://apps.apple.com/tw/app/q-burger%E7%B7%9A%E4%B8%8A%E8%A8%82%E9%A4%90/id6738704034",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "50lan-minquan",
+      "店家名稱": "50 嵐",
+      "地址": "新北市新店區民權路123號1樓",
+      "候選點餐網址": "https://order.nidin.shop/menu/1689",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "開啟匹配候選，補查剩餘階段；動態點餐交主代理，店名地址不足者先定位身分",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "mcdonalds-zhongzheng-2",
+      "店家名稱": "麥當勞",
+      "地址": "新北市新店區中正路506號1樓",
+      "候選點餐網址": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "重試失敗搜尋並續查Maps、官方社群與平台；分店入口交主代理操作",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "8way-jingwen",
+      "店家名稱": "八方雲集",
+      "地址": "台北市文山區景文街123號",
+      "候選點餐網址": "https://ezorder.8way.com.tw/0757",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "重試失敗搜尋並續查Maps、官方社群與平台；分店入口交主代理操作",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "mcdonalds",
+      "店家名稱": "麥當勞",
+      "地址": "新北市新店區北新路二段102號",
+      "候選點餐網址": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "50lan-gengxin",
+      "店家名稱": "50 嵐",
+      "地址": "新北市新店區中正路351-3號",
+      "候選點餐網址": "https://order.nidin.shop/menu/1755",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "開啟匹配候選，補查剩餘階段；動態點餐交主代理，店名地址不足者先定位身分",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "mkk-jingmei",
+      "店家名稱": "麵匡匡拉麵食堂",
+      "地址": "臺北市文山區景文街21號",
+      "候選點餐網址": "https://order-rc.quickclick.cc/tw/food/P_Yr8BzZYRW/?p=mkk",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "重試失敗搜尋並續查Maps、官方社群與平台；分店入口交主代理操作",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-3412155594",
+      "店家名稱": "TNT美式炭烤牛排",
+      "地址": "116臺北市文山區景興路168號",
+      "候選點餐網址": "https://tntsteakhouse.oddle.me/en_TW | https://tntsteakhouse.oddle.me/en_TW/stores",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "待確認：主代理已開啟動態入口",
+      "後續查核工作": "重試失敗搜尋並續查Maps、官方社群與平台；分店入口交主代理操作 | 找景美分店目前官方入口",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-9775314372",
+      "店家名稱": "星島海南雞飯",
+      "地址": "新北市新店區中正路139號1樓",
+      "候選點餐網址": "https://page.line.me/605mrtxr",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "主代理核對分店、商品、取餐方式及日期時段；其餘階段續查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "tia-sanmin",
+      "店家名稱": "堤亞漢堡",
+      "地址": "新北市新店區三民路145號",
+      "候選點餐網址": "https://iding.tw/store/9c9fe67c",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "開啟匹配候選，補查剩餘階段；動態點餐交主代理，店名地址不足者先定位身分",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "xiaobitan-mei-er-mei",
+      "店家名稱": "小碧潭美而美",
+      "地址": "新北市新店區中央路129號",
+      "候選點餐網址": "https://iding.tw/store/5510e717",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "主代理瀏覽器核對本分店商品、取餐方式與有效時段；既有網站記錄不因JS空殼直接刪除",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "mian-kuang-kuang-zhonghua",
+      "店家名稱": "麵匡匡",
+      "地址": "新北市新店區中華路89號",
+      "候選點餐網址": "https://order.quickclick.cc/tw/food/P_MXemK9lmm/",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "開啟匹配候選，補查剩餘階段；動態點餐交主代理，店名地址不足者先定位身分",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-9773292986",
+      "店家名稱": "路易莎咖啡",
+      "地址": "新北市新店區北新路一段321號",
+      "候選點餐網址": "https://page.line.me/kih1077v",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-5863510939",
+      "店家名稱": "美好蛋糕",
+      "地址": "116台北市文山區景隆街101號",
+      "候選點餐網址": "https://www.goodcake.com.tw/",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "待確認：主代理已開啟動態入口",
+      "後續查核工作": "主代理先複查已知動態入口；尚未執行的Maps與官方社群、平台反搜階段持續待查 | 核對其他商品是否可線上預購，不從舊菜單推定可下單",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "8way-jingmei-xinglong",
+      "店家名稱": "八方雲集",
+      "地址": "台北市文山區興隆路二段80號",
+      "候選點餐網址": "https://ezorder.8way.com.tw/0997",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "重試失敗搜尋並續查Maps、官方社群與平台；分店入口交主代理操作",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "hands-up-burger",
+      "店家名稱": "舉手漢堡",
+      "地址": "新北市新店區中興路一段156號1樓",
+      "候選點餐網址": "https://morning-api.cinpos.com/name-card/scan/qrcode/024070",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-3522835293",
+      "店家名稱": "少點鹽健康餐盒專賣",
+      "地址": "臺北市文山區羅斯福路五段186號",
+      "候選點餐網址": "https://lin.ee/hA7TbNJ",
+      "平行查核代理": "north",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "重試失敗搜尋並續查Maps、官方社群與平台；分店入口交主代理操作",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "osm-node-2061784661",
+      "店家名稱": "肯德基",
+      "地址": "231新北市新店區光明街1-1號",
+      "候選點餐網址": "https://www.kfcclub.com.tw/",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "主代理依序查未完成階段，動態入口核對分店與有效取餐方式/時段",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "mkk-baoyi",
+      "店家名稱": "麵匡匡拉麵食堂",
+      "地址": "臺北市文山區保儀路73號",
+      "候選點餐網址": "https://order-rc.quickclick.cc/tw/food/P_yyENZ7rzM/?p=mkk",
+      "平行查核代理": "north | north-help",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "maps-pastaio-xindian",
+      "店家名稱": "PASTAIO 手工義大利麵 新店店",
+      "地址": "新北市新店區北新路一段78號",
+      "候選點餐網址": "https://inline.app/order/-MIO72OwII3MuR3lD6XC:inline-live-1?language=zh-tw",
+      "平行查核代理": "south",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "核對官方分店，追蹤有效動態入口交主代理複查",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "maps-xinglou-porkrice",
+      "店家名稱": "興樓古早排骨飯",
+      "地址": "新北市新店區中正路421號",
+      "候選點餐網址": "https://lin.ee/wBjdmaH",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "主代理依序查核未完成階段，候選入口核對分店、商品、取餐方式與有效時段",
+      "本輪納入判定": "pending"
+    },
+    {
+      "ID": "maps-oops-zhonghua",
+      "店家名稱": "歐浮找餐",
+      "地址": "新北市新店區中華路109號",
+      "候選點餐網址": "https://page.line.me/491rkjco",
+      "平行查核代理": "west",
+      "主代理動態入口複查": "未執行",
+      "後續查核工作": "開啟匹配候選，補查剩餘階段；動態點餐交主代理，店名地址不足者先定位身分",
+      "本輪納入判定": "pending"
+    }
+  ],
+  "count": 32
+}

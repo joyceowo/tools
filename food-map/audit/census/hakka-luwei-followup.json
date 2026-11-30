@@ -1,0 +1,49 @@
+{
+  "match_id": "maps-hakka-luwei-xindian",
+  "id": "maps-hakka-luwei-xindian",
+  "name": "客家滷味",
+  "category": "滷味",
+  "address": "新北市新店區北新路一段297巷8號",
+  "address_verified": true,
+  "coordinates": [
+    24.9677063,
+    121.5410957
+  ],
+  "coordinates_verified": true,
+  "google_maps_verified": true,
+  "google_maps_url": "https://www.google.com/maps/place/客家滷味/data=!4m7!3m6!1s0x3468018b36d6ea17:0x93ba40f9622759a0!8m2!3d24.9677063!4d121.5410957",
+  "source_urls": [
+    "https://www.google.com/maps/place/客家滷味/data=!4m7!3m6!1s0x3468018b36d6ea17:0x93ba40f9622759a0!8m2!3d24.9677063!4d121.5410957",
+    "https://www.facebook.com/1024love0126/",
+    "https://trade.1111.com.tw/Comp_Info?vNo=262573",
+    "https://www.google.com/search?q=客家滷味+新店+評論#lrd=0x3468018b36d6ea17:0x93ba40f9622759a0,1,,,,&rft=line",
+    "https://line.me/R/ti/p/@025idbdc"
+  ],
+  "ordering_urls": [
+    "https://line.me/R/ti/p/@025idbdc"
+  ],
+  "pickup": "未確認：業主稱LINE可點餐自取，尚未驗商品與日期時間",
+  "delivery": "未確認",
+  "service_fee": "未確認",
+  "delivery_fee": "未確認",
+  "min_order": "未確認",
+  "status": "待查核：已找到業主提供的官方LINE ID及加入入口；自助下單流程未驗證",
+  "qualification": "pending",
+  "checked_at": "2026-11-30",
+  "review_method": "browser_review",
+  "line_id": "@025idbdc",
+  "ordering_mode": "LINE點餐；人工接單或自助系統待驗",
+  "possible_duplicate_of": "osm-node-6969436661",
+  "access_limits": "Google搜尋評論面板可免登入搜尋；LINE只顯示加入好友QR頁，未顯示自主選餐流程",
+  "evidence": "使用者指出漏店後主代理實讀Maps客家滷味商家，核北新一段297巷8號、02-2912-8072與導流Facebook。Maps點餐提供者只列Uber Eats，排除作為自主入口。公開粉專核相同店名、地址電話，未見可用LINE連結。Maps當次可見業主回應提及電話或LINE先點餐，另一評論提及櫃檯掃碼加LINE；僅記摘要作入口線索，未大量匯出評論。點LINE主題篩選出現登入要求，未取得最新排序與QR。原母表客家小舖OSM節點距此約8公尺但缺地址，列可能同店異名待核，不直接合併或刪除。 | 主代理在內建瀏覽器由Google搜尋商家→查看所有Google評論→搜尋評論，輸入line，不登入即可取得結果。YuTing Weng的3年前評論詢問LINE點餐，業主3年前回覆明確提供@025idbdc並稱官方Line點餐。依ID開page.line.me/025idbdc，轉line.me/R/ti/p/@025idbdc?from=page&searchId=025idbdc加入好友QR頁；公開頁未顯示店名地址及選餐流程。確認業主提供ID及可開啟加入入口，尚未驗自助選餐/時段，不送訊息、不加好友、不登入。更正前次將Maps部分內容頁登入提示泛化為Google評論不可搜尋；Google搜尋評論面板可免登入搜尋。",
+  "recommendation": "優先核實官方LINE ID或櫃檯QR目標網址，再驗商品、有效自取日期時間及費用；同步核客家小舖是否同店。未取得入口前保留母清單待查，不上架正式點餐網站。",
+  "previous_reviews": [
+    {
+      "checked_at": "2026-11-30",
+      "status": "待查核：漏店補登；已有LINE點餐線索但未取得有效入口",
+      "access_limits": "Maps評論主題篩選要求登入，停止；Facebook關閉非必要登入提示後可讀公開頁，未登入；未取得QR或LINE連結"
+    }
+  ],
+  "line_url": "https://line.me/R/ti/p/@025idbdc",
+  "next_step": "用可允許公開方式驗證LINE內選餐商品與有效自取時間；未確認前保留待查，勿傳訊或送單"
+}

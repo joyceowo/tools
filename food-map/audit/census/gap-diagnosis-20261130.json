@@ -1,0 +1,73 @@
+{
+  "checked_at": "2026-11-30",
+  "method": "主代理內部瀏覽器免登入Google Maps公開搜尋「新店區公所 小吃」，抽查結果並直接開啟3筆商家頁，與1854筆registry及公開索引比對名稱、別名與地址；地址另核全形數字及二段/2段寫法。未進行全區普查。",
+  "sample_size": 6,
+  "source_search": "https://www.google.com/maps/search/新店區公所+小吃/",
+  "new_candidates": [
+    {
+      "match_id": "maps-chuyuan-ramen-beixin",
+      "name": "初原麵場",
+      "branch": "新店北新店",
+      "address": "231新北市新店區張北里北新路二段78號",
+      "qualification": "pending",
+      "checked_at": "2026-11-30",
+      "review_method": "browser_review",
+      "source_urls": [
+        "https://www.google.com/maps/place/初原麵場(新店北新店)/data=!4m7!3m6!1s0x346801d3546a89b5:0x2407843a4aa34efe!8m2!3d24.9727943!4d121.5431263!16s%2Fg%2F11r9v80yzq!19sChIJtYlqVNMBaDQR_k6jSjqEByQ",
+        "https://www.facebook.com/chuyuanramen024"
+      ],
+      "evidence": "Maps商家頁核對分店名稱、北新二段78號及電話02-2910-0700；頁面列官方Facebook。現有母表無店名、別名或相同門牌紀錄。Maps有線上點餐按鈕，提供者與直接取餐功能尚未驗；不以按鈕存在判定符合。",
+      "next_step": "核官方Facebook、Maps點餐提供者及店家回覆LINE ID，取得符合標準的直接入口後才上圖。"
+    },
+    {
+      "match_id": "maps-chongguang-rice-noodle",
+      "name": "崇光米粉湯",
+      "aliases": ["帥哥米粉湯"],
+      "address": "231新北市新店區中正里三民路21巷1號",
+      "qualification": "pending",
+      "checked_at": "2026-11-30",
+      "review_method": "browser_review",
+      "source_urls": [
+        "https://www.google.com/maps/place/崇光米粉湯（帥哥米粉湯）/data=!4m7!3m6!1s0x346801f507f8401b:0x6fa35476113231c4!8m2!3d24.9713163!4d121.5391715!16s%2Fg%2F11b7hf9brw!19sChIJG0D4B_UBaDQRxDEyEXZUo28"
+      ],
+      "evidence": "Maps商家頁核店名、別名、三民路21巷1號及電話02-2911-6908；未提供官網。母表無店名、別名或相同門牌紀錄。缺官網不當作已確認不符合。",
+      "next_step": "沿公開評論、店家回覆與社群補查直接點餐或LINE ID。"
+    },
+    {
+      "match_id": "maps-xingxin-tree-snacks",
+      "name": "星欣大樹下小吃",
+      "address": "231新北市新店區忠誠里北新路二段97巷2號",
+      "qualification": "pending",
+      "checked_at": "2026-11-30",
+      "review_method": "browser_review",
+      "possible_shared_address_ids": ["osm-node-9063462558", "osm-node-8829541527"],
+      "source_urls": [
+        "https://www.google.com/maps/place/星欣大樹下小吃/data=!4m7!3m6!1s0x34680144d1aaa893:0xd83f521f83421316!8m2!3d24.9743988!4d121.5424554!16s%2Fg%2F11rtcw8054!19sChIJk6iq0UQBaDQRFhNCgx9SP9g",
+        "https://www.facebook.com/profile.php?id=100076822513839"
+      ],
+      "evidence": "Maps核名稱、北新二段97巷2號、02-2912-3068及官方Facebook。母表無此名稱；同門牌有寧好豆花、泰曼街邊料理，故保留新候選，不因同地址合併或刪除舊紀錄。",
+      "next_step": "比對官方社群與歷史來源釐清換店、共址或別名，再查直接訂餐入口。"
+    }
+  ],
+  "already_recorded_samples": [
+    {"id":"osm-node-4033147890","name":"七張米粉湯","address":"北新路一段239號","current_status":"not_qualified","finding":"已盤點但無已確認直接入口，因目前主地圖規則隱藏；不是母表漏登。"},
+    {"id":"osm-node-11934162576","name":"古味小吃店","address":"北新路二段222號","current_status":"not_qualified","finding":"僅初搜未完成逐店驗證，卻列不符合；應歸待確認。"},
+    {"id":"osm-node-7125386259","name":"葉來香古早味滷味","address":"光明街113號","current_status":"not_qualified","finding":"Maps現名葉來香50年古早味麵飯美食，同地址且店名相近；須核實別名或更名，不宜直接新增重複店。"}
+  ],
+  "root_causes": [
+    "來源母表主要為OSM既有快照，現有Google Maps商家未全部納入。",
+    "Maps本次公開搜尋明示僅顯示部分內容；不能把單次搜尋結果當完整名單。",
+    "project將pending映為not_qualified；skip_known_unqualified又將初搜且無新URL的紀錄略過，可能永久漏掉同一網址更新的入口或未完成LINE查核。",
+    "網格及分類完成數由build_census.py固定寫0，而非真實完成事件彙總；目前無法用其判定實際搜尋覆蓋率。",
+    "JSON registry仍為多來源重建的輸出，尚未落實單一判定主檔與三狀態。"
+  ],
+  "recommended_order": [
+    "先落實JSON唯一判定主檔及qualified/pending/confirmed_unqualified；舊的未找到入口紀錄先回pending，不批次假定已確認不符合。",
+    "去重負責識別同店，不負責終止待確認查核；只有有明確否定證據的confirmed_unqualified可略過例行重查。",
+    "pending保留已完成階段、下一步、證據日期；同網址內容變動或店家公告也可重新開啟查核，不只看是否新URL。",
+    "將本次3筆補漏候選安全匯入主檔；共址或名稱變動者人工核實身分；獨立定位及直接入口未驗前不上圖。",
+    "依250公尺網格與餐飲類別逐格補漏，結果密集或有上限時細分125公尺；逐次寫入真實搜尋事件及完成依據。",
+    "建立來源ID、店名別名及門牌差異報表；將新發現與已知店家續查分成兩個佇列。"
+  ],
+  "limits": "僅本次區公所周邊6筆抽樣與程式檢查；3候選已另存本報告，尚未匯入現行會自動判不符合的舊母表建置流程，也未新增地圖點位；未驗證這3家目前提供店家直接自取或外送。"
+}

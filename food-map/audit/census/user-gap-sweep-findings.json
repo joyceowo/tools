@@ -1,0 +1,223 @@
+{
+  "checked_at": "2026-11-30",
+  "scope": "區公所周邊北新路一段297巷、中華路巷弄、新明街/新生街，另續讀光明街宵夜攤線索",
+  "full_census_complete": false,
+  "master_compared": "food-map/audit/census/master-census.csv（完整母表名稱、完整地址及原始OSM_ID；只讀）",
+  "limitations": [
+    "僅指定道路與分類重搜，未完成逐門牌或全區枚舉。",
+    "來源較舊、第三方彙整、現況與共址疑義均保留pending。",
+    "沒有因缺點餐網址排除候選；沒有猜新店坐標。"
+  ],
+  "findings": [
+    {
+      "finding_type": "new_candidate",
+      "name": "醬師父－炸雞燉飯義大利麵",
+      "address": "新北市新店區北新路一段297巷23號",
+      "sources": [
+        "https://vocus.cc/article/68dc76bdfd89780001836b32",
+        "https://www.facebook.com/jiang.shifupastaa"
+      ],
+      "evidence": "實讀食記地址、電話02-8665-9503與店名，文章2024發佈、2025更新。完整母表按醬師父名稱及297巷23號比對未找到；不是297巷21號飯麵小吃或25號張小平。FB連結實開Cache miss，當前營業仍待官方補核。",
+      "existing_id": null,
+      "possible_duplicate_of": [],
+      "next_step": "主代理核現行營業、獨立門牌定位後決定新增母清單；點餐能力另查。",
+      "qualification": "pending",
+      "checked_at": "2026-11-30",
+      "ordering_capability": "未查核，不作候選納入條件",
+      "scope_status": "缺本輪獨立座標；地址位於指定街區，精確3km範圍待主代理核",
+      "match_id": "user-gap-b2cb34decfea"
+    },
+    {
+      "finding_type": "new_candidate",
+      "name": "秀子早餐店",
+      "address": "新北市新店區新生街14號",
+      "sources": [
+        "https://mygov.tw/city/新北市/新店區/新生街",
+        "https://footinder.app/places/642a2916a99b7dfe5fea33d6"
+      ],
+      "evidence": "本輪實讀新生街商業列表：秀子早餐店，統編91903230，2022-07-27設立，地址新生里新生街14號、早餐店業。餐廳頁實開逾時，搜尋索引地址相符；名冊為民間整理非政府現況保證。完整母表名稱與新生街14號均未匹配。",
+      "existing_id": null,
+      "possible_duplicate_of": [],
+      "next_step": "核官方登記/現行店面，再補獨立定位。",
+      "qualification": "pending",
+      "checked_at": "2026-11-30",
+      "ordering_capability": "未查核，不作候選納入條件",
+      "scope_status": "缺本輪獨立座標；地址位於指定街區，精確3km範圍待主代理核",
+      "match_id": "user-gap-58a99d77aab5"
+    },
+    {
+      "finding_type": "new_candidate",
+      "name": "頭家牛肉麵",
+      "address": "新北市新店區新生街3巷2號",
+      "sources": [
+        "https://www.tripadvisor.com.tw/Restaurant_Review-g13808475-d15359766-Reviews-Tou_Jia_Beef_Noodle_Restaurant-Xindian_New_Taipei.html",
+        "https://leafyeh.com/post-117104204/"
+      ],
+      "evidence": "實開Tripadvisor正文可讀頭家牛肉麵及新生街3巷2號。資料與食記較舊，不能當2026營業確認；電話第三方有5630/5639差異需核。完整母表無此店名/地址；忠順街159號老頭家客家菜屬另一店。",
+      "existing_id": null,
+      "possible_duplicate_of": [],
+      "same_address_candidates": [
+        "新鮮豆漿店（路旁攤登記）"
+      ],
+      "next_step": "核現行店面與同址路旁早餐攤是否共址/先後業者，不僅按同址合併。",
+      "qualification": "pending",
+      "checked_at": "2026-11-30",
+      "ordering_capability": "未查核，不作候選納入條件",
+      "scope_status": "缺本輪獨立座標；地址位於指定街區，精確3km範圍待主代理核",
+      "match_id": "user-gap-994cc97e05fa"
+    },
+    {
+      "finding_type": "new_candidate",
+      "name": "客來吃樂（新店光明店）",
+      "address": "新北市新店區光明街41號",
+      "sources": [
+        "https://www.bizlion.com.tw/Eat/WhatEat/StoreIntro?storeId=5172"
+      ],
+      "evidence": "實讀商家介紹的店名、光明街41號及電話02-2916-0592，介紹麵線與綠豆算。完整母表無客來吃樂或41號；37號光明鮮水餃汕頭意麵及43號中央餅坊不合併。此頁較舊，現況需續核；不以是否有Order online字樣決定收錄。",
+      "existing_id": null,
+      "possible_duplicate_of": [],
+      "next_step": "續核官方FB LocalDeliciousTaipei現況，補獨立門牌定位。",
+      "qualification": "pending",
+      "checked_at": "2026-11-30",
+      "ordering_capability": "未查核，不作候選納入條件",
+      "scope_status": "缺本輪獨立座標；地址位於指定街區，精確3km範圍待主代理核",
+      "match_id": "user-gap-31bfea299308"
+    },
+    {
+      "finding_type": "new_candidate",
+      "name": "邱比特串燒（新店光明店）",
+      "address": "新北市新店區光明街183號",
+      "sources": [
+        "https://evavin.com/shop/cupid-bbq-xindian-guangming",
+        "https://www.facebook.com/profile.php?id=61576396833765"
+      ],
+      "evidence": "本輪實讀店家介紹：光明街183號、門牌在光明街但店面朝北新路，為串燒宵夜攤。完整母表店名與183號均未匹配。第三方頁自述2026營業查核未獨立採信，官方FB本次Cache miss；暫列候選，不聲稱現場/主代理已確認。",
+      "existing_id": null,
+      "possible_duplicate_of": [],
+      "next_step": "核官方現況與門牌/朝向，再補獨立定位。",
+      "qualification": "pending",
+      "checked_at": "2026-11-30",
+      "ordering_capability": "未查核，不作候選納入條件",
+      "scope_status": "缺本輪獨立座標；地址位於指定街區，精確3km範圍待主代理核",
+      "match_id": "user-gap-9332915e48b9"
+    },
+    {
+      "finding_type": "new_candidate",
+      "name": "上醬炭烤",
+      "address": "新北市新店區光明街210號",
+      "sources": [
+        "https://footinder.com.tw/新北市新店區/39359/",
+        "https://www.mirrormedia.mg/external/amp/mirrordaily_19882"
+      ],
+      "evidence": "實開餐廳資料正文列上醬炭烤與光明街210號；頁面原發表2023。另鏡報報導搜尋索引描述由永和遷來同址，但全文Cache miss，未當作已實讀。完整母表無上醬或210號；沒有把其他無地址炭烤攤自動合併。",
+      "existing_id": null,
+      "possible_duplicate_of": [],
+      "next_step": "需確認現行店面與母表無地址炭烤攤身分，未確認前不直接上架。",
+      "qualification": "pending",
+      "checked_at": "2026-11-30",
+      "ordering_capability": "未查核，不作候選納入條件",
+      "scope_status": "缺本輪獨立座標；地址位於指定街區，精確3km範圍待主代理核",
+      "match_id": "user-gap-ab66de21c3c0"
+    },
+    {
+      "finding_type": "new_candidate",
+      "name": "新鮮豆漿店",
+      "address": "新北市新店區新生街3巷2號1樓路旁",
+      "sources": [
+        "https://mygov.tw/city/新北市/新店區/新生街",
+        "https://mygov.tw/company/49970762"
+      ],
+      "evidence": "實讀新生街民間商業列表，統編49970762、餐食攤販、登記位置為3巷2號1樓路旁；個別頁Cache miss。完整母表無新鮮豆漿店。頭家牛肉麵同門牌但早餐路旁攤與麵店可能共址，尚無同店異名證據，不能合併；現況待查。",
+      "existing_id": null,
+      "possible_duplicate_of": [],
+      "same_address_candidates": [
+        "頭家牛肉麵"
+      ],
+      "next_step": "核現行攤位、招牌與早晚共址情形，避免重複或歷史業者誤新增。",
+      "qualification": "pending",
+      "checked_at": "2026-11-30",
+      "ordering_capability": "未查核，不作候選納入條件",
+      "scope_status": "缺本輪獨立座標；地址位於指定街區，精確3km範圍待主代理核",
+      "match_id": "user-gap-39eeb9cf7e6b"
+    },
+    {
+      "finding_type": "existing_alias",
+      "name": "Fun Food 豐舞",
+      "address": "新北市新店區新明街3號1樓",
+      "sources": [
+        "https://www.skybni.com/新店捷運特色商店介紹.html",
+        "https://www.openstreetmap.org/node/9777682373"
+      ],
+      "evidence": "實讀商圈介紹Fun Food豐舞及新明街3號1樓。母表osm-node-9777682373為豐舞、同完整地址；另只讀原始OSM快照，name:en=Fun Food、name:zh=豐舞、addr:street=新明街與housenumber=3，異名有原始標籤支持，無須新增。",
+      "existing_id": "osm-node-9777682373",
+      "possible_duplicate_of": [],
+      "coordinates": [
+        24.9679928,
+        121.5411255
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/9777682373",
+      "next_step": "可補母表英文異名；點餐與當前營業另查。",
+      "qualification": "pending",
+      "checked_at": "2026-11-30",
+      "ordering_capability": "未查核，不作候選納入條件",
+      "scope_status": "有獨立OSM位置來源；本輪不改母表"
+    },
+    {
+      "finding_type": "existing",
+      "name": "秀英壹零麵食",
+      "address": "新北市新店區中華路54巷10號",
+      "sources": [
+        "https://ham0931.pixnet.net/blog/posts/1032177728"
+      ],
+      "evidence": "本輪實讀食記正文地址中華路54巷10號與店名；母表maps-xiuying-noodles完整名稱地址一致，已盤不算漏店。來源2017較舊，僅用身分線索，未推定2026營業或點餐。",
+      "existing_id": "maps-xiuying-noodles",
+      "possible_duplicate_of": [],
+      "next_step": "保留既有ID，若需現況再讀官方社群；不重複新增。",
+      "qualification": "pending",
+      "checked_at": "2026-11-30",
+      "ordering_capability": "未查核，不作候選納入條件",
+      "scope_status": "缺本輪獨立座標；地址位於指定街區，精確3km範圍待主代理核"
+    },
+    {
+      "finding_type": "existing",
+      "name": "淞月湯包館（母表名淞月）",
+      "address": "新北市新店區北新路一段297巷10號",
+      "sources": [
+        "https://www.foodyas.com/TW/Xindian/176548742375761/淞月湯包館",
+        "https://www.openstreetmap.org/node/6969436660"
+      ],
+      "evidence": "搜尋索引淞月湯包館列297巷10號，全文工具不可存取；母表osm-node-6969436660名稱淞月且完整地址相同，原OSM快照也name=淞月，故先作已存在店家，不新增。未把無法讀到的社群正文當已核實異名證據。",
+      "existing_id": "osm-node-6969436660",
+      "possible_duplicate_of": [],
+      "coordinates": [
+        24.9678155,
+        121.5409434
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/6969436660",
+      "next_step": "讀正式官頁核完整招牌名稱與現況；既有母表地址不以原OSM缺址覆寫。",
+      "qualification": "pending",
+      "checked_at": "2026-11-30",
+      "ordering_capability": "未查核，不作候選納入條件",
+      "scope_status": "有獨立OSM位置來源；本輪不改母表"
+    },
+    {
+      "finding_type": "uncertain",
+      "name": "客家小舖／客家滷味／加熱客家滷味",
+      "address": "新北市新店區北新路一段297巷8號（加熱客家滷味來源地址）",
+      "sources": [
+        "https://trade.1111.com.tw/Comp_Info?vNo=262573",
+        "https://www.openstreetmap.org/node/6969436661"
+      ],
+      "evidence": "實讀商家自述加熱客家滷味列297巷8號、0922-789343。母表已有maps-hakka-luwei-xindian客家滷味同址，另osm-node-6969436661客家小舖地址空白；原OSM標籤只列客家小舖/cuisine=hakka，沒有電話或門牌。位置鄰近與UE搜尋索引曾見小舖文字只能作線索，尚不足確定同店，因此列possible duplicate，不新增、不合併兩ID。",
+      "existing_id": "maps-hakka-luwei-xindian",
+      "possible_duplicate_of": [
+        "osm-node-6969436661"
+      ],
+      "next_step": "找官方招牌/電話或可追溯商業名稱對照，主代理核同店後再合併別名與原始OSM；保留雙ID史料。",
+      "qualification": "pending",
+      "checked_at": "2026-11-30",
+      "ordering_capability": "未查核，不作候選納入條件",
+      "scope_status": "缺本輪獨立座標；地址位於指定街區，精確3km範圍待主代理核"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "query": "新店江陵里餐廳",
+    "source": "https://www.google.com/maps/search/新店江陵里餐廳/",
+    "date": "2026-11-30",
+    "strategy": "行政里",
+    "ordering_keyword_required": false,
+    "captured_restaurants": 5,
+    "status": "部分結果，非完整區域普查；需縮小巷弄繼續",
+    "next_step": "補足逐網格、逐類別搜尋；Google Maps只顯示部分內容，不能標為全數完成"
+  },
+  {
+    "query": "景美夜市餐飲",
+    "source": "https://www.google.com/maps/search/景美夜市餐飲/",
+    "date": "2026-11-30",
+    "strategy": "商圈",
+    "ordering_keyword_required": false,
+    "captured_restaurants": 5,
+    "status": "部分結果，非完整區域普查；需縮小巷弄繼續",
+    "next_step": "補足逐網格、逐類別搜尋；Google Maps只顯示部分內容，不能標為全數完成"
+  },
+  {
+    "query": "新店民權路咖啡飲料甜點",
+    "source": "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/",
+    "date": "2026-11-30",
+    "strategy": "主要道路",
+    "ordering_keyword_required": false,
+    "captured_restaurants": 8,
+    "status": "部分結果，非完整區域普查；需縮小巷弄繼續",
+    "next_step": "補足逐網格、逐類別搜尋；Google Maps只顯示部分內容，不能標為全數完成"
+  }
+]

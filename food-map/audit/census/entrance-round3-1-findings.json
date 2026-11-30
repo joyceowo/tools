@@ -1,0 +1,694 @@
+[
+  {
+    "match_id": "maps-pastaio-xindian",
+    "name": "PASTAIO新店店",
+    "qualification": "pending",
+    "source_urls": [
+      "https://linktr.ee/pastaiotaipei",
+      "https://forms.gle/tDvpsHNTxiKXNRH37"
+    ],
+    "ordering_urls": [
+      "https://forms.gle/tDvpsHNTxiKXNRH37"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪搜尋並實開官方Linktree，發現新店專屬2026聖誕套餐預訂Google表單，與原本inline只列光復/內湖不同；表單短連轉Google Forms時工具回不可存取，未讀商品欄與取餐日期。已交主代理複查。",
+    "access_limits": "Google Forms轉址工具不可存取",
+    "next_step": "開新店聖誕套餐表單，核地址北新路一段78號及外帶日期與商品；不要送單",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪搜尋並實開官方Linktree，發現新店專屬2026聖誕套餐預訂Google表單，與原本inline只列光復/內湖不同；表單短連轉Google Forms時工具回不可存取，未讀商品欄與取餐日期。已交主代理複查。",
+        "sources": [
+          "https://linktr.ee/pastaiotaipei",
+          "https://forms.gle/tDvpsHNTxiKXNRH37"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "50lan-gengxin",
+    "name": "50嵐耕莘",
+    "qualification": "pending",
+    "source_urls": [
+      "https://order.quickclick.cc/tw/portals/50lan/",
+      "https://order.nidin.shop/menu/1755"
+    ],
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/1755"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪搜尋50嵐耕莘替代點餐，找到快一點50嵐官方品牌入口並實開，只有動態Select，未能解析耕莘分店；也實開1755仍只有圖像空殼。沒有取得可繞過前輪登入障礙的合法公開替代流程。",
+    "access_limits": "快一點動態分店選單及你訂JS空殼；不登入",
+    "next_step": "主代理可在快一點品牌入口查耕莘是否列中正351-3號；無替代則保留登入待查",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "platform_reverse": {
+        "status": "checked",
+        "reason": "本輪搜尋50嵐耕莘替代點餐，找到快一點50嵐官方品牌入口並實開，只有動態Select，未能解析耕莘分店；也實開1755仍只有圖像空殼。沒有取得可繞過前輪登入障礙的合法公開替代流程。",
+        "sources": [
+          "https://order.quickclick.cc/tw/portals/50lan/",
+          "https://order.nidin.shop/menu/1755"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-9613222163",
+    "name": "福勝亭",
+    "qualification": "pending",
+    "source_urls": [
+      "https://online.order.erptaiwan.com/TonKatsu/"
+    ],
+    "ordering_urls": [
+      "https://online.order.erptaiwan.com/TonKatsu/"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪搜尋福勝亭新店非會員替代流程並實開官方表單：目前仍列外帶自取、非會員、閱讀訂購說明，公告11:00–20:00線上服務且僅線上付款；沒有發現新的公開免登入流程，不能以非會員欄位推翻前輪實際登入彈窗。",
+    "access_limits": "靜態文字無商品與分店選單內容；未登入",
+    "next_step": "主代理在公開非會員流程重試；若仍請登入則待合法登入",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪搜尋福勝亭新店非會員替代流程並實開官方表單：目前仍列外帶自取、非會員、閱讀訂購說明，公告11:00–20:00線上服務且僅線上付款；沒有發現新的公開免登入流程，不能以非會員欄位推翻前輪實際登入彈窗。",
+        "sources": [
+          "https://online.order.erptaiwan.com/TonKatsu/"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-5108743119",
+    "name": "樂田麵包屋",
+    "qualification": "pending",
+    "source_urls": [
+      "https://gakuden.oddle.me/stores",
+      "https://www.openstreetmap.org/node/5108743119"
+    ],
+    "ordering_urls": [
+      "https://gakuden.oddle.me/zh_TW"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪實開Oddle stores，捷運萬隆門市為羅斯福路五段214號、站2號出口內、02-7751-5051。另只讀本地原始OSM節點5108743119，獨立座標25.0013264,121.5393036且B1/layer-1，符合萬隆地下門市線索；原OSM無地址，尚應以官方捷運商店位置確核，不自行替母表填址。",
+    "access_limits": "OSM原標籤缺地址，空間匹配尚待主代理身分判定",
+    "next_step": "核官方捷運站商店資料與點位，沿原Oddle自取流程核日期商品",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實開Oddle stores，捷運萬隆門市為羅斯福路五段214號、站2號出口內、02-7751-5051。另只讀本地原始OSM節點5108743119，獨立座標25.0013264,121.5393036且B1/layer-1，符合萬隆地下門市線索；原OSM無地址，尚應以官方捷運商店位置確核，不自行替母表填址。",
+        "sources": [
+          "https://gakuden.oddle.me/stores",
+          "https://www.openstreetmap.org/node/5108743119"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "jk-brunch",
+    "name": "JK早午餐",
+    "qualification": "pending",
+    "source_urls": [
+      "https://iding.tw/store/d378465d"
+    ],
+    "ordering_urls": [
+      "https://iding.tw/store/d378465d"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪搜尋JK早午餐線上點餐，只返回相同微碧店頁；實際開d378465d回Cache miss，無新替代入口，不能解決前輪變更取餐時間未出現選單的問題。",
+    "access_limits": "web工具Cache miss；未操作動態時段",
+    "next_step": "主代理重開同頁核寶中49-1號，變更時間與結帳前流程",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "platform_reverse": {
+        "status": "checked",
+        "reason": "本輪搜尋JK早午餐線上點餐，只返回相同微碧店頁；實際開d378465d回Cache miss，無新替代入口，不能解決前輪變更取餐時間未出現選單的問題。",
+        "sources": [
+          "https://iding.tw/store/d378465d"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-3835317073",
+    "name": "拉亞漢堡",
+    "qualification": "pending",
+    "source_urls": [
+      "https://iding.tw/store/b53371b5",
+      "https://istore.laya.com.tw/brands/d8ab3a44/stores"
+    ],
+    "ordering_urls": [
+      "https://iding.tw/store/b53371b5",
+      "https://istore.laya.com.tw/brands/d8ab3a44/stores"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪針對木新店搜尋替代入口，找到拉亞品牌智慧點餐分店總表；實開該表回502，微碧木新店僅解析登入/註冊。品牌總表搜尋內容有其他門市，尚未證實木新308號列入，不能套用他店。",
+    "access_limits": "拉亞總表502；微碧JS登入殼",
+    "next_step": "主代理可嘗試拉亞智慧點餐總表搜尋木新店作替代，先核木新三段308號",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "platform_reverse": {
+        "status": "checked",
+        "reason": "本輪針對木新店搜尋替代入口，找到拉亞品牌智慧點餐分店總表；實開該表回502，微碧木新店僅解析登入/註冊。品牌總表搜尋內容有其他門市，尚未證實木新308號列入，不能套用他店。",
+        "sources": [
+          "https://iding.tw/store/b53371b5",
+          "https://istore.laya.com.tw/brands/d8ab3a44/stores"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "mkk-baoyi",
+    "name": "麵匡匡",
+    "qualification": "pending",
+    "source_urls": [
+      "https://order-rc.quickclick.cc/tw/food/P_yyENZ7rzM/?p=mkk"
+    ],
+    "ordering_urls": [
+      "https://order-rc.quickclick.cc/tw/food/P_yyENZ7rzM/?p=mkk"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪實開保儀分店快一點工具回不可存取；針對麵匡匡保儀點餐反搜只見招聘與品牌活動，沒有新的合法替代點餐入口，未解決前輪17:00未套用問題。",
+    "access_limits": "工具無法存取分店快一點頁",
+    "next_step": "主代理重試原入口，確認指定時間實際套用且核保儀73號",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "platform_reverse": {
+        "status": "checked",
+        "reason": "本輪實開保儀分店快一點工具回不可存取；針對麵匡匡保儀點餐反搜只見招聘與品牌活動，沒有新的合法替代點餐入口，未解決前輪17:00未套用問題。",
+        "sources": [
+          "https://order-rc.quickclick.cc/tw/food/P_yyENZ7rzM/?p=mkk"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "maps-weiyi-jpfood",
+    "name": "威益食堂",
+    "qualification": "pending",
+    "source_urls": [
+      "https://shop.ichefpos.com/store/Ymz_p5ur/ordering"
+    ],
+    "ordering_urls": [
+      "https://shop.ichefpos.com/store/Ymz_p5ur/ordering"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪搜尋威益食堂點餐並實開iCHEF只讀Google Tag Manager空殼，搜尋未提供新的可驗證入口；前輪打烊不接受訂餐並未證實永久失效，此輪亦不能從空殼確認重新接單。",
+    "access_limits": "iCHEF動態空殼",
+    "next_step": "在公告營業時間重新由主代理讀接單狀態與取餐日期",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "platform_reverse": {
+        "status": "checked",
+        "reason": "本輪搜尋威益食堂點餐並實開iCHEF只讀Google Tag Manager空殼，搜尋未提供新的可驗證入口；前輪打烊不接受訂餐並未證實永久失效，此輪亦不能從空殼確認重新接單。",
+        "sources": [
+          "https://shop.ichefpos.com/store/Ymz_p5ur/ordering"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "50lan-zhongzheng",
+    "name": "50嵐新店中正",
+    "qualification": "pending",
+    "source_urls": [
+      "https://order.nidin.shop/menu/1769",
+      "https://order.quickclick.cc/tw/portals/50lan/"
+    ],
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/1769",
+      "https://order.quickclick.cc/tw/portals/50lan/"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪搜尋新店中正店替代訂餐，只見分店資料未找到另一專屬入口；實開1769只有圖像。另已實開50嵐快一點總入口僅動態Select，尚未核中正55號是否可選，不能解除前輪登入/時段限制。",
+    "access_limits": "你訂JS空殼；快一點分店清單需動態",
+    "next_step": "主代理在快一點品牌入口搜尋新店中正55號，若無替代保留登入待查",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "platform_reverse": {
+        "status": "checked",
+        "reason": "本輪搜尋新店中正店替代訂餐，只見分店資料未找到另一專屬入口；實開1769只有圖像。另已實開50嵐快一點總入口僅動態Select，尚未核中正55號是否可選，不能解除前輪登入/時段限制。",
+        "sources": [
+          "https://order.nidin.shop/menu/1769",
+          "https://order.quickclick.cc/tw/portals/50lan/"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "macu-guangming",
+    "name": "早安美芝城光明",
+    "qualification": "pending",
+    "source_urls": [
+      "https://order.nidin.shop/menu/7420"
+    ],
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/7420"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪搜尋早安美芝城光明點餐，找到相同你訂7420轉載線索及品牌城粉快點說明，但未找到分店的新專屬替代URL；實開7420仍只有圖像，不能解決前輪登入後取餐時段。",
+    "access_limits": "你訂JS空殼；品牌說明不是分店動態驗證",
+    "next_step": "沿官方城粉快點門市列表確認光明街62號是否有替代入口",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "platform_reverse": {
+        "status": "checked",
+        "reason": "本輪搜尋早安美芝城光明點餐，找到相同你訂7420轉載線索及品牌城粉快點說明，但未找到分店的新專屬替代URL；實開7420仍只有圖像，不能解決前輪登入後取餐時段。",
+        "sources": [
+          "https://order.nidin.shop/menu/7420"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "census-6fd773b372ee72",
+    "name": "P&P House",
+    "qualification": "pending",
+    "source_urls": [
+      "https://eats.quickclick.cc/togo/3187?p=gofoodie_office"
+    ],
+    "ordering_urls": [
+      "https://eats.quickclick.cc/togo/3187?p=gofoodie_office"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪搜尋P&P House點餐替代並實開GoFoodie候選，頁面明示必須啟用JavaScript；搜尋另見內用掃碼介紹，不能將內用QR當外帶自取。尚無新外帶入口可解決前輪障礙。",
+    "access_limits": "GoFoodie需JS，內用點餐線索不合外帶條件",
+    "next_step": "主代理讀原GoFoodie商店資訊核民權42巷6弄2號與外帶方式",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "platform_reverse": {
+        "status": "checked",
+        "reason": "本輪搜尋P&P House點餐替代並實開GoFoodie候選，頁面明示必須啟用JavaScript；搜尋另見內用掃碼介紹，不能將內用QR當外帶自取。尚無新外帶入口可解決前輪障礙。",
+        "sources": [
+          "https://eats.quickclick.cc/togo/3187?p=gofoodie_office"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-2526186864",
+    "name": "三顧茅廬木柵店",
+    "qualification": "pending",
+    "source_urls": [
+      "https://shop.linexlab.com/order/3good"
+    ],
+    "ordering_urls": [
+      "https://shop.linexlab.com/order/3good"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪實讀三顧茅廬木柵店公開預約單，地址木柵一段225號，列商品與產品選項、取單時間、電話姓名、外送地址；明示尚未營業及17:00–23:50，外送約30分鐘。表單運費欄顯0但未設定條件不可認定免運；有效日期時間與送出前狀態仍需主代理核。",
+    "access_limits": "僅公開表單閱讀，未填姓名電話、未送出",
+    "next_step": "主代理在17:00後確認日期時間、商品與取餐方式，不送單",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "platform_reverse": {
+        "status": "checked",
+        "reason": "本輪實讀三顧茅廬木柵店公開預約單，地址木柵一段225號，列商品與產品選項、取單時間、電話姓名、外送地址；明示尚未營業及17:00–23:50，外送約30分鐘。表單運費欄顯0但未設定條件不可認定免運；有效日期時間與送出前狀態仍需主代理核。",
+        "sources": [
+          "https://shop.linexlab.com/order/3good"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-2839793696",
+    "name": "五桐號大坪林店",
+    "qualification": "pending",
+    "source_urls": [
+      "https://order.nidin.shop/menu/12783"
+    ],
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/12783"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪搜尋五桐號大坪林替代點餐並實開12783，工具只讀圖像；反搜僅品牌菜單與分店招聘，未得新專屬入口。無法藉品牌菜單解除登入或動態時段障礙。",
+    "access_limits": "你訂JS空殼；尚無替代公開流程",
+    "next_step": "主代理沿12783核北新三段156號與公開取餐選項，登入限制維持待查",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "platform_reverse": {
+        "status": "checked",
+        "reason": "本輪搜尋五桐號大坪林替代點餐並實開12783，工具只讀圖像；反搜僅品牌菜單與分店招聘，未得新專屬入口。無法藉品牌菜單解除登入或動態時段障礙。",
+        "sources": [
+          "https://order.nidin.shop/menu/12783"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-2772752603",
+    "name": "摩斯漢堡",
+    "qualification": "pending",
+    "source_urls": [
+      "https://www.mos.com.tw/shop/search_detail.aspx?id=B185",
+      "https://weborder.mos.com.tw/Web/WO01.aspx"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪搜尋摩斯大坪林替代網路訂餐，實開官方分店頁核民權45號、02-8665-4643；實開weborder轉maintenance，明示網路訂餐維護中請至APP下單。取得明確當次障礙而非僅品牌首頁，但未在APP核分店商品與取餐。",
+    "access_limits": "網路訂餐維護，APP未操作",
+    "next_step": "待合法可操作APP或網頁恢復再核大坪林分店；電話外送不當自主線上入口",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪搜尋摩斯大坪林替代網路訂餐，實開官方分店頁核民權45號、02-8665-4643；實開weborder轉maintenance，明示網路訂餐維護中請至APP下單。取得明確當次障礙而非僅品牌首頁，但未在APP核分店商品與取餐。",
+        "sources": [
+          "https://www.mos.com.tw/shop/search_detail.aspx?id=B185",
+          "https://weborder.mos.com.tw/Web/WO01.aspx"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "maps-bloom-zhongxing",
+    "name": "綻放手作早午餐",
+    "qualification": "pending",
+    "source_urls": [
+      "https://linkgoods.com/bloom",
+      "https://line.me/R/ti/p/%40649jpoxu?oat_content=url&ts=10011355",
+      "https://page.line.me/133wiahi",
+      "https://page.line.me/649jpoxu"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪搜尋並實讀綻放官方導流頁，明列新店中興店LINE會員入口與公司學校餐盒客製化；實際點新店入口轉@649jpoxu回Cache miss，餐盒頁133wiahi亦Cache miss，重開公開profile仍不可存取。這是會員/客製化聯繫線索，未讀到自主選餐。",
+    "access_limits": "分店LINE Cache miss/不可存取；會員入口不能視為點餐",
+    "next_step": "由官方導流的新店中興LINE公開頁確認是否另有自主訂餐連結；地址中興一段189號待核",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪搜尋並實讀綻放官方導流頁，明列新店中興店LINE會員入口與公司學校餐盒客製化；實際點新店入口轉@649jpoxu回Cache miss，餐盒頁133wiahi亦Cache miss，重開公開profile仍不可存取。這是會員/客製化聯繫線索，未讀到自主選餐。",
+        "sources": [
+          "https://linkgoods.com/bloom",
+          "https://line.me/R/ti/p/%40649jpoxu?oat_content=url&ts=10011355",
+          "https://page.line.me/133wiahi",
+          "https://page.line.me/649jpoxu"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "maps-xinglou-porkrice",
+    "name": "興樓古早排骨飯",
+    "qualification": "pending",
+    "source_urls": [
+      "https://lin.ee/wBjdmaH"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪以興樓古早排骨飯線上、LINE及訂便當關鍵字續搜；結果以第三方電話訂餐/菜單與UE為主，未得可核實的新專屬自主入口；實開原LINE短連仍工具不可存取。未將電話外送或UE上架。",
+    "access_limits": "原LINE短連工具不可存取；沒有新公開自主入口",
+    "next_step": "合法公開社群或Google公告續找中正421號的實際點餐連結；不可推測LINE ID",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪以興樓古早排骨飯線上、LINE及訂便當關鍵字續搜；結果以第三方電話訂餐/菜單與UE為主，未得可核實的新專屬自主入口；實開原LINE短連仍工具不可存取。未將電話外送或UE上架。",
+        "sources": [
+          "https://lin.ee/wBjdmaH"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-2839793663",
+    "name": "韓蔬‧大發",
+    "qualification": "pending",
+    "source_urls": [
+      "https://line.me/R/ti/p/%40810msdxo"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪針對韓蔬大發LINE點餐續搜，找到社群轉載近期回歸/訂位公告與內用桌邊QR食記線索；實開既有LINE810msdxo工具不可存取，沒有新的可操作外帶自取連結。內用QR與訂位不列自主外帶。",
+    "access_limits": "LINE工具不可存取；社群轉載不作分店動態確認",
+    "next_step": "從官方社群確認北新三段90號現行外帶入口，不套用舊北新二段店址",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪針對韓蔬大發LINE點餐續搜，找到社群轉載近期回歸/訂位公告與內用桌邊QR食記線索；實開既有LINE810msdxo工具不可存取，沒有新的可操作外帶自取連結。內用QR與訂位不列自主外帶。",
+        "sources": [
+          "https://line.me/R/ti/p/%40810msdxo"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-4143947791",
+    "name": "找餐吃什麼",
+    "qualification": "pending",
+    "source_urls": [
+      "https://iding.tw/store/46e124fe",
+      "https://gbf.tw/df39k"
+    ],
+    "ordering_urls": [
+      "https://iding.tw/store/46e124fe"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪『找餐吃什麼 線上點餐』找到新的微碧店頁46e124fe，搜尋索引有總匯/蔥抓餅等商品；實開頁只解析登入註冊殼，原gbf短連仍不可存取。已即時交主代理核對文化路21巷2號與自取時段，尚不能因同店名直接確認。",
+    "access_limits": "微碧JS殼，原短連工具不可存取",
+    "next_step": "主代理店家詳情核文化21巷2號，再選商品及有效自取日期時間",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "platform_reverse": {
+        "status": "checked",
+        "reason": "本輪『找餐吃什麼 線上點餐』找到新的微碧店頁46e124fe，搜尋索引有總匯/蔥抓餅等商品；實開頁只解析登入註冊殼，原gbf短連仍不可存取。已即時交主代理核對文化路21巷2號與自取時段，尚不能因同店名直接確認。",
+        "sources": [
+          "https://iding.tw/store/46e124fe",
+          "https://gbf.tw/df39k"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-7689995448",
+    "name": "源士林粥品",
+    "qualification": "pending",
+    "source_urls": [
+      "http://www.0800040040.com.tw/",
+      "https://expofoo.com/rest-order/479?dineway=3"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪針對源士林大坪林官方、LINE及平台反搜，發現ExpoFoo大坪林店菜單與送達時間，實開僅圖像；該站自述美食外送外帶平台，尚未證實屬店家自主接單，不能逕納入。原品牌官網本次轉HTTPS仍逾時。",
+    "access_limits": "品牌官網逾時；ExpoFoo僅圖像且接單/外送營運歸屬待核",
+    "next_step": "先核ExpoFoo是否外送媒合，若是則排除；續找民權30號官方自取入口",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "platform_reverse": {
+        "status": "checked",
+        "reason": "本輪針對源士林大坪林官方、LINE及平台反搜，發現ExpoFoo大坪林店菜單與送達時間，實開僅圖像；該站自述美食外送外帶平台，尚未證實屬店家自主接單，不能逕納入。原品牌官網本次轉HTTPS仍逾時。",
+        "sources": [
+          "http://www.0800040040.com.tw/",
+          "https://expofoo.com/rest-order/479?dineway=3"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-9256386973",
+    "name": "宣私房小廚",
+    "qualification": "pending",
+    "source_urls": [
+      "https://restaurant-36621.business.site/"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪以宣私房小廚訂餐、LINE及民權路61號續搜，僅舊business.site與第三方電話店址資料；實開原站工具不可存取，沒有找到新社群/平台自主訂餐URL。不因舊官網失效排除店家。",
+    "access_limits": "舊business.site工具不可存取；未找到可驗證替代入口",
+    "next_step": "續查現行官方FB/LINE及Maps公告，需核民權61號分店",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪以宣私房小廚訂餐、LINE及民權路61號續搜，僅舊business.site與第三方電話店址資料；實開原站工具不可存取，沒有找到新社群/平台自主訂餐URL。不因舊官網失效排除店家。",
+        "sources": [
+          "https://restaurant-36621.business.site/"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "mcdonalds-beixin-2",
+    "name": "麥當勞",
+    "qualification": "pending",
+    "source_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+      "https://www.mcdonalds.com/tw/zh-tw/restaurant-locator.html"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪針對北新三段51號手機點餐續搜，找到分店招聘外送線索；實開官方APP頁及餐廳定位器，定位器提供手機點單服務篩選但靜態資料未列該分店結果，APP公告部分餐廳不適用。未以分店外送員招聘推定APP自取可操作。",
+    "access_limits": "需官方動態定位器/APP分店確認，靜態頁無該店結果",
+    "next_step": "主代理官方定位器選新店北新二、手機點單篩選，取得合法APP可操作入口再核商品日期",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪針對北新三段51號手機點餐續搜，找到分店招聘外送線索；實開官方APP頁及餐廳定位器，定位器提供手機點單服務篩選但靜態資料未列該分店結果，APP公告部分餐廳不適用。未以分店外送員招聘推定APP自取可操作。",
+        "sources": [
+          "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+          "https://www.mcdonalds.com/tw/zh-tw/restaurant-locator.html"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "mcdonalds-zhongzheng-2",
+    "name": "麥當勞",
+    "qualification": "pending",
+    "source_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+      "https://www.mcdonalds.com/tw/zh-tw/restaurant-locator.html"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪針對中正506號續搜，找到MOP-490公開支付名單與分店外送招聘線索；共用實讀官方APP頁與定位器，手機點單可篩選但靜態無分店結果，APP仍提醒部分餐廳不適用。支付名單為線索，沒有替代分店取餐動態驗證。",
+    "access_limits": "APP未操作；公開支付名單不能驗證當日自取",
+    "next_step": "主代理核新店中正二490分店APP手機點單商品及有效日期時間",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪針對中正506號續搜，找到MOP-490公開支付名單與分店外送招聘線索；共用實讀官方APP頁與定位器，手機點單可篩選但靜態無分店結果，APP仍提醒部分餐廳不適用。支付名單為線索，沒有替代分店取餐動態驗證。",
+        "sources": [
+          "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+          "https://www.mcdonalds.com/tw/zh-tw/restaurant-locator.html"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-2529318113",
+    "name": "丐幫滷味 木柵分舵",
+    "qualification": "pending",
+    "source_urls": [
+      "https://page.line.me/xat.0000134650.gh2",
+      "https://www.gaibom.com/index.php/load_page/get_stronghold_list/all/9"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪續搜丐幫木柵分舵LINE點餐，品牌服務據點搜尋索引亦列木柵一段162號與22369102，支持原LINE162號而與OSM164仍有差異。實開LINE公開頁仍僅聊天/電話；實開品牌頁工具只回通用導覽，沒有新增可核實的自主選餐網址。",
+    "access_limits": "地址162/164差異待核；LINE僅聯絡不能當自主點餐",
+    "next_step": "核門牌身分並續查官方分店公告中的真正訂餐連結",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪續搜丐幫木柵分舵LINE點餐，品牌服務據點搜尋索引亦列木柵一段162號與22369102，支持原LINE162號而與OSM164仍有差異。實開LINE公開頁仍僅聊天/電話；實開品牌頁工具只回通用導覽，沒有新增可核實的自主選餐網址。",
+        "sources": [
+          "https://page.line.me/xat.0000134650.gh2",
+          "https://www.gaibom.com/index.php/load_page/get_stronghold_list/all/9"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-2667124122",
+    "name": "Subway",
+    "qualification": "pending",
+    "source_urls": [
+      "https://www.subway.com.tw/",
+      "https://www.subway.com.tw/stores"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪搜尋Subway大坪林LINE/線上訂餐，並由官方首頁點全臺分店。靜態分店列表找不到大坪林文字，列表的外送欄為UE/FP圖示；無民權23號專屬自主取餐流程。官方『如何點餐』仍為店內客製步驟，未升級。",
+    "access_limits": "品牌表未列可核對的大坪林自主入口；排除UE/FP",
+    "next_step": "核該分店現行官方社群與自主預訂，不把加盟他店入口套用",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪搜尋Subway大坪林LINE/線上訂餐，並由官方首頁點全臺分店。靜態分店列表找不到大坪林文字，列表的外送欄為UE/FP圖示；無民權23號專屬自主取餐流程。官方『如何點餐』仍為店內客製步驟，未升級。",
+        "sources": [
+          "https://www.subway.com.tw/",
+          "https://www.subway.com.tw/stores"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-4328118619",
+    "name": "馬可先生",
+    "qualification": "pending",
+    "source_urls": [
+      "https://www.mrmark.com.tw/",
+      "https://www.minimark.com.tw/?rcode=WEB",
+      "https://mrmark.web.app/cake-collection"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪從官網線上購物另實開馬可健康購及蛋糕頁。蛋糕頁明示門市電話預訂取貨、建議4天前；長條網購為宅配。另仍提示Google商家預訂，但沒有北新三段144號專屬網址可選日期商品，品牌購物站不足以當分店自主取餐。",
+    "access_limits": "電話預訂與品牌宅配不符合分店線上自取；Google預訂提示未核分店",
+    "next_step": "在允許存取的Google商家頁找北新門市預訂入口，需實際驗證商品與日期",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪從官網線上購物另實開馬可健康購及蛋糕頁。蛋糕頁明示門市電話預訂取貨、建議4天前；長條網購為宅配。另仍提示Google商家預訂，但沒有北新三段144號專屬網址可選日期商品，品牌購物站不足以當分店自主取餐。",
+        "sources": [
+          "https://www.mrmark.com.tw/",
+          "https://www.minimark.com.tw/?rcode=WEB",
+          "https://mrmark.web.app/cake-collection"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-3412155594",
+    "name": "TNT美式炭烤牛排",
+    "qualification": "pending",
+    "source_urls": [
+      "https://tntsteakhouse.oddle.me/en_TW/stores",
+      "https://tntsteakhouse.oddle.me/en_TW"
+    ],
+    "ordering_urls": [
+      "https://tntsteakhouse.oddle.me/en_TW"
+    ],
+    "checked_at": "2026-11-30",
+    "evidence": "本輪針對TNT景美訂餐與Oddle續搜，未得另一景美專屬入口；stores實開仍Cache miss，改開店面首頁無可讀文字。搜尋僅媒合外送景興168號結果，排除FP/UE，不套用前輪中和永和門市。",
+    "access_limits": "Oddle stores Cache miss、首頁空殼；未核景美分店",
+    "next_step": "主代理首頁門市選單找景美景興168號；未列景美則保留待查",
+    "research_depth": "source_opened_partial",
+    "stages": {
+      "platform_reverse": {
+        "status": "checked",
+        "reason": "本輪針對TNT景美訂餐與Oddle續搜，未得另一景美專屬入口；stores實開仍Cache miss，改開店面首頁無可讀文字。搜尋僅媒合外送景興168號結果，排除FP/UE，不套用前輪中和永和門市。",
+        "sources": [
+          "https://tntsteakhouse.oddle.me/en_TW/stores",
+          "https://tntsteakhouse.oddle.me/en_TW"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  }
+]

@@ -1,0 +1,160 @@
+{
+  "checked_at": "2026-11-30",
+  "check_1": {
+    "scope": "區公所周邊北新路一段297巷、中華路巷弄、新明街/新生街，另續讀光明街宵夜攤線索",
+    "examined_candidates": 11,
+    "new_pending_candidates": [
+      {
+        "id": "user-gap-b2cb34decfea",
+        "name": "醬師父－炸雞燉飯義大利麵",
+        "address": "新北市新店區北新路一段297巷23號",
+        "reason": "實讀食記地址、電話02-8665-9503與店名，文章2024發佈、2025更新。完整母表按醬師父名稱及297巷23號比對未找到；不是297巷21號飯麵小吃或25號張小平。FB連結實開Cache miss，當前營業仍待官方補核。"
+      },
+      {
+        "id": "user-gap-58a99d77aab5",
+        "name": "秀子早餐店",
+        "address": "新北市新店區新生街14號",
+        "reason": "本輪實讀新生街商業列表：秀子早餐店，統編91903230，2022-07-27設立，地址新生里新生街14號、早餐店業。餐廳頁實開逾時，搜尋索引地址相符；名冊為民間整理非政府現況保證。完整母表名稱與新生街14號均未匹配。"
+      },
+      {
+        "id": "user-gap-994cc97e05fa",
+        "name": "頭家牛肉麵",
+        "address": "新北市新店區新生街3巷2號",
+        "reason": "實開Tripadvisor正文可讀頭家牛肉麵及新生街3巷2號。資料與食記較舊，不能當2026營業確認；電話第三方有5630/5639差異需核。完整母表無此店名/地址；忠順街159號老頭家客家菜屬另一店。"
+      },
+      {
+        "id": "user-gap-31bfea299308",
+        "name": "客來吃樂（新店光明店）",
+        "address": "新北市新店區光明街41號",
+        "reason": "實讀商家介紹的店名、光明街41號及電話02-2916-0592，介紹麵線與綠豆算。完整母表無客來吃樂或41號；37號光明鮮水餃汕頭意麵及43號中央餅坊不合併。此頁較舊，現況需續核；不以是否有Order online字樣決定收錄。"
+      },
+      {
+        "id": "user-gap-9332915e48b9",
+        "name": "邱比特串燒（新店光明店）",
+        "address": "新北市新店區光明街183號",
+        "reason": "本輪實讀店家介紹：光明街183號、門牌在光明街但店面朝北新路，為串燒宵夜攤。完整母表店名與183號均未匹配。第三方頁自述2026營業查核未獨立採信，官方FB本次Cache miss；暫列候選，不聲稱現場/主代理已確認。"
+      },
+      {
+        "id": "user-gap-ab66de21c3c0",
+        "name": "上醬炭烤",
+        "address": "新北市新店區光明街210號",
+        "reason": "實開餐廳資料正文列上醬炭烤與光明街210號；頁面原發表2023。另鏡報報導搜尋索引描述由永和遷來同址，但全文Cache miss，未當作已實讀。完整母表無上醬或210號；沒有把其他無地址炭烤攤自動合併。"
+      },
+      {
+        "id": "user-gap-39eeb9cf7e6b",
+        "name": "新鮮豆漿店",
+        "address": "新北市新店區新生街3巷2號1樓路旁",
+        "reason": "實讀新生街民間商業列表，統編49970762、餐食攤販、登記位置為3巷2號1樓路旁；個別頁Cache miss。完整母表無新鮮豆漿店。頭家牛肉麵同門牌但早餐路旁攤與麵店可能共址，尚無同店異名證據，不能合併；現況待查。"
+      }
+    ],
+    "existing_alias": "Fun Food → 豐舞，保留osm-node-9777682373並支援異名搜尋",
+    "existing_records": 2,
+    "possible_duplicate_records": 1,
+    "full_census_complete": false
+  },
+  "check_2": {
+    "main_browser_reviews": [
+      {
+        "id": "maps-xinglou-porkrice",
+        "name": "興樓古早排骨飯",
+        "status": "pending",
+        "redirect_id_clue": "@607tphbz",
+        "evidence": "主代理Google搜尋評論面板核中正421號，搜line有2則結果，其中kelly chen一年前提可用LINE點餐，Wei三年前提加好友，均未附URL或ID。另實開既有短連wBjdmaH，確實轉到@607tphbz加入好友QR頁；公開頁未顯示店名地址及商品時段，ID作轉址線索。"
+      },
+      {
+        "id": "jing-beauty-zhuangjing",
+        "name": "輕靚美",
+        "status": "pending",
+        "redirect_id_clue": "@378teord",
+        "evidence": "主代理評論面板核莊敬店537號，搜line及https無結果；搜點餐讀Mandy Hsu兩年前評論及業主回應，業主稱可線上點餐外帶外送，但沒有網址/ID。實開既有短連k2ZjqOH轉@378teord加入好友QR頁；未顯示本分店選餐時段，不以付款/集點敘述升級服務。"
+      },
+      {
+        "id": "maps-weiyi-jpfood",
+        "name": "威益食堂",
+        "status": "pending",
+        "redirect_id_clue": "@496dhlys",
+        "evidence": "主代理評論面板核檳榔9之1，搜line沒有結果；搜點餐僅內用QR點餐及服務敘述，未得外帶自主網址。實開既有短連vXgi3e2轉@496dhlys加入好友QR頁；公開頁不顯示分店或自主流程，不因內用QR推定自取。"
+      },
+      {
+        "id": "osm-node-9775314372",
+        "name": "星島海南雞飯",
+        "status": "pending",
+        "redirect_id_clue": null,
+        "evidence": "主代理Google評論面板核新店中正139號，搜line結果主要是LINE Pay付款與內用掃碼點餐。K H、Rich Lin評論未提供LINE點餐URL或ID；不將LINE Pay當LINE訂餐證據。原LINE候選不升級服務。"
+      }
+    ],
+    "known_official_hakka_line": "@025idbdc",
+    "new_service_confirmations": 0,
+    "method": "Google搜尋商家→查看所有評論→搜尋評論；免登入，僅公開來源與短鏈轉址；評論不等同已驗自主流程",
+    "local_evidence_triage": {
+      "records": 1854,
+      "source_sha256": "90f1f0988a52b28343151be27c23055b3316bfe2b5472d7d52af71ceaab1abdf",
+      "additional_strict_missing_entrance_candidates": 0,
+      "limitations": "僅完整本地證據篩選，不表示1854筆評論均操作"
+    }
+  },
+  "check_3": {
+    "public_records": 1854,
+    "status_counts": {
+      "pending": 1811,
+      "excluded": 8,
+      "confirmed": 35
+    },
+    "source_sha256": "3afe85f2900db924bb5055016546ece15714f1f6d4f9a64f35d626c779832c71",
+    "all_census_ids_present": true,
+    "all_saved_store_ids_present": true,
+    "website_saved": 64,
+    "website_active": 62,
+    "observed_main_three_km_display": 47,
+    "reason_previously_missing": "主站只載入stores且過濾服務、地理範圍；待查母表只提供CSV，客家未驗自助流程所以未在stores。",
+    "fix": "新增audit.html可搜尋完整母表；主站無結果提供帶查詢的盤點入口。待查與LINE線索清楚標示，不提供已確認點餐承諾，不把Google候選坐標新增到Leaflet。",
+    "local_url": "http://127.0.0.1:8080/audit.html?q=客家滷味",
+    "deployment": "本機靜態檔已更新，未部署遠端",
+    "previous_source_sha256": "90f1f0988a52b28343151be27c23055b3316bfe2b5472d7d52af71ceaab1abdf",
+    "map_followup": {
+      "problem": "已盤點但未驗下單的店家被主站排除，且局部地圖範圍可能繼續隱藏搜尋結果",
+      "fix": "主站合併已收錄與待查候選；獨立定位可顯示地圖標記，未知定位仍可清單搜尋；深連結搜尋重設局部範圍並提示",
+      "candidate_records": 1846,
+      "independent_located_candidates": 1730,
+      "hakka_marker": true,
+      "hakka_coordinates": [
+        24.9677567,
+        121.5410124
+      ],
+      "hakka_coordinateSource": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "hakka_service_status": "pending",
+      "url": "http://127.0.0.1:8080/index.html?q=客家滷味",
+      "tests": 64,
+      "browser_pin_visible_above_panel": true,
+      "observed_pin_bottom": 427.3,
+      "observed_sheet_top": 486.1,
+      "viewport_followup_2026_11_30": {
+        "reproduced": "面板收合時標記仍在DOM但top62.3，地圖top332.3，實際不在可見區；前次僅展開面板驗證不足",
+        "fix": "面板切換與transitionend、尺寸變動後校正視野；禁用尺寸更新自動平移；保留標記及店名顯示區",
+        "browser_checked": ["深連結重載", "店家詳情", "附近清單", "面板收合", "390x844尺寸切換後恢復原尺寸"],
+        "final_collapsed_pin_visible": true,
+        "final_pin_bottom": 702.3,
+        "final_sheet_top": 906.8,
+        "auto_search": "平移或縮放停止250毫秒後更新既有盤點資料；保留店名分類服務；程式定位不觸發，不反覆移動地圖",
+        "browser_auto_search": {"keyboard_pan": "PASS", "zoom_results_before": 143, "zoom_results_after": 67, "query_preserved": true},
+        "node_regression_tests": 15,
+        "deployment": "本機靜態網站已更新，未遠端部署"
+      }
+    }
+  },
+  "validation": {
+    "workflow_tests": 45,
+    "public_projection_tests": 5,
+    "public_search_tests": 5,
+    "census_offline": "PASS",
+    "browser_checks": [
+      "主站搜尋客家→盤點頁",
+      "客家@025idbdc及加入入口標待驗",
+      "醬師父新候選可搜尋",
+      "@378teord標待核身分",
+      "待查篩選及第2頁",
+      "Fun Food搜尋原豐舞ID"
+    ],
+    "diff_check": "PASS"
+  }
+}

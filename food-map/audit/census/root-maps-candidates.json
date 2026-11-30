@@ -1,0 +1,11 @@
+[
+ {"match_id":"osm-node-3867437306","name":"圍樂鮮境精緻涮涮鍋","address":"新北市新店區民權路15號","coordinates":[24.982713,121.5422],"map_data":"!4m7!3m6!1s0x346801f21b308371:0x57f963ecbaf8f8b9!8m2!3d24.982713!4d121.5422!16s%2Fg%2F11fzfbgk5q"},
+ {"match_id":"osm-node-4384259020","name":"永哥港式點心坊","address":"新北市新店區寶安街36號","coordinates":[24.9825136,121.542085],"map_data":"!4m7!3m6!1s0x346801f95d8bf691:0x88586ae8f794574d!8m2!3d24.9825136!4d121.542085!16s%2Fg%2F11b638_z3z"},
+ {"match_id":"osm-node-6024241232","name":"原粹蔬食作","address":"新北市新店區北新路三段206巷1弄7號","coordinates":[24.9846188,121.541563],"map_data":"!4m7!3m6!1s0x346801f9580cfa55:0x90ac42d1f3b38530!8m2!3d24.9846188!4d121.541563!16s%2Fg%2F11b7lntpx9"},
+ {"id":"maps-korakuen-dapinglin","name":"後樂園町日式大眾居食屋 大坪林店","category":"日式料理","address":"新北市新店區北新路三段151號","coordinates":[24.9834947,121.5410742],"map_data":"!4m7!3m6!1s0x346801007f0cbce3:0xd050b684023b87cf!8m2!3d24.9834947!4d121.5410742!16s%2Fg%2F11vz7t_j3j"},
+ {"id":"maps-saizeriya-dapinglin","name":"薩莉亞 大坪林店","category":"義大利麵","address":"新北市新店區民權路25號2樓","coordinates":[24.982799,121.541012],"map_data":"!4m7!3m6!1s0x346801f93e467ffd:0xa5a6c3b38e821a1a!8m2!3d24.982799!4d121.541012!16s%2Fg%2F11c43q4418"},
+ {"match_id":"osm-node-13410524584","name":"千壽司旗艦店","address":"新北市新店區寶安街38號","coordinates":[24.9826154,121.5420773],"map_data":"!4m7!3m6!1s0x3442a817d2f32d1d:0xda0d0b6610d7ac2a!8m2!3d24.9826154!4d121.5420773!16s%2Fg%2F11g01sf2y5"},
+ {"id":"maps-shanshang-yeyou","name":"上山採覓野遊店","category":"早午餐","address":"新北市新店區北新路三段95巷1號","coordinates":[24.9816669,121.541137],"map_data":"!4m7!3m6!1s0x346801006d2bc4bd:0x95f8b68f97177f39!8m2!3d24.9816669!4d121.541137!16s%2Fg%2F11xv7sn8_d"},
+ {"match_id":"osm-node-12855279101","name":"禾豐安麵食館","address":"新北市新店區寶安街52號","coordinates":[24.9835484,121.5418812],"map_data":"!4m7!3m6!1s0x3442a99961e366f5:0x821744408744c47f!8m2!3d24.9835484!4d121.5418812!16s%2Fg%2F11mr2tg9lr"},
+ {"match_id":"osm-node-4142892484","name":"舊識西餐廳","address":"新北市新店區民權路38號2樓","coordinates":[24.983065,121.540686],"map_data":"!4m7!3m6!1s0x346801f93ce13d75:0x6d1ee3c9d48bac1!8m2!3d24.983065!4d121.540686!16s%2Fg%2F1td9ydyq"}
+]

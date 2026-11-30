@@ -1,0 +1,50 @@
+{
+  "policy": "2026-11-30使用者明確指定：只要店家回覆提供LINE ID，一律當作已確認訂餐入口，不再要求另核帳號有效性或公開帳號頁。保留回覆來源與判定依據；人工聯繫與自助流程分開記錄，不推定自取、外送或費用。已核實官方公開帳號的入口也保留確認。",
+  "reviews": [
+    {
+      "id": "osm-node-3780638676",
+      "status": "confirmed",
+      "review_method": "browser_review",
+      "checked_at": "2026-11-30",
+      "line_id": "@howdine",
+      "url": "https://page.line.me/ccv9287n?oat__id=6210562&openQrModal=true#basicInfo-2062985456266329",
+      "account_exists": true,
+      "identity_matched": true,
+      "public_profile_visible": true,
+      "autonomous_ordering_verified": false,
+      "evidence": "主代理內部瀏覽器實讀官方LINE公開頁：豪鼎飯店、@howdine、北新路三段205號、大坪林捷運站，並有聊天按鈕；名稱與盤點北新旗艦館地址相符。依使用者新規則列已確認LINE入口，未驗聊天回覆、選餐、取餐時段、自取、外送或費用。",
+      "sources": [
+        "https://page.line.me/ccv9287n?oat__id=6210562&openQrModal=true#basicInfo-2062985456266329"
+      ]
+    },
+    {
+      "id": "maps-hakka-luwei-xindian",
+      "status": "confirmed",
+      "review_method": "browser_review",
+      "checked_at": "2026-11-30",
+      "line_id": "@025idbdc",
+      "url": "https://line.me/R/ti/p/@025idbdc?from=page&searchId=025idbdc",
+      "account_exists": null,
+      "identity_matched": null,
+      "public_profile_visible": false,
+      "autonomous_ordering_verified": false,
+      "evidence": "主代理重新開啟既有page.line.me/025idbdc，轉至加入好友QR頁；僅顯示掃描行動條碼加入好友及通用LINE說明，無帳號名稱或本店地址。業主舊評論提供此ID，但目前公開頁不足以核實帳號仍有效。未判失效，也不因QR頁可開啟升級。 | 依主代理先前實讀Google評論：YuTing Weng詢問LINE點餐，業主回覆提供@025idbdc並稱官方Line點餐。使用者本輪明確指定，店家回覆提供ID即確認入口，因此升級；未聲稱另證實帳號有效或自助功能。",
+      "reason": "依使用者指定標準，店家回覆提供LINE ID即列已確認訂餐入口。",
+      "sources": [
+        "https://line.me/R/ti/p/@025idbdc?from=page&searchId=025idbdc",
+        "https://www.google.com/search?q=客家滷味+新店+評論#lrd=0x3468018b36d6ea17:0x93ba40f9622759a0,1,,,,&rft=line"
+      ],
+      "previous_reviews": [
+        {
+          "status": "pending",
+          "checked_at": "2026-11-30",
+          "evidence": "主代理重新開啟既有page.line.me/025idbdc，轉至加入好友QR頁；僅顯示掃描行動條碼加入好友及通用LINE說明，無帳號名稱或本店地址。業主舊評論提供此ID，但目前公開頁不足以核實帳號仍有效。未判失效，也不因QR頁可開啟升級。",
+          "reason": "LINE連結可開啟，但僅顯示通用QR加入頁；帳號有效性及當前店家身分待核實。"
+        }
+      ],
+      "owner_reply_provided_id": true,
+      "owner_reply_source": "https://www.google.com/search?q=客家滷味+新店+評論#lrd=0x3468018b36d6ea17:0x93ba40f9622759a0,1,,,,&rft=line",
+      "owner_reply_context": "YuTing Weng評論下方，業主回覆提供@025idbdc，稱官方Line點餐；評論介面顯示3年前。"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-11-30",
+  "result": "PASS",
+  "master": "audit/qualification-registry.json",
+  "schema_version": 2,
+  "master_count": 1857,
+  "qualification_counts": {
+    "qualified": 64,
+    "pending": 1793,
+    "confirmed_unqualified": 0
+  },
+  "master_sha256": "54af6a352aa509664ca858839a53ecf6973ac46bbf12672439d493e2da366507",
+  "csv_role": "generated_export_only",
+  "new_pending_ids": [
+    "maps-chuyuan-ramen-beixin",
+    "maps-chongguang-rice-noodle",
+    "maps-xingxin-tree-snacks"
+  ],
+  "shared_address_ids_preserved": true,
+  "pending_records_are_not_auto_skipped": true,
+  "manual_decision_persistence": "PASS",
+  "rebuild_idempotence": "PASS",
+  "public_and_map_ids_equal_master": true,
+  "new_google_coordinates_plotted": false,
+  "coverage": {
+    "source": "coverage-events.json",
+    "events": 1,
+    "partial_area_search_events": 1,
+    "completed_grids": 0,
+    "completed_grid_categories": 0
+  },
+  "tests": {
+    "audit_python": 15,
+    "pipeline_python": 23,
+    "census_python": 48,
+    "node": 21,
+    "total": 107,
+    "census_offline": "PASS"
+  },
+  "browser": {
+    "three_status_options": true,
+    "new_candidate_pending_search": true,
+    "confirmed_unqualified_zero_filter": true,
+    "hakka_owner_line_still_qualified": true,
+    "pending_map_markers": 0
+  },
+  "limits": [
+    "尚未完成全區逐格普查",
+    "新補登3筆尚待獨立定位與直接訂餐入口驗證",
+    "已確認不符合目前為0，沒有把缺乏證據當成否定證據"
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {"date":"2026-11-30","agent":"root","method":"CUA IAB可見頁面人工查詢","query":"大坪林站 餐廳","source":"https://www.google.com/maps/search/大坪林站+餐廳/","observed":"搜尋結果讀到蘇杭、P&P、圍樂鮮境、創義麵、永哥、原粹共6筆。這是畫面可見結果，不是全部店家。Maps顯示『Google 地圖目前只顯示部分內容。』及顯示更多按鈕。","grid_complete":false,"cap_status":"部分內容明確；實際數量上限未知","next_step":"縮小街區或125公尺子格逐類搜尋；未執行的子格不能標完成"},
+  {"date":"2026-11-30","agent":"root","method":"Maps商家→官方Oddle→門市自取選擇","source":"https://suhung.oddle.me/zh_TW","observed":"讀Maps蘇杭大坪林店詳情和官方Oddle。展開stores大坪林店自取／配送時段，商品選擇後選自取→大坪林店→2026/11/30，打開時段選單有12:30–12:45等選項。未下單、未付款、未註冊，無私人地址輸入。","grid_complete":false,"next_step":"個別配送地址及結帳費用尚待確認"},
+  {"date":"2026-11-30","agent":"root","method":"Maps可見顯示更多按鈕","source":"https://www.google.com/maps/search/大坪林站+餐廳/","observed":"實際按搜尋結果顯示更多一次，追加6筆：後樂園町、薩莉亞、千壽司、上山採覓野遊店、禾豐安、舊識，連同原6筆共12筆已讀結果。仍有部分內容警示。已保存商家URL中的座標與來源；尚未讀盡這組搜尋所有結果。","grid_complete":false,"cap_status":"顯示更多可追加結果；不能把初始6筆當來源上限，也不能把12筆當完整","next_step":"續讀未完成結果，逐格與分類仍待查核；不得宣稱無法分頁"}
+]

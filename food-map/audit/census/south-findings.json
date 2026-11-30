@@ -1,0 +1,1514 @@
+[
+  {
+    "existing_id": "osm-node-2839793696",
+    "name": "WooTea五桐號",
+    "branch": "新北 大坪林店",
+    "category": "咖啡廳 | 飲料店",
+    "address": "231新北市新店區北新路三段156號一樓",
+    "coordinates": {
+      "latitude": 24.9827322,
+      "longitude": 121.5415442
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=WooTea%E4%BA%94%E6%A1%90%E8%99%9F+%E6%96%B0%E5%8C%97+%E5%A4%A7%E5%9D%AA%E6%9E%97%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B5156%E8%99%9F%E4%B8%80%E6%A8%93",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/2839793696"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-2667124121",
+    "name": "茶湯會",
+    "branch": "新店大坪林店",
+    "category": "咖啡廳 | 飲料店",
+    "address": "231新北市新店區民權路23-1號",
+    "coordinates": {
+      "latitude": 24.9827957,
+      "longitude": 121.5416729
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E8%8C%B6%E6%B9%AF%E6%9C%83+%E6%96%B0%E5%BA%97%E5%A4%A7%E5%9D%AA%E6%9E%97%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E6%B0%91%E6%AC%8A%E8%B7%AF23-1%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/2667124121"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-2839793704",
+    "name": "拾汣茶屋",
+    "branch": "新店大坪林店",
+    "category": "咖啡廳 | 飲料店",
+    "address": "231新北市新店區北新路三段152號一樓",
+    "coordinates": {
+      "latitude": 24.9825896,
+      "longitude": 121.5415637
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E6%8B%BE%E6%B1%A3%E8%8C%B6%E5%B1%8B+%E6%96%B0%E5%BA%97%E5%A4%A7%E5%9D%AA%E6%9E%97%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B5152%E8%99%9F%E4%B8%80%E6%A8%93",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/2839793704"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-2667124122",
+    "name": "Subway",
+    "branch": "大坪林店",
+    "category": "其他餐飲類別",
+    "address": "231新北市新店區民權路23號",
+    "coordinates": {
+      "latitude": 24.9827939,
+      "longitude": 121.5417397
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=Subway+%E5%A4%A7%E5%9D%AA%E6%9E%97%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E6%B0%91%E6%AC%8A%E8%B7%AF23%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/2667124122"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-9376359557",
+    "name": "一手私藏世界紅茶",
+    "branch": "新店大坪林店",
+    "category": "咖啡廳 | 飲料店",
+    "address": "231新北市新店區民權路21-1號",
+    "coordinates": {
+      "latitude": 24.9827934,
+      "longitude": 121.541793
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E6%89%8B%E7%A7%81%E8%97%8F%E4%B8%96%E7%95%8C%E7%B4%85%E8%8C%B6+%E6%96%B0%E5%BA%97%E5%A4%A7%E5%9D%AA%E6%9E%97%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E6%B0%91%E6%AC%8A%E8%B7%AF21-1%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/9376359557"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-2839793703",
+    "name": "可口豬腳大王",
+    "branch": "",
+    "category": "其他餐飲類別",
+    "address": "新北市新店區北新路三段119號",
+    "coordinates": {
+      "latitude": 24.9824541,
+      "longitude": 121.5412594
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E5%8F%AF%E5%8F%A3%E8%B1%AC%E8%85%B3%E5%A4%A7%E7%8E%8B++%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B5119%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/2839793703",
+      "https://footinder.com.tw/新北市新店區/32217/",
+      "https://www.bigfang.tw/blog/post/25479922"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（地址衝突待核對）",
+    "evidence": "地址衝突：既有OSM/CSV119號，公開近期文章與商家彙整129號；未直接讀取Maps，地址座標保留原值並待核對；未找到自主訂餐入口。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C11"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-4384259027",
+    "name": "福圓號",
+    "branch": "大坪林門市",
+    "category": "烘焙",
+    "address": "231新北市新店區民權路21號",
+    "coordinates": {
+      "latitude": 24.9827927,
+      "longitude": 121.541839
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%9C%93%E8%99%9F+%E5%A4%A7%E5%9D%AA%E6%9E%97%E9%96%80%E5%B8%82+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E6%B0%91%E6%AC%8A%E8%B7%AF21%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/4384259027"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-2839793679",
+    "name": "新北市農會文山茶推廣中心",
+    "branch": "",
+    "category": "飲料店",
+    "address": "231新北市新店區北新路三段148號",
+    "coordinates": {
+      "latitude": 24.9824096,
+      "longitude": 121.5416009
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8C%97%E5%B8%82%E8%BE%B2%E6%9C%83%E6%96%87%E5%B1%B1%E8%8C%B6%E6%8E%A8%E5%BB%A3%E4%B8%AD%E5%BF%83++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B5148%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/2839793679"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-9613222163",
+    "name": "福勝亭",
+    "branch": "新店店",
+    "category": "便當 | 麵店",
+    "address": "新北市新店區北新路三段113號2樓",
+    "coordinates": {
+      "latitude": 24.9823201,
+      "longitude": 121.5412797
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%8B%9D%E4%BA%AD+%E6%96%B0%E5%BA%97%E5%BA%97+%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B5113%E8%99%9F2%E6%A8%93",
+    "source_urls": [
+      "https://www.tonkatsu.com.tw/",
+      "https://online.order.erptaiwan.com/TonKatsu/",
+      "https://www.openstreetmap.org/node/9613222163"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C11"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "已確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-4033147902",
+    "name": "星巴克",
+    "branch": "",
+    "category": "咖啡廳",
+    "address": "",
+    "coordinates": {
+      "latitude": 24.9825481,
+      "longitude": 121.5407565
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E6%98%9F%E5%B7%B4%E5%85%8B+24.9825481%2C121.5407565",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/4033147902"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C11"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-4328118619",
+    "name": "馬可先生",
+    "branch": "大坪林店",
+    "category": "烘焙",
+    "address": "231新北市新店區北新路三段144號",
+    "coordinates": {
+      "latitude": 24.98226,
+      "longitude": 121.5416098
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E9%A6%AC%E5%8F%AF%E5%85%88%E7%94%9F+%E5%A4%A7%E5%9D%AA%E6%9E%97%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B5144%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/4328118619"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-13410524584",
+    "name": "千壽司",
+    "branch": "旗艦店",
+    "category": "日式料理",
+    "address": "231新北市新店區寶安街38號",
+    "coordinates": {
+      "latitude": 24.9826237,
+      "longitude": 121.5420575
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E5%A3%BD%E5%8F%B8+%E6%97%97%E8%89%A6%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%AF%B6%E5%AE%89%E8%A1%9738%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/13410524584",
+      "https://www.fonfood.com/store/814489/branch",
+      "https://home.gamer.com.tw/artwork.php?sn=6356722"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "分店資料核對寶安街38號。只找到2026/06/27到店由店員提供QR Code點餐紀錄，無遠端自取/自主外送訂餐證據；保留待確認，不能把內用掃碼當符合。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-4384259020",
+    "name": "永哥港式點心坊",
+    "branch": "",
+    "category": "其他餐飲類別",
+    "address": "231新北市新店區寶安街36號",
+    "coordinates": {
+      "latitude": 24.9825165,
+      "longitude": 121.542091
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E6%B0%B8%E5%93%A5%E6%B8%AF%E5%BC%8F%E9%BB%9E%E5%BF%83%E5%9D%8A++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%AF%B6%E5%AE%89%E8%A1%9736%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/4384259020",
+      "https://newtaipei.travel/zh-tw/shop/detail/403059"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "新北觀光旅遊網業者提供頁核對寶安街36號；找到電話、社群、訂位與菜單，尚未找到有效自主訂餐入口。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-3867437306",
+    "name": "圍樂鮮境精緻涮涮鍋",
+    "branch": "民權店",
+    "category": "火鍋",
+    "address": "231新北市新店區民權路15號",
+    "coordinates": {
+      "latitude": 24.9827679,
+      "longitude": 121.5422078
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E5%9C%8D%E6%A8%82%E9%AE%AE%E5%A2%83%E7%B2%BE%E7%B7%BB%E6%B6%AE%E6%B6%AE%E9%8D%8B+%E6%B0%91%E6%AC%8A%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E6%B0%91%E6%AC%8A%E8%B7%AF15%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/3867437306"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-2919811074",
+    "name": "小蔬杭上海風蔬食飲茶",
+    "branch": "",
+    "category": "中式料理 | 素食",
+    "address": "231新北市新店區北新路三段105巷2號",
+    "coordinates": {
+      "latitude": 24.9822604,
+      "longitude": 121.5407722
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E8%94%AC%E6%9D%AD%E4%B8%8A%E6%B5%B7%E9%A2%A8%E8%94%AC%E9%A3%9F%E9%A3%B2%E8%8C%B6++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B5105%E5%B7%B72%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/2919811074",
+      "https://greenlife.oddle.me/zh_TW",
+      "https://greenlife.oddle.me/zh_TW/stores"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C11"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-9207746621",
+    "name": "小木屋鬆餅",
+    "branch": "新店大坪林店",
+    "category": "其他餐飲類別",
+    "address": "231新北市新店區民權路13號",
+    "coordinates": {
+      "latitude": 24.9827685,
+      "longitude": 121.5422884
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%9C%A8%E5%B1%8B%E9%AC%86%E9%A4%85+%E6%96%B0%E5%BA%97%E5%A4%A7%E5%9D%AA%E6%9E%97%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E6%B0%91%E6%AC%8A%E8%B7%AF13%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/9207746621",
+      "https://shinemood2006.com/shop.php?c=6",
+      "https://nidin.shop/shinemood_nidin/"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "你訂（品牌層級證據；分店待確認）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "品牌官網核對新北大坪林店地址民權路13號、電話02-8919-3621；你訂官方成功案例確認品牌採用你訂，但尚無此分店實際訂餐網址，不能推定分店支援。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-9207746622",
+    "name": "早餐屋",
+    "branch": "",
+    "category": "早餐",
+    "address": "231新北市新店區民權路13號",
+    "coordinates": {
+      "latitude": 24.9827706,
+      "longitude": 121.5423418
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E6%97%A9%E9%A4%90%E5%B1%8B++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E6%B0%91%E6%AC%8A%E8%B7%AF13%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/9207746622"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-9182753606",
+    "name": "茉羚",
+    "branch": "",
+    "category": "早餐",
+    "address": "231新北市新店區寶安街25號",
+    "coordinates": {
+      "latitude": 24.9821729,
+      "longitude": 121.541965
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E8%8C%89%E7%BE%9A++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%AF%B6%E5%AE%89%E8%A1%9725%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/9182753606"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-14169686194",
+    "name": "味譚韓式烤肉吃到飽",
+    "branch": "大坪林店",
+    "category": "韓式料理",
+    "address": "231新北市新店區二十張路1巷1弄8號",
+    "coordinates": {
+      "latitude": 24.9823782,
+      "longitude": 121.540335
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E5%91%B3%E8%AD%9A%E9%9F%93%E5%BC%8F%E7%83%A4%E8%82%89%E5%90%83%E5%88%B0%E9%A3%BD+%E5%A4%A7%E5%9D%AA%E6%9E%97%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E4%BA%8C%E5%8D%81%E5%BC%B5%E8%B7%AF1%E5%B7%B71%E5%BC%848%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/14169686194",
+      "https://www.opentable.com/restaurant/profile/309461"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（地址衝突待核對）",
+    "evidence": "地址衝突：既有二十張路1巷1弄8號，OpenTable為1巷2弄8號。訂位不等於訂餐，未找到線上自取入口。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C11"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-13893853505",
+    "name": "雞肉本家",
+    "branch": "大坪林店",
+    "category": "小吃",
+    "address": "231新北市新店區二十張路3-5號",
+    "coordinates": {
+      "latitude": 24.9827104,
+      "longitude": 121.5401921
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E9%9B%9E%E8%82%89%E6%9C%AC%E5%AE%B6+%E5%A4%A7%E5%9D%AA%E6%9E%97%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E4%BA%8C%E5%8D%81%E5%BC%B5%E8%B7%AF3-5%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/13893853505"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "本次執行店名加訂餐關鍵字搜尋，未取得此分店可驗證的自主點餐入口；保留未確認。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C11"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "maps-buttercake",
+    "name": "Butter Cake Café 奶油蛋糕咖啡廳",
+    "branch": "",
+    "category": "咖啡廳 | 甜點",
+    "address": "新北市新店區北新路三段105巷11號",
+    "coordinates": {
+      "latitude": 24.9819398,
+      "longitude": 121.5407401
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/",
+    "source_urls": [
+      "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/",
+      "https://evavin.com/shop/butter-cake-cafe-dapinglin"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "街巷母清單反查找到公開店家地址；尚未取得遠端自取或店家外送點餐證據。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C11"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-2961158874",
+    "name": "天仁茗茶",
+    "branch": "",
+    "category": "咖啡廳 | 飲料店",
+    "address": "231新北市新店區北新路三段93號",
+    "coordinates": {
+      "latitude": 24.9817785,
+      "longitude": 121.541371
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%BB%81%E8%8C%97%E8%8C%B6++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B593%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/2961158874"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "maps-onceagain",
+    "name": "Once Again Cafe 再來咖啡新店店",
+    "branch": "",
+    "category": "咖啡廳",
+    "address": "新北市新店區北新路三段105巷11-1號",
+    "coordinates": {
+      "latitude": 24.982021,
+      "longitude": 121.540577
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/",
+    "source_urls": [
+      "https://www.google.com/maps/search/新店民權路咖啡飲料甜點/",
+      "https://www.fonfood.com/store/62423"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "街巷母清單反查找到公開店家地址；尚未取得遠端自取或店家外送點餐證據。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C11"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-9182753605",
+    "name": "肉骨潘",
+    "branch": "",
+    "category": "其他餐飲類別",
+    "address": "231新北市新店區寶安街22號",
+    "coordinates": {
+      "latitude": 24.9820149,
+      "longitude": 121.5421367
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E8%82%89%E9%AA%A8%E6%BD%98++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%AF%B6%E5%AE%89%E8%A1%9722%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/9182753605",
+      "https://pekoblog.tw/bakkutpan/",
+      "https://go.17eat.com/290/"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "近期文章只說店內掃碼點餐，另有非官方文章稱無外送，未取得官方遠端自取入口；不採非官方無外送說法當結論。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-3812614657",
+    "name": "白甘蔗養生涮涮屋",
+    "branch": "新店民權店",
+    "category": "火鍋",
+    "address": "231新北市新店區民權路5-1號",
+    "coordinates": {
+      "latitude": 24.9827775,
+      "longitude": 121.5427606
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E7%94%98%E8%94%97%E9%A4%8A%E7%94%9F%E6%B6%AE%E6%B6%AE%E5%B1%8B+%E6%96%B0%E5%BA%97%E6%B0%91%E6%AC%8A%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E6%B0%91%E6%AC%8A%E8%B7%AF5-1%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/3812614657"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-9221345594",
+    "name": "紅葉蛋糕",
+    "branch": "新店店",
+    "category": "甜點 | 烘焙",
+    "address": "231新北市新店區民權路5號",
+    "coordinates": {
+      "latitude": 24.9827803,
+      "longitude": 121.5428292
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E7%B4%85%E8%91%89%E8%9B%8B%E7%B3%95+%E6%96%B0%E5%BA%97%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E6%B0%91%E6%AC%8A%E8%B7%AF5%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/9221345594"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-12855388701",
+    "name": "四月羊咖啡館",
+    "branch": "",
+    "category": "咖啡廳",
+    "address": "新北市新店區北新路三段65巷12弄21號",
+    "coordinates": {
+      "latitude": 24.981704,
+      "longitude": 121.5406516
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E5%9B%9B%E6%9C%88%E7%BE%8A%E5%92%96%E5%95%A1%E9%A4%A8++%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B565%E5%B7%B712%E5%BC%8421%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/12855388701"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "本次執行店名加訂餐關鍵字搜尋，未取得此分店可驗證的自主點餐入口；保留未確認。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C11"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-3503443033",
+    "name": "三三活力早餐",
+    "branch": "大坪林店",
+    "category": "早餐",
+    "address": "231新北市新店區民權路5號",
+    "coordinates": {
+      "latitude": 24.9827762,
+      "longitude": 121.5428898
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E4%B8%89%E6%B4%BB%E5%8A%9B%E6%97%A9%E9%A4%90+%E5%A4%A7%E5%9D%AA%E6%9E%97%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E6%B0%91%E6%AC%8A%E8%B7%AF5%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/3503443033"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "本次執行店名加訂餐關鍵字搜尋，未取得此分店可驗證的自主點餐入口；保留未確認。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-2772752603",
+    "name": "摩斯漢堡",
+    "branch": "",
+    "category": "漢堡",
+    "address": "231新北市新店區民權路45號",
+    "coordinates": {
+      "latitude": 24.9827729,
+      "longitude": 121.5397588
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E6%91%A9%E6%96%AF%E6%BC%A2%E5%A0%A1++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E6%B0%91%E6%AC%8A%E8%B7%AF45%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/2772752603"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "本次執行店名加訂餐關鍵字搜尋，未取得此分店可驗證的自主點餐入口；保留未確認。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C11"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-9736334992",
+    "name": "寶安越南美食坊",
+    "branch": "",
+    "category": "越南料理",
+    "address": "231新北市新店區寶安街10號",
+    "coordinates": {
+      "latitude": 24.9813979,
+      "longitude": 121.5422458
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E5%AF%B6%E5%AE%89%E8%B6%8A%E5%8D%97%E7%BE%8E%E9%A3%9F%E5%9D%8A++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%AF%B6%E5%AE%89%E8%A1%9710%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/9736334992",
+      "https://www.foodyas.com/TW/Xinbei/109873504819376/寶安越南美食坊"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "社群轉載資料核對寶安街10號、電話02-29126655；未取得官方自主訂餐網址，保留未確認。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-9438416443",
+    "name": "中興早餐店",
+    "branch": "",
+    "category": "早餐",
+    "address": "231新北市新店區中興路三段221號一樓",
+    "coordinates": {
+      "latitude": 24.9825772,
+      "longitude": 121.5432201
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E8%88%88%E6%97%A9%E9%A4%90%E5%BA%97++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E4%B8%AD%E8%88%88%E8%B7%AF%E4%B8%89%E6%AE%B5221%E8%99%9F%E4%B8%80%E6%A8%93",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/9438416443"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-13481893429",
+    "name": "飛碟早餐",
+    "branch": "新店北新店",
+    "category": "早餐",
+    "address": "231新北市新店區北新路三段65巷6號",
+    "coordinates": {
+      "latitude": 24.981107,
+      "longitude": 121.5411482
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E9%A3%9B%E7%A2%9F%E6%97%A9%E9%A4%90+%E6%96%B0%E5%BA%97%E5%8C%97%E6%96%B0%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B565%E5%B7%B76%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/13481893429"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "本次執行店名加訂餐關鍵字搜尋，未取得此分店可驗證的自主點餐入口；保留未確認。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C11"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-9256386973",
+    "name": "宣私房小廚",
+    "branch": "",
+    "category": "其他餐飲類別",
+    "address": "231新北市新店區民權路61號",
+    "coordinates": {
+      "latitude": 24.9827839,
+      "longitude": 121.5393515
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E5%AE%A3%E7%A7%81%E6%88%BF%E5%B0%8F%E5%BB%9A++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E6%B0%91%E6%AC%8A%E8%B7%AF61%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/9256386973",
+      "https://www.findcompany.com.tw/宣宣私房小廚/87321351"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "公開商業資料顯示宣宣私房小廚地址民權路61號旁；同名異地結果混雜，尚無官方點餐入口。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C11"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "lecoucou-xindian",
+    "name": "穀咕咕 MealBox",
+    "branch": "新店總店",
+    "category": "便當",
+    "address": "新北市新店區北新路三段65巷14號1樓",
+    "coordinates": {
+      "latitude": 24.9811175,
+      "longitude": 121.5408022
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "https://www.google.com/maps/place/穀穀LeCouCouCafe穀咕咕MealBox/data=!4m6!3m5!1s0x34680138fcaaa4cf:0xc07111f1bc51dc1e!8m2!3d24.9811175!4d121.5408022!16s%2Fg%2F11h4fj46vn",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E7%A9%80%E5%92%95%E5%92%95+MealBox+%E6%96%B0%E5%BA%97%E7%B8%BD%E5%BA%97+%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B565%E5%B7%B714%E8%99%9F1%E6%A8%93",
+    "source_urls": [
+      "https://lecoucou.oddle.me/zh_TW",
+      "https://www.google.com/maps/place/穀穀LeCouCouCafe穀咕咕MealBox/data=!4m6!3m5!1s0x34680138fcaaa4cf:0xc07111f1bc51dc1e!8m2!3d24.9811175!4d121.5408022!16s%2Fg%2F11h4fj46vn",
+      "https://lecoucou.oddle.me/zh_TW/stores",
+      "https://tw-eats.oddle.me/menus/lecoucou"
+    ],
+    "ordering_urls": [
+      "https://lecoucou.oddle.me/zh_TW"
+    ],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "Oddle",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "既有已確認；本次入口部分複查",
+    "evidence": "本次可讀Oddle品牌介紹明列自取、外送/宅配及商品連往lecoucou.oddle.me；點入專屬網址web回Cache miss，未複核即時接單能力。既有CSV已有新店總店自取/外送確認記錄，本次不得據此宣稱完成新驗證。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C11"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "既有已確認（未本次複查）",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-13481893426",
+    "name": "堤亞漢堡",
+    "branch": "北新店",
+    "category": "早餐 | 漢堡",
+    "address": "231新北市新店區北新路三段65巷11號一樓",
+    "coordinates": {
+      "latitude": 24.9809957,
+      "longitude": 121.5411297
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E5%A0%A4%E4%BA%9E%E6%BC%A2%E5%A0%A1+%E5%8C%97%E6%96%B0%E5%BA%97+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B565%E5%B7%B711%E8%99%9F%E4%B8%80%E6%A8%93",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/13481893426"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "收單機構公開清單列堤亞漢堡北新店北新路3段65巷11號1樓；一般搜尋混入永和同名歇業，不可用異地歇業排除本店；本店訂餐入口仍未確認。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C11"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-6155600451",
+    "name": "首都烘培餐廳",
+    "branch": "",
+    "category": "其他餐飲類別",
+    "address": "",
+    "coordinates": {
+      "latitude": 24.9809488,
+      "longitude": 121.5415254
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E9%A6%96%E9%83%BD%E7%83%98%E5%9F%B9%E9%A4%90%E5%BB%B3+24.9809488%2C121.5415254",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/6155600451"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-13668231769",
+    "name": "橘村屋",
+    "branch": "新店大坪林門市",
+    "category": "烘焙",
+    "address": "231新北市新店區北新路三段57號",
+    "coordinates": {
+      "latitude": 24.9808371,
+      "longitude": 121.5416276
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E6%A9%98%E6%9D%91%E5%B1%8B+%E6%96%B0%E5%BA%97%E5%A4%A7%E5%9D%AA%E6%9E%97%E9%96%80%E5%B8%82+231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B557%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/13668231769"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-4160758328",
+    "name": "瑞義意麵",
+    "branch": "",
+    "category": "麵店 | 中式料理",
+    "address": "231新北市新店區中興路三段218號",
+    "coordinates": {
+      "latitude": 24.9826,
+      "longitude": 121.54372
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E7%91%9E%E7%BE%A9%E6%84%8F%E9%BA%B5++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E4%B8%AD%E8%88%88%E8%B7%AF%E4%B8%89%E6%AE%B5218%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/4160758328",
+      "https://kitchenstaffoli.wixsite.com/olirestauranteybar"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "反查只找到鄰店Olí官網作位置說明；未取得瑞義自主訂餐入口。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-12722696203",
+    "name": "佳香豆漿",
+    "branch": "",
+    "category": "早餐",
+    "address": "231新北市新店區寶安街4巷2號一樓",
+    "coordinates": {
+      "latitude": 24.9809326,
+      "longitude": 121.5423758
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E4%BD%B3%E9%A6%99%E8%B1%86%E6%BC%BF++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%AF%B6%E5%AE%89%E8%A1%974%E5%B7%B72%E8%99%9F%E4%B8%80%E6%A8%93",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/12722696203"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-2839793663",
+    "name": "韓蔬‧大發",
+    "branch": "",
+    "category": "韓式料理",
+    "address": "231新北市新店區北新路三段90號",
+    "coordinates": {
+      "latitude": 24.9807842,
+      "longitude": 121.5419987
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E9%9F%93%E8%94%AC%E2%80%A7%E5%A4%A7%E7%99%BC++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B590%E8%99%9F",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/2839793663"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-9415461376",
+    "name": "帕米義麵屋",
+    "branch": "",
+    "category": "麵店 | 異國料理",
+    "address": "231新北市新店區北新路三段82號1;2樓",
+    "coordinates": {
+      "latitude": 24.9806587,
+      "longitude": 121.5420294
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E5%B8%95%E7%B1%B3%E7%BE%A9%E9%BA%B5%E5%B1%8B++231%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E5%8C%97%E6%96%B0%E8%B7%AF%E4%B8%89%E6%AE%B582%E8%99%9F1%3B2%E6%A8%93",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/9415461376",
+      "https://footinder.com.tw/新北市新店區/8354/",
+      "https://ifoodie.tw/post/6752689b7be9c3a9986b3802"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "可核對北新路三段82號；搜尋結果主要Uber Eats與電話，未取得店家自主訂餐網址；無法因未找到而排除。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": true,
+    "qualification": "pending"
+  },
+  {
+    "existing_id": "osm-node-4033147895",
+    "name": "咕咕G廚房",
+    "branch": "",
+    "category": "其他餐飲類別",
+    "address": "",
+    "coordinates": {
+      "latitude": 24.9816977,
+      "longitude": 121.5435695
+    },
+    "coordinate_source": "既有CSV；本次未以Google Maps核驗",
+    "google_maps_url": "",
+    "google_maps_lookup_url": "https://www.google.com/maps/search/?api=1&query=%E5%92%95%E5%92%95G%E5%BB%9A%E6%88%BF+24.9816977%2C121.5435695",
+    "source_urls": [
+      "https://www.openstreetmap.org/node/4033147895"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（本次未逐店查核）",
+    "evidence": "既有母清單帶入供持續查核；不得視為本次Maps搜尋結果",
+    "checked_at": null,
+    "grid_ids": [
+      "G250-R11-C12"
+    ],
+    "google_maps_verified": false,
+    "previous_status": "未確認",
+    "current_review": false,
+    "qualification": "pending"
+  },
+  {
+    "id": "south-discovery-oli-zhongxing220-2",
+    "name": "Olí小酒館",
+    "category": "異國料理",
+    "address": "新北市新店區中興路三段220巷2號1樓",
+    "coordinates": null,
+    "google_maps_url": "",
+    "source_urls": [
+      "https://kitchenstaffoli.wixsite.com/olirestauranteybar"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（新增母清單；格位待核對）",
+    "evidence": "本次找到店家中文官方網站，核對地址；頁面有本季菜單、線上訂位，未找到線上自取/外送，保留母清單待查；無可靠座標，不猜格位。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [],
+    "candidate_grid_ids": [
+      "G250-R11-C11",
+      "G250-R11-C12"
+    ],
+    "current_review": true,
+    "qualification": "pending",
+    "google_maps_verified": false
+  },
+  {
+    "id": "south-discovery-xiaole-erzhang1-1-3",
+    "name": "小樂堂",
+    "category": "甜點",
+    "address": "新北市新店區二十張路1巷1弄3號",
+    "coordinates": null,
+    "google_maps_url": "",
+    "source_urls": [
+      "https://cafe-belt.com/dapinglin-cafes-desserts-matcha-brunch-guide/"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認（新增母清單；格位待核對）",
+    "evidence": "本次不含點餐條件的區域分類搜尋發現此甜點店與地址；來源為次級文章，尚未核對Maps、營業狀態、座標、點餐能力。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [],
+    "candidate_grid_ids": [
+      "G250-R11-C11",
+      "G250-R11-C12"
+    ],
+    "current_review": true,
+    "qualification": "pending",
+    "google_maps_verified": false
+  }
+]

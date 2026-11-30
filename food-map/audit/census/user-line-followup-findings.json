@@ -1,0 +1,138 @@
+{
+  "checked_at": "2026-11-30",
+  "count": 3,
+  "selection": "檢查母表LINE ID欄及既有證據內明列@帳號/長鏈；排除已有明確ID者。僅選3家仍有具體短鏈而缺可核實ID的店家；麵匡匡景美已有自主入口，不列優先。",
+  "records": [
+    {
+      "match_id": "jing-beauty-zhuangjing",
+      "name": "輕靚美",
+      "branch": "新店莊敬店",
+      "address": "新北市新店區中正路537號1樓",
+      "priority": 1,
+      "line_id": null,
+      "line_id_status": "未取得可核實識別碼",
+      "candidate_line_urls": [
+        "https://lin.ee/k2ZjqOH"
+      ],
+      "source_urls": [
+        "https://www.jing-beauty.com/pages/store",
+        "https://www.jing-beauty.com/pages/healthy-box",
+        "https://anney94649.pixnet.net/blog/posts/3050960716",
+        "https://www.facebook.com/jinglighterbeauty"
+      ],
+      "official_evidence": "本輪由品牌健康餐盒頁點分店，實讀莊敬店中正537號1樓及02-8667-5099，官方明示歡迎使用LINE點餐；未把同頁內科店線上刷卡等政策套用莊敬。",
+      "evidence": "舊證據有短鏈但沒有明確ID，本輪兩次實開短鏈均工具不可存取；食記搜尋摘錄將同短鏈與本店地址相連，僅作輔助，官方分店頁未提供可讀LINE鏈。官方Facebook實開Cache miss。",
+      "access_limits": "LINE工具不可存取、Facebook Cache miss，未登入，未送單/付款/傳訊。",
+      "google_business_query": "輕靚美 新店莊敬店 中正路537號 02-86675099",
+      "google_review_search_terms": [
+        "line",
+        "LINE點餐",
+        "預訂",
+        "加LINE"
+      ],
+      "next_step": "主代理Google搜尋商家→查看所有Google評論→搜尋line；只把評論當導流線索，需實開候選核本分店ID與商品/自取日期時段。",
+      "queries": [
+        "\"輕靚美\" \"莊敬\" \"LINE\"",
+        "site:jing-beauty.com \"537\" line"
+      ],
+      "attempted_urls": [
+        "https://lin.ee/k2ZjqOH",
+        "https://www.jing-beauty.com/pages/healthy-box",
+        "https://www.jing-beauty.com/pages/store",
+        "https://www.facebook.com/jinglighterbeauty"
+      ],
+      "checked_at": "2026-11-30",
+      "qualification": "pending",
+      "status": "待主代理Google評論導流及動態入口核對",
+      "review_method": "source_research",
+      "research_depth": "本輪母表篩選、聚焦網路搜尋、公開頁實開；未在Google商家內搜尋全部評論，不宣稱已完成評論查核。"
+    },
+    {
+      "match_id": "maps-xinglou-porkrice",
+      "name": "興樓古早排骨飯",
+      "branch": "新店中正店",
+      "address": "新北市新店區中正路421號",
+      "priority": 2,
+      "line_id": null,
+      "observed_redirect_id": "@607tphbz",
+      "line_id_status": "實際短鏈轉址可見ID，但公開帳號身分與點餐用途待主代理核實，不寫入已確認LINE ID",
+      "candidate_line_urls": [
+        "https://lin.ee/wBjdmaH",
+        "https://line.me/R/ti/p/@607tphbz"
+      ],
+      "source_urls": [
+        "https://mibaoma.tw/xinglou/",
+        "https://www.gomaji.com/store/213134",
+        "https://lin.ee/wBjdmaH"
+      ],
+      "official_evidence": "本輪尚未找到可讀官方接單頁；食記本店地址421號、02-29116671與母表一致，列點餐短鏈。Gomaji搜尋結果提供同店地址電話，但優惠券不是自主點餐。",
+      "evidence": "由實讀食記點擊lin.ee連結，web回轉址目的https://line.me/R/ti/p/@607tphbz不可存取；ID來自真實轉址觀察，非猜短碼。再開目的地與依該ID建立的公開profile形式均工具不可存取。不能由轉址ID斷言本店LINE可自主點餐。",
+      "access_limits": "LINE目標與公開profile不可存取；公開profile網址僅由已觀察ID構成，不是官方來源明列。未登入/送單/付款/傳訊。",
+      "google_business_query": "興樓古早排骨飯 中正路421號 02-29116671",
+      "google_review_search_terms": [
+        "line",
+        "607tphbz",
+        "訂餐",
+        "外帶"
+      ],
+      "next_step": "主代理Google商家評論搜line，核短鏈和@607tphbz是否同店及是否有自主菜單；既有第三方預約系統不可套用。",
+      "queries": [
+        "\"興樓古早排骨飯\" \"LINE\"",
+        "\"興樓古早排骨飯\" \"421\" 訂餐 -site:ubereats.com -site:foodpanda.com.tw",
+        "\"興樓古早排骨飯\" site:facebook.com LINE"
+      ],
+      "attempted_urls": [
+        "https://lin.ee/wBjdmaH",
+        "https://mibaoma.tw/xinglou/",
+        "https://line.me/R/ti/p/@607tphbz",
+        "https://page.line.me/607tphbz"
+      ],
+      "checked_at": "2026-11-30",
+      "qualification": "pending",
+      "status": "待主代理Google評論導流及動態入口核對",
+      "review_method": "source_research",
+      "research_depth": "本輪母表篩選、聚焦網路搜尋、公開頁實開；未在Google商家內搜尋全部評論，不宣稱已完成評論查核。"
+    },
+    {
+      "match_id": "maps-weiyi-jpfood",
+      "name": "威益食堂",
+      "address": "新北市新店區檳榔路9之1號",
+      "priority": 3,
+      "line_id": null,
+      "line_id_status": "未取得可核實識別碼",
+      "candidate_line_urls": [
+        "https://lin.ee/vXgi3e2"
+      ],
+      "source_urls": [
+        "https://www.chickpt.com.tw/company/bAn5Ek96NmvW",
+        "https://lin.ee/vXgi3e2",
+        "https://www.iyp.com.tw/tax/95144344"
+      ],
+      "official_evidence": "本輪實讀店家徵才公司頁，列檳榔路9-1號、02-29186136及生魚片丼飯產品介紹；僅佐證店家身分，非訂餐證據。",
+      "evidence": "母表已有官方FB/LINE短鏈導流歷史，iCHEF前輪打烊不接受訂餐；本輪LINE與精確地址/lin.ee反搜未得本店可靠新ID或入口，兩次開短鏈工具不可存取。搜尋其餘不相關招募LINE結果均排除，沒有拿招聘聯絡帳號當本店點餐。",
+      "access_limits": "LINE工具不可存取，未新操作iCHEF；未登入/送單/付款/傳訊。",
+      "google_business_query": "威益食堂 檳榔路9之1號 02-29186136",
+      "google_review_search_terms": [
+        "line",
+        "LINE訂餐",
+        "預訂",
+        "外帶"
+      ],
+      "next_step": "主代理Google商家評論搜line，找可實開的官方分店LINE；若僅聊天或預約，不升級自主下單。",
+      "queries": [
+        "\"威益食堂\" \"LINE\"",
+        "\"威益食堂\" \"檳榔\" 訂餐 -site:ubereats.com -site:foodpanda.com.tw",
+        "\"威益食堂\" \"lin.ee\""
+      ],
+      "attempted_urls": [
+        "https://lin.ee/vXgi3e2",
+        "https://www.chickpt.com.tw/company/bAn5Ek96NmvW"
+      ],
+      "checked_at": "2026-11-30",
+      "qualification": "pending",
+      "status": "待主代理Google評論導流及動態入口核對",
+      "review_method": "source_research",
+      "research_depth": "本輪母表篩選、聚焦網路搜尋、公開頁實開；未在Google商家內搜尋全部評論，不宣稱已完成評論查核。"
+    }
+  ]
+}

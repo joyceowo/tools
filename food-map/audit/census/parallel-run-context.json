@@ -1,0 +1,6 @@
+{
+  "checked_at": "2026-11-30",
+  "website_api_blocked": "本次執行環境未提供 GOOGLE_PLACES_API_KEY；未呼叫API，沿其他允許來源續查，不排除店家",
+  "scope": "大坪林站直線三公里，所有餐飲候選，不先按訂餐能力篩選",
+  "full_census_complete": false
+}

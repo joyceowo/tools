@@ -1,0 +1,65 @@
+{
+  "as_of": "2026-11-30",
+  "candidate_count": 95,
+  "agent_groups": [
+    32,
+    32,
+    31
+  ],
+  "source_event_count": 106,
+  "root_browser_attempted": 55,
+  "root_evidence_reviewed": 40,
+  "service_confirmed": 18,
+  "service_pending": 77,
+  "service_confirmed_but_location_pending": [
+    "lecoucou-xindian",
+    "xiaole-gengxin",
+    "mian-kuang-kuang-zhonghua",
+    "proteinbox-beixin",
+    "hands-up-burger"
+  ],
+  "service_and_current_radius_confirmed": 13,
+  "website_added": [
+    "osm-node-4384259027",
+    "osm-node-8385313702",
+    "osm-node-7818765784",
+    "osm-node-2061784661"
+  ],
+  "website_disabled_entrances": [
+    "50lan-bitan",
+    "mingde-minquan"
+  ],
+  "website_saved_records": 61,
+  "website_active_records": 59,
+  "current_mother_scope": {
+    "total": 1846,
+    "within": 1819,
+    "unlocated": 20,
+    "outside": 7
+  },
+  "checks": {
+    "workflow_tests_passed": 35,
+    "pipeline_tests_passed": 20,
+    "offline_census_verification": "PASS",
+    "csv_http_download": "not_run",
+    "frontend_active_filter": "PASS: 61保存、59有效；2失效入口已隱藏",
+    "current_notes_and_history": "PASS",
+    "master_csv_sha256": "8e7af92389d564cdf51c3770837d740ae6feaa1f009a84af8cccdcfb79c4794e"
+  },
+  "limitations": [
+    "55為瀏覽器嘗試數，不代表55筆均完整通過；40筆僅複核來源與障礙。",
+    "服務通過與地理通過分開；5筆既有店家保留獨立定位缺口。",
+    "未確認者不推定無服務；登入、CAPTCHA、條款、分店身分與取餐時段等原因逐筆保存。",
+    "本批為候選入口續查，不代表五階段或全區普查完成；未送出訂單或付款。"
+  ],
+  "website_coordinate_missing_among_service_confirmed": [
+    "hands-up-burger",
+    "mian-kuang-kuang-zhonghua",
+    "xiaole-gengxin",
+    "proteinbox-beixin",
+    "lecoucou-xindian",
+    "census-d8baae78a7c86c",
+    "maps-pinpin-breakfast"
+  ],
+  "geography_note": "5筆是凍結分派到當前普查範圍的定位缺口；不代表網站所有空座標店家總數。"
+}

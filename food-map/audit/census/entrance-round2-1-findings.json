@@ -1,0 +1,880 @@
+[
+  {
+    "match_id": "osm-node-2839793696",
+    "name": "WooTea五桐號",
+    "address": "231新北市新店區北新路三段156號一樓",
+    "source_urls": [
+      "https://order.nidin.shop/brand/wootea"
+    ],
+    "ordering_urls": [
+      "https://order.nidin.shop/brand/wootea"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已開啟，分店動態服務待主代理驗證",
+    "evidence": "品牌你訂頁研究工具僅回圖像空殼，未能選北新三段156號門市或取餐時段。",
+    "access_limits": "研究工具無法操作動態取餐；不登入、不送單",
+    "next_step": "主代理在品牌你訂選大坪林門市並驗商品與時段",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "品牌你訂頁研究工具僅回圖像空殼，未能選北新三段156號門市或取餐時段。",
+        "sources": [
+          "https://order.nidin.shop/brand/wootea"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "census-d8baae78a7c86c",
+    "name": "蘇杭餐廳",
+    "address": "新北市新店區民權路25號2樓",
+    "source_urls": [
+      "https://suhung.oddle.me/zh_TW/stores"
+    ],
+    "ordering_urls": [
+      "https://suhung.oddle.me/zh_TW/stores"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已開啟，分店動態服務待主代理驗證",
+    "evidence": "官方Oddle門市頁直接列大坪林店民權路25號2樓、02-29107522；商品及取餐時段仍由主代理動態操作，既有確認不因本輪pending刪除。",
+    "access_limits": "研究工具無法操作動態取餐；不登入、不送單",
+    "next_step": "主代理選大坪林店核當日自取",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "官方Oddle門市頁直接列大坪林店民權路25號2樓、02-29107522；商品及取餐時段仍由主代理動態操作，既有確認不因本輪pending刪除。",
+        "sources": [
+          "https://suhung.oddle.me/zh_TW/stores"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-7689995448",
+    "name": "源士林粥品",
+    "address": "231新北市新店區民權路30號",
+    "source_urls": [
+      "http://www.0800040040.com.tw/"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已開啟，分店動態服務待主代理驗證",
+    "evidence": "官網實開HTTPS逾時，未取得可驗證分店訂餐入口；逾時不代表永久無服務。",
+    "access_limits": "官網逾時",
+    "next_step": "後續重試官網或分店官方其他入口",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "官網實開HTTPS逾時，未取得可驗證分店訂餐入口；逾時不代表永久無服務。",
+        "sources": [
+          "http://www.0800040040.com.tw/"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-2839793679",
+    "name": "新北市農會文山茶推廣中心",
+    "address": "231新北市新店區北新路三段148號",
+    "source_urls": [
+      "https://www.tea4u.org.tw/"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已開啟，分店動態服務待主代理驗證",
+    "evidence": "官網實讀茶葉、禮盒、茶包購物車及宅配貨到付款滿1500免運，屬包裝茶零售；尚未取得現做餐飲與到店自取證據，不能以零售電商推定餐飲自主點餐。",
+    "access_limits": "研究工具無法操作動態取餐；不登入、不送單",
+    "next_step": "先核對餐飲收錄範圍及實際取餐服務",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "官網實讀茶葉、禮盒、茶包購物車及宅配貨到付款滿1500免運，屬包裝茶零售；尚未取得現做餐飲與到店自取證據，不能以零售電商推定餐飲自主點餐。",
+        "sources": [
+          "https://www.tea4u.org.tw/"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-2919811074",
+    "name": "小蔬杭上海風蔬食飲茶",
+    "address": "231新北市新店區北新路三段105巷2號",
+    "source_urls": [
+      "https://greenlife.oddle.me/zh_TW/stores"
+    ],
+    "ordering_urls": [
+      "https://greenlife.oddle.me/zh_TW/stores"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已開啟，分店動態服務待主代理驗證",
+    "evidence": "小蔬杭絕對蔬食Oddle只列台大二活羅斯福路四段85號2樓及取餐時段，與新店北新三段105巷2號不同，不套用。",
+    "access_limits": "研究工具無法操作動態取餐；不登入、不送單",
+    "next_step": "查新店小蔬杭分店現行官方入口",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "小蔬杭絕對蔬食Oddle只列台大二活羅斯福路四段85號2樓及取餐時段，與新店北新三段105巷2號不同，不套用。",
+        "sources": [
+          "https://greenlife.oddle.me/zh_TW/stores"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-9221345594",
+    "name": "紅葉蛋糕",
+    "address": "231新北市新店區民權路5號",
+    "source_urls": [
+      "https://www.hongyehcake.com.tw/pages/store"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已開啟，分店動態服務待主代理驗證",
+    "evidence": "官方門市頁直接列新店店民權路5號、02-86656228、10-20營業；門市存在不證明所查商品可在新店自取。",
+    "access_limits": "研究工具無法操作動態取餐；不登入、不送單",
+    "next_step": "主代理核商品結帳取貨分店是否可選新店",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "官方門市頁直接列新店店民權路5號、02-86656228、10-20營業；門市存在不證明所查商品可在新店自取。",
+        "sources": [
+          "https://www.hongyehcake.com.tw/pages/store"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-3780638675",
+    "name": "頤品大飯店新店北新館",
+    "address": "231新北市新店區北新路三段207號1樓",
+    "source_urls": [
+      "https://www.ldchotels.com/zh-hant/hotels/gala-de-chine/"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已開啟，分店動態服務待主代理驗證",
+    "evidence": "頤品品牌頁列新莊晶冠館與高雄夢時代館，未列北新館；立即預訂與婚宴看場不等於分店餐飲線上自取。",
+    "access_limits": "研究工具無法操作動態取餐；不登入、不送單",
+    "next_step": "核對新店北新館現營業身分與分店訂餐入口",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "頤品品牌頁列新莊晶冠館與高雄夢時代館，未列北新館；立即預訂與婚宴看場不等於分店餐飲線上自取。",
+        "sources": [
+          "https://www.ldchotels.com/zh-hant/hotels/gala-de-chine/"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "lecoucou-xindian",
+    "name": "穀咕咕 MealBox",
+    "address": "新北市新店區北新路三段65巷14號1樓",
+    "source_urls": [
+      "https://lecoucou.oddle.me/zh_TW/stores"
+    ],
+    "ordering_urls": [
+      "https://lecoucou.oddle.me/zh_TW/stores"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已開啟，分店動態服務待主代理驗證",
+    "evidence": "官方Oddle直接列新店總店北新路三段65巷14號1樓、02-29188922及分店自取11:30-14:00/17:00-20:00、外送12:00-14:00/17:30-20:00；未操作動態日期與費用。",
+    "access_limits": "研究工具無法操作動態取餐；不登入、不送單",
+    "next_step": "主代理操作新店總店商品及有效取餐日期時間",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "官方Oddle直接列新店總店北新路三段65巷14號1樓、02-29188922及分店自取11:30-14:00/17:00-20:00、外送12:00-14:00/17:30-20:00；未操作動態日期與費用。",
+        "sources": [
+          "https://lecoucou.oddle.me/zh_TW/stores"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-2961064555",
+    "name": "水巷茶弄",
+    "address": "231新北市新店區北新路三段80號",
+    "source_urls": [
+      "https://www.eathere.com.tw/MaceWebPhone/storelist.php?ChainID=3544735"
+    ],
+    "ordering_urls": [
+      "https://www.eathere.com.tw/MaceWebPhone/storelist.php?ChainID=3544735"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "候選實開轉到食在麻吉order.php，研究工具僅讀到服務條款與平台資訊，未取得北新分店或取餐流程。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理核是否需登入及北新分店自取",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "候選實開轉到食在麻吉order.php，研究工具僅讀到服務條款與平台資訊，未取得北新分店或取餐流程。",
+        "sources": [
+          "https://www.eathere.com.tw/MaceWebPhone/storelist.php?ChainID=3544735"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "50lan",
+    "name": "50 嵐",
+    "address": "新北市新店區北新路三段66號",
+    "source_urls": [
+      "https://order.nidin.shop/menu/1569"
+    ],
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/1569"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "北新50嵐候選實開回502 Bad Gateway，無商品或時段；不因連線錯誤取消歷史確認。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理瀏覽器重查分店取餐",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "北新50嵐候選實開回502 Bad Gateway，無商品或時段；不因連線錯誤取消歷史確認。",
+        "sources": [
+          "https://order.nidin.shop/menu/1569"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-3809467542",
+    "name": "Q Burger",
+    "address": "新北市新店區中興路三段156號1樓",
+    "source_urls": [
+      "https://apps.apple.com/tw/app/q-burger%E7%B7%9A%E4%B8%8A%E8%A8%82%E9%A4%90/id6738704034"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "App Store實讀官方開發者Q Burger線上訂餐APP存在，但只有品牌APP介紹，未操作中興路156號門市。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "合法APP或公開網頁核對本分店取餐；不從品牌推定",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "App Store實讀官方開發者Q Burger線上訂餐APP存在，但只有品牌APP介紹，未操作中興路156號門市。",
+        "sources": [
+          "https://apps.apple.com/tw/app/q-burger%E7%B7%9A%E4%B8%8A%E8%A8%82%E9%A4%90/id6738704034"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "50lan-minquan",
+    "name": "50 嵐",
+    "address": "新北市新店區民權路123號1樓",
+    "source_urls": [
+      "https://order.nidin.shop/menu/1689"
+    ],
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/1689"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "你訂民權門市候選實開僅回一個圖像，分店/商品/時段需主代理瀏覽器。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "核對民權路123號分店商品與時段",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "你訂民權門市候選實開僅回一個圖像，分店/商品/時段需主代理瀏覽器。",
+        "sources": [
+          "https://order.nidin.shop/menu/1689"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "mcdonalds-zhongzheng-2",
+    "name": "麥當勞",
+    "address": "新北市新店區中正路506號1樓",
+    "source_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "本輪共用實讀官方APP說明，品牌提供手機外帶與歡樂送，官方亦說部分餐廳不適用；未操作中正路506號分店，保留原品牌層級說明，不升級分店。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "APP分店適用與有效取餐時段待核",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪共用實讀官方APP說明，品牌提供手機外帶與歡樂送，官方亦說部分餐廳不適用；未操作中正路506號分店，保留原品牌層級說明，不升級分店。",
+        "sources": [
+          "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "8way-jingwen",
+    "name": "八方雲集",
+    "address": "台北市文山區景文街123號",
+    "source_urls": [
+      "https://ezorder.8way.com.tw/0757"
+    ],
+    "ordering_urls": [
+      "https://ezorder.8way.com.tw/0757"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "八方景文候選實開研究工具不可存取，無法核對當次分店選購。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理瀏覽器核對景文123號與商品取餐",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "八方景文候選實開研究工具不可存取，無法核對當次分店選購。",
+        "sources": [
+          "https://ezorder.8way.com.tw/0757"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "mcdonalds",
+    "name": "麥當勞",
+    "address": "新北市新店區北新路二段102號",
+    "source_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "與本批其他麥當勞共用實讀官方APP頁；品牌外帶/歡樂送說明存在，部分餐廳不適用，未操作北新二段102號門市，不推定分店可用。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "APP本分店適用及有效取餐待核",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "與本批其他麥當勞共用實讀官方APP頁；品牌外帶/歡樂送說明存在，部分餐廳不適用，未操作北新二段102號門市，不推定分店可用。",
+        "sources": [
+          "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "50lan-gengxin",
+    "name": "50 嵐",
+    "address": "新北市新店區中正路351-3號",
+    "source_urls": [
+      "https://order.nidin.shop/menu/1755"
+    ],
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/1755"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "你訂耕莘50嵐候選實開只有圖像空殼，未核商品與日期時間。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理選分店並核實有效取餐",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "你訂耕莘50嵐候選實開只有圖像空殼，未核商品與日期時間。",
+        "sources": [
+          "https://order.nidin.shop/menu/1755"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "mkk-jingmei",
+    "name": "麵匡匡拉麵食堂",
+    "address": "臺北市文山區景文街21號",
+    "source_urls": [
+      "https://order-rc.quickclick.cc/tw/food/P_Yr8BzZYRW/?p=mkk"
+    ],
+    "ordering_urls": [
+      "https://order-rc.quickclick.cc/tw/food/P_Yr8BzZYRW/?p=mkk"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "麵匡匡景美候選實開回Cache miss，未讀取動態取餐。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理核景文21號分店與時段",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "麵匡匡景美候選實開回Cache miss，未讀取動態取餐。",
+        "sources": [
+          "https://order-rc.quickclick.cc/tw/food/P_Yr8BzZYRW/?p=mkk"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-3412155594",
+    "name": "TNT美式炭烤牛排",
+    "address": "116臺北市文山區景興路168號",
+    "source_urls": [
+      "https://tntsteakhouse.oddle.me/en_TW/stores"
+    ],
+    "ordering_urls": [
+      "https://tntsteakhouse.oddle.me/en_TW/stores"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "TNT門市頁本次實開回Cache miss；前輪主代理證據僅中和永和分店，不套用景美店。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "找景美分店現行官方訂餐入口",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "TNT門市頁本次實開回Cache miss；前輪主代理證據僅中和永和分店，不套用景美店。",
+        "sources": [
+          "https://tntsteakhouse.oddle.me/en_TW/stores"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-9775314372",
+    "name": "星島海南雞飯",
+    "address": "新北市新店區中正路139號1樓",
+    "source_urls": [
+      "https://page.line.me/605mrtxr"
+    ],
+    "ordering_urls": [
+      "https://page.line.me/605mrtxr"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "星島海南雞飯LINE候選實開工具不可存取，不能只好友網址推定可訂餐。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理讀LINE公開資料，核店址與點餐指引",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "星島海南雞飯LINE候選實開工具不可存取，不能只好友網址推定可訂餐。",
+        "sources": [
+          "https://page.line.me/605mrtxr"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "tia-sanmin",
+    "name": "堤亞漢堡",
+    "address": "新北市新店區三民路145號",
+    "source_urls": [
+      "https://iding.tw/store/9c9fe67c"
+    ],
+    "ordering_urls": [
+      "https://iding.tw/store/9c9fe67c"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "堤亞微碧候選本次實開Cache miss，不抹除既有服務證據，未確認當下時段。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理瀏覽器核三民145號分店取餐",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "堤亞微碧候選本次實開Cache miss，不抹除既有服務證據，未確認當下時段。",
+        "sources": [
+          "https://iding.tw/store/9c9fe67c"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "xiaobitan-mei-er-mei",
+    "name": "小碧潭美而美",
+    "address": "新北市新店區中央路129號",
+    "source_urls": [
+      "https://iding.tw/store/5510e717"
+    ],
+    "ordering_urls": [
+      "https://iding.tw/store/5510e717"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "小碧潭美而美微碧本次實開只讀APP及登入/註冊，不足核當次自取選項。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理核分店商品與自取日期",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "小碧潭美而美微碧本次實開只讀APP及登入/註冊，不足核當次自取選項。",
+        "sources": [
+          "https://iding.tw/store/5510e717"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "mian-kuang-kuang-zhonghua",
+    "name": "麵匡匡",
+    "address": "新北市新店區中華路89號",
+    "source_urls": [
+      "https://order.quickclick.cc/tw/food/P_MXemK9lmm/"
+    ],
+    "ordering_urls": [
+      "https://order.quickclick.cc/tw/food/P_MXemK9lmm/"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "快一點實讀麵匡匡新店中華店標題與自取選單，但未展開可選商品與有效取餐日期時段。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理動態操作中華89號分店自取",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "快一點實讀麵匡匡新店中華店標題與自取選單，但未展開可選商品與有效取餐日期時段。",
+        "sources": [
+          "https://order.quickclick.cc/tw/food/P_MXemK9lmm/"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-9773292986",
+    "name": "路易莎咖啡",
+    "address": "新北市新店區北新路一段321號",
+    "source_urls": [
+      "https://page.line.me/kih1077v"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "LINE公開頁實讀路易莎北新店、02-29148080、帳號@kih1077v與聊天/電話/FB；未見可驗證訂餐流程。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "查官方貼文或分店可操作點餐入口，好友不當服務確認",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "LINE公開頁實讀路易莎北新店、02-29148080、帳號@kih1077v與聊天/電話/FB；未見可驗證訂餐流程。",
+        "sources": [
+          "https://page.line.me/kih1077v"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "line_id": "@kih1077v",
+    "line_id_note": "分店聊天/電話/FB用途，未確認LINE點餐"
+  },
+  {
+    "match_id": "osm-node-5863510939",
+    "name": "美好蛋糕",
+    "address": "116台北市文山區景隆街101號",
+    "source_urls": [
+      "https://www.goodcake.com.tw/"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "官網實讀景隆街101號、週六日13-18營業與公告，研究工具所見購物車/訂單查詢是框架，未取得有效商品及取貨時間。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理核可購商品與自取時段，不從框架推定",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "官網實讀景隆街101號、週六日13-18營業與公告，研究工具所見購物車/訂單查詢是框架，未取得有效商品及取貨時間。",
+        "sources": [
+          "https://www.goodcake.com.tw/"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "8way-jingmei-xinglong",
+    "name": "八方雲集",
+    "address": "台北市文山區興隆路二段80號",
+    "source_urls": [
+      "https://ezorder.8way.com.tw/0997"
+    ],
+    "ordering_urls": [
+      "https://ezorder.8way.com.tw/0997"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "八方興隆候選實開工具不可存取，未能核當次菜單與取餐。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理核興隆二段80號門市商品與時段",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "八方興隆候選實開工具不可存取，未能核當次菜單與取餐。",
+        "sources": [
+          "https://ezorder.8way.com.tw/0997"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "hands-up-burger",
+    "name": "舉手漢堡",
+    "address": "新北市新店區中興路一段156號1樓",
+    "source_urls": [
+      "https://morning-api.cinpos.com/name-card/scan/qrcode/024070"
+    ],
+    "ordering_urls": [
+      "https://morning-api.cinpos.com/name-card/scan/qrcode/024070"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "舉手漢堡Morning QR候選本次實開工具不可存取，未重做動態預訂，歷史已確認入口保留。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理追轉址核新店店與有效外帶時間",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "舉手漢堡Morning QR候選本次實開工具不可存取，未重做動態預訂，歷史已確認入口保留。",
+        "sources": [
+          "https://morning-api.cinpos.com/name-card/scan/qrcode/024070"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-3522835293",
+    "name": "少點鹽健康餐盒專賣",
+    "address": "臺北市文山區羅斯福路五段186號",
+    "source_urls": [
+      "https://lin.ee/hA7TbNJ"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "少點鹽LINE短網址本次工具不可存取，未取得可操作分店自取/外送證據；LINE網址本身不當服務確認。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理讀公開LINE指引核萬隆店接單方式",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "少點鹽LINE短網址本次工具不可存取，未取得可操作分店自取/外送證據；LINE網址本身不當服務確認。",
+        "sources": [
+          "https://lin.ee/hA7TbNJ"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "osm-node-2061784661",
+    "name": "肯德基",
+    "address": "231新北市新店區光明街1-1號",
+    "source_urls": [
+      "https://www.kfcclub.com.tw/",
+      "https://www.kfcclub.com.tw/searchShop"
+    ],
+    "ordering_urls": [
+      "https://www.kfcclub.com.tw/",
+      "https://www.kfcclub.com.tw/searchShop"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "官網實讀預訂快取與外送導覽；點查詢餐廳導/searchShop，研究工具Loading maps尚無光明門市及時段。品牌服務不套分店。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理在/searchShop選光明街1-1號門市取餐",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "官網實讀預訂快取與外送導覽；點查詢餐廳導/searchShop，研究工具Loading maps尚無光明門市及時段。品牌服務不套分店。",
+        "sources": [
+          "https://www.kfcclub.com.tw/"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "mkk-baoyi",
+    "name": "麵匡匡拉麵食堂",
+    "address": "臺北市文山區保儀路73號",
+    "source_urls": [
+      "https://order-rc.quickclick.cc/tw/food/P_yyENZ7rzM/?p=mkk"
+    ],
+    "ordering_urls": [
+      "https://order-rc.quickclick.cc/tw/food/P_yyENZ7rzM/?p=mkk"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "麵匡匡保儀候選本次實開工具不可存取，未核實有效自取時段。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理核保儀73號分店商品與自取",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "麵匡匡保儀候選本次實開工具不可存取，未核實有效自取時段。",
+        "sources": [
+          "https://order-rc.quickclick.cc/tw/food/P_yyENZ7rzM/?p=mkk"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "maps-pastaio-xindian",
+    "name": "PASTAIO 手工義大利麵 新店店",
+    "address": "新北市新店區北新路一段78號",
+    "source_urls": [
+      "https://inline.app/order/-MIO72OwII3MuR3lD6XC:inline-live-1?language=zh-tw"
+    ],
+    "ordering_urls": [
+      "https://inline.app/order/-MIO72OwII3MuR3lD6XC:inline-live-1?language=zh-tw"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "Pastaio inline訂餐候選實開為無可讀文字空頁，尚未選新店分店與取餐；不把訂餐標題當服務確認。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理選新店店核菜單、自取或店家外送",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "Pastaio inline訂餐候選實開為無可讀文字空頁，尚未選新店分店與取餐；不把訂餐標題當服務確認。",
+        "sources": [
+          "https://inline.app/order/-MIO72OwII3MuR3lD6XC:inline-live-1?language=zh-tw"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "maps-xinglou-porkrice",
+    "name": "興樓古早排骨飯",
+    "address": "新北市新店區中正路421號",
+    "source_urls": [
+      "https://lin.ee/wBjdmaH"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "興樓LINE短網址實開工具不可存取，未核中正421號店址與接單功能。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "主代理讀公開LINE頁與點餐指引，若需登入保留原因",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "興樓LINE短網址實開工具不可存取，未核中正421號店址與接單功能。",
+        "sources": [
+          "https://lin.ee/wBjdmaH"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    }
+  },
+  {
+    "match_id": "maps-oops-zhonghua",
+    "name": "歐浮找餐",
+    "address": "新北市新店區中華路109號",
+    "source_urls": [
+      "https://page.line.me/491rkjco"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待確認：本輪來源已嘗試，分店動態服務待主代理驗證",
+    "evidence": "LINE公開頁實讀歐浮找餐品牌帳號@oopsfoody，地址為新竹市振興路83號，非新店中華路109號；只有品牌聊天/官網，不能套用本店訂餐。",
+    "access_limits": "研究工具無法完整操作動態取餐；不登入、不送單",
+    "next_step": "尋找新店中華109分店專屬官方入口",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "LINE公開頁實讀歐浮找餐品牌帳號@oopsfoody，地址為新竹市振興路83號，非新店中華路109號；只有品牌聊天/官網，不能套用本店訂餐。",
+        "sources": [
+          "https://page.line.me/491rkjco"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "line_id": "@oopsfoody",
+    "line_id_note": "品牌帳號，公開地址新竹，未確認新店分店點餐"
+  }
+]

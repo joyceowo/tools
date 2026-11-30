@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "id": "20261130-root-office-snacks-sample",
+      "kind": "area_search",
+      "area": "新店區公所周邊",
+      "query": "新店區公所 小吃",
+      "checked_at": "2026-11-30",
+      "source_urls": ["https://www.google.com/maps/search/新店區公所+小吃/"],
+      "complete": false,
+      "result_limit_status": "Google Maps明示只顯示部分內容；本次僅抽查6筆，不計任何網格完成。",
+      "new_candidate_ids": ["maps-chuyuan-ramen-beixin", "maps-chongguang-rice-noodle", "maps-xingxin-tree-snacks"],
+      "evidence_file": "gap-diagnosis-20261130.json"
+    }
+  ]
+}

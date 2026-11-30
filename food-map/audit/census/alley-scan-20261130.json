@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-11-30",
+  "agent": "root",
+  "queries": [
+    "https://www.google.com/maps/search/新店區公所+大新街+早餐+便當+麵/",
+    "https://www.google.com/maps/search/新店+大新街+餐廳/"
+  ],
+  "result": "partial",
+  "grid_complete": false,
+  "category_complete": false,
+  "notes": "只讀兩次搜尋的當頁可見結果，未宣稱查完網格；未查清單及未定位店家保留待查。",
+  "review_ids": [
+    "maps-forward-kitchen",
+    "maps-weiyi-jpfood",
+    "osm-node-6969436650",
+    "osm-node-6969436651",
+    "osm-node-6969436645",
+    "osm-node-6969436643",
+    "maps-satisfied-food-xinhe",
+    "dafeng-breakfast",
+    "maps-pinpin-breakfast",
+    "osm-node-4834782526",
+    "maps-jia-you-xishi",
+    "maps-youyou-breakfast",
+    "maps-grandma-kitchen",
+    "maps-xinglou-porkrice",
+    "osm-node-11937913645",
+    "maps-charcoal-lab"
+  ]
+}

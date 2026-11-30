@@ -1,0 +1,117 @@
+[
+  {
+    "date": "2026-11-30",
+    "agent": "root",
+    "query": "新店區公所附近餐廳",
+    "method": "CUA Maps一般餐飲搜尋",
+    "result": "初始結果包含大坪林店家；沒有直接把搜尋結果當成區公所附近或網格內，改用可見搜尋框查捷運站商圈。",
+    "complete": false
+  },
+  {
+    "date": "2026-11-30",
+    "agent": "root",
+    "query": "捷運新店區公所站 餐廳",
+    "method": "CUA Maps搜尋及可見結果展開",
+    "result": "讀12筆商家名稱地址與Maps連結座標；有部分內容警示，沒有讀盡全部結果。另開PASTAIO官網為inline訂位頁。",
+    "complete": false
+  },
+  {
+    "date": "2026-11-30",
+    "agent": "root",
+    "merchant": "意享美式廚房新店店",
+    "source": "https://linkgoods.com/eatenjoy",
+    "result": "從Maps商家官網進官方LINKGOODS外帶外送連結，再開eatingenjoy.oddle.me；核對新店門市地址、電話與自取/配送時段。選商品→自取→新店店，顯示2026/11/30 11:45–12:15可選。未下單、未登入、未付款。",
+    "complete": false
+  },
+  {
+    "date": "2026-11-30",
+    "agent": "root",
+    "merchant": "Pooz噗滋手工窯烤披薩",
+    "source": "https://lin.ee/eANOg8x",
+    "result": "Maps點餐提供者有UE、FP與LINE；LINE連到@825cvgrn加好友頁，未取得實際點餐流程，保留待確認。",
+    "complete": false
+  },
+  {
+    "date": "2026-11-30",
+    "agent": "root",
+    "merchant": "儂好小館",
+    "method": "Maps商家與點餐提供者頁",
+    "result": "Maps點餐提供者只見Uber Eats，官網為FB；未確認其他自主入口，保留待查。",
+    "complete": false
+  },
+  {
+    "date": "2026-11-30",
+    "agent": "root",
+    "query": "八方雲集 新店 北新路一段255號",
+    "source": "https://ezorder.8way.com.tw/0744",
+    "result": "Maps確認新店中華店地址、座標，點餐商家首選連到官方0744；有分店菜單但顯示今日沒有營業，不本次上架。",
+    "complete": false
+  },
+  {
+    "date": "2026-11-30",
+    "agent": "root",
+    "query": "八方雲集 新店中正路7號",
+    "source": "https://ezorder.8way.com.tw/1144",
+    "result": "Maps分店名為新店中興店（不是中正505號分店）；官方1144核對中正路7號，點招牌鍋貼明示今日沒有營業，目前無法提供點餐服務。保留待時段複查。",
+    "complete": false
+  },
+  {
+    "date": "2026-11-30",
+    "agent": "root",
+    "query": "羅丹薩咖啡 中正路28號",
+    "source": "https://www.rodanthe-cafe.com/",
+    "result": "Maps商家列官網，但瀏覽器得到ERR_CERT_DATE_INVALID；沒有略過警告，未取得訂餐證據。",
+    "complete": false
+  },
+  {
+    "date": "2026-11-30",
+    "agent": "root",
+    "query": "新店區公所站 早餐 早午餐",
+    "method": "Maps一般分類搜尋",
+    "result": "結果跨區，沒有把關鍵字當網格定位。實際查只是一隻熊中華145號官網及新店熊菜單，未見自主下單；找餐吃什麼文化21巷2號的Maps官網gbf.tw/df39k導向p4.groupbuyforms.tw/df39k並顯示404。",
+    "complete": false
+  },
+  {
+    "date": "2026-11-30",
+    "agent": "root",
+    "query": "新店區公所站 便當 健康餐盒",
+    "method": "Maps一般分類搜尋",
+    "result": "結果多位於大坪林，不能以此宣稱公所站周圍餐盒已盤完；改為道路搜尋，這組未逐店查。",
+    "complete": false
+  },
+  {
+    "date": "2026-11-30",
+    "agent": "root",
+    "query": "北新路一段 便當",
+    "method": "Maps道路分類搜尋",
+    "result": "讀正宗木片、清六、關山、萬世、池上寶新、中興澤等結果；實際查中興澤商家未見官網，池上寶新Maps點餐提供者僅foodpanda，均待確認自主入口。搜尋不是完整網格/類別查核。",
+    "complete": false
+  },
+  {
+    "date": "2026-11-30",
+    "agent": "root",
+    "merchant": "客家滷味",
+    "query": [
+      "新店 區公所 客家滷味 線上點餐 地址",
+      "客家滷味 新店 LINE",
+      "客家滷味 新店 site:iding.tw OR site:nidin.shop OR site:quickclick.cc OR site:ichefpos.com"
+    ],
+    "method": "使用者漏店回報；本地名稱/地址/OSM比對、web反搜、CUA Maps商家→訂餐提供者→官方Facebook，評論僅讀當次公開部分",
+    "source": [
+      "https://www.google.com/maps/place/客家滷味/data=!4m7!3m6!1s0x3468018b36d6ea17:0x93ba40f9622759a0!8m2!3d24.9677063!4d121.5410957",
+      "https://www.facebook.com/1024love0126/",
+      "https://trade.1111.com.tw/Comp_Info?vNo=262573"
+    ],
+    "result": "使用者指出漏店後主代理實讀Maps客家滷味商家，核北新一段297巷8號、02-2912-8072與導流Facebook。Maps點餐提供者只列Uber Eats，排除作為自主入口。公開粉專核相同店名、地址電話，未見可用LINE連結。Maps當次可見業主回應提及電話或LINE先點餐，另一評論提及櫃檯掃碼加LINE；僅記摘要作入口線索，未大量匯出評論。點LINE主題篩選出現登入要求，未取得最新排序與QR。原母表客家小舖OSM節點距此約8公尺但缺地址，列可能同店異名待核，不直接合併或刪除。",
+    "complete": false
+  },
+  {
+    "date": "2026-11-30",
+    "agent": "root",
+    "merchant": "客家滷味",
+    "method": "IAB Google搜尋評論面板免登入搜尋line",
+    "source": "https://www.google.com/search?q=客家滷味+新店+評論#lrd=0x3468018b36d6ea17:0x93ba40f9622759a0,1,,,,&rft=line",
+    "result": "主代理在內建瀏覽器由Google搜尋商家→查看所有Google評論→搜尋評論，輸入line，不登入即可取得結果。YuTing Weng的3年前評論詢問LINE點餐，業主3年前回覆明確提供@025idbdc並稱官方Line點餐。依ID開page.line.me/025idbdc，轉line.me/R/ti/p/@025idbdc?from=page&searchId=025idbdc加入好友QR頁；公開頁未顯示店名地址及選餐流程。確認業主提供ID及可開啟加入入口，尚未驗自助選餐/時段，不送訊息、不加好友、不登入。更正前次將Maps部分內容頁登入提示泛化為Google評論不可搜尋；Google搜尋評論面板可免登入搜尋。",
+    "complete": false
+  }
+]

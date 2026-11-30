@@ -88,5 +88,68 @@
     "verifiedAt": "2026-11-30",
     "sha256": "379029d50c864346e6d8147ea5267df46a44c467ad569a69853bf3734d44a870",
     "bytes": 13026
+  },
+  {
+    "brand": "穀咕咕 MealBox",
+    "file": "lecoucou.webp",
+    "source": "https://lecoucou.oddle.me/zh_TW/stores",
+    "originalUrl": "https://lecoucou.oddle.me/_next/image?url=https%3A%2F%2Fucarecdn.com%2F844071d0-fd24-4688-a3fc-026c9be3910c%2F-%2Fcrop%2F601x600%2F0%2C13%2F-%2Fformat%2Fauto%2F-%2Fresize%2F240x%2F&w=384&q=75",
+    "verifiedAt": "2026-11-30",
+    "bytes": 5058,
+    "sha256": "c07c418a5f7d14113070bd5d69a641947e6dc970ea93b7d13505b409cb8c0043"
+  },
+  {
+    "brand": "麵匡匡",
+    "file": "mkk.png",
+    "source": "https://www.mkkramen.com/",
+    "originalUrl": "https://www.mkkramen.com/images/common/logo.png",
+    "verifiedAt": "2026-11-30",
+    "sha256": "a1b532ac05b9648f4152862addc8cbadc7bab6b4d13d1ef47b21ecb27d523c4d",
+    "bytes": 10435
+  },
+  {
+    "brand": "拉亞漢堡",
+    "file": "laya.png",
+    "source": "https://istore.laya.com.tw/brands/d8ab3a44/stores",
+    "originalUrl": "https://weiby-breakfast-store.s3-us-west-2.amazonaws.com/Weiby_Breakfast_Store_143840459911164E/logo.png?t=1795973109338",
+    "verifiedAt": "2026-11-30",
+    "sha256": "0c91f328378c932cc89c805cec40419240d9277d088b8545ade7f8debbf51cba",
+    "bytes": 233001
+  },
+  {
+    "brand": "Q Burger",
+    "file": "qburger.svg",
+    "source": "https://www.qburger.com.tw/article/40-%E3%80%90%E6%96%B0%E5%BA%97%E4%B8%AD%E8%88%88%E5%BA%97-0",
+    "originalUrl": "https://www.qburger.com.tw/assets/images/logo-cw-h.svg",
+    "verifiedAt": "2026-11-30",
+    "sha256": "4ee57493f11e32d72df0b53b90ac89c76e2af30a5fd9440ea62b1ca6a9e2f6c0",
+    "bytes": 5207
+  },
+  {
+    "brand": "福勝亭",
+    "file": "tonkatsu.png",
+    "source": "https://www.tonkatsu.com.tw/",
+    "originalUrl": "https://www.tonkatsu.com.tw/assets/img/index/logo.png",
+    "verifiedAt": "2026-11-30",
+    "sha256": "aaa293540f91496ca4e07bae1ba2aae745535dfc2c52853cb47a5920a087fbff",
+    "bytes": 3848
+  },
+  {
+    "brand": "少點鹽健康餐盒專賣",
+    "file": "healthit.png",
+    "source": "https://www.healthittaipei.com.tw/page/news/show.aspx?kind=8&num=48&lang=TW",
+    "originalUrl": "https://www.healthittaipei.com.tw/upload/admin/202006171333260.png",
+    "verifiedAt": "2026-11-30",
+    "sha256": "c5a0bba4e085a77a3b549b8e043ecdcc699f42c579fc28ae52cb393572ee2e89",
+    "bytes": 23569
+  },
+  {
+    "brand": "起家雞",
+    "file": "cheogajip.jpg",
+    "source": "https://order.ocard.co/cheogajip_taiwan/KDNL0Q",
+    "originalUrl": "https://assets.ocard.co/brand/660d54b67b914c35db61ee576c028bff_m.jpg",
+    "verifiedAt": "2026-11-30",
+    "sha256": "950b765bf0d8c0d85b30ba34b40f6529c2ec8455b4bbe2dec57264e0ac59f628",
+    "bytes": 11777
   }
 ]

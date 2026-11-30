@@ -1,0 +1,233 @@
+[
+  {
+    "match_id": "osm-node-2839793696",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://order.nidin.shop/brand/wootea",
+    "result": "品牌你訂頁研究工具僅回圖像空殼，未能選北新三段156號門市或取餐時段。"
+  },
+  {
+    "match_id": "census-d8baae78a7c86c",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://suhung.oddle.me/zh_TW/stores",
+    "result": "官方Oddle門市頁直接列大坪林店民權路25號2樓、02-29107522；商品及取餐時段仍由主代理動態操作，既有確認不因本輪pending刪除。"
+  },
+  {
+    "match_id": "osm-node-7689995448",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "http://www.0800040040.com.tw/",
+    "result": "官網實開HTTPS逾時，未取得可驗證分店訂餐入口；逾時不代表永久無服務。"
+  },
+  {
+    "match_id": "osm-node-2839793679",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.tea4u.org.tw/",
+    "result": "官網實讀茶葉、禮盒、茶包購物車及宅配貨到付款滿1500免運，屬包裝茶零售；尚未取得現做餐飲與到店自取證據，不能以零售電商推定餐飲自主點餐。"
+  },
+  {
+    "match_id": "osm-node-2919811074",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://greenlife.oddle.me/zh_TW/stores",
+    "result": "小蔬杭絕對蔬食Oddle只列台大二活羅斯福路四段85號2樓及取餐時段，與新店北新三段105巷2號不同，不套用。"
+  },
+  {
+    "match_id": "osm-node-9221345594",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.hongyehcake.com.tw/pages/store",
+    "result": "官方門市頁直接列新店店民權路5號、02-86656228、10-20營業；門市存在不證明所查商品可在新店自取。"
+  },
+  {
+    "match_id": "osm-node-3780638675",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.ldchotels.com/zh-hant/hotels/gala-de-chine/",
+    "result": "頤品品牌頁列新莊晶冠館與高雄夢時代館，未列北新館；立即預訂與婚宴看場不等於分店餐飲線上自取。"
+  },
+  {
+    "match_id": "lecoucou-xindian",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://lecoucou.oddle.me/zh_TW/stores",
+    "result": "官方Oddle直接列新店總店北新路三段65巷14號1樓、02-29188922及分店自取11:30-14:00/17:00-20:00、外送12:00-14:00/17:30-20:00；未操作動態日期與費用。"
+  },
+  {
+    "match_id": "osm-node-2961064555",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.eathere.com.tw/MaceWebPhone/storelist.php?ChainID=3544735",
+    "result": "候選實開轉到食在麻吉order.php，研究工具僅讀到服務條款與平台資訊，未取得北新分店或取餐流程。"
+  },
+  {
+    "match_id": "50lan",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://order.nidin.shop/menu/1569",
+    "result": "北新50嵐候選實開回502 Bad Gateway，無商品或時段；不因連線錯誤取消歷史確認。"
+  },
+  {
+    "match_id": "osm-node-3809467542",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://apps.apple.com/tw/app/q-burger%E7%B7%9A%E4%B8%8A%E8%A8%82%E9%A4%90/id6738704034",
+    "result": "App Store實讀官方開發者Q Burger線上訂餐APP存在，但只有品牌APP介紹，未操作中興路156號門市。"
+  },
+  {
+    "match_id": "50lan-minquan",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://order.nidin.shop/menu/1689",
+    "result": "你訂民權門市候選實開僅回一個圖像，分店/商品/時段需主代理瀏覽器。"
+  },
+  {
+    "match_id": "mcdonalds-zhongzheng-2",
+    "checked_at": "2026-11-30",
+    "action": "open_shared_source",
+    "url": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+    "result": "本輪共用實讀官方APP說明，品牌提供手機外帶與歡樂送，官方亦說部分餐廳不適用；未操作中正路506號分店，保留原品牌層級說明，不升級分店。"
+  },
+  {
+    "match_id": "8way-jingwen",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://ezorder.8way.com.tw/0757",
+    "result": "八方景文候選實開研究工具不可存取，無法核對當次分店選購。"
+  },
+  {
+    "match_id": "mcdonalds",
+    "checked_at": "2026-11-30",
+    "action": "open_shared_source",
+    "url": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+    "result": "與本批其他麥當勞共用實讀官方APP頁；品牌外帶/歡樂送說明存在，部分餐廳不適用，未操作北新二段102號門市，不推定分店可用。"
+  },
+  {
+    "match_id": "50lan-gengxin",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://order.nidin.shop/menu/1755",
+    "result": "你訂耕莘50嵐候選實開只有圖像空殼，未核商品與日期時間。"
+  },
+  {
+    "match_id": "mkk-jingmei",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://order-rc.quickclick.cc/tw/food/P_Yr8BzZYRW/?p=mkk",
+    "result": "麵匡匡景美候選實開回Cache miss，未讀取動態取餐。"
+  },
+  {
+    "match_id": "osm-node-3412155594",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://tntsteakhouse.oddle.me/en_TW/stores",
+    "result": "TNT門市頁本次實開回Cache miss；前輪主代理證據僅中和永和分店，不套用景美店。"
+  },
+  {
+    "match_id": "osm-node-9775314372",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://page.line.me/605mrtxr",
+    "result": "星島海南雞飯LINE候選實開工具不可存取，不能只好友網址推定可訂餐。"
+  },
+  {
+    "match_id": "tia-sanmin",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://iding.tw/store/9c9fe67c",
+    "result": "堤亞微碧候選本次實開Cache miss，不抹除既有服務證據，未確認當下時段。"
+  },
+  {
+    "match_id": "xiaobitan-mei-er-mei",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://iding.tw/store/5510e717",
+    "result": "小碧潭美而美微碧本次實開只讀APP及登入/註冊，不足核當次自取選項。"
+  },
+  {
+    "match_id": "mian-kuang-kuang-zhonghua",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://order.quickclick.cc/tw/food/P_MXemK9lmm/",
+    "result": "快一點實讀麵匡匡新店中華店標題與自取選單，但未展開可選商品與有效取餐日期時段。"
+  },
+  {
+    "match_id": "osm-node-9773292986",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://page.line.me/kih1077v",
+    "result": "LINE公開頁實讀路易莎北新店、02-29148080、帳號@kih1077v與聊天/電話/FB；未見可驗證訂餐流程。"
+  },
+  {
+    "match_id": "osm-node-5863510939",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.goodcake.com.tw/",
+    "result": "官網實讀景隆街101號、週六日13-18營業與公告，研究工具所見購物車/訂單查詢是框架，未取得有效商品及取貨時間。"
+  },
+  {
+    "match_id": "8way-jingmei-xinglong",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://ezorder.8way.com.tw/0997",
+    "result": "八方興隆候選實開工具不可存取，未能核當次菜單與取餐。"
+  },
+  {
+    "match_id": "hands-up-burger",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://morning-api.cinpos.com/name-card/scan/qrcode/024070",
+    "result": "舉手漢堡Morning QR候選本次實開工具不可存取，未重做動態預訂，歷史已確認入口保留。"
+  },
+  {
+    "match_id": "osm-node-3522835293",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://lin.ee/hA7TbNJ",
+    "result": "少點鹽LINE短網址本次工具不可存取，未取得可操作分店自取/外送證據；LINE網址本身不當服務確認。"
+  },
+  {
+    "match_id": "osm-node-2061784661",
+    "checked_at": "2026-11-30",
+    "action": "click_official_store_search",
+    "url": "https://www.kfcclub.com.tw/searchShop",
+    "result": "Loading maps...；未選光明店"
+  },
+  {
+    "match_id": "osm-node-2061784661",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.kfcclub.com.tw/",
+    "result": "官網實讀預訂快取與外送導覽；點查詢餐廳導/searchShop，研究工具Loading maps尚無光明門市及時段。品牌服務不套分店。"
+  },
+  {
+    "match_id": "mkk-baoyi",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://order-rc.quickclick.cc/tw/food/P_yyENZ7rzM/?p=mkk",
+    "result": "麵匡匡保儀候選本次實開工具不可存取，未核實有效自取時段。"
+  },
+  {
+    "match_id": "maps-pastaio-xindian",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://inline.app/order/-MIO72OwII3MuR3lD6XC:inline-live-1?language=zh-tw",
+    "result": "Pastaio inline訂餐候選實開為無可讀文字空頁，尚未選新店分店與取餐；不把訂餐標題當服務確認。"
+  },
+  {
+    "match_id": "maps-xinglou-porkrice",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://lin.ee/wBjdmaH",
+    "result": "興樓LINE短網址實開工具不可存取，未核中正421號店址與接單功能。"
+  },
+  {
+    "match_id": "maps-oops-zhonghua",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://page.line.me/491rkjco",
+    "result": "LINE公開頁實讀歐浮找餐品牌帳號@oopsfoody，地址為新竹市振興路83號，非新店中華路109號；只有品牌聊天/官網，不能套用本店訂餐。"
+  }
+]

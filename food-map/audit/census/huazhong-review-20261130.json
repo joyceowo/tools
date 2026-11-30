@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-11-30",
+  "agent": "root",
+  "queries": [
+    "https://www.google.com/maps/search/新店+華中街+早餐+便當+麵/"
+  ],
+  "review_ids": [
+    "osm-node-3590018294",
+    "maps-erkong-freedom",
+    "maps-oops-zhonghua",
+    "maps-xiuying-noodles",
+    "sunfood-sanmin",
+    "osm-node-4524343995",
+    "osm-node-9776303089",
+    "maps-meiermei-huazhong",
+    "maps-yilite-breakfast"
+  ],
+  "new_website_stores": 0,
+  "updated_website_stores": [
+    "sunfood-sanmin"
+  ],
+  "grid_complete": false,
+  "category_complete": false,
+  "notes": "道路搜尋當頁與分店查核；尚未完成網格，待查不刪除。"
+}

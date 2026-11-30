@@ -1,0 +1,669 @@
+{
+  "checked_at": "2026-11-30",
+  "assigned_grids": [
+    "G250-R12-C11",
+    "G250-R12-C12"
+  ],
+  "tool_limitations": [
+    "無Google Places API，無法指定嚴格網格邊界與分頁結果。",
+    "web open Google Maps搜尋及官方嵌入地圖均不可讀；site:google.com/maps查詢未取得可讀直接商家結果。",
+    "一般搜尋回傳結果跨網格，只作候選發現；不能當全量Google Maps清單。",
+    "無地圖查詢上限回應，無法證明Google Maps是否飽和；不偽稱已做125公尺重查。"
+  ],
+  "complete": false,
+  "convergence_rounds": 0,
+  "searches": [
+    {
+      "batch_id": 1,
+      "q": [
+        "新店 民權路 寶安街 餐廳 Google Maps",
+        "新店 二十張路 民權路 餐飲 早餐 便當 麵店"
+      ],
+      "source": "web.search_query; Google Maps公開索引嘗試及一般網頁搜尋",
+      "results": "該批實際回傳的候選/證據見north-findings；結果為合併批次，不能可靠歸因到單一q。",
+      "cap_warning": "未提供來源端上限訊號；搜尋引擎回傳有限結果不代表完整",
+      "need_subdivision": "未知；Maps不可讀，尚未執行125m子格查詢",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "batch_id": 2,
+      "q": [
+        "site:google.com/maps \"寶安街\" \"新店\"",
+        "site:google.com/maps \"民權路42巷\" 餐廳",
+        "\"寶安街\" \"早餐\" \"新店\"",
+        "\"民權路42巷\" 麵 便當"
+      ],
+      "source": "web.search_query; Google Maps公開索引嘗試及一般網頁搜尋",
+      "results": "未傳回可讀直接Maps商家頁；一般搜尋發現P&P、茉羚、MUSKOX、泰之初（歷史歇業線索）。",
+      "cap_warning": "未提供來源端上限訊號；搜尋引擎回傳有限結果不代表完整",
+      "need_subdivision": "未知；Maps不可讀，尚未執行125m子格查詢",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "batch_id": 3,
+      "q": [
+        "\"寶安街\" 新店 滷味 炸物 鹹酥雞",
+        "\"寶安街\" 新店 咖啡 飲料 甜點 烘焙",
+        "\"民權路42巷\" 火鍋 燒烤 牛排",
+        "\"寶安街\" 新店 水餃 麵店 飯"
+      ],
+      "source": "web.search_query; Google Maps公開索引嘗試及一般網頁搜尋",
+      "results": "該批實際回傳的候選/證據見north-findings；結果為合併批次，不能可靠歸因到單一q。",
+      "cap_warning": "未提供來源端上限訊號；搜尋引擎回傳有限結果不代表完整",
+      "need_subdivision": "未知；Maps不可讀，尚未執行125m子格查詢",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "batch_id": 4,
+      "q": [
+        "\"民權路42巷\" \"日式\" \"韓式\" \"泰式\"",
+        "\"寶安街\" \"素食\" \"健康餐盒\"",
+        "\"寶安街\" \"漢堡\" \"披薩\"",
+        "\"民權路42巷\" \"中式\" \"台式\" \"越南\""
+      ],
+      "source": "web.search_query; Google Maps公開索引嘗試及一般網頁搜尋",
+      "results": "該批實際回傳的候選/證據見north-findings；結果為合併批次，不能可靠歸因到單一q。",
+      "cap_warning": "未提供來源端上限訊號；搜尋引擎回傳有限結果不代表完整",
+      "need_subdivision": "未知；Maps不可讀，尚未執行125m子格查詢",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "batch_id": 5,
+      "q": [
+        "\"寶安街\" 新店 宵夜 冰品 外帶",
+        "\"民權路42巷\" 新店 滷味 鹹酥雞 自助餐",
+        "\"民權路42巷\" 新店 健康餐盒 素食",
+        "\"寶安街\" 新店 便當 自助餐 小吃"
+      ],
+      "source": "web.search_query; Google Maps公開索引嘗試及一般網頁搜尋",
+      "results": "該批實際回傳的候選/證據見north-findings；結果為合併批次，不能可靠歸因到單一q。",
+      "cap_warning": "未提供來源端上限訊號；搜尋引擎回傳有限結果不代表完整",
+      "need_subdivision": "未知；Maps不可讀，尚未執行125m子格查詢",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "batch_id": 6,
+      "q": [
+        "\"蘇杭餐廳\" \"大坪林\" \"訂餐\""
+      ],
+      "source": "web.search_query; Google Maps公開索引嘗試及一般網頁搜尋",
+      "results": "該批實際回傳的候選/證據見north-findings；結果為合併批次，不能可靠歸因到單一q。",
+      "cap_warning": "未提供來源端上限訊號；搜尋引擎回傳有限結果不代表完整",
+      "need_subdivision": "未知；Maps不可讀，尚未執行125m子格查詢",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "batch_id": 7,
+      "q": [
+        "\"茉羚\" \"ichef\"",
+        "\"P&P House\" \"訂餐\" \"LINE\""
+      ],
+      "source": "web.search_query; Google Maps公開索引嘗試及一般網頁搜尋",
+      "results": "該批實際回傳的候選/證據見north-findings；結果為合併批次，不能可靠歸因到單一q。",
+      "cap_warning": "未提供來源端上限訊號；搜尋引擎回傳有限結果不代表完整",
+      "need_subdivision": "未知；Maps不可讀，尚未執行125m子格查詢",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "batch_id": 8,
+      "q": [
+        "site:shop.ichefpos.com \"茉羚\"",
+        "\"禾豐安麵食館\" \"點餐\"",
+        "\"安妞\" \"大坪林\" \"線上點餐\""
+      ],
+      "source": "web.search_query; Google Maps公開索引嘗試及一般網頁搜尋",
+      "results": "該批實際回傳的候選/證據見north-findings；結果為合併批次，不能可靠歸因到單一q。",
+      "cap_warning": "未提供來源端上限訊號；搜尋引擎回傳有限結果不代表完整",
+      "need_subdivision": "未知；Maps不可讀，尚未執行125m子格查詢",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "batch_id": 9,
+      "q": [
+        "\"千壽司\" \"線上點餐\" 新店",
+        "\"紅葉蛋糕\" \"新店\" 官方 門市",
+        "\"禾豐安\" LINE 訂餐",
+        "\"味勝食堂\" LINE 訂餐"
+      ],
+      "source": "web.search_query; Google Maps公開索引嘗試及一般網頁搜尋",
+      "results": "該批實際回傳的候選/證據見north-findings；結果為合併批次，不能可靠歸因到單一q。",
+      "cap_warning": "未提供來源端上限訊號；搜尋引擎回傳有限結果不代表完整",
+      "need_subdivision": "未知；Maps不可讀，尚未執行125m子格查詢",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "q": "https://www.google.com/maps/search/餐廳/@24.9840232,121.5401108,19z",
+      "source": "web.open",
+      "results": "Internal Error: URL is not accessible via this tool.",
+      "cap_warning": "無法取得結果",
+      "need_subdivision": "工具不可讀，縮格不能解除此限制"
+    },
+    {
+      "q": [
+        "site:google.com/maps \"民權路42巷\" 餐廳",
+        "site:google.com/maps \"寶安街\" 新店 餐廳",
+        "site:google.com/maps \"寶安街\" 新店 早餐",
+        "site:google.com/maps \"民權路42巷\" 新店 飲料"
+      ],
+      "source": "web.search_query earlier batch",
+      "results": "工具輸出超過模型context，結果未完整檢視；不計入網格完成",
+      "cap_warning": "模型輸出截斷，非Google Maps來源上限",
+      "need_subdivision": "未確認來源上限"
+    }
+  ],
+  "category_grid_progress": [
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "早餐",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "早午餐",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "便當",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "自助餐",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "小吃",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "麵店",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "飯類",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "水餃",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "滷味",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "炸物",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "鹹酥雞",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "火鍋",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "燒烤",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "牛排",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "義大利麵",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "披薩",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "漢堡",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "中式料理",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "台式料理",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "日式料理",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "韓式料理",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "泰式料理",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "越南料理",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "異國料理",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "素食",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "健康餐盒",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "咖啡廳",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "飲料店",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "甜點",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "冰品",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "烘焙",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "宵夜",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "外帶店",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C11",
+      "category": "其他餐飲類別",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "早餐",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "早午餐",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "便當",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "自助餐",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "小吃",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "麵店",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "飯類",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "水餃",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "滷味",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "炸物",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "鹹酥雞",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "火鍋",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "燒烤",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "牛排",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "義大利麵",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "披薩",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "漢堡",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "中式料理",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "台式料理",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "日式料理",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "韓式料理",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "泰式料理",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "越南料理",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "異國料理",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "素食",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "健康餐盒",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "咖啡廳",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "飲料店",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "甜點",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "冰品",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "烘焙",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "宵夜",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "外帶店",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    },
+    {
+      "grid_id": "G250-R12-C12",
+      "category": "其他餐飲類別",
+      "google_maps_status": "未搜尋完成",
+      "general_web_status": "僅街區合併分類部分搜尋，非逐格逐類",
+      "next_action": "需可用的地圖商家查詢工具，逐格逐類及分頁查核"
+    }
+  ],
+  "opens": [
+    {
+      "url": "https://eats.quickclick.cc/togo/3187?p=gofoodie_office",
+      "result": "僅JS/GTM空殼",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "url": "https://shop.ichefpos.com/store/x8_1Hr28/ordering",
+      "result": "僅JS/GTM空殼",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "url": "https://suhung.oddle.me/zh_TW",
+      "result": "可讀品牌/門市資訊，結帳未驗",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "url": "https://suhung.oddle.me/zh_TW/stores",
+      "result": "可讀品牌/門市資訊，結帳未驗",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "url": "https://tw-eats.oddle.me/menus/suhung",
+      "result": "可讀品牌/門市資訊，結帳未驗",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "url": "https://www.hongyehcake.com.tw/pages/store",
+      "result": "門市資訊可讀，自取入口等待頁",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "url": "https://www.hongyehcake.com.tw/collections/%E9%96%80%E5%B8%82%E8%87%AA%E5%8F%96",
+      "result": "門市資訊可讀，自取入口等待頁",
+      "checked_at": "2026-11-30"
+    }
+  ]
+}

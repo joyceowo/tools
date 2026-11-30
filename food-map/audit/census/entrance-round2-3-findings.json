@@ -1,0 +1,1074 @@
+[
+  {
+    "match_id": "osm-node-2772748899",
+    "name": "一条通",
+    "address": "231新北市新店區北新路三段143號",
+    "source_urls": [
+      "https://www.yitiaotong.com/yitiaotong/"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開官方網站逾時，未取得分店訂餐入口。",
+    "access_limits": "官網讀取逾時",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "本輪實開官方網站逾時，未取得分店訂餐入口。",
+        "sources": [
+          "https://www.yitiaotong.com/yitiaotong/"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "osm-node-2667124122",
+    "name": "Subway",
+    "address": "231新北市新店區民權路23號",
+    "source_urls": [
+      "https://www.subway.com.tw/how-to-order"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "實讀官方如何點餐頁，內容為店內點餐步驟與菜單，沒有民權路23號分店線上自取流程。",
+    "access_limits": "未取得分店線上取餐證據",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "實讀官方如何點餐頁，內容為店內點餐步驟與菜單，沒有民權路23號分店線上自取流程。",
+        "sources": [
+          "https://www.subway.com.tw/how-to-order"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "osm-node-4384259027",
+    "name": "福圓號",
+    "address": "231新北市新店區民權路21號",
+    "source_urls": [
+      "https://fyh1971.com/",
+      "https://fyh1971.com/edcontent.php?id=49&lang=tw&tb=4",
+      "https://fyh.aidc.work/shop/pickup"
+    ],
+    "ordering_urls": [
+      "https://fyh.aidc.work/shop/pickup"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "官方新北門市直接核對大坪林民權路21號、02-29177979；官網門市取貨預購連到fyh.aidc.work/shop/pickup，研究工具僅讀載入中。新入口交主代理選分店與日期，未確認。",
+    "access_limits": "動態訂購頁尚未核實取餐流程",
+    "next_step": "主代理開fyh.aidc.work/shop/pickup，選大坪林民權21號、商品與可用取貨日期",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "官方新北門市直接核對大坪林民權路21號、02-29177979；官網門市取貨預購連到fyh.aidc.work/shop/pickup，研究工具僅讀載入中。新入口交主代理選分店與日期，未確認。",
+        "sources": [
+          "https://fyh1971.com/",
+          "https://fyh1971.com/edcontent.php?id=49&lang=tw&tb=4",
+          "https://fyh.aidc.work/shop/pickup"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "osm-node-4328118619",
+    "name": "馬可先生",
+    "address": "231新北市新店區北新路三段144號",
+    "source_urls": [
+      "https://www.mrmark.com.tw/",
+      "https://mrmark.web.app/cake-collection"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "官網線上購物連手作蛋糕頁，實讀門市自取須電話預訂、建議4天前；另有Google商家預訂提示，但尚未核實北新路三段144號門市可線上選購。品牌宅配不是分店線上自取。",
+    "access_limits": "門市取貨說明為電話，線上分店流程未驗證",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "官網線上購物連手作蛋糕頁，實讀門市自取須電話預訂、建議4天前；另有Google商家預訂提示，但尚未核實北新路三段144號門市可線上選購。品牌宅配不是分店線上自取。",
+        "sources": [
+          "https://www.mrmark.com.tw/",
+          "https://mrmark.web.app/cake-collection"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "osm-node-3891423028",
+    "name": "妙觀音",
+    "address": "231新北市新店區北新路三段161號",
+    "source_urls": [
+      "https://www.miao-guanyin.com.tw/h/order?key=hd1ry",
+      "https://www.miao-guanyin.com.tw/",
+      "https://www.miao-guanyin.com.tw/h/NewsInfo?cont=29930&key=hd1ry"
+    ],
+    "ordering_urls": [
+      "https://www.miao-guanyin.com.tw/h/order?key=hd1ry"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪候選order網址工具不可存取；官網可讀冷凍食品線上購物，開幕公告直接核對新店北新路三段161號、02-29133636。但冷凍宅配不等於現做餐點自取，尚無分店取餐流程。",
+    "access_limits": "分店現做餐點自取方式未確認",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪候選order網址工具不可存取；官網可讀冷凍食品線上購物，開幕公告直接核對新店北新路三段161號、02-29133636。但冷凍宅配不等於現做餐點自取，尚無分店取餐流程。",
+        "sources": [
+          "https://www.miao-guanyin.com.tw/h/order?key=hd1ry",
+          "https://www.miao-guanyin.com.tw/",
+          "https://www.miao-guanyin.com.tw/h/NewsInfo?cont=29930&key=hd1ry"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "osm-node-6024241232",
+    "name": "原粹蔬食作",
+    "address": "新北市新店區北新路三段206巷1弄7號",
+    "source_urls": [
+      "https://original.cyberbiz.co/"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開原粹候選Cyberbiz網址，工具無法存取，不推定停業或無服務。",
+    "access_limits": "工具不可存取",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "本輪實開原粹候選Cyberbiz網址，工具無法存取，不推定停業或無服務。",
+        "sources": [
+          "https://original.cyberbiz.co/"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "osm-node-3780638676",
+    "name": "豪鼎飯店 北新旗艦館",
+    "address": "231新北市新店區北新路三段205號1樓",
+    "source_urls": [
+      "https://www.how-dine.com.tw/",
+      "https://p3.groupbuyforms.tw/hgqfv"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "實讀豪鼎官網，年菜外帶官方鏈結轉p3.groupbuyforms.tw/hgqfv，研究工具不可存取；首頁宴會品牌資訊不能核實北新旗艦館年菜自取地點，仍待主代理。",
+    "access_limits": "年菜表單工具無法存取且自取門市地址待核",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "實讀豪鼎官網，年菜外帶官方鏈結轉p3.groupbuyforms.tw/hgqfv，研究工具不可存取；首頁宴會品牌資訊不能核實北新旗艦館年菜自取地點，仍待主代理。",
+        "sources": [
+          "https://www.how-dine.com.tw/",
+          "https://p3.groupbuyforms.tw/hgqfv"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "mcdonalds-beixin-2",
+    "name": "麥當勞",
+    "address": "新北市新店區北新路三段51號",
+    "source_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實讀官方APP頁，明示手機點餐與外帶/歡樂送品牌功能，也說部分餐廳不適用。未在APP核對北新三段51號分店及當日自取時段，保留原歷史入口不當本次分店驗證。",
+    "access_limits": "需APP核對分店適用；未登入或安裝",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實讀官方APP頁，明示手機點餐與外帶/歡樂送品牌功能，也說部分餐廳不適用。未在APP核對北新三段51號分店及當日自取時段，保留原歷史入口不當本次分店驗證。",
+        "sources": [
+          "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "osm-node-4143918621",
+    "name": "清心福全",
+    "address": "231新北市新店區北新路三段62號",
+    "source_urls": [
+      "https://chingshin.doteat.tw/branch"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開清心選擇分店，只讀線上點餐/會員條碼/會員中心/我的訂單導覽，沒有北新分店資料與取餐流程。",
+    "access_limits": "動態分店清單未讀到",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實開清心選擇分店，只讀線上點餐/會員條碼/會員中心/我的訂單導覽，沒有北新分店資料與取餐流程。",
+        "sources": [
+          "https://chingshin.doteat.tw/branch"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "osm-node-4143947791",
+    "name": "找餐吃什麼",
+    "address": "新北市新店區文化路21巷2號",
+    "source_urls": [
+      "https://gbf.tw/df39k"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開找餐吃什麼候選短網址，研究工具不可存取，不能確認新店文化路21巷2號及服務。",
+    "access_limits": "工具不可存取候選短網址",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "本輪實開找餐吃什麼候選短網址，研究工具不可存取，不能確認新店文化路21巷2號及服務。",
+        "sources": [
+          "https://gbf.tw/df39k"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "jsp-daxin",
+    "name": "呷尚寶",
+    "address": "新北市新店區二十張路62號1樓",
+    "source_urls": [
+      "https://iding.tw/store/d461b152"
+    ],
+    "ordering_urls": [
+      "https://iding.tw/store/d461b152"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開微碧呷尚寶大新候選，只讀到通用平台頁與登入/註冊，沒有取餐時段。動態複查待主代理，既有歷史服務不降級。",
+    "access_limits": "研究工具只見登入與通用頁",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實開微碧呷尚寶大新候選，只讀到通用平台頁與登入/註冊，沒有取餐時段。動態複查待主代理，既有歷史服務不降級。",
+        "sources": [
+          "https://iding.tw/store/d461b152"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "mingde-minquan",
+    "name": "明德素食園",
+    "address": "新北市新店區民權路137號1樓",
+    "source_urls": [
+      "https://order.nidin.shop/menu/25921"
+    ],
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/25921"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開明德你訂候選，研究工具僅讀圖片空殼，未確認本店商品與取餐方式。",
+    "access_limits": "你訂動態空殼",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實開明德你訂候選，研究工具僅讀圖片空殼，未確認本店商品與取餐方式。",
+        "sources": [
+          "https://order.nidin.shop/menu/25921"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "8way-jianguo",
+    "name": "八方雲集",
+    "address": "新北市新店區建國路62號",
+    "source_urls": [
+      "https://ezorder.8way.com.tw/1140"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開八方建國店候選，研究工具無法存取；保留已有分店入口待主代理，不推定失效。",
+    "access_limits": "工具不可存取八方動態頁",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "本輪實開八方建國店候選，研究工具無法存取；保留已有分店入口待主代理，不推定失效。",
+        "sources": [
+          "https://ezorder.8way.com.tw/1140"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "jing-beauty-zhuangjing",
+    "name": "輕靚美",
+    "address": "新北市新店區中正路537號1樓",
+    "source_urls": [
+      "https://lin.ee/k2ZjqOH"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開輕靚美LINE短網址工具不可存取；不能從短碼猜LINE ID，也不以加好友當點餐。",
+    "access_limits": "LINE短網址研究工具不可存取",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "本輪實開輕靚美LINE短網址工具不可存取；不能從短碼猜LINE ID，也不以加好友當點餐。",
+        "sources": [
+          "https://lin.ee/k2ZjqOH"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "xiaole-noodles",
+    "name": "小樂精緻麵食館",
+    "address": "新北市新店區寶橋路67號",
+    "source_urls": [
+      "https://shop.ichefpos.com/store/0BqporUv/ordering"
+    ],
+    "ordering_urls": [
+      "https://shop.ichefpos.com/store/0BqporUv/ordering"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開小樂寶橋iCHEF，僅讀Google Tag Manager空殼，需主代理操作商品與自取時段；不抹除歷史服務。",
+    "access_limits": "iCHEF動態空殼",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實開小樂寶橋iCHEF，僅讀Google Tag Manager空殼，需主代理操作商品與自取時段；不抹除歷史服務。",
+        "sources": [
+          "https://shop.ichefpos.com/store/0BqporUv/ordering"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "gozao-breakfast",
+    "name": "GO早早午餐",
+    "address": "新北市新店區寶橋路2號旁（北新寶橋路口）",
+    "source_urls": [
+      "https://iding.tw/store/90a1fe5c"
+    ],
+    "ordering_urls": [
+      "https://iding.tw/store/90a1fe5c"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開GO早微碧候選，只讀通用平台與登入/註冊，沒有寶橋分店取餐時間，保留待核。",
+    "access_limits": "微碧動態內容未讀到",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實開GO早微碧候選，只讀通用平台與登入/註冊，沒有寶橋分店取餐時間，保留待核。",
+        "sources": [
+          "https://iding.tw/store/90a1fe5c"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "50lan-baoqiao",
+    "name": "50 嵐",
+    "address": "新北市新店區寶橋路224號",
+    "source_urls": [
+      "https://order.nidin.shop/menu/1759"
+    ],
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/1759"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開50嵐寶橋你訂候選，研究工具僅讀圖片空殼，無本輪取餐服務證據；保留歷史入口。",
+    "access_limits": "你訂動態空殼",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實開50嵐寶橋你訂候選，研究工具僅讀圖片空殼，無本輪取餐服務證據；保留歷史入口。",
+        "sources": [
+          "https://order.nidin.shop/menu/1759"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "osm-node-2526186864",
+    "name": "三顧茅廬",
+    "address": "116台北市文山區木柵路一段225號",
+    "source_urls": [
+      "https://shop.linexlab.com/order/3good"
+    ],
+    "ordering_urls": [
+      "https://shop.linexlab.com/order/3good"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實讀三顧茅廬木柵225號、0222366636、尚未營業與17:00-23:50；HTML含套餐、自取/物流外送現金及取單時間，但亦混入電子商品退貨/超商模板。授權與有效日期時間未核實，不能用表單或0元模板費用確認。",
+    "access_limits": "授權與表單模板/有效取餐時段疑義",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實讀三顧茅廬木柵225號、0222366636、尚未營業與17:00-23:50；HTML含套餐、自取/物流外送現金及取單時間，但亦混入電子商品退貨/超商模板。授權與有效日期時間未核實，不能用表單或0元模板費用確認。",
+        "sources": [
+          "https://shop.linexlab.com/order/3good"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認",
+    "line_id_candidate": "@515xmdab（平台授權關係尚待核對）"
+  },
+  {
+    "match_id": "osm-node-9775314399",
+    "name": "功夫茶",
+    "address": "新北市新店區中正路116號1樓",
+    "source_urls": [
+      "https://order.nidin.shop/menu/23734"
+    ],
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/23734"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開功夫茶你訂候選僅讀圖片空殼，取餐方式與時段需主代理。先前登入限制仍未解，不抹除歷史證據。",
+    "access_limits": "你訂動態空殼",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實開功夫茶你訂候選僅讀圖片空殼，取餐方式與時段需主代理。先前登入限制仍未解，不抹除歷史證據。",
+        "sources": [
+          "https://order.nidin.shop/menu/23734"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "sunfood-sanmin",
+    "name": "三富便當",
+    "address": "新北市新店區三民路99號1樓",
+    "source_urls": [
+      "https://order.nidin.shop/menu/4015"
+    ],
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/4015"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開三富三民你訂候選只讀圖片空殼，未操作商品與取餐時段，不因研究工具空殼降級歷史服務。",
+    "access_limits": "你訂動態空殼",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實開三富三民你訂候選只讀圖片空殼，未操作商品與取餐時段，不因研究工具空殼降級歷史服務。",
+        "sources": [
+          "https://order.nidin.shop/menu/4015"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "mcdonalds-beixin-3",
+    "name": "麥當勞",
+    "address": "新北市新店區北新路一段329號",
+    "source_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪再讀官方APP手機點餐/外帶/歡樂送說明，也明示部分門市不適用。北新一段329號分店未在APP核對與選取餐時段，保留待查，不把品牌說明套分店。",
+    "access_limits": "需APP選定本分店，未登入安裝",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪再讀官方APP手機點餐/外帶/歡樂送說明，也明示部分門市不適用。北新一段329號分店未在APP核對與選取餐時段，保留待查，不把品牌說明套分店。",
+        "sources": [
+          "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "osm-node-3835317073",
+    "name": "拉亞漢堡",
+    "address": "臺北市文山區木新路三段308號1樓",
+    "source_urls": [
+      "https://iding.tw/store/b53371b5"
+    ],
+    "ordering_urls": [
+      "https://iding.tw/store/b53371b5"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開微碧拉亞木新候選只讀通用平台登入/註冊，需主代理核對木新三段308號與取餐時段；既有歷史服務不刪除。",
+    "access_limits": "微碧動態內容未讀到",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實開微碧拉亞木新候選只讀通用平台登入/註冊，需主代理核對木新三段308號與取餐時段；既有歷史服務不刪除。",
+        "sources": [
+          "https://iding.tw/store/b53371b5"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "maps-eat-enjoy-xindian",
+    "name": "意享美式廚房",
+    "address": "新北市新店區北新路一段88巷1-1號",
+    "source_urls": [
+      "https://eatingenjoy.oddle.me/zh_TW"
+    ],
+    "ordering_urls": [
+      "https://eatingenjoy.oddle.me/zh_TW"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實讀意享Oddle菜單分類與公司資訊，未操作新店分店、商品與日期；交主代理重新核對，不以分類頁當本次取餐驗證。",
+    "access_limits": "分店取餐操作待主代理",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實讀意享Oddle菜單分類與公司資訊，未操作新店分店、商品與日期；交主代理重新核對，不以分類頁當本次取餐驗證。",
+        "sources": [
+          "https://eatingenjoy.oddle.me/zh_TW"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "proteinbox-beixin",
+    "name": "蛋白盒子",
+    "address": "新北市新店區北新路一段219號",
+    "source_urls": [
+      "https://order.ocard.co/theproteinbox/m3OdJm"
+    ],
+    "ordering_urls": [
+      "https://order.ocard.co/theproteinbox/m3OdJm"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開蛋白盒子北新Ocard，研究工具沒有可讀內容。分店、商品及取餐時段待主代理動態核實，不推定失效。",
+    "access_limits": "Ocard沒有可讀內容",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實開蛋白盒子北新Ocard，研究工具沒有可讀內容。分店、商品及取餐時段待主代理動態核實，不推定失效。",
+        "sources": [
+          "https://order.ocard.co/theproteinbox/m3OdJm"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "osm-node-5108743119",
+    "name": "樂田麵包屋",
+    "address": "",
+    "source_urls": [
+      "https://gakuden.oddle.me/zh_TW/stores"
+    ],
+    "ordering_urls": [
+      "https://gakuden.oddle.me/zh_TW/stores"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪直接讀Oddle店面資訊，捷運萬隆門市列羅斯福路五段214號、7751-5051及萬隆站2號出口內。母清單原未填地址，仍需確認點位與該門市身分，並由主代理選萬隆店操作自取日期。",
+    "access_limits": "母清單無地址身分對應與萬隆店自取操作待核",
+    "next_step": "核對母清單OSM點與萬隆羅斯福五段214號門市身分，再由主代理選店操作自取時段",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪直接讀Oddle店面資訊，捷運萬隆門市列羅斯福路五段214號、7751-5051及萬隆站2號出口內。母清單原未填地址，仍需確認點位與該門市身分，並由主代理選萬隆店操作自取日期。",
+        "sources": [
+          "https://gakuden.oddle.me/zh_TW/stores"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "mkk-wanlong",
+    "name": "麵匡匡拉麵食堂",
+    "address": "臺北市文山區羅斯福路五段218巷17號",
+    "source_urls": [
+      "https://order-rc.quickclick.cc/tw/food/P_L7AbDwYW7/?p=mkk"
+    ],
+    "ordering_urls": [
+      "https://order-rc.quickclick.cc/tw/food/P_L7AbDwYW7/?p=mkk"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開麵匡匡萬隆候選，工具無法存取；需主代理核對羅斯福路五段218巷17號取餐服務，不由工具失敗推定停用。",
+    "access_limits": "工具無法存取快一點動態頁",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "本輪實開麵匡匡萬隆候選，工具無法存取；需主代理核對羅斯福路五段218巷17號取餐服務，不由工具失敗推定停用。",
+        "sources": [
+          "https://order-rc.quickclick.cc/tw/food/P_L7AbDwYW7/?p=mkk"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "macu-guangming",
+    "name": "早安美芝城",
+    "address": "新北市新店區光明街62號",
+    "source_urls": [
+      "https://order.nidin.shop/menu/7420"
+    ],
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/7420"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開早安美芝城光明你訂候選，研究工具只有圖片空殼，主代理須核對分店商品與取餐時段。",
+    "access_limits": "你訂動態空殼",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實開早安美芝城光明你訂候選，研究工具只有圖片空殼，主代理須核對分店商品與取餐時段。",
+        "sources": [
+          "https://order.nidin.shop/menu/7420"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "osm-node-2209949948",
+    "name": "鬍鬚張魯肉飯",
+    "address": "231新北市新店區北宜路一段3號",
+    "source_urls": [
+      "https://apps.apple.com/tw/app/%E9%AC%8D%E9%AC%9A%E5%BC%B5/id1462410125"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實讀App Store開發者介紹，品牌提供行動點餐、但實際參與門市以取餐分店選單為準。未在APP核對碧潭北宜路一段3號，不能套用品牌能力。",
+    "access_limits": "需APP核對分店；未安裝或登入",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_official",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實讀App Store開發者介紹，品牌提供行動點餐、但實際參與門市以取餐分店選單為準。未在APP核對碧潭北宜路一段3號，不能套用品牌能力。",
+        "sources": [
+          "https://apps.apple.com/tw/app/%E9%AC%8D%E9%AC%9A%E5%BC%B5/id1462410125"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "maps-pooz-xindian",
+    "name": "Pooz噗滋手工窯烤披薩",
+    "address": "新北市新店區大新街18號",
+    "source_urls": [
+      "https://lin.ee/eANOg8x",
+      "https://line.me/R/ti/p/@825cvgrn"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪開Pooz官方候選短網址及已記LINE帳號連結，研究工具均無法存取；沒有取得聊天訂單或自助取餐直接證據，保留待查。",
+    "access_limits": "LINE候選研究工具不可存取",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "本輪開Pooz官方候選短網址及已記LINE帳號連結，研究工具均無法存取；沒有取得聊天訂單或自助取餐直接證據，保留待查。",
+        "sources": [
+          "https://lin.ee/eANOg8x",
+          "https://line.me/R/ti/p/@825cvgrn"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "maps-weiyi-jpfood",
+    "name": "威益食堂",
+    "address": "新北市新店區檳榔路9之1號",
+    "source_urls": [
+      "https://shop.ichefpos.com/store/Ymz_p5ur/ordering"
+    ],
+    "ordering_urls": [
+      "https://shop.ichefpos.com/store/Ymz_p5ur/ordering"
+    ],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開威益iCHEF僅讀Google Tag Manager空殼，無可操作取餐資料；前輪打烊不接受訂餐應於營業時再核，不視為永久無服務。",
+    "access_limits": "iCHEF動態空殼",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_dynamic",
+    "stages": {
+      "official_social": {
+        "status": "checked",
+        "reason": "本輪實開威益iCHEF僅讀Google Tag Manager空殼，無可操作取餐資料；前輪打烊不接受訂餐應於營業時再核，不視為永久無服務。",
+        "sources": [
+          "https://shop.ichefpos.com/store/Ymz_p5ur/ordering"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  },
+  {
+    "match_id": "maps-bloom-zhongxing",
+    "name": "綻放手作早午餐",
+    "address": "新北市新店區中興路一段189號",
+    "source_urls": [
+      "https://lin.ee/1xtHhL1"
+    ],
+    "ordering_urls": [],
+    "checked_at": "2026-11-30",
+    "qualification": "pending",
+    "status": "待查核：第2輪來源重查，動態點餐待主代理",
+    "evidence": "本輪實開綻放LINE短網址，工具不可存取，未猜帳號或確認點餐；應由主代理核對公開LINE頁與分店接單指引。",
+    "access_limits": "LINE短網址研究工具不可存取",
+    "next_step": "主代理核對分店商品、取餐方式與有效日期；未確認保留待查",
+    "research_depth": "direct_open_blocked",
+    "stages": {
+      "official_social": {
+        "status": "blocked",
+        "reason": "本輪實開綻放LINE短網址，工具不可存取，未猜帳號或確認點餐；應由主代理核對公開LINE頁與分店接單指引。",
+        "sources": [
+          "https://lin.ee/1xtHhL1"
+        ],
+        "checked_at": "2026-11-30"
+      }
+    },
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "ordering_mode": "未確認",
+    "line_id": "未確認"
+  }
+]

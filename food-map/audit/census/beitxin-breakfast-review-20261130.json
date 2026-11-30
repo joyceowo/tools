@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-30",
+  "agent": "root",
+  "queries": [
+    "https://www.google.com/maps/search/新店+北新路一段297巷+早餐/"
+  ],
+  "review_ids": [
+    "maps-youyou-breakfast",
+    "maps-xinglou-porkrice",
+    "maps-zhangxiaoping",
+    "maps-jia-you-xishi",
+    "maps-huizhu-tomato",
+    "maps-jiabei-breakfast",
+    "maps-lele-morning",
+    "maps-daily-zhonghua",
+    "jsp-beixin"
+  ],
+  "grid_complete": false
+}

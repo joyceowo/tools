@@ -1,0 +1,71 @@
+[
+  {
+    "match_id": "maps-hakka-luwei-xindian",
+    "name": "客家滷味",
+    "address": "新北市新店區北新路一段297巷8號",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "source_kind": "government_address",
+    "coordinates": [
+      24.96775674744588,
+      121.54101239896377
+    ],
+    "coordinateSource": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+    "identity_sources": [
+      "https://www.facebook.com/1024love0126/",
+      "https://trade.1111.com.tw/Comp_Info?vNo=262573"
+    ],
+    "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+    "source_urls": [
+      "https://data.gov.tw/dataset/168887",
+      "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "https://data.gov.tw/license"
+    ],
+    "evidence": "本輪合法串流政府完整門牌CSV共1,995,627資料列，僅NFKC正規化全形數字後，精確比對新店區代碼65000060、北新路一段、297巷、弄空、8號，唯一命中第1,082,554資料列（不含header）。原EPSG3826 X/Y使用本地pyproj3.8.0 Transformer.from_crs(3826,4326,always_xy=True)轉換，輸出[緯度,經度]。未使用Google座標、未以街道中心/近門牌補值；僅門牌位置，不宣稱櫃檯精確位置。待主代理獨立再轉批准，本檔不作正式網站定位批准或服務確認。",
+    "raw_coordinate_record": {
+      "type": "government_address",
+      "url": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "dataset": "新北市政府民政局門牌位置數值資料11511",
+      "dataset_page": "https://data.gov.tw/dataset/168887",
+      "metadata_updated_at": "2026-11-10 14:17",
+      "sourceCRS": "EPSG:3826",
+      "targetCRS": "EPSG:4326",
+      "raw_row": {
+        "countycode": "65000",
+        "areacode": "65000060",
+        "village": "新德里",
+        "neighbor": "009",
+        "street、road、section": "北新路一段",
+        "area": "",
+        "lane": "２９７巷",
+        "alley": "",
+        "number": "８號",
+        "x_3826": "304624.558057",
+        "y_3826": "2762315.1120590"
+      },
+      "data_row_number_excluding_header": 1082554,
+      "matching_rows": 1,
+      "rows_scanned": 1995627,
+      "conversion": {
+        "tool": "pyproj 3.8.0",
+        "operation": "Inverse of Taiwan 2-degree TM zone 121 + TWD97 to WGS 84 (1) (with axis order normalized for visualization)",
+        "always_xy": true,
+        "input_order": "easting,northing",
+        "output_order": "latitude,longitude"
+      },
+      "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+      "checkedAt": "2026-11-30"
+    },
+    "matching_reason": "政府原始列區碼/路段/巷/弄/門牌完全一致；店家地址身分沿用主代理user-followup-findings.json既有官方Facebook核對與本輪先前實讀1111商家地址。本次只重核政府門牌及坐標轉換，不重新宣稱FB已讀。",
+    "projection_review": "agent_conversion_complete; main_independent_review_pending",
+    "distance_to_dapinglin_m": 1684.089865547762,
+    "conversion_accuracy": {
+      "PROJ_version": "9.8.1",
+      "declared_transform_accuracy_m": 1.0,
+      "note": "保留計算精度以便複核；小數位數不代表門牌點或坐標轉換具有毫米級測量精度。"
+    },
+    "access_limits": "預設shell DNS失敗；經工具核准唯讀公開CSV後串流掃完整檔，未保存整份CSV、未猜其他API endpoint。",
+    "attribution": "新北市政府民政局・新北市門牌位置數值資料11511（政府資料開放授權條款第1版，經坐標轉換）。",
+    "next_step": "主代理由原始X/Y再以獨立CRS流程複核，再寫approved檔；若同店異名仍待查，不藉此自行合併客家小舖OSM ID。"
+  }
+]

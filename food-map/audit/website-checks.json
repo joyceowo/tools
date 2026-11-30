@@ -1,0 +1,2013 @@
+[
+  {
+    "url": "http://www.mcdonalds.com.tw",
+    "http_status": 200,
+    "final_url": "https://www.mcdonalds.com/tw/zh-tw.html",
+    "page_title": "麥當勞台灣官網首頁｜麥當勞 McDonald's",
+    "ordering_links": [
+      "https://www.mcdonalds.com/tw/zh-tw/full-menu/side-order.html"
+    ],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-1701856641"
+    ]
+  },
+  {
+    "url": "https://www.mcdonalds.com.tw",
+    "http_status": 200,
+    "final_url": "https://www.mcdonalds.com/tw/zh-tw.html",
+    "page_title": "麥當勞台灣官網首頁｜麥當勞 McDonald's",
+    "ordering_links": [
+      "https://www.mcdonalds.com/tw/zh-tw/full-menu/side-order.html"
+    ],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2307723060",
+      "node-2357128248",
+      "node-2462876032",
+      "node-2526130505",
+      "node-3835344358"
+    ]
+  },
+  {
+    "url": "https://www.mos.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.mos.com.tw/",
+    "page_title": "MOS BURGER｜摩斯漢堡歡迎您",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2292708733"
+    ]
+  },
+  {
+    "url": "https://www.8way.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.8way.com.tw/",
+    "page_title": "八方雲集",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2203268928",
+      "node-2355618188",
+      "node-2378064181",
+      "node-2625636350",
+      "node-3036524951",
+      "node-3151335277",
+      "node-3767530262",
+      "node-3811000224",
+      "node-3860013883",
+      "node-4200642661",
+      "node-4200642662",
+      "node-4464380390",
+      "node-5119528621",
+      "node-6024229163",
+      "node-6269043217",
+      "node-7093507989",
+      "node-8385304878",
+      "node-8385313288",
+      "node-8385313316",
+      "node-8385313319",
+      "node-8385313380",
+      "node-8385313466",
+      "node-8385313508",
+      "node-8385313538",
+      "node-8385313693",
+      "node-8385313702",
+      "node-8385313739",
+      "node-8385313762",
+      "node-8385313807",
+      "node-13142341059"
+    ]
+  },
+  {
+    "url": "https://www.kfcclub.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.kfcclub.com.tw/",
+    "page_title": "肯德基 KFC｜炸雞外送外帶首選",
+    "ordering_links": [
+      "https://liff.line.me/1645278921-kWRPP32q/?accountId=kfctaiwan",
+      "https://www.kfcclub.com.tw/news/driveOrderingDiscount",
+      "https://www.kfcclub.com.tw/terms/orderingInstructions"
+    ],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-1709446553",
+      "node-2061784661"
+    ]
+  },
+  {
+    "url": "http://50lan.com/web/news.asp",
+    "http_status": 200,
+    "final_url": "http://50lan.com/web/news.asp",
+    "page_title": "�E�w����{�_��50�P - �`�ѯ��~�ѥ��������qTOP�s�W����1",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2315944924"
+    ]
+  },
+  {
+    "url": "https://tw.tp-tea.com/",
+    "http_status": 200,
+    "final_url": "https://tw.tp-tea.com/",
+    "page_title": "茶湯會TP-TEA │ 外帶茶飲第一品牌",
+    "ordering_links": [
+      "https://page.line.me/bua8730m?openQrModal=true"
+    ],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2667124121"
+    ]
+  },
+  {
+    "url": "http://tw.myblog.yahoo.com/coffee88emc/",
+    "http_status": 404,
+    "final_url": "https://tw.yahoo.com/coffee88emc/",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "HTTP Error 404: Not Found",
+    "osm_ids": [
+      "node-2526182353"
+    ]
+  },
+  {
+    "url": "https://www.yitiaotong.com/yitiaotong/",
+    "http_status": 200,
+    "final_url": "https://www.yitiaotong.com/yitiaotong/",
+    "page_title": "一条通官網",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2772748899"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/people/饗醬燒烤新店店/100064036360481/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "'ascii' codec can't encode characters in position 12-18: ordinal not in range(128)",
+    "osm_ids": [
+      "node-2772748954"
+    ]
+  },
+  {
+    "url": "https://www.mcdonalds.com/tw",
+    "http_status": 200,
+    "final_url": "https://www.mcdonalds.com/tw/zh-tw.html",
+    "page_title": "麥當勞台灣官網首頁｜麥當勞 McDonald's",
+    "ordering_links": [
+      "https://www.mcdonalds.com/tw/zh-tw/full-menu/side-order.html"
+    ],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-1703071856"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/people/炎山咖喱enshancurry/61578589326766/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "'ascii' codec can't encode characters in position 12-15: ordinal not in range(128)",
+    "osm_ids": [
+      "node-2772749311"
+    ]
+  },
+  {
+    "url": "https://www.shihliannoodle.com.tw/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:54+08:00",
+    "error": "[Errno 11001] getaddrinfo failed",
+    "osm_ids": [
+      "node-2772751587"
+    ]
+  },
+  {
+    "url": "http://www.0800224466.com/",
+    "http_status": 200,
+    "final_url": "http://www.0800224466.com/",
+    "page_title": "四海遊龍 - Home",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2315944919"
+    ]
+  },
+  {
+    "url": "https://subway.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.subway.com.tw/",
+    "page_title": "SUBWAY® 台灣官方網站",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2667124122",
+      "node-8872456821"
+    ]
+  },
+  {
+    "url": "https://www.mkkramen.com/",
+    "http_status": 200,
+    "final_url": "https://www.mkkramen.com/",
+    "page_title": "麵匡匡拉麵食堂",
+    "ordering_links": [
+      "https://lin.ee/zDZA1fB",
+      "https://order-rc.quickclick.cc/tw/portals/mkk"
+    ],
+    "checked_at": "2026-11-30T01:05:54+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2790771505"
+    ]
+  },
+  {
+    "url": "https://www.mwd.com.tw",
+    "http_status": 200,
+    "final_url": "https://www.mwd.com.tw",
+    "page_title": "麥味登",
+    "ordering_links": [
+      "http://weborder.youngqin.com.tw"
+    ],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2307723073"
+    ]
+  },
+  {
+    "url": "https://www.suhung.com.tw/news.php?type=6&ntype=2",
+    "http_status": 200,
+    "final_url": "https://suhung.com.tw/index.php",
+    "page_title": "蘇杭餐廳：北台灣滿意度最高的上海菜、江浙菜及上海點心餐廳",
+    "ordering_links": [
+      "https://suhung.oddle.me/zh_TW ",
+      "https://suhung365.oddle.me/zh_TW",
+      "https://greenlife.oddle.me/",
+      "https://page.line.me/xrt8635l",
+      "https://page.line.me/ekc4571i"
+    ],
+    "checked_at": "2026-11-30T01:05:54+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2919811074"
+    ]
+  },
+  {
+    "url": "https://www.tea4u.org.tw/",
+    "http_status": 200,
+    "final_url": "https://www.tea4u.org.tw/",
+    "page_title": "新北市農會文山茶推廣中心歡迎您來喝茶！ icon-profileicon-facebookicon-line",
+    "ordering_links": [
+      "https://lin.ee/L9B6kGr"
+    ],
+    "checked_at": "2026-11-30T01:05:54+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2839793679"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/XinDianPortman/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/XinDianPortman/",
+    "page_title": "新店波特曼 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2690915292"
+    ]
+  },
+  {
+    "url": "https://www.wootea.com/",
+    "http_status": 200,
+    "final_url": "https://www.wootea.com/",
+    "page_title": "WooTea五桐號 | 茶飲專賣",
+    "ordering_links": [
+      "https://line.me/R/ti/p/%40764rjimr",
+      "https://order.nidin.shop/brand/wootea"
+    ],
+    "checked_at": "2026-11-30T01:05:54+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2839793696"
+    ]
+  },
+  {
+    "url": "https://www.19teahouse.com/",
+    "http_status": 200,
+    "final_url": "https://www.19teahouse.com/",
+    "page_title": "拾汣茶屋 19TeaHouse | 我們倒流時光，只為還你一杯小確幸。",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:54+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2839793704"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/spice.up.tea.shop/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/spice.up.tea.shop/",
+    "page_title": "茶裡不然 SPICE UP | Da-an District, Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:53+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2772749016"
+    ]
+  },
+  {
+    "url": "https://www.comebuy2002.com.tw/home.php",
+    "http_status": 403,
+    "final_url": "https://www.comebuy2002.com.tw/home.php/",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:55+08:00",
+    "error": "HTTP Error 403: Forbidden",
+    "osm_ids": [
+      "node-2957302488"
+    ]
+  },
+  {
+    "url": "http://50lan.com/",
+    "http_status": 200,
+    "final_url": "http://50lan.com/",
+    "page_title": "�E�[����{���Q�P-�`�ѯ��~�������q�E",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:55+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2961064556"
+    ]
+  },
+  {
+    "url": "https://www.chanung.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.chanung.com.tw/",
+    "page_title": "水巷茶弄 CHA NUNG - 從巷弄間發跡，珍珠奶茶手搖茶飲專家。",
+    "ordering_links": [
+      "http://www.eathere.com.tw/MaceWebPhone/My_order.php?ChainID=3544735",
+      "https://lin.ee/uLSGwYU"
+    ],
+    "checked_at": "2026-11-30T01:05:55+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2961064555"
+    ]
+  },
+  {
+    "url": "https://www.milksha.com/",
+    "http_status": 200,
+    "final_url": "https://www.milksha.com/",
+    "page_title": "迷客夏milksha",
+    "ordering_links": [
+      "https://page.line.me/377nuvye?openQrModal=true",
+      "https://milksha.nidin.shop/"
+    ],
+    "checked_at": "2026-11-30T01:05:55+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3033096976",
+      "node-3821098480"
+    ]
+  },
+  {
+    "url": "https://www.louisacoffee.co",
+    "http_status": 200,
+    "final_url": "https://www.louisacoffee.co",
+    "page_title": "路易莎咖啡 LOUISA COFFEE",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:55+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3033188230"
+    ]
+  },
+  {
+    "url": "https://www.i99.vip/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:55+08:00",
+    "error": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1010)>",
+    "osm_ids": [
+      "node-3154666303"
+    ]
+  },
+  {
+    "url": "http://www.4hhouse.com.tw/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:55+08:00",
+    "error": "[Errno 11001] getaddrinfo failed",
+    "osm_ids": [
+      "node-3188287387"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/meowhousebreakfast/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/meowhousebreakfast/",
+    "page_title": "MEOW House喵好時早餐號 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:54+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2953759593"
+    ]
+  },
+  {
+    "url": "http://www.jshabu.com.tw/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:55+08:00",
+    "error": "[Errno 11001] getaddrinfo failed",
+    "osm_ids": [
+      "node-3323032695",
+      "node-3323032696"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/romatomatopasta",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/romatomatopasta",
+    "page_title": "羅馬番茄義大利麵蔬食",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:54+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2923774279"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/motomoto29397625/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/motomoto29397625/",
+    "page_title": "茶之初motomoto | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:55+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3104850230"
+    ]
+  },
+  {
+    "url": "https://www.sunparis.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.sunparis.com.tw/",
+    "page_title": "聖巴黎焦糖滷味│五十年老字號焦糖滷味專賣",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:56+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3448585969"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/1523797914554336",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/mintshihhsin/",
+    "page_title": "Mint pasta世新店 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:55+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3182093767"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/567578113385742",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/TUsMealHouse/",
+    "page_title": "老凃食堂 Tu's Meal House | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:55+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3322964739"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/369308036477623",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/pages/%E8%88%88%E9%9A%86%E5%B0%8F%E9%A4%A8/369308036477623/",
+    "page_title": "興隆小館",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:54+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-2949195371"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/105137298190686",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/baidou.day/",
+    "page_title": "擺渡冰室 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:55+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3412155694"
+    ]
+  },
+  {
+    "url": "https://www.ldchotels.com/zh-hant/hotels/gala-de-chine/",
+    "http_status": 404,
+    "final_url": "https://www.ldchotels.com/zh-hant/hotels/gala-de-chine/",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:56+08:00",
+    "error": "HTTP Error 404: Not Found",
+    "osm_ids": [
+      "node-3780638675"
+    ]
+  },
+  {
+    "url": "https://www.qburger.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.qburger.com.tw/",
+    "page_title": "Q Burger 饗樂餐飲早午餐",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:57+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3809467542",
+      "node-6155600434"
+    ]
+  },
+  {
+    "url": "https://www.instagram.com/guxiang100/",
+    "http_status": 200,
+    "final_url": "https://www.instagram.com/guxiang100/",
+    "page_title": "穀香雞肉飯🐔 (@guxiang100) • Instagram photos and videosInstagramLink iconPostsTaggedCarouselCarousel",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:56+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3503443032"
+    ]
+  },
+  {
+    "url": "https://www.how-dine.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.how-dine.com.tw/",
+    "page_title": "豪鼎飯店｜新北婚宴會館｜最多新娘群組推薦的台北婚宴場地｜精緻且創意的宴會空間",
+    "ordering_links": [
+      "https://lin.ee/JPUBRtD"
+    ],
+    "checked_at": "2026-11-30T01:05:56+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3780638676"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/827931760559763",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/T-N-T%E7%BE%8E%E5%BC%8F%E7%82%AD%E7%83%A4%E7%89%9B%E6%8E%92-%E6%99%AF%E7%BE%8E%E5%BA%97/100065567706786/",
+    "page_title": "T N T美式炭烤牛排-景美店 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:55+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3412155594"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/313.shan",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/313.shan",
+    "page_title": "Facebook",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:57+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3790551440"
+    ]
+  },
+  {
+    "url": "http://www.50lan.com/",
+    "http_status": 200,
+    "final_url": "http://www.50lan.com/",
+    "page_title": "�E�[����{���Q�P-�`�ѯ��~�������q�E",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:57+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3821098481",
+      "node-13141006310"
+    ]
+  },
+  {
+    "url": "https://www.misterdonut.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.misterdonut.com.tw/",
+    "page_title": "統一多拿滋",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:58+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3929888360"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/profile.php?id=100067926220435",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E6%97%A9%E8%87%AA%E5%B7%B1-%E6%96%87%E5%B1%B1%E6%9C%A8%E6%96%B0%E5%BA%97/100067926220435/",
+    "page_title": "早。自己-文山木新店",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:57+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3835339685"
+    ]
+  },
+  {
+    "url": "https://flowerstroll.weebly.com",
+    "http_status": 404,
+    "final_url": "https://flowerstroll.weebly.com",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:58+08:00",
+    "error": "HTTP Error 404: Not Found",
+    "osm_ids": [
+      "node-3991911188"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/335348606807153",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E5%B8%9D%E7%8E%8B%E9%A3%9F%E8%A3%9C%E8%96%91%E6%AF%8D%E9%B4%A8%E7%BE%8A%E8%82%89%E7%88%90%E6%96%87%E5%B1%B1%E5%8D%80%E6%99%AF%E7%BE%8E%E5%BA%97/100054205824615/",
+    "page_title": "帝王食補薑母鴨羊肉爐（文山區景美店） | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:57+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3860234563"
+    ]
+  },
+  {
+    "url": "http://www.fsl.231k.tw",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:59+08:00",
+    "error": "[Errno 11001] getaddrinfo failed",
+    "osm_ids": [
+      "node-4033134228"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/SunPaNoodles",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/SunPaNoodles",
+    "page_title": "孫爸麵館 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:58+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3929888382"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/195788430442027",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/pages/%E7%8D%A8%E7%89%B9%E8%8A%B1%E7%94%9F%E6%B9%AF%E8%80%81%E5%BA%97/195788430442027/",
+    "page_title": "獨特花生湯老店",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:57+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3860194932"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/194504027252264",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/194504027252264",
+    "page_title": "Facebook",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:59+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4058518152"
+    ]
+  },
+  {
+    "url": "https://www.miao-guanyin.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.miao-guanyin.com.tw/h/Index?key=hd1ry",
+    "page_title": "妙觀音素食",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:57+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-3891423028"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/%E4%B8%83%E5%BC%B5%E7%B1%B3%E7%B2%89%E6%B9%AF-191691637510193/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E4%B8%83%E5%BC%B5%E7%B1%B3%E7%B2%89%E6%B9%AF/100063611929251/",
+    "page_title": "七張米粉湯 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:59+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4033147890"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/1035853973181777",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E9%A6%96%E7%88%BE%E9%A3%9F%E5%A0%82/100092439338364/",
+    "page_title": "首爾食堂 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:59+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4007798837"
+    ]
+  },
+  {
+    "url": "https://www.chingshin.tw/",
+    "http_status": 200,
+    "final_url": "https://www.chingshin.tw/",
+    "page_title": "手搖飲料店推薦領導品牌 - 清心福全",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:00+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4143918621"
+    ]
+  },
+  {
+    "url": "https://www.q-yuan.com.tw/",
+    "http_status": 403,
+    "final_url": "https://www.q-yuan.com.tw/restricted-access",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:57+08:00",
+    "error": "HTTP Error 403: Forbidden",
+    "osm_ids": [
+      "node-3812405152"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/176457269717491",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E8%97%8D%E6%9B%B2%E9%9F%B3%E6%A8%82%E9%85%92%E5%90%A7/100065346319278/",
+    "page_title": "藍曲音樂酒吧 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:05:59+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4033360507"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/SBakery.Journal",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/SBakery.Journal",
+    "page_title": "伊巧瑜伽 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:00+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4142321394"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/677348829300627",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/GoodSishensoup/",
+    "page_title": "谷家四神湯 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:00+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4058518157"
+    ]
+  },
+  {
+    "url": "http://0229318128.tw.tranews.com",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:01+08:00",
+    "error": "[Errno 11001] getaddrinfo failed",
+    "osm_ids": [
+      "node-4236824145"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/CasaYiShiXiangCaoChuFang/info/?tab=overview",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/CasaYiShiXiangCaoChuFang/info/?tab=overview",
+    "page_title": "Casa義式香草廚房",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:00+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4143951002"
+    ]
+  },
+  {
+    "url": "http://www.eggpapa.com.tw",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:02+08:00",
+    "error": "[Errno 11001] getaddrinfo failed",
+    "osm_ids": [
+      "node-4269986518"
+    ]
+  },
+  {
+    "url": "https://www.mrmark.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.mrmark.com.tw/",
+    "page_title": "馬可先生麵包坊,馬可先生彌月蛋糕,彌月蛋糕試吃",
+    "ordering_links": [
+      "https://line.me/R/ti/p/%40duv4099z",
+      "https://page.line.me/?accountId=mrmark"
+    ],
+    "checked_at": "2026-11-30T01:06:02+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4328118619"
+    ]
+  },
+  {
+    "url": "https://www.sunmerry.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.sunmerry.com.tw/zh-TW",
+    "page_title": "聖瑪莉 ｜麵包｜餐盒｜禮盒｜生日蛋糕",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:01+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4236824147"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/%E5%A4%A7%E5%9F%94%E9%90%B5%E6%9D%BF%E7%87%92-%E6%96%B0%E5%BA%97%E4%B8%AD%E8%88%88%E5%BA%97-1648639095434672",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E5%A4%A7%E5%9F%94%E9%90%B5%E6%9D%BF%E7%87%92-%E6%96%B0%E5%BA%97%E4%B8%AD%E8%88%88%E5%BA%97/100063803050610/",
+    "page_title": "大埔鐵板燒-新店中興店 | Xinbei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:01+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4144499871"
+    ]
+  },
+  {
+    "url": "https://fyh1971.com/",
+    "http_status": 200,
+    "final_url": "https://fyh1971.com/",
+    "page_title": "福圓號 SINCE1971",
+    "ordering_links": [
+      "https://lin.ee/Ps8K734",
+      "https://lin.ee/pL4IetF"
+    ],
+    "checked_at": "2026-11-30T01:06:02+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4384259027"
+    ]
+  },
+  {
+    "url": "https://www.burgerking.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.burgerking.com.tw/",
+    "page_title": "漢堡王首頁 | 線上點餐 - 預訂外帶外送",
+    "ordering_links": [
+      "https://line.me/R/ti/p/@188tlqyu"
+    ],
+    "checked_at": "2026-11-30T01:06:02+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4443758495"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/pg/開心豆花街頭日記-1189231804470365/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:02+08:00",
+    "error": "'ascii' codec can't encode characters in position 8-15: ordinal not in range(128)",
+    "osm_ids": [
+      "node-4834761754"
+    ]
+  },
+  {
+    "url": "https://www.fmsc.com.tw/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:02+08:00",
+    "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)>",
+    "osm_ids": [
+      "node-4524864525"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/1099424276738035",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/SHALLOT29339227/",
+    "page_title": "Shallot 紅蔥2號店 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:01+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4236824143"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/302413823159477",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/jumingfeng/",
+    "page_title": "聚酩豐 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:01+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4201523121"
+    ]
+  },
+  {
+    "url": "https://subway.com.tw",
+    "http_status": 200,
+    "final_url": "https://www.subway.com.tw/",
+    "page_title": "SUBWAY® 台灣官方網站",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:03+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-5286876072"
+    ]
+  },
+  {
+    "url": "http://www.jumingfeng.com",
+    "http_status": 200,
+    "final_url": "http://www.jumingfeng.com",
+    "page_title": "聚酩豐",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:01+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4201523121"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/539251486162155",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/fenet29306887/",
+    "page_title": "甘泉魚麵-景美店 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:03+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-5504919538"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/597475606969737",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E5%A4%A7%E6%A9%8B%E9%A0%AD%E6%BB%B7%E8%82%89%E9%A3%AF/100057137903768/",
+    "page_title": "大橋頭滷肉飯 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:02+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4524318933"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/pages/biz/116/ABD-CoffeeLife-254873021752715/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/ABD-CoffeeLife/100063716420655/",
+    "page_title": "ABD Coffee&Life | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:03+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-5775287265"
+    ]
+  },
+  {
+    "url": "https://www.goodcake.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.goodcake.com.tw/",
+    "page_title": "美好蛋糕",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:04+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-5863510939"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/219292681445615",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/pages/%E9%9A%86%E4%BE%86%E5%B0%8F%E5%90%83/219292681445615/",
+    "page_title": "隆來小吃",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:02+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-4834761775"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/300539613142308",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E5%B0%8F%E5%85%83%E5%AF%B6-%E5%AE%B6%E5%B8%B8%E6%BB%B7%E5%91%B3%E5%B0%8F%E5%90%83/61558717890800/",
+    "page_title": "小元寶 家常滷味小吃 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:03+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-5505377637"
+    ]
+  },
+  {
+    "url": "https://blog.yam.com/befuncafe",
+    "http_status": 404,
+    "final_url": "https://blog.yam.com/befuncafe",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:04+08:00",
+    "error": "HTTP Error 404: Not Found",
+    "osm_ids": [
+      "node-6265601299"
+    ]
+  },
+  {
+    "url": "https://foodcorner.com.tw/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:05+08:00",
+    "error": "[Errno 11001] getaddrinfo failed",
+    "osm_ids": [
+      "node-6265601300"
+    ]
+  },
+  {
+    "url": "https://twopac.com.tw/",
+    "http_status": 200,
+    "final_url": "https://twopac.com.tw/",
+    "page_title": "2派克雞排--官網首頁",
+    "ordering_links": [
+      "https://line.me/ti/p/~pac923"
+    ],
+    "checked_at": "2026-11-30T01:06:04+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-6155600449"
+    ]
+  },
+  {
+    "url": "https://www.pizzahut.com.tw",
+    "http_status": 200,
+    "final_url": "https://www.pizzahut.com.tw",
+    "page_title": "披薩外送外帶線上訂購 | 網路訂餐披薩享優惠 | Pizza Hut 必勝客",
+    "ordering_links": [
+      "https://line.me/R/ti/p/%40pizzahuttw"
+    ],
+    "checked_at": "2026-11-30T01:06:05+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-6522577784"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/481885881850683",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/spyci.fried.chick/",
+    "page_title": "spyci 私宅咖哩炸雞店 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:04+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-5970357103"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/befuncafe",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/befuncafe",
+    "page_title": "碧坊蛋糕 Befun Cake | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:05+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-6265601299"
+    ]
+  },
+  {
+    "url": "http://www.0800040040.com.tw/",
+    "http_status": 200,
+    "final_url": "http://www.0800040040.com.tw/",
+    "page_title": "源士林粥品",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:06+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-7689995448"
+    ]
+  },
+  {
+    "url": "https://www.hoganbakery.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.hoganbakery.com.tw/",
+    "page_title": "哈肯舖",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:02+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-5108706561"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/147315495313654",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/ConfitR%C3%A9mi-%E9%BB%91%E7%B1%B3Caf%C3%A9Bistro/100064539076040/",
+    "page_title": "ConfitRémi 黑米Café‧Bistro | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:04+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-5960741895"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/pages/category/Cafe/咖啡境-628899154410864/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:06+08:00",
+    "error": "'ascii' codec can't encode characters in position 25-27: ordinal not in range(128)",
+    "osm_ids": [
+      "node-7890666808"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/people/%E9%87%91%E7%A6%8F%E8%A8%98%E9%A4%85%E5%BA%97/100064197483083/#",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E9%87%91%E7%A6%8F%E8%A8%98%E9%A4%85%E5%BA%97/100064197483083/",
+    "page_title": "金福記餅店",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:05+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-6865327428"
+    ]
+  },
+  {
+    "url": "http://www.hohomei.com.tw/",
+    "http_status": 503,
+    "final_url": "http://www.hohomei.com.tw/",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:06+08:00",
+    "error": "HTTP Error 503: Service Unavailable",
+    "osm_ids": [
+      "node-7689995461"
+    ]
+  },
+  {
+    "url": "https://www.cheogajip.com.tw/store-detail/Cheogajip-Wanfang_Xinhai/",
+    "http_status": 200,
+    "final_url": "https://www.cheogajip.com.tw/store-detail/Cheogajip-Wanfang_Xinhai/",
+    "page_title": "起家雞 萬芳辛亥店-起家雞│Cheogajip Korean Fried Chicken│好味食飲股份有限公司",
+    "ordering_links": [
+      "https://line.me/R/ti/p/%40mcs9708u"
+    ],
+    "checked_at": "2026-11-30T01:06:06+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-7818765784"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/118992693275793",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/Yurencafe/",
+    "page_title": "予人咖啡Yuren cafe | Wenshan District",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:06+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-7203547817"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/FengjiaAlang01/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/FengjiaAlang01/",
+    "page_title": "阿郎鹹酥雞·新店北新店【宵夜、美食、點心】 | Xinbei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:06+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-8015864030"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/fishdanceseven/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/fishdanceseven/",
+    "page_title": "魚舞和食居酒屋 | Xinbei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:06+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-7940726679"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/sweetcurrytw",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/sweetcurrytw",
+    "page_title": "幸福咖哩屋 Sweet Curry | Xinbei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:06+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-8039906980"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/Kantocook/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/Kantocook/",
+    "page_title": "川島小米日式關東煮 | Xinbei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:07+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-8146133844"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/kingtacotw",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/kingtacotw",
+    "page_title": "Facebook",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:07+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-8434151254"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/people/スパイス咖哩君/100078877776254/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:08+08:00",
+    "error": "'ascii' codec can't encode characters in position 12-18: ordinal not in range(128)",
+    "osm_ids": [
+      "node-8703880603"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/%E7%BE%A9%E6%B1%81%E5%B0%8F%E8%B1%AC-Steak-Pasta-1705355909676478/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/%E7%BE%A9%E6%B1%81%E5%B0%8F%E8%B1%AC-Steak-Pasta-1705355909676478/",
+    "page_title": "Facebook",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:07+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-8614834669"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/Jinfucoffee/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/Jinfucoffee/",
+    "page_title": "金福咖啡 JinfuCoffee | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:07+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-8509846611"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/%E5%92%96%E5%93%A9MaMa-1695136223890604/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E5%92%96%E5%93%A9MaMa/100063527755485/",
+    "page_title": "咖哩MaMa | Xindian",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:07+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-8086567697"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/healthypot2022",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/healthypot2022",
+    "page_title": "Facebook",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:08+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-8690478637"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/thaibkk6608/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/thaibkk6608/",
+    "page_title": "Facebook",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:08+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-8829541527"
+    ]
+  },
+  {
+    "url": "https://www.ubereats.com/tw/taipei/food-delivery/%E9%BA%A5%E5%91%B3%E7%99%BB-%E6%96%87%E5%B1%B1%E6%9C%A8%E6%96%B0%E5%BA%97/2cPddsOyR-aT5nA28yqhAQ",
+    "http_status": 200,
+    "final_url": "https://def.uber.com/en/challenge?from_service=d2ViLWVhdHMtdjI%3D&q=YzdhZDQyNmFiNDUyZjFjOGQyYjBmODJlNzNkZmVmZmY6MmdEbzJvVy92RVNzakoxMDpZV0ZGTlZ1cGdIR0hoUHY5aFZpY25yRW1VV0hXanFzdzA2dm1zb1JwWUszWnNLUE9pdkd3N0lTK3IrbVpYTVNZQnh4YVdnd0g2K3YvR1A2RmdlcXlpT3gzUWRRNmw3Vm1nbG03L0hmWklHUkpzRXdSdHBWNG5rTHEzUlcxbjc4OXFublcyVzRCbWNOalVKa254U3NaTDBtU0FQZkpCbXRtemZDOHNwdWdnYzBUeXZtM3UvWTQ4WUFiRFNCcVlZNVl5RUM3WENQTUNPS3NQNld6V09KUTVPajAramZHTE9lZlVNVHVOSC82VVVPY2swSXozTytqMU14T1FMN01XL1UzZmV5VGpaZXNhNVFZVFdXb3VtcVVTcnpHcGhlVGZOQXdnMDNYSG54bFJJak03b2RqVzVjQUZqVFRFaVVLSlVta3F4NFp1a0QwanVIVVdFUWNCYU5ROTEwd3UrM3lFdzF4SmRzK2E3VHdESmJjMlpNYzkyMURCeENUUWRWYzN6TEpycFJ2YWR2cXNPdW5QajBZRm4vc0JwbTFQRWFUdVVKNkJSYngvM1MwcVhRPTptU0l3ZGJ2N1dDNDNmdUozd2tvOG5BPT0%3D",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:08+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-8738031029"
+    ]
+  },
+  {
+    "url": "https://www.hongyeh-cake.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.hongyeh-cake.com.tw/",
+    "page_title": "主頁 | My Site",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:09+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-9221345594"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/bankers.coffee/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/bankers.coffee/",
+    "page_title": "Facebook",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:09+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-9063538147"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/Bonne.femme.cafe",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/Bonne.femme.cafe",
+    "page_title": "波坊 Bonne Femme | Xinbei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:08+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-9008264217"
+    ]
+  },
+  {
+    "url": "https://grill-store-324.business.site/",
+    "http_status": 404,
+    "final_url": "https://grill-store-324.business.site/",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:08+08:00",
+    "error": "HTTP Error 404: Not Found",
+    "osm_ids": [
+      "node-8826280430"
+    ]
+  },
+  {
+    "url": "https://www.itsotea.com",
+    "http_status": 200,
+    "final_url": "https://www.itsotea.com",
+    "page_title": "一手私藏世界紅茶",
+    "ordering_links": [
+      "https://lin.ee/jHRULic"
+    ],
+    "checked_at": "2026-11-30T01:06:09+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-9376359557"
+    ]
+  },
+  {
+    "url": "https://www.rodanthe-cafe.com/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:10+08:00",
+    "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1010)>",
+    "osm_ids": [
+      "node-9821556417"
+    ]
+  },
+  {
+    "url": "https://www.85cafe.com/",
+    "http_status": 200,
+    "final_url": "https://www.85cafe.com/",
+    "page_title": "85度C。咖啡。蛋糕。烘焙專賣店",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:10+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-9776389676"
+    ]
+  },
+  {
+    "url": "https://www.ohoh-yes.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.ohoh-yes.com.tw/zh-tw",
+    "page_title": "大呼過癮",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:10+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-11361801227"
+    ]
+  },
+  {
+    "url": "https://www.tonkatsu.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.tonkatsu.com.tw/",
+    "page_title": "福勝亭日式豬排專賣 | 首頁",
+    "ordering_links": [
+      "https://online.order.erptaiwan.com/TonKatsu/"
+    ],
+    "checked_at": "2026-11-30T01:06:10+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-9613222163"
+    ]
+  },
+  {
+    "url": "https://slashwm.com/yuren-cafe/",
+    "http_status": 200,
+    "final_url": "https://slashwm.com/yuren-cafe/",
+    "page_title": "- Yurencafe",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:05+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-7203547817"
+    ]
+  },
+  {
+    "url": "https://restaurant-88540.business.site/",
+    "http_status": 404,
+    "final_url": "https://restaurant-88540.business.site/",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:09+08:00",
+    "error": "HTTP Error 404: Not Found",
+    "osm_ids": [
+      "node-9207746621"
+    ]
+  },
+  {
+    "url": "https://www.biosoyafraiche.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.biosoyafraiche.com.tw/",
+    "page_title": "首頁",
+    "ordering_links": [
+      "https://line.me/R/ti/p/%40290ryirb#~"
+    ],
+    "checked_at": "2026-11-30T01:06:10+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-11636160742"
+    ]
+  },
+  {
+    "url": "https://restaurant-36621.business.site/",
+    "http_status": 404,
+    "final_url": "https://restaurant-36621.business.site/",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:09+08:00",
+    "error": "HTTP Error 404: Not Found",
+    "osm_ids": [
+      "node-9256386973"
+    ]
+  },
+  {
+    "url": "https://www.cheogajip.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.cheogajip.com.tw/",
+    "page_title": "起家雞 Cheogajip｜正宗韓式炸雞 Korean Fried Chicken",
+    "ordering_links": [
+      "https://line.me/R/ti/p/%40mcs9708u"
+    ],
+    "checked_at": "2026-11-30T01:06:10+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-11934162577"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/profile.php?id=61552178406684",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E7%91%AA%E5%B2%8C%E7%89%9B%E8%82%89%E9%BA%B5%E7%B8%BD%E9%83%A8/61552178406684/",
+    "page_title": "瑪岌牛肉麵總部 | Xinbei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:10+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-11517930575"
+    ]
+  },
+  {
+    "url": "https://workinghouse.com.tw",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:11+08:00",
+    "error": "[Errno 11001] getaddrinfo failed",
+    "osm_ids": [
+      "node-13130317491"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/p/小林春廣式腸粉-100042957176290/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:11+08:00",
+    "error": "'ascii' codec can't encode characters in position 7-13: ordinal not in range(128)",
+    "osm_ids": [
+      "node-13130317491"
+    ]
+  },
+  {
+    "url": "https://www.coldstone.com.tw/",
+    "http_status": 200,
+    "final_url": "https://www.coldstone.com.tw/",
+    "page_title": "首頁｜COLD STONE CREAMERY TAIWAN 酷聖石冰淇淋",
+    "ordering_links": [
+      "https://line.me/R/ti/p/@coldstone"
+    ],
+    "checked_at": "2026-11-30T01:06:11+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-12348102017"
+    ]
+  },
+  {
+    "url": "https://www.instagram.com/p/C7_uuG5B6s0/",
+    "http_status": 200,
+    "final_url": "https://www.instagram.com/p/C7_uuG5B6s0/",
+    "page_title": "Instagram",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:11+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13134450086"
+    ]
+  },
+  {
+    "url": "https://bonbox.tw/",
+    "http_status": 200,
+    "final_url": "https://bonbox.tw/",
+    "page_title": "楽坡Bonbox – 舒肥健康餐盒 | 樂坡 – 超過10間連鎖門市，自取、外送都能輕鬆買。我們致力透過多元、均衡、原型與低調味的烹調手法，讓「健康生活變得簡單」。",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:11+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-12857531201"
+    ]
+  },
+  {
+    "url": "https://taimatsaowutsan.weebly.com/",
+    "http_status": 404,
+    "final_url": "https://taimatsaowutsan.weebly.com/",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:12+08:00",
+    "error": "HTTP Error 404: Not Found",
+    "osm_ids": [
+      "node-13134450088"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/purecoffeeXingYan/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/purecoffeeXingYan/",
+    "page_title": "樸樹咖啡 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:11+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-12459997130"
+    ]
+  },
+  {
+    "url": "https://www.sunrisecafes.com/",
+    "http_status": 200,
+    "final_url": "https://www.sunrisecafes.com/",
+    "page_title": "Home | 昇。咖啡｜Sunrise Cafe",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:12+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13140997300"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/profile.php?id=100092869260854&mibextid=LQQJ4d",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/profile.php?id=100092869260854&mibextid=LQQJ4d",
+    "page_title": "Facebook",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:12+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13141006303"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/gugi103/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/gugi103/",
+    "page_title": "奇谷食堂 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:12+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13140997290"
+    ]
+  },
+  {
+    "url": "https://wubegroup.com/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:13+08:00",
+    "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'wubegroup.com'. (_ssl.c:1010)>",
+    "osm_ids": [
+      "node-13141006311"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/150047965103825",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E7%A5%9E%E7%A7%98%E8%8A%B1%E5%9C%92%E5%92%96%E5%95%A1%E7%B0%A1%E9%A4%90%E9%A4%A8/100057334275578/",
+    "page_title": "神秘花園咖啡簡餐館 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:11+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13005612705"
+    ]
+  },
+  {
+    "url": "https://twbbqno1.com/",
+    "http_status": 200,
+    "final_url": "https://twbbqno1.com/",
+    "page_title": "烤第一串燒 | 竹北起家 超人氣秘醬串燒 | 新鮮現烤、宵夜首選",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:10+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-12071592268"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/%E6%B3%B0%E5%91%B3%E5%A8%98-1687849501500812/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E6%B3%B0%E5%91%B3%E5%A8%98/100054251630650/",
+    "page_title": "泰味娘 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:12+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13134450091"
+    ]
+  },
+  {
+    "url": "https://baksapizza.weebly.com/",
+    "http_status": 404,
+    "final_url": "https://baksapizza.weebly.com/",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:13+08:00",
+    "error": "HTTP Error 404: Not Found",
+    "osm_ids": [
+      "node-13141006316"
+    ]
+  },
+  {
+    "url": "http://www.olcafe.com.tw/",
+    "http_status": 200,
+    "final_url": "http://www.olcafe.com.tw/",
+    "page_title": "咖啡機出租｜｜咖啡機出租哪家好｜咖啡機專賣店｜咖啡機推薦",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:14+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13142341003"
+    ]
+  },
+  {
+    "url": "https://0222342929.web66.com.tw/",
+    "http_status": 200,
+    "final_url": "https://0222342929.web66.com.tw/",
+    "page_title": "池上原味香便當-保儀店－詢價官網",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:13+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13142340394"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/people/%E9%98%BF%E6%98%8E%E5%B8%AB%E5%82%85%E5%8C%A0%E4%BA%BA%E6%89%8B%E4%BD%9C/61550339499965/#",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E9%98%BF%E6%98%8E%E5%B8%AB%E5%82%85%E5%8C%A0%E4%BA%BA%E6%89%8B%E4%BD%9C/61550339499965/",
+    "page_title": "阿明師傅匠人手作 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:13+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13141006309"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/ginoroasters/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/ginoroasters/",
+    "page_title": "Gino Roasters | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:13+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13141006313"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/100063880036499/mentions/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/100063880036499/mentions/",
+    "page_title": "街角小吃",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:13+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13142340399"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/people/%E4%B8%89%E7%9B%9B%E4%B8%89%E8%B1%86%E8%8A%B1/100084708362198/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E4%B8%89%E7%9B%9B%E4%B8%89%E8%B1%86%E8%8A%B1/100084708362198/",
+    "page_title": "三盛三豆花 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:14+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13142341011"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/OLcafe/?locale=zh_TW",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/OLcafe/?locale=zh_TW",
+    "page_title": "咖啡租界 OLcafe | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:14+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13142341003"
+    ]
+  },
+  {
+    "url": "https://www.leejitea.com/38364260443915421697.html",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:12+08:00",
+    "error": "<urlopen error [WinError 10061] 無法連線，因為目標電腦拒絕連線。>",
+    "osm_ids": [
+      "node-13141006307"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/people/%E6%BB%BF%E8%B1%90%E7%89%9B%E8%82%89%E9%BA%B5/100076639784706/#",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E6%BB%BF%E8%B1%90%E7%89%9B%E8%82%89%E9%BA%B5/100076639784706/",
+    "page_title": "滿豐牛肉麵 | Muzha",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:14+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13142341021"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/aduanbakery",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/aduanbakery",
+    "page_title": "阿段烘焙 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:14+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13142341036"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/people/果果蔬食鼎吉炸雞炒飯/100069869047933/",
+    "http_status": "",
+    "final_url": "",
+    "page_title": "",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:15+08:00",
+    "error": "'ascii' codec can't encode characters in position 12-21: ordinal not in range(128)",
+    "osm_ids": [
+      "node-13607672254"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/chaoMini2019",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/chaoMini2019",
+    "page_title": "Facebook",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:15+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13142341045"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/people/%E5%A5%BD%E9%BA%B5%E8%86%B3%E8%91%89%E8%A8%98%E9%B4%A8%E8%82%89/100063763669675/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/people/%E5%A5%BD%E9%BA%B5%E8%86%B3%E8%91%89%E8%A8%98%E9%B4%A8%E8%82%89/100063763669675/",
+    "page_title": "好麵膳（葉記鴨肉）",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:14+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13142341044"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/chao.fan.chao.fan/",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/chao.fan.chao.fan/",
+    "page_title": "潮飯 | Taipei",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:15+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13142341048"
+    ]
+  },
+  {
+    "url": "https://inline.app/booking/-OVLuBfnmiYYKJTrsuvs:inline-live-3/-OVLuBnbrr2xgr4lUIbs",
+    "http_status": 200,
+    "final_url": "https://inline.app/booking/-OVLuBfnmiYYKJTrsuvs:inline-live-3/-OVLuBnbrr2xgr4lUIbs",
+    "page_title": "呼嚕小酒館 Purrson Bistro | Book Now! - inline online bookings",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:15+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13142341067"
+    ]
+  },
+  {
+    "url": "https://www.instagram.com/thesaltramen/",
+    "http_status": 200,
+    "final_url": "https://www.instagram.com/thesaltramen/",
+    "page_title": "長生塩人 (@thesaltramen) • Instagram photos and videosInstagramLink iconPostsReelsTaggedClipClip",
+    "ordering_links": [
+      "https://l.instagram.com/?u=https%3A%2F%2Flin.ee%2FmT1RjYW&e=AUCg3rzUIsFPJOlFCkX4yx_dcdMTikVb0xNGPF3Pv-_gTHi8dlkF0CpqT6Xrg3Z4V5UrBT8_baiw3R4g3eG9BsZG7n1PLMAinCKWFSspOaGbz5tfrW_v74xX8GqA0IFfYMeQ2Zf36UkcCOw1"
+    ],
+    "checked_at": "2026-11-30T01:06:15+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13728659322"
+    ]
+  },
+  {
+    "url": "https://www.instagram.com/yohaku_coffee_shop/",
+    "http_status": 200,
+    "final_url": "https://www.instagram.com/yohaku_coffee_shop/",
+    "page_title": "余白yohaku coffee (@yohaku_coffee_shop) • Instagram photos and videosInstagramThreadsLink icon",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:16+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13882651312"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/jackbar8868",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/Jackbar8868/",
+    "page_title": "Jack bar",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:16+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13728720146"
+    ]
+  },
+  {
+    "url": "https://www.ouioui.com.tw",
+    "http_status": 200,
+    "final_url": "https://www.ouioui.com.tw",
+    "page_title": "說好法式甜點",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:16+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-14295391912"
+    ]
+  },
+  {
+    "url": "https://www.facebook.com/162638200450815",
+    "http_status": 200,
+    "final_url": "https://www.facebook.com/pages/%E5%B7%B7%E4%BB%94%E5%85%A7%E7%B1%B3%E7%B2%89%E6%B9%AF/162638200450815/",
+    "page_title": "巷仔內米粉湯",
+    "ordering_links": [],
+    "checked_at": "2026-11-30T01:06:15+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13242738862"
+    ]
+  },
+  {
+    "url": "https://kmcake.tw/",
+    "http_status": 200,
+    "final_url": "https://kmcake.tw/",
+    "page_title": "橘村屋｜優質鮮奶油蛋糕全新上市",
+    "ordering_links": [
+      "http://line.me/ti/p/%40kmcake"
+    ],
+    "checked_at": "2026-11-30T01:06:15+08:00",
+    "error": "",
+    "osm_ids": [
+      "node-13668231769"
+    ]
+  }
+]

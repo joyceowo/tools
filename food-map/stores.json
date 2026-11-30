@@ -522,9 +522,18 @@
             "pickupConfirmed": true,
             "deliveryConfirmed": true,
             "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
-            "deliveryThreshold": "滿250元可送3公里內；滿1000元可送3.1至12公里。"
+            "deliveryThreshold": "滿250元可送3公里內；滿1000元可送3.1至12公里。",
+            "latestReview": {
+              "status": "unavailable",
+              "checkedAt": "2026-11-30",
+              "evidence": "主代理瀏覽器：頁面明示此分店不存在，未取得有效取餐入口；歷史確認保留在稽核資料。",
+              "sources": [
+                "https://order.nidin.shop/menu/1711"
+              ]
+            }
           },
-          "verifiedAt": "2026-11-29"
+          "verifiedAt": "2026-11-29",
+          "active": false
         }
       ],
       "verifiedAt": "2026-11-29",
@@ -762,8 +771,8 @@
       "category": "漢堡",
       "address": "新北市新店區中興路一段156號1樓",
       "coordinates": [
-        24.9638761,
-        121.5425874
+        24.9638651,
+        121.5425936
       ],
       "ordering": [
         {
@@ -789,8 +798,8 @@
         "https://morning-api.cinpos.com/name-card/scan/qrcode/024070",
         "https://morning-web.cinpos.com/store/d75c4328a7b294d64d85f248011bcd29?orderType=TO_GO"
       ],
-      "notes": "從官方 Facebook 2024-02-25 線上點餐貼文的新店中興店圖片解碼取得 QR Code 網址，已確認導向早點 Morning 新店店。地址為中興路一段156號1F、電話0930093895、食品業者登錄字號F-200175213-00000-3。點餐是否開放依店家平台當下營業狀態為準。",
-      "coordinateSource": "https://www.google.com/maps/search/?api=1&query=%E8%88%89%E6%89%8B%E6%BC%A2%E5%A0%A1%20%E6%96%B0%E5%BA%97%E5%89%B5%E5%A7%8B%E5%BA%97",
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "coordinateSource": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
       "services": [
         "pickup"
       ],
@@ -803,6 +812,17 @@
         "source": "https://morning-web.cinpos.com/store/d75c4328a7b294d64d85f248011bcd29?orderType=TO_GO",
         "originalUrl": "https://d2vh6eyifabky4.cloudfront.net/d75c4328a7b294d64d85f248011bcd29/images/display/display-1733799128.png",
         "verifiedAt": "2026-11-30"
+      },
+      "previousNotes": [
+        "從官方 Facebook 2024-02-25 線上點餐貼文的新店中興店圖片解碼取得 QR Code 網址，已確認導向早點 Morning 新店店。地址為中興路一段156號1F、電話0930093895、食品業者登錄字號F-200175213-00000-3。點餐是否開放依店家平台當下營業狀態為準。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核對門市中興路一段156號1F，開烤煎蛋堡35元商品規格，選自取門市與2026-12-01 06:35後確認；未提供個資、未提交訂單。",
+        "sources": [
+          "https://morning-api.cinpos.com/name-card/scan/qrcode/024070"
+        ]
       }
     },
     {
@@ -811,10 +831,7 @@
       "branch": "北新店",
       "category": "早餐",
       "address": "新北市新店區中興路一段283號",
-      "coordinates": [
-        24.9684647,
-        121.5452761
-      ],
+      "coordinates": null,
       "phone": "02-2910-2998",
       "ordering": [
         {
@@ -824,16 +841,25 @@
           "services": [
             "pickup"
           ],
-          "verifiedAt": "2026-11-29"
+          "verifiedAt": "2026-11-30",
+          "serviceScope": "store",
+          "source": "https://iding.tw/store/e75018ad",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主 Agent 重開 CSV 的微碧門市頁，店家詳情為北新店、中興路283號、02-2910-2998，符合網站既有紀錄。自取模式已選，顯示儘快 10–15 分鐘與可更改時間，商品有可操作增加按鈕。店家詳情載有週一至週日05:30–12:45線上訂購。未送出訂單。"
+          }
         }
       ],
-      "verifiedAt": "2026-11-29",
-      "coordinateSource": "https://www.google.com/maps/place/呷尚寶北新店/data=!4m7!3m6!1s0x346801e77c7f5a55:0xa9271e897cf48f0e!8m2!3d24.9684647!4d121.5452761!16s%2Fg%2F11nh6kpl3p",
+      "verifiedAt": "2026-11-30",
+      "coordinateSource": null,
       "sources": [
         "https://iding.tw/store/e75018ad",
         "https://www.google.com/maps/place/呷尚寶北新店/data=!4m7!3m6!1s0x346801e77c7f5a55:0xa9271e897cf48f0e!8m2!3d24.9684647!4d121.5452761!16s%2Fg%2F11nh6kpl3p"
       ],
-      "notes": "訂餐頁明確提供自取與預訂；門市頁地址略寫中興路283號，已與地圖核對為中興路一段283號。",
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
       "services": [
         "pickup"
       ],
@@ -845,6 +871,17 @@
         "source": "https://iding.tw/store/e75018ad",
         "originalUrl": "https://weiby-breakfast-store.s3-us-west-2.amazonaws.com/Weiby_Breakfast_Store_16074091673EADBF/logo.png",
         "verifiedAt": "2026-11-30"
+      },
+      "previousNotes": [
+        "訂餐頁明確提供自取與預訂；門市頁地址略寫中興路283號，已與地圖核對為中興路一段283號。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核店家詳情中興路283號，更改自取時間選09:50按確認，頁首顯示明天12/01 09:50。開荷包蛋15元、全熟規格及可用加入購物車控制，未提交訂單。",
+        "sources": [
+          "https://iding.tw/store/e75018ad"
+        ]
       }
     },
     {
@@ -853,10 +890,7 @@
       "branch": "大新店",
       "category": "早餐",
       "address": "新北市新店區二十張路62號1樓",
-      "coordinates": [
-        24.9802088,
-        121.5367658
-      ],
+      "coordinates": null,
       "phone": "02-8667-2626",
       "ordering": [
         {
@@ -870,12 +904,12 @@
         }
       ],
       "verifiedAt": "2026-11-29",
-      "coordinateSource": "https://www.google.com/maps/place/JSP呷尚寶早餐店/data=!4m7!3m6!1s0x34680202a90ed3d7:0x17b73e94b9b0db86!8m2!3d24.9802088!4d121.5367658!16s%2Fg%2F11c0p_d05w",
+      "coordinateSource": null,
       "sources": [
         "https://iding.tw/store/d461b152",
         "https://www.google.com/maps/place/JSP呷尚寶早餐店/data=!4m7!3m6!1s0x34680202a90ed3d7:0x17b73e94b9b0db86!8m2!3d24.9802088!4d121.5367658!16s%2Fg%2F11c0p_d05w"
       ],
-      "notes": "訂餐頁明確提供自取與預訂；地址採門市頁62號1樓，地圖商家標示62-64號。",
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
       "services": [
         "pickup"
       ],
@@ -887,6 +921,17 @@
         "source": "https://iding.tw/store/e75018ad",
         "originalUrl": "https://weiby-breakfast-store.s3-us-west-2.amazonaws.com/Weiby_Breakfast_Store_16074091673EADBF/logo.png",
         "verifiedAt": "2026-11-30"
+      },
+      "previousNotes": [
+        "訂餐頁明確提供自取與預訂；地址採門市頁62號1樓，地圖商家標示62-64號。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核二十張路62號1樓、02-8667-2626；更改自取時間後頁首明天12/01 10:05。開特餐60元，選火腿蛋吐司及紅茶（中冰），規格完成後加入購物車60元按鈕可用。未送單。",
+        "sources": [
+          "https://iding.tw/store/d461b152"
+        ]
       }
     },
     {
@@ -906,19 +951,34 @@
           "type": "website",
           "url": "https://order.nidin.shop/menu/4015",
           "services": [
-            "pickup"
+            "pickup",
+            "store-delivery"
           ],
-          "verifiedAt": "2026-11-29"
+          "verifiedAt": "2026-11-30",
+          "serviceScope": "store",
+          "source": "https://order.nidin.shop/menu/4015",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主Agent讀Maps三富便當三民路99號、02-2910-0835，從搜尋的店家點餐連結進你訂4015，地址電話相同。訂購資訊→怎取餐列自取、外送、七日內預訂及距離最低消費；自取週一至六14:00–16:30暫停，外送週一至五14:05–16:30暫停。開雞胸肉便當130元，可選套餐及數量，顯示登入後訂購。未登入、未送單或付款。另讀官方FB同址，FB舊官網webnode實際404，不當訂餐入口。原已上架，僅補外送與最新證據。"
+          }
         }
       ],
-      "verifiedAt": "2026-11-29",
+      "verifiedAt": "2026-11-30",
       "coordinateSource": "https://order.nidin.shop/menu/4015",
       "sources": [
-        "https://order.nidin.shop/menu/4015"
+        "https://order.nidin.shop/menu/4015",
+        "https://www.google.com/maps/search/%E4%B8%89%E5%AF%8C%E4%BE%BF%E7%95%B6%20%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E4%B8%89%E6%B0%91%E8%B7%AF99%E8%99%9F1%E6%A8%93/",
+        "https://www.google.com/maps/search/新店+華中街+早餐+便當+麵/",
+        "https://www.facebook.com/sunfoodbendon/",
+        "https://sanfubiandang.webnode.tw/"
       ],
-      "notes": "訂餐資訊明確列出自取時段，提供7日內預訂。查核時為公休日，僅接受預訂；實際接單與取餐時間以門市頁為準。",
+      "notes": "已核對分店線上自取與店家外送；可預訂七日內訂單，下單需登入你訂。自取週一至六14:00–16:30暫停。",
       "services": [
-        "pickup"
+        "pickup",
+        "store-delivery"
       ],
       "categories": [
         "便當"
@@ -928,7 +988,8 @@
         "source": "https://order.nidin.shop/menu/4015",
         "originalUrl": "https://ap-south-1.linodeobjects.com/nidin-production-v3/store/icons/s_4015_icon_20220602_133846_4443d.jpg",
         "verifiedAt": "2026-11-30"
-      }
+      },
+      "deliveryNotes": "外送最低消費：0–1.5公里250元；1.6–2公里300元；2.1–3.5公里600元；3.6–5公里800元；5.1–10公里1000元。自取最低消費未確認。 外送週一至五14:05–16:30暫停；運費、額外服務費及地址適用依分店系統確認。"
     },
     {
       "id": "bonbox-dafeng",
@@ -937,8 +998,8 @@
       "category": "便當",
       "address": "新北市新店區大豐路6-1號",
       "coordinates": [
-        24.9804251,
-        121.5413833
+        24.9804498,
+        121.541393
       ],
       "phone": "0906-763-368",
       "ordering": [
@@ -964,13 +1025,13 @@
         }
       ],
       "verifiedAt": "2026-11-29",
-      "coordinateSource": "https://www.google.com/maps/place/楽坡BonBox新店大豐店/data=!4m6!3m5!1s0x34680194a8a0f8ef:0xcebb2108dc46a3ce!8m2!3d24.9804251!4d121.5413833!16s%2Fg%2F11r_wnbxs1",
+      "coordinateSource": "https://www.openstreetmap.org/node/12857531201",
       "sources": [
         "https://shop.ichefpos.com/store/Tqyo5Zs2/ordering",
         "https://shop.ichefpos.com/store/Tqyo5Zs2/information",
         "https://www.google.com/maps/place/楽坡BonBox新店大豐店/data=!4m6!3m5!1s0x34680194a8a0f8ef:0xcebb2108dc46a3ce!8m2!3d24.9804251!4d121.5413833!16s%2Fg%2F11r_wnbxs1"
       ],
-      "notes": "訂餐頁提供外帶預約，已確認可選取餐日期與時間；地址及電話與門市資訊頁、地圖相符。",
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
       "services": [
         "pickup",
         "store-delivery"
@@ -978,7 +1039,19 @@
       "categories": [
         "便當"
       ],
-      "deliveryNotes": "3公里內滿600元、3.1至6公里滿1000元、6.1公里以上滿2000元；建議提前1至2天預訂，18:00後不提供外送。依人力與可送地址由店家確認。"
+      "deliveryNotes": "3公里內滿600元、3.1至6公里滿1000元、6.1公里以上滿2000元；建議提前1至2天預訂，18:00後不提供外送。依人力與可送地址由店家確認。",
+      "previousNotes": [
+        "訂餐頁提供外帶預約，已確認可選取餐日期與時間；地址及電話與門市資訊頁、地圖相符。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理點開始預訂，選11月30日15:30外帶，展開炒雞喜歡弁當119元及規格/新增購物車；資訊頁核大豐路6-1號、0906763368。公告LINE @173avnio、外送3km內滿600、3.1-6km滿1000、6.1km以上滿2000且18點後不外送。未試算配送地址，未送單。",
+        "sources": [
+          "https://shop.ichefpos.com/store/Tqyo5Zs2/ordering",
+          "https://shop.ichefpos.com/store/Tqyo5Zs2/information"
+        ]
+      }
     },
     {
       "id": "mian-kuang-kuang-zhonghua",
@@ -987,8 +1060,8 @@
       "category": "麵食",
       "address": "新北市新店區中華路89號",
       "coordinates": [
-        24.9689664,
-        121.5391199
+        24.9688593,
+        121.5391895
       ],
       "phone": "02-8919-3698",
       "ordering": [
@@ -1003,18 +1076,35 @@
         }
       ],
       "verifiedAt": "2026-11-29",
-      "coordinateSource": "https://www.google.com/maps/place/麵匡匡拉麵食堂新店中華店/data=!4m6!3m5!1s0x346801c1ce61636d:0xd7b22cea66d5c600!8m2!3d24.9689664!4d121.5391199!16s%2Fg%2F11vs4pyyrd",
+      "coordinateSource": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
       "sources": [
         "https://order.quickclick.cc/tw/food/P_MXemK9lmm/",
         "https://www.google.com/maps/place/麵匡匡拉麵食堂新店中華店/data=!4m6!3m5!1s0x346801c1ce61636d:0xd7b22cea66d5c600!8m2!3d24.9689664!4d121.5391199!16s%2Fg%2F11vs4pyyrd"
       ],
-      "notes": "訂餐頁取餐方式標示自取。查核時暫不開放點餐，是否接單依門市當下開放狀態為準。",
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
       "services": [
         "pickup"
       ],
       "categories": [
         "麵食"
-      ]
+      ],
+      "logo": {
+        "url": "assets/logos/mkk.png",
+        "source": "https://www.mkkramen.com/",
+        "originalUrl": "https://www.mkkramen.com/images/common/logo.png",
+        "verifiedAt": "2026-11-30"
+      },
+      "previousNotes": [
+        "訂餐頁取餐方式標示自取。查核時暫不開放點餐，是否接單依門市當下開放狀態為準。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核對新店中華店商店資訊新北市新店區中華路89號；自取時間選17:00按確認，開果韻海鮮輕拉麵135元，可見規格與加入購物車。頁首明示2026-11-30 17:00（今日），未送單。",
+        "sources": [
+          "https://order.quickclick.cc/tw/food/P_MXemK9lmm/"
+        ]
+      }
     },
     {
       "id": "xiaole-noodles",
@@ -1023,8 +1113,8 @@
       "category": "麵食",
       "address": "新北市新店區寶橋路67號",
       "coordinates": [
-        24.975225,
-        121.545282
+        24.9751309,
+        121.5453053
       ],
       "phone": "02-2910-3237",
       "ordering": [
@@ -1039,19 +1129,30 @@
         }
       ],
       "verifiedAt": "2026-11-29",
-      "coordinateSource": "https://www.google.com/maps/place/小樂精緻麵食館/data=!4m6!3m5!1s0x346801f0fe1447d3:0x3ae98cff4d47e607!8m2!3d24.975225!4d121.545282!16s%2Fg%2F11b6xrd4gs",
+      "coordinateSource": "https://www.openstreetmap.org/node/2712578775",
       "sources": [
         "https://shop.ichefpos.com/store/0BqporUv/ordering",
         "https://shop.ichefpos.com/store/0BqporUv/information",
         "https://www.google.com/maps/place/小樂精緻麵食館/data=!4m6!3m5!1s0x346801f0fe1447d3:0x3ae98cff4d47e607!8m2!3d24.975225!4d121.545282!16s%2Fg%2F11b6xrd4gs"
       ],
-      "notes": "店家點餐公告明確說明依顧客填寫時間取餐，完成訂單需保留畫面供現場核對。20:00至20:30請改電話訂餐；實際線上接單時段以門市頁為準。",
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
       "services": [
         "pickup"
       ],
       "categories": [
         "麵食"
-      ]
+      ],
+      "previousNotes": [
+        "店家點餐公告明確說明依顧客填寫時間取餐，完成訂單需保留畫面供現場核對。20:00至20:30請改電話訂餐；實際線上接單時段以門市頁為準。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核對寶橋路67號、0229103237，營業中外帶少於15分鐘；開蛋炒飯80元，可見加大、NO蔥及新增1份至購物車控制；公告在家點餐依客人填寫時間、20:00後電話訂餐。未送單。",
+        "sources": [
+          "https://shop.ichefpos.com/store/0BqporUv/ordering"
+        ]
+      }
     },
     {
       "id": "xiaobitan-mei-er-mei",
@@ -1059,10 +1160,7 @@
       "branch": null,
       "category": "早餐",
       "address": "新北市新店區中央路129號",
-      "coordinates": [
-        24.9739247,
-        121.5306633
-      ],
+      "coordinates": null,
       "phone": "02-2218-2819",
       "categories": [
         "早餐"
@@ -1070,13 +1168,13 @@
       "services": [
         "pickup"
       ],
-      "coordinateSource": "https://www.google.com/maps/place/瑞麟美而美小碧潭店/data=!4m6!3m5!1s0x346802193002c22f:0xd66dd352fc93d4e0!8m2!3d24.9739247!4d121.5306633!16s%2Fg%2F11dxmph2nt",
+      "coordinateSource": null,
       "sources": [
         "https://iding.tw/store/5510e717",
         "https://www.google.com/maps/place/瑞麟美而美小碧潭店/data=!4m6!3m5!1s0x346802193002c22f:0xd66dd352fc93d4e0!8m2!3d24.9739247!4d121.5306633!16s%2Fg%2F11dxmph2nt"
       ],
       "verifiedAt": "2026-11-29",
-      "notes": "再次開啟門市點餐頁，店名相符，顯示自取及下一個可選取餐時間；門市詳情地址中央路129號、電話0222182819與地圖相符。",
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
       "ordering": [
         {
           "label": "微碧愛點餐",
@@ -1095,7 +1193,18 @@
             "observedState": "可預約自取"
           }
         }
-      ]
+      ],
+      "previousNotes": [
+        "再次開啟門市點餐頁，店名相符，顯示自取及下一個可選取餐時間；門市詳情地址中央路129號、電話0222182819與地圖相符。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核店家詳情中央路129號、02-2218-2819；更改時間後頁首明天12/01 10:35。開小總匯70起，漢堡肉預設選中，可加購及調整配料，加入購物車70元可用。未送單。",
+        "sources": [
+          "https://iding.tw/store/5510e717"
+        ]
+      }
     },
     {
       "id": "mingde-minquan",
@@ -1141,8 +1250,17 @@
             "checkedAt": "2026-11-29",
             "deliveryConfirmed": true,
             "deliveryEvidence": "已開啟門市的外送選項並核對店家所列門檻。",
-            "deliveryThreshold": "滿300元，6公里內；外送時段約11:00至13:30，實際接單與地址以你訂頁面判定為準。"
-          }
+            "deliveryThreshold": "滿300元，6公里內；外送時段約11:00至13:30，實際接單與地址以你訂頁面判定為準。",
+            "latestReview": {
+              "status": "unavailable",
+              "checkedAt": "2026-11-30",
+              "evidence": "主代理瀏覽器：頁面明示此分店不存在，未取得有效取餐入口；歷史確認保留在稽核資料。",
+              "sources": [
+                "https://order.nidin.shop/menu/25921"
+              ]
+            }
+          },
+          "active": false
         }
       ],
       "deliveryNotes": "滿300元，6公里內；外送時段約11:00至13:30，實際接單與地址以你訂頁面判定為準。",
@@ -1160,8 +1278,8 @@
       "category": "麵食",
       "address": "新北市新店區民族路180號",
       "coordinates": [
-        24.9763002,
-        121.5369912
+        24.9763535,
+        121.53703
       ],
       "phone": "0965-069-359",
       "categories": [
@@ -1170,14 +1288,14 @@
       "services": [
         "pickup"
       ],
-      "coordinateSource": "https://www.google.com/maps/place/小樂精緻麵食館耕莘店/data=!4m6!3m5!1s0x3468020277014d7d:0x3cbc2427a53aea6b!8m2!3d24.9763002!4d121.5369912!16s%2Fg%2F11c5434vhd",
+      "coordinateSource": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
       "sources": [
         "https://shop.ichefpos.com/store/uhO7c1y4/ordering",
         "https://www.google.com/maps/place/小樂精緻麵食館耕莘店/data=!4m6!3m5!1s0x3468020277014d7d:0x3cbc2427a53aea6b!8m2!3d24.9763002!4d121.5369912!16s%2Fg%2F11c5434vhd",
         "https://shop.ichefpos.com/store/uhO7c1y4/information"
       ],
       "verifiedAt": "2026-11-29",
-      "notes": "再次開啟耕莘門市點餐頁，店家明確公告在家點餐按填寫時間取餐並保留訂餐畫面供核對；餐廳資訊頁列民族路180號、電話0965069359。",
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
       "ordering": [
         {
           "label": "官方訂餐",
@@ -1196,7 +1314,19 @@
             "observedState": "打烊中，明日11:30開始；目前不接受訂餐"
           }
         }
-      ]
+      ],
+      "previousNotes": [
+        "再次開啟耕莘門市點餐頁，店家明確公告在家點餐按填寫時間取餐並保留訂餐畫面供核對；餐廳資訊頁列民族路180號、電話0965069359。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核民族路180號及0965069359；即時外帶預估30-45分鐘，開蛋炒飯80元及加大/無蔥/辣包規格、加入購物車控制；公告在家點餐依填寫取餐時間，現場單須另告櫃檯。未送單。",
+        "sources": [
+          "https://shop.ichefpos.com/store/uhO7c1y4/ordering",
+          "https://shop.ichefpos.com/store/uhO7c1y4/information"
+        ]
+      }
     },
     {
       "id": "dafeng-breakfast",
@@ -1207,10 +1337,7 @@
         "早餐"
       ],
       "address": "新北市新店區民族路161號",
-      "coordinates": [
-        24.9766437,
-        121.5376656
-      ],
+      "coordinates": null,
       "phone": "02-8911-9875",
       "services": [
         "pickup"
@@ -1223,25 +1350,34 @@
           "services": [
             "pickup"
           ],
-          "verifiedAt": "2026-11-29",
+          "verifiedAt": "2026-11-30",
           "verification": {
             "method": "browser",
-            "checkedAt": "2026-11-29",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
             "pageExists": true,
-            "merchantMatches": true,
-            "pickupConfirmed": true,
-            "evidence": "再次開啟點餐頁，確認自取頁籤及可選的明日05:30自取時間；門市詳情地址民族路161號、電話0289119875與地圖商家相符。",
-            "observedState": "店休中；提供下一營業日自取時段"
+            "evidence": "主Agent實際進微碧3a4fed38，看到自取已選2026/12/01週二05:30；開豬肉漢堡商品，可加起司、調整數量並有加入購物車50元。店家詳情地址與電話02-8911-9875；再開Maps核對民族路161號。網站原已收錄，不新增重複紀錄。未送單或付款。"
           }
         }
       ],
-      "verifiedAt": "2026-11-29",
-      "coordinateSource": "https://www.google.com/maps/place/大豐早餐店/data=!4m6!3m5!1s0x346801f62d963077:0x807e410e014b7180!8m2!3d24.9766437!4d121.5376656!16s%2Fg%2F11c6lwtc47",
+      "verifiedAt": "2026-11-30",
+      "coordinateSource": null,
       "sources": [
         "https://iding.tw/store/3a4fed38",
         "https://www.google.com/maps/place/大豐早餐店/data=!4m6!3m5!1s0x346801f62d963077:0x807e410e014b7180!8m2!3d24.9766437!4d121.5376656!16s%2Fg%2F11c6lwtc47"
       ],
-      "notes": "再次開啟點餐頁，確認自取頁籤及可選的明日05:30自取時間；門市詳情地址民族路161號、電話0289119875與地圖商家相符。"
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "previousNotes": [
+        "再次開啟點餐頁，確認自取頁籤及可選的明日05:30自取時間；門市詳情地址民族路161號、電話0289119875與地圖商家相符。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核店家詳情民族路161號、02-8911-9875，點更改，從可用時段選06:00按確認，頁首自取明天12/01 06:00。開豬肉漢堡50元及加起司規格，加入購物車按鈕可用。未提交訂單。",
+        "sources": [
+          "https://iding.tw/store/3a4fed38"
+        ]
+      }
     },
     {
       "id": "macu-guangming",
@@ -1303,8 +1439,8 @@
       ],
       "address": "新北市新店區北新路一段219號",
       "coordinates": [
-        24.9653054,
-        121.5403524
+        24.9652922,
+        121.5404298
       ],
       "phone": "02-8914-5074",
       "services": [
@@ -1331,17 +1467,28 @@
         }
       ],
       "verifiedAt": "2026-11-29",
-      "coordinateSource": "https://www.google.com/maps/place/蛋白盒子健康低卡餐盒新店北新店/data=!4m6!3m5!1s0x346801abd68c3d2f:0x13ed49ecc8cac919!8m2!3d24.9653054!4d121.5403524!16s%2Fg%2F11l2hmxhkw",
+      "coordinateSource": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
       "sources": [
         "https://order.ocard.co/theproteinbox/m3OdJm",
         "https://www.google.com/maps/place/蛋白盒子健康低卡餐盒新店北新店/data=!4m6!3m5!1s0x346801abd68c3d2f:0x13ed49ecc8cac919!8m2!3d24.9653054!4d121.5403524!16s%2Fg%2F11l2hmxhkw"
       ],
-      "notes": "再次開啟Ocard門市訂餐頁，明確顯示外帶自取與可選預約日期、時間；店家資訊地址北新路一段219號、電話0289145074與地圖商家相符。",
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
       "logo": {
         "url": "assets/logos/proteinbox.jpg",
         "source": "https://order.ocard.co/theproteinbox/m3OdJm",
         "originalUrl": "https://assets.ocard.co/brand/c2217e03b3079ac3f541271c0a5ba152_m.jpg",
         "verifiedAt": "2026-11-30"
+      },
+      "previousNotes": [
+        "再次開啟Ocard門市訂餐頁，明確顯示外帶自取與可選預約日期、時間；店家資訊地址北新路一段219號、電話0289145074與地圖商家相符。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核對新店北新店北新路一段219號、02-8914-5074；選外帶自取預約訂單，11/30今天16:30；開香煎黑胡椒雞胸餐盒125元並選飯正常，加入購物車按鈕可用。未提交訂單。",
+        "sources": [
+          "https://order.ocard.co/theproteinbox/m3OdJm"
+        ]
       }
     },
     {
@@ -1404,10 +1551,7 @@
         "早餐"
       ],
       "address": "新北市新店區三民路145號",
-      "coordinates": [
-        24.9728187,
-        121.534
-      ],
+      "coordinates": null,
       "ordering": [
         {
           "label": "微碧愛點餐",
@@ -1432,12 +1576,23 @@
         "pickup"
       ],
       "verifiedAt": "2026-11-30",
-      "coordinateSource": "https://www.google.com/maps/place/堤亞漢堡三民總店/data=!4m6!3m5!1s0x346803003bd5e7e9:0x3d57547ccdbee002!8m2!3d24.9728187!4d121.534!16s%2Fg%2F11zb1krt_w",
+      "coordinateSource": null,
       "sources": [
         "https://iding.tw/store/9c9fe67c",
         "https://www.google.com/maps/place/堤亞漢堡三民總店/data=!4m6!3m5!1s0x346803003bd5e7e9:0x3d57547ccdbee002!8m2!3d24.9728187!4d121.534!16s%2Fg%2F11zb1krt_w"
       ],
-      "notes": "再次開啟門市點餐頁，顯示自取及可選取餐時間06:40；門市詳情列三民路145號，線上訂購時段06:40至13:10。"
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "previousNotes": [
+        "再次開啟門市點餐頁，顯示自取及可選取餐時間06:40；門市詳情列三民路145號，線上訂購時段06:40至13:10。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核三民總店三民路145號；更改時間選12/01 09:00並確認頁首套用。開蛋餅35起，預設原味加5及蛋、醬等規格，加入購物車40元可用。未送單。",
+        "sources": [
+          "https://iding.tw/store/9c9fe67c"
+        ]
+      }
     },
     {
       "id": "8way-jianguo",
@@ -1449,8 +1604,8 @@
       ],
       "address": "新北市新店區建國路62號",
       "coordinates": [
-        24.9758181,
-        121.5406745
+        24.975815,
+        121.540691
       ],
       "ordering": [
         {
@@ -1476,18 +1631,29 @@
         "pickup"
       ],
       "verifiedAt": "2026-11-30",
-      "coordinateSource": "https://www.google.com/maps/place/八方雲集新店建國店/data=!4m6!3m5!1s0x346801f6e4e8b9f1:0x67909a18c1cea504!8m2!3d24.9758181!4d121.5406745!16s%2Fg%2F1tczn2pn",
+      "coordinateSource": "https://www.openstreetmap.org/node/4464380390",
       "sources": [
         "https://ezorder.8way.com.tw/1140",
         "https://www.google.com/maps/place/八方雲集新店建國店/data=!4m6!3m5!1s0x346801f6e4e8b9f1:0x67909a18c1cea504!8m2!3d24.9758181!4d121.5406745!16s%2Fg%2F1tczn2pn"
       ],
-      "notes": "已開啟官方網域的門市頁，標題明確為線上訂餐外帶自取；地址建國路62號、電話0229143789與地圖商家相符。營業及售完狀態以點餐頁當下顯示為準。",
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
       "phone": "02-2914-3789",
       "logo": {
         "url": "assets/logos/8way.svg",
         "source": "https://ezorder.8way.com.tw/0734",
         "originalUrl": "https://ezorder.8way.com.tw/assets/logo-55688890-D3C4FG0H.svg",
         "verifiedAt": "2026-11-30"
+      },
+      "previousNotes": [
+        "已開啟官方網域的門市頁，標題明確為線上訂餐外帶自取；地址建國路62號、電話0229143789與地圖商家相符。營業及售完狀態以點餐頁當下顯示為準。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核對新店建國店、新北市新店區建國路62號，開招牌鍋貼7元加入測試購物車，去結帳顯示此分店及地址、外帶已選、當日14:45可取；電話姓名空白，未按下一步或提交訂單。取消結帳。",
+        "sources": [
+          "https://ezorder.8way.com.tw/1140"
+        ]
       }
     },
     {
@@ -1599,10 +1765,1847 @@
         "originalUrl": "https://shoplineimg.com/65e5a15ecfdad60050da93a1/65f1525a56599c0020694d3b/450x.webp?source_format=png",
         "verifiedAt": "2026-11-30"
       }
+    },
+    {
+      "id": "gozao-breakfast",
+      "name": "GO早早午餐",
+      "branch": null,
+      "category": "早餐",
+      "categories": [
+        "早餐"
+      ],
+      "address": "新北市新店區寶橋路2號旁（北新寶橋路口）",
+      "coordinates": null,
+      "phone": "02-2918-5201",
+      "services": [
+        "pickup"
+      ],
+      "ordering": [
+        {
+          "label": "微碧愛點餐",
+          "type": "website",
+          "url": "https://iding.tw/store/90a1fe5c",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "evidence": "已開啟門市實際點餐頁，確認自取及當日05:30取餐時段；門市詳情地址為寶橋路2號旁（北新寶橋路口）、電話0229185201，與地圖店家位置核對。",
+            "observedState": "可選當日自取時段"
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-30",
+      "coordinateSource": null,
+      "sources": [
+        "https://iding.tw/store/90a1fe5c",
+        "https://www.google.com/maps/place/GO早輕食早午餐/data=!4m6!3m5!1s0x346801f156cdba25:0xdf4b9eb37267104b!8m2!3d24.9733562!4d121.5430831!16s%2Fg%2F11f3zhpqs7"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "referenceDistance": {
+        "reference": "捷運大坪林站",
+        "meters": 1075,
+        "method": "haversine-straight-line",
+        "referenceCoordinates": [
+          24.982899,
+          121.541351
+        ]
+      },
+      "previousNotes": [
+        "已開啟門市實際點餐頁，確認自取及當日05:30取餐時段；門市詳情地址為寶橋路2號旁（北新寶橋路口）、電話0229185201，與地圖店家位置核對。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核店家詳情寶橋路2號旁（北新寶橋路口），更改自取時間選06:30按確認，頁首顯示明天12/01 06:30。開原味蛋餅35元及可用加入購物車控制，未提交訂單。",
+        "sources": [
+          "https://iding.tw/store/90a1fe5c"
+        ]
+      }
+    },
+    {
+      "id": "jk-brunch",
+      "name": "JK早午餐",
+      "branch": null,
+      "category": "早餐",
+      "categories": [
+        "早餐"
+      ],
+      "address": "新北市新店區寶中路49-1號",
+      "coordinates": null,
+      "phone": "02-8914-6682",
+      "services": [
+        "pickup"
+      ],
+      "ordering": [
+        {
+          "label": "微碧愛點餐",
+          "type": "website",
+          "url": "https://iding.tw/store/d378465d",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "evidence": "已開啟門市實際點餐頁，確認自取及當日06:00取餐時段；門市詳情列寶中路49-1號、電話0289146682，與地圖商家相符。",
+            "observedState": "可選當日自取時段"
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-30",
+      "coordinateSource": null,
+      "sources": [
+        "https://iding.tw/store/d378465d",
+        "https://www.google.com/maps/place/JK早餐/data=!4m6!3m5!1s0x346801fae33484d5:0xca7975cf74d649a6!8m2!3d24.9798623!4d121.5462192!16s%2Fg%2F11f7ft6md4"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "referenceDistance": {
+        "reference": "捷運大坪林站",
+        "meters": 596,
+        "method": "haversine-straight-line",
+        "referenceCoordinates": [
+          24.982899,
+          121.541351
+        ]
+      },
+      "previousNotes": [
+        "已開啟門市實際點餐頁，確認自取及當日06:00取餐時段；門市詳情列寶中路49-1號、電話0289146682，與地圖商家相符。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核店家詳情寶中路49-1號，更改自取時間選06:30按確認，頁首顯示明天12/01 06:30。開蔬菜蛋吐司35元及可用加入購物車控制，未提交訂單。",
+        "sources": [
+          "https://iding.tw/store/d378465d"
+        ]
+      }
+    },
+    {
+      "id": "lecoucou-xindian",
+      "name": "穀咕咕 MealBox",
+      "branch": "新店總店",
+      "category": "便當",
+      "categories": [
+        "便當"
+      ],
+      "address": "新北市新店區北新路三段65巷14號1樓",
+      "coordinates": [
+        24.9811318,
+        121.5407996
+      ],
+      "phone": "02-2918-8922",
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "ordering": [
+        {
+          "label": "官方線上訂餐",
+          "type": "website",
+          "url": "https://lecoucou.oddle.me/zh_TW",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "evidence": "已從Oddle店家介紹進入餐廳專屬訂餐頁並確認餐點選購入口；商店頁列新店總店地址、電話，以及自取與外送服務時段，自取每日11:30至14:00。地址及電話與地圖商家相符。",
+            "observedState": "專屬訂餐頁可瀏覽餐點選購；實際可選日期與時段以店家為準",
+            "deliveryConfirmed": true
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-30",
+      "coordinateSource": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "sources": [
+        "https://lecoucou.oddle.me/zh_TW",
+        "https://www.google.com/maps/place/穀穀LeCouCouCafe穀咕咕MealBox/data=!4m6!3m5!1s0x34680138fcaaa4cf:0xc07111f1bc51dc1e!8m2!3d24.9811175!4d121.5408022!16s%2Fg%2F11h4fj46vn",
+        "https://lecoucou.oddle.me/zh_TW/stores",
+        "https://tw-eats.oddle.me/menus/lecoucou"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "referenceDistance": {
+        "reference": "捷運大坪林站",
+        "meters": 206,
+        "method": "haversine-straight-line",
+        "referenceCoordinates": [
+          24.982899,
+          121.541351
+        ]
+      },
+      "deliveryNotes": "店家專屬訂餐頁提供外送；可送地址、取送時段、最低金額與運費依訂餐頁確認為準。",
+      "logo": {
+        "url": "assets/logos/lecoucou.webp",
+        "source": "https://lecoucou.oddle.me/zh_TW/stores",
+        "originalUrl": "https://lecoucou.oddle.me/_next/image?url=https%3A%2F%2Fucarecdn.com%2F844071d0-fd24-4688-a3fc-026c9be3910c%2F-%2Fcrop%2F601x600%2F0%2C13%2F-%2Fformat%2Fauto%2F-%2Fresize%2F240x%2F&w=384&q=75",
+        "verifiedAt": "2026-11-30"
+      },
+      "previousNotes": [
+        "已從Oddle店家介紹進入餐廳專屬訂餐頁並確認餐點選購入口；商店頁列新店總店地址、電話，以及自取與外送服務時段，自取每日11:30至14:00。地址及電話與地圖商家相符。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核對門市北新路三段65巷14號1樓，開客家紫蘇梅佐雞球169元商品規格，選自取門市與2026-11-30 17:00–17:15後確認；未提供個資、未提交訂單。",
+        "sources": [
+          "https://lecoucou.oddle.me/zh_TW"
+        ]
+      }
+    },
+    {
+      "id": "8way-jingwen",
+      "name": "八方雲集",
+      "branch": "景美景文店",
+      "category": "麵食",
+      "categories": [
+        "麵食"
+      ],
+      "address": "台北市文山區景文街123號",
+      "coordinates": [
+        24.9903699,
+        121.5412318
+      ],
+      "phone": "02-2933-6662",
+      "services": [
+        "pickup"
+      ],
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://ezorder.8way.com.tw/0757",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "evidence": "已於品牌官方尋店頁查得外帶預約點餐入口、地址、電話及導航座標；實際開啟門市點餐頁，店名地址電話相符，點選餐點可開啟數量及加入購物車面板，確認後取消，未送出訂單。",
+            "observedState": "可開啟餐點選購面板"
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-30",
+      "coordinateSource": "https://www.openstreetmap.org/node/3767530262",
+      "sources": [
+        "https://ezorder.8way.com.tw/0757",
+        "https://www.8way.com.tw/store",
+        "https://www.google.com.tw/maps/place/24.9903709,121.541221"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "referenceDistance": {
+        "reference": "捷運大坪林站",
+        "meters": 831,
+        "method": "haversine-straight-line",
+        "referenceCoordinates": [
+          24.982899,
+          121.541351
+        ]
+      },
+      "logo": {
+        "url": "assets/logos/8way.svg",
+        "source": "https://ezorder.8way.com.tw/0734",
+        "originalUrl": "https://ezorder.8way.com.tw/assets/logo-55688890-D3C4FG0H.svg",
+        "verifiedAt": "2026-11-30"
+      },
+      "previousNotes": [
+        "已於品牌官方尋店頁查得外帶預約點餐入口、地址、電話及導航座標；實際開啟門市點餐頁，店名地址電話相符，點選餐點可開啟數量及加入購物車面板，確認後取消，未送出訂單。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核對景美景文店、台北市文山區景文街123號，開招牌鍋貼7元加入測試購物車，去結帳顯示此分店及地址、外帶已選、當日14:45可取；電話姓名空白，未按下一步或提交訂單。取消結帳。",
+        "sources": [
+          "https://ezorder.8way.com.tw/0757"
+        ]
+      }
+    },
+    {
+      "id": "8way-jingmei-xinglong",
+      "name": "八方雲集",
+      "branch": "景美興隆店",
+      "category": "麵食",
+      "categories": [
+        "麵食"
+      ],
+      "address": "台北市文山區興隆路二段80號",
+      "coordinates": [
+        24.999907,
+        121.548186
+      ],
+      "phone": "02-2935-6665",
+      "services": [
+        "pickup"
+      ],
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://ezorder.8way.com.tw/0997",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "pageExists": true,
+            "merchantMatches": true,
+            "pickupConfirmed": true,
+            "evidence": "已於品牌官方尋店頁查得外帶預約點餐入口、地址、電話及導航座標；實際開啟門市點餐頁，店名地址電話相符，點選餐點可開啟數量及加入購物車面板，確認後取消，未送出訂單。",
+            "observedState": "可開啟餐點選購面板"
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-30",
+      "coordinateSource": "https://www.openstreetmap.org/node/6269043217",
+      "sources": [
+        "https://ezorder.8way.com.tw/0997",
+        "https://www.8way.com.tw/store",
+        "https://www.google.com.tw/maps/place/24.999849,121.54835"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "referenceDistance": {
+        "reference": "捷運大坪林站",
+        "meters": 2012,
+        "method": "haversine-straight-line",
+        "referenceCoordinates": [
+          24.982899,
+          121.541351
+        ]
+      },
+      "logo": {
+        "url": "assets/logos/8way.svg",
+        "source": "https://ezorder.8way.com.tw/0734",
+        "originalUrl": "https://ezorder.8way.com.tw/assets/logo-55688890-D3C4FG0H.svg",
+        "verifiedAt": "2026-11-30"
+      },
+      "previousNotes": [
+        "已於品牌官方尋店頁查得外帶預約點餐入口、地址、電話及導航座標；實際開啟門市點餐頁，店名地址電話相符，點選餐點可開啟數量及加入購物車面板，確認後取消，未送出訂單。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核對景美興隆店、台北市文山區興隆路二段80號，開招牌鍋貼7元加入測試購物車，去結帳顯示此分店及地址、外帶已選、當日14:45可取；電話姓名空白，未按下一步或提交訂單。取消結帳。",
+        "sources": [
+          "https://ezorder.8way.com.tw/0997"
+        ]
+      }
+    },
+    {
+      "id": "mkk-jingmei",
+      "name": "麵匡匡拉麵食堂",
+      "branch": "捷運景美店",
+      "category": "麵食",
+      "categories": [
+        "麵食"
+      ],
+      "address": "臺北市文山區景文街21號",
+      "coordinates": [
+        24.9926961,
+        121.5413547
+      ],
+      "services": [
+        "pickup"
+      ],
+      "verifiedAt": "2026-11-30",
+      "coordinateSource": "https://www.openstreetmap.org/node/2790771505",
+      "sources": [
+        "https://www.mkkramen.com/",
+        "https://order-rc.quickclick.cc/tw/portals/mkk",
+        "https://order-rc.quickclick.cc/tw/food/P_Yr8BzZYRW/?p=mkk",
+        "https://www.openstreetmap.org/node/2790771505"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "ordering": [
+        {
+          "label": "快一點訂餐",
+          "type": "website",
+          "url": "https://order-rc.quickclick.cc/tw/food/P_Yr8BzZYRW/?p=mkk",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "pageExists": true,
+            "pickupConfirmed": true,
+            "deliveryConfirmed": false,
+            "evidence": "由品牌官網『線上訂餐』進入快一點總頁，再開啟該分店實際訂餐頁；確認分店地址、餐點與價格、取餐方式自取及2026/11/30的11:00起可選時段。分店實際取餐設定只有內用與自取；總頁的外送標籤不作為此分店外送證據。未送出訂單或付款。"
+          }
+        }
+      ],
+      "logo": {
+        "url": "assets/logos/mkk.png",
+        "source": "https://www.mkkramen.com/",
+        "originalUrl": "https://www.mkkramen.com/images/common/logo.png",
+        "verifiedAt": "2026-11-30"
+      },
+      "previousNotes": [
+        "可線上預約自取；可選日期、時段與供應依分店訂餐頁為準。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核對捷運景美店商店資訊台北市文山區景文街21號；自取時間選17:00按確認，開果韻海鮮輕拉麵135元，可見規格與加入購物車。頁首明示2026-11-30 17:00（今日），未送單。",
+        "sources": [
+          "https://order-rc.quickclick.cc/tw/food/P_Yr8BzZYRW/?p=mkk"
+        ]
+      }
+    },
+    {
+      "id": "mkk-wanlong",
+      "name": "麵匡匡拉麵食堂",
+      "branch": "台北萬隆店",
+      "category": "麵食",
+      "categories": [
+        "麵食"
+      ],
+      "address": "臺北市文山區羅斯福路五段218巷17號",
+      "coordinates": [
+        25.002001,
+        121.5378605
+      ],
+      "services": [
+        "pickup"
+      ],
+      "verifiedAt": "2026-11-30",
+      "coordinateSource": "https://www.google.com/maps/place/麵匡匡拉麵食堂+台北萬隆店/data=!4m6!3m5!1s0x3442abc76b23bc9b:0xd3cc46494ee678f0!8m2!3d25.002001!4d121.5378605!16s%2Fg%2F11y76r4h09",
+      "sources": [
+        "https://www.mkkramen.com/",
+        "https://order-rc.quickclick.cc/tw/portals/mkk",
+        "https://order-rc.quickclick.cc/tw/food/P_L7AbDwYW7/?p=mkk",
+        "https://www.google.com/maps/place/麵匡匡拉麵食堂+台北萬隆店/data=!4m6!3m5!1s0x3442abc76b23bc9b:0xd3cc46494ee678f0!8m2!3d25.002001!4d121.5378605!16s%2Fg%2F11y76r4h09"
+      ],
+      "notes": "可線上預約自取；可選日期、時段與供應依分店訂餐頁為準。",
+      "ordering": [
+        {
+          "label": "快一點訂餐",
+          "type": "website",
+          "url": "https://order-rc.quickclick.cc/tw/food/P_L7AbDwYW7/?p=mkk",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "pageExists": true,
+            "pickupConfirmed": true,
+            "deliveryConfirmed": false,
+            "evidence": "由品牌官網『線上訂餐』進入快一點總頁，再開啟該分店實際訂餐頁；確認分店地址、餐點與價格、取餐方式自取及2026/11/30的11:00起可選時段。分店實際取餐設定只有內用與自取；總頁的外送標籤不作為此分店外送證據。未送出訂單或付款。"
+          }
+        }
+      ],
+      "logo": {
+        "url": "assets/logos/mkk.png",
+        "source": "https://www.mkkramen.com/",
+        "originalUrl": "https://www.mkkramen.com/images/common/logo.png",
+        "verifiedAt": "2026-11-30"
+      }
+    },
+    {
+      "id": "mkk-baoyi",
+      "name": "麵匡匡拉麵食堂",
+      "branch": "木柵保儀店",
+      "category": "麵食",
+      "categories": [
+        "麵食"
+      ],
+      "address": "臺北市文山區保儀路73號",
+      "coordinates": [
+        24.9869994,
+        121.5685427
+      ],
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "verifiedAt": "2026-11-30",
+      "coordinateSource": "https://www.openstreetmap.org/node/13141006311",
+      "sources": [
+        "https://www.mkkramen.com/",
+        "https://order-rc.quickclick.cc/tw/portals/mkk",
+        "https://order-rc.quickclick.cc/tw/food/P_yyENZ7rzM/?p=mkk",
+        "https://www.openstreetmap.org/node/13141006311"
+      ],
+      "notes": "可線上預約自取；可選日期、時段與供應依分店訂餐頁為準。",
+      "ordering": [
+        {
+          "label": "快一點訂餐",
+          "type": "website",
+          "url": "https://order-rc.quickclick.cc/tw/food/P_yyENZ7rzM/?p=mkk",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "pageExists": true,
+            "pickupConfirmed": true,
+            "deliveryConfirmed": true,
+            "evidence": "由品牌官網『線上訂餐』進入快一點總頁，再開啟該分店實際訂餐頁；確認分店地址、餐點與價格、取餐方式自取及2026/11/30的11:00起可選時段。另實際切換外送，顯示完整地址輸入與滿302元且10項商品以上免運、最遠5公里條件；特定地址是否可送仍由系統判定。未送出訂單或付款。"
+          }
+        }
+      ],
+      "deliveryNotes": "官方訂餐頁提供外送：滿302元且10項商品以上免運，最遠5公里；實際可送地址及條件依訂餐頁判定。",
+      "logo": {
+        "url": "assets/logos/mkk.png",
+        "source": "https://www.mkkramen.com/",
+        "originalUrl": "https://www.mkkramen.com/images/common/logo.png",
+        "verifiedAt": "2026-11-30"
+      }
+    },
+    {
+      "id": "osm-node-3835317073",
+      "name": "拉亞漢堡",
+      "branch": "北市木新店",
+      "categories": [
+        "早餐",
+        "麵食"
+      ],
+      "address": "臺北市文山區木新路三段308號1樓",
+      "coordinates": [
+        24.9809507,
+        121.5572131
+      ],
+      "phone": "02-8661-2968",
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "category": "早餐",
+      "services": [
+        "pickup"
+      ],
+      "ordering": [
+        {
+          "label": "微碧線上點餐",
+          "url": "https://iding.tw/store/b53371b5",
+          "type": "website",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "pageExists": true,
+            "evidence": "開啟微碧實際分店頁，核對木新路三段308號1F及02-8661-2968；自取分頁已選取，顯示11/30當日可訂時間，餐點有可選按鈕（部分品項售完）。店家詳情列週一線上訂購06:50–13:30。"
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-30",
+      "coordinateSource": "https://www.openstreetmap.org/node/3835317073",
+      "sources": [
+        "https://istore.laya.com.tw/brands/d8ab3a44/stores",
+        "https://www.laya.com.tw/news-detail/20261001/",
+        "https://iding.tw/store/b53371b5"
+      ],
+      "logo": {
+        "url": "assets/logos/laya.png",
+        "source": "https://istore.laya.com.tw/brands/d8ab3a44/stores",
+        "originalUrl": "https://weiby-breakfast-store.s3-us-west-2.amazonaws.com/Weiby_Breakfast_Store_143840459911164E/logo.png?t=1795973109338",
+        "background": "#ffffff",
+        "verifiedAt": "2026-11-30"
+      },
+      "previousNotes": [
+        "線上預約自取；部分餐點可能售完，取餐時間依訂餐頁為準。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核拉亞北市木新店、木新三段308號1樓、02-8661-2968，與母表地址相符。選12/02 07:00並確認頁首套用；開呂布無雙激辣組180，選紅茶冰中及三角薯餅3塊加25，規格完成後加入購物車205元可用。未送單。",
+        "sources": [
+          "https://iding.tw/store/b53371b5"
+        ]
+      }
+    },
+    {
+      "id": "osm-node-3809467542",
+      "name": "Q Burger",
+      "branch": "新店中興店",
+      "categories": [
+        "早餐",
+        "漢堡"
+      ],
+      "address": "新北市新店區中興路三段156號1樓",
+      "coordinates": [
+        24.9806264,
+        121.5445956
+      ],
+      "phone": "02-2918-6005",
+      "notes": "須下載官方 APP 並選擇新店中興店；此入口為 iOS，Android 下載方式可參閱官方網站。分店接單與品項請以 APP 為準。",
+      "category": "早餐",
+      "services": [
+        "pickup"
+      ],
+      "ordering": [
+        {
+          "label": "官方 APP（iOS）",
+          "url": "https://apps.apple.com/tw/app/q-burger%E7%B7%9A%E4%B8%8A%E8%A8%82%E9%A4%90/id6738704034",
+          "type": "app",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "pageExists": true,
+            "evidence": "本次開啟官方分店文章，核對中興路三段156號1樓，明載APP點餐快取；開啟文章提供的iOS下載連結，實際到達仍有效的Q Burger線上訂餐App Store頁，開發者為饗樂餐飲。屬官方分店服務說明與下載入口查核；未登入APP，未確認分店即時接單與可選品項。"
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-30",
+      "coordinateSource": "https://www.openstreetmap.org/node/3809467542",
+      "sources": [
+        "https://www.qburger.com.tw/article/40-%E3%80%90%E6%96%B0%E5%BA%97%E4%B8%AD%E8%88%88%E5%BA%97-0",
+        "https://www.qburger.com.tw/",
+        "https://apps.apple.com/tw/app/q-burger%E7%B7%9A%E4%B8%8A%E8%A8%82%E9%A4%90/id6738704034"
+      ],
+      "logo": {
+        "url": "assets/logos/qburger.svg",
+        "source": "https://www.qburger.com.tw/article/40-%E3%80%90%E6%96%B0%E5%BA%97%E4%B8%AD%E8%88%88%E5%BA%97-0",
+        "originalUrl": "https://www.qburger.com.tw/assets/images/logo-cw-h.svg",
+        "background": "#274b3b",
+        "verifiedAt": "2026-11-30"
+      }
+    },
+    {
+      "id": "osm-node-9613222163",
+      "name": "福勝亭",
+      "branch": "新店店",
+      "categories": [
+        "便當",
+        "麵食"
+      ],
+      "address": "新北市新店區北新路三段113號2樓",
+      "coordinates": [
+        24.9823201,
+        121.5412797
+      ],
+      "phone": "02-2916-1348",
+      "notes": "進入官方系統後選新北市／新店區／新店店。線上訂餐11:00–20:00，須線上付款並以訂單確認簡訊為準。",
+      "category": "便當",
+      "services": [
+        "pickup"
+      ],
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "url": "https://online.order.erptaiwan.com/TonKatsu/",
+          "type": "website",
+          "services": [
+            "pickup"
+          ],
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "pageExists": true,
+            "evidence": "從福勝亭官網核對線上訂購連結；實際選擇新北市→新店區→新店店，系統顯示北新路三段113號2樓與02-2916-1348。以非會員進入當日外帶自取餐點選單，列日式味噌烏龍麵定食170元等可選品項；購物車仍空白，沒有提交訂單、付款。對外保存通用入口，未保存暫存訂餐識別碼。"
+          }
+        }
+      ],
+      "verifiedAt": "2026-11-30",
+      "coordinateSource": "https://www.openstreetmap.org/node/9613222163",
+      "sources": [
+        "https://www.tonkatsu.com.tw/",
+        "https://online.order.erptaiwan.com/TonKatsu/"
+      ],
+      "logo": {
+        "url": "assets/logos/tonkatsu.png",
+        "source": "https://www.tonkatsu.com.tw/",
+        "originalUrl": "https://www.tonkatsu.com.tw/assets/img/index/logo.png",
+        "background": "#59492f",
+        "verifiedAt": "2026-11-30"
+      }
+    },
+    {
+      "id": "osm-node-3522835293",
+      "name": "少點鹽健康餐盒專賣",
+      "branch": "文山萬隆店",
+      "categories": [
+        "便當"
+      ],
+      "address": "臺北市文山區羅斯福路五段186號",
+      "coordinates": [
+        25.0039338,
+        121.5384149
+      ],
+      "phone": "02-3234-0212",
+      "notes": "由官方門市頁提供的 LINE 洽詢訂餐，需店家回覆確認；不是已驗證可立即結帳的自助菜單。",
+      "category": "便當",
+      "services": [
+        "store-delivery"
+      ],
+      "ordering": [
+        {
+          "label": "LINE 訂餐洽詢",
+          "url": "https://lin.ee/hA7TbNJ",
+          "type": "line",
+          "services": [
+            "store-delivery"
+          ],
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "pageExists": true,
+            "evidence": "開啟官方萬隆店頁核對羅斯福路五段186號，明確標『訂餐在這』並提供該LINE；實際開啟短連結可到LINE加好友頁。官網明示品牌配送0–3公里滿600元免運，購物須知區分現做便當的大台北配送與冷凍宅配，需填地點及日期時間。本次未登入LINE、未取得店家回覆，未驗證LINE內自助菜單與即時接單；僅收錄官方明示的LINE受理及品牌外送，未確認自取。"
+          },
+          "resolvedUrl": "https://line.me/R/ti/p/@081tckgm"
+        }
+      ],
+      "verifiedAt": "2026-11-30",
+      "coordinateSource": "https://www.openstreetmap.org/node/3522835293",
+      "sources": [
+        "https://www.healthittaipei.com.tw/page/news/show.aspx?kind=8&num=48&lang=TW",
+        "https://www.healthittaipei.com.tw/page/about/index.aspx?kind=3&lang=TW",
+        "https://www.healthittaipei.com.tw/page/cart/help.aspx",
+        "https://lin.ee/hA7TbNJ"
+      ],
+      "logo": {
+        "url": "assets/logos/healthit.png",
+        "source": "https://www.healthittaipei.com.tw/page/news/show.aspx?kind=8&num=48&lang=TW",
+        "originalUrl": "https://www.healthittaipei.com.tw/upload/admin/202006171333260.png",
+        "background": "#557342",
+        "verifiedAt": "2026-11-30"
+      },
+      "deliveryNotes": "品牌公告距門市0–3公里滿600元免運；實際可送地址、門檻與出餐安排須由門市確認，未保證目前接單。"
+    },
+    {
+      "id": "maps-eat-enjoy-xindian",
+      "name": "意享美式廚房",
+      "branch": "新店店",
+      "category": "早餐",
+      "categories": [
+        "早餐",
+        "麵食",
+        "漢堡"
+      ],
+      "address": "新北市新店區北新路一段88巷1-1號",
+      "coordinates": [
+        24.9677435,
+        121.5422183
+      ],
+      "coordinateSource": "https://www.google.com/maps/place/%E6%84%8F%E4%BA%AB%E7%BE%8E%E5%BC%8F%E5%BB%9A%E6%88%BF%E6%96%B0%E5%BA%97%E5%BA%97/data=!4m7!3m6!1s0x3468018b55edde19:0xaad5884834a23423!8m2!3d24.9677435!4d121.5422183",
+      "sources": [
+        "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+        "https://www.google.com/maps/place/%E6%84%8F%E4%BA%AB%E7%BE%8E%E5%BC%8F%E5%BB%9A%E6%88%BF%E6%96%B0%E5%BA%97%E5%BA%97/data=!4m7!3m6!1s0x3468018b55edde19:0xaad5884834a23423!8m2!3d24.9677435!4d121.5422183",
+        "https://linkgoods.com/eatenjoy",
+        "https://eatingenjoy.oddle.me/zh_TW",
+        "https://eatingenjoy.oddle.me/zh_TW/stores"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "notes": "已核對官方分店與線上自取；外送地址、運費、最低消費及額外服務費以店家系統為準。早午餐供應至17:00，自取11:45–21:00。",
+      "deliveryNotes": "官方分店列有外送服務；未輸入個人配送地址或試算費用，請於官方點餐系統確認可配送範圍。",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://eatingenjoy.oddle.me/zh_TW",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "serviceScope": "store",
+          "verifiedAt": "2026-11-30",
+          "source": "https://eatingenjoy.oddle.me/zh_TW/stores",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "Maps商家官網→官方LINKGOODS→外帶外送Oddle。實際讀新店店地址電話，展開自取11:45–21:00與外送12:15–21:00。點粉紅醬雞蓉義大利麵220元→增加→自取→新店店，選中後顯示2026/11/30最早11:45–12:15。未送出訂單、未付款。附近OSM同址名為麥香早餐，未證實是否舊店，不合併或刪除該紀錄。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "census-d8baae78a7c86c",
+      "name": "蘇杭餐廳",
+      "branch": "大坪林店",
+      "category": "麵食",
+      "categories": [
+        "麵食"
+      ],
+      "address": "新北市新店區民權路25號2樓",
+      "coordinates": null,
+      "coordinateSource": null,
+      "sources": [
+        "https://www.google.com/maps/search/大坪林站+餐廳/",
+        "https://suhung.oddle.me/zh_TW",
+        "https://suhung.oddle.me/zh_TW/stores"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "deliveryNotes": "官方分店列有外送服務；未輸入個人配送地址或試算費用，請於官方點餐系統確認可配送範圍。",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://suhung.oddle.me/zh_TW",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "serviceScope": "store",
+          "verifiedAt": "2026-11-30",
+          "source": "https://suhung.oddle.me/zh_TW/stores",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": [
+              "root以CUA實際讀取Google Maps搜尋及蘇杭大坪林商家詳情，地址民權路25號2樓，商家預約連結直接指向suhung.oddle.me。",
+              "官方Oddle可讀商品、價格及商品選項。按增加後進入取餐方式選擇，選自取→蘇杭-大坪林店→下一步，畫面為2026年11月30日、該門市地址及可選時段12:30–12:45起。未送出訂單、未登入、未付款。",
+              "官方stores頁展開大坪林店，分列自取與外送/宅配的每週時段。未輸入私人配送地址，不宣稱全部6公里內地址皆可配送。",
+              "點餐系統服務設定已驗證；即時接單仍依使用者所選日期及系統回應。"
+            ]
+          }
+        }
+      ],
+      "previousNotes": [
+        "已核對官方分店與線上自取；外送地址、運費、最低消費及額外服務費以店家系統為準。已選到大坪林店當日自取時段。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核對門市民權路25號2樓，開五人合菜3800元商品規格，選自取門市與2026-11-30 18:30–18:45後確認；未提供個資、未提交訂單。",
+        "sources": [
+          "https://suhung.oddle.me/zh_TW"
+        ]
+      }
+    },
+    {
+      "id": "osm-node-2839793704",
+      "name": "拾汣茶屋",
+      "branch": "新店大坪林店",
+      "category": "飲料",
+      "categories": [
+        "飲料"
+      ],
+      "address": "新北市新店區北新路三段152號1樓",
+      "coordinates": [
+        24.9825896,
+        121.5415637
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/2839793704",
+      "sources": [
+        "https://www.openstreetmap.org/node/2839793704",
+        "https://www.19teahouse.com/",
+        "https://store.dudooeat.com/order/branding/1513",
+        "https://store.dudooeat.com/order/store/65fdf815de1845478b4b08c0a6469960"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "deliveryNotes": "外送最低消費：0–0.9公里400元；1–1.9公里600元；2–2.9公里800元；3–3.9公里1000元；4–4.9公里1200元；5公里以上1500元；6公里以上1800元；7公里以上2100元；8公里以上3000元。自取最低消費未確認。運費、額外服務費及實際配送地址適用依官方系統確認。",
+      "logo": {
+        "url": "assets/logos/19teahouse.png",
+        "source": "https://www.19teahouse.com/",
+        "originalUrl": "https://www.19teahouse.com/files/large/776c390a2caa0ad80078d13448062e43.png",
+        "verifiedAt": "2026-11-30"
+      },
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://store.dudooeat.com/order/store/65fdf815de1845478b4b08c0a6469960",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "serviceScope": "store",
+          "verifiedAt": "2026-11-30",
+          "source": "https://store.dudooeat.com/order/store/65fdf815de1845478b4b08c0a6469960",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主Agent實際讀官方首頁線上點餐連到DUDOO品牌1513，從自取門市清單選新店大坪林店，核對地址與02-29116310。實際選預訂自取2026/11/30中午12:00；開啟拾汣紅茶商品規格視窗，顯示尺寸、甜度、冰塊、配料及加入購物車按鈕。分店有外送選項及配送門檻。座標沿用該店既有獨立OSM定位，未把平台未授權GPS顯示的0公尺當距離。未送出訂單、未登入、未付款。"
+          }
+        }
+      ],
+      "previousNotes": [
+        "可線上預訂自取；接單與營業時段依分店系統。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核北新三段152號1樓、02-29116310；營業中，立即自取15–25分鐘，按開始點餐開拾汣紅茶25元，可選M/L冰甜及加料，加入購物車控制可用；未送單。",
+        "sources": [
+          "https://store.dudooeat.com/order/store/65fdf815de1845478b4b08c0a6469960"
+        ]
+      }
+    },
+    {
+      "id": "osm-node-9775314399",
+      "name": "功夫茶",
+      "branch": "新店中正店",
+      "category": "飲料",
+      "categories": [
+        "飲料"
+      ],
+      "address": "新北市新店區中正路116號1樓",
+      "coordinates": [
+        24.9711388,
+        121.5424166
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/9775314399",
+      "sources": [
+        "https://www.google.com/maps/search/%E5%8A%9F%E5%A4%AB%E8%8C%B6%20%E6%96%B0%E5%BA%97%E4%B8%AD%E6%AD%A3%E5%BA%97%20%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E4%B8%AD%E6%AD%A3%E8%B7%AF116%E8%99%9F1%E6%A8%93/",
+        "https://order.nidin.shop/menu/23734"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup",
+        "store-delivery"
+      ],
+      "notes": "可自取或店家外送；下單需登入你訂。取餐時段與接單以分店系統為準。",
+      "deliveryNotes": "外送最低消費：0–1公里350元；1.1–2公里450元；2.1–2.5公里500元；2.6–3公里600元；3.1–3.5公里700元；3.6–4公里850元；4.1–4.5公里1000元；4.6–5公里1200元。自取最低消費未確認。 運費、額外服務費及地址適用依官方系統確認。",
+      "logo": {
+        "url": "assets/logos/kungfu-tea.jpg",
+        "source": "https://order.nidin.shop/menu/23734",
+        "originalUrl": "https://ap-south-1.linodeobjects.com/nidin-production-v3/store/icons/b_2391_icon_20260624_173928_1efeb.jpg",
+        "verifiedAt": "2026-11-30"
+      },
+      "ordering": [
+        {
+          "label": "你訂線上點餐",
+          "type": "website",
+          "url": "https://order.nidin.shop/menu/23734",
+          "services": [
+            "pickup",
+            "store-delivery"
+          ],
+          "serviceScope": "store",
+          "verifiedAt": "2026-11-30",
+          "source": "https://order.nidin.shop/menu/23734",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主Agent讀Maps分店，再由搜尋結果實際進你訂23734。店名、地址、電話02-2918-1020相符；訂購資訊→怎取餐列自取、外送及從今日開放預訂7日內訂單。外送門檻按距離分級。點功夫茶王可開規格、甜度、溫度與數量，並有登入後訂購入口。未登入、未送單、未付款。Maps所列kung-futea.com實際轉至無關的境外博弈頁，未互動並關閉，不作官方點餐來源。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "maps-pinpin-breakfast",
+      "name": "品品早餐店",
+      "branch": "",
+      "category": "早餐",
+      "categories": [
+        "早餐"
+      ],
+      "address": "新北市新店區中正路692號",
+      "coordinates": null,
+      "coordinateSource": null,
+      "sources": [
+        "https://www.google.com/maps/search/%E5%93%81%E5%93%81%E6%97%A9%E9%A4%90%E5%BA%97%20%E6%96%B0%E5%8C%97%E5%B8%82%E6%96%B0%E5%BA%97%E5%8D%80%E4%B8%AD%E6%AD%A3%E8%B7%AF692%E8%99%9F/",
+        "https://shop.ichefpos.com/store/7Nl2D5_J/ordering",
+        "https://shop.ichefpos.com/store/7Nl2D5_J/information"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "ordering": [
+        {
+          "label": "iCHEF 線上點餐",
+          "type": "website",
+          "url": "https://shop.ichefpos.com/store/7Nl2D5_J/ordering",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "verifiedAt": "2026-11-30",
+          "source": "https://shop.ichefpos.com/store/7Nl2D5_J/ordering",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主Agent在iCHEF開始預訂→外帶取餐時間→選2026/12/01週二→確認05:30；返回菜單明確顯示外帶12月1日週二05:30。開招牌肉蛋吐司60元，可選加料、備註及新增1份至購物車。資訊頁地址692號與02-8219-1121；Maps同址同電話且預約連結直接指向相同iCHEF商家7Nl2D5_J。未送單、未登入、未付款。"
+          }
+        }
+      ],
+      "previousNotes": [
+        "可線上預訂外帶自取；週一休息，可選其他營業日。未確認店家外送。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理讀到外帶12月1日05:30可預約訂餐，開招牌肉蛋吐司60元及加料規格與新增購物車控制，資訊頁核中正路692號、02-82191121；未送單。",
+        "sources": [
+          "https://shop.ichefpos.com/store/7Nl2D5_J/ordering",
+          "https://shop.ichefpos.com/store/7Nl2D5_J/information"
+        ]
+      }
+    },
+    {
+      "id": "osm-node-9182753606",
+      "name": "茉羚",
+      "branch": null,
+      "category": "早餐",
+      "categories": [
+        "早餐"
+      ],
+      "address": "231新北市新店區寶安街25號",
+      "coordinates": [
+        24.9821729,
+        121.541965
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/9182753606",
+      "sources": [
+        "https://shop.ichefpos.com/store/x8_1Hr28/ordering",
+        "https://shop.ichefpos.com/store/x8_1Hr28/information"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://shop.ichefpos.com/store/x8_1Hr28/ordering",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "source": "https://shop.ichefpos.com/store/x8_1Hr28/ordering",
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理瀏覽器點開始預訂，選12月1日週二，時間06:45，確認後展開中式套餐NT$120及飲料/溫度規格與新增購物車控制；餐廳資訊核對寶安街25號、02-29109565。未加入購物車、未下單、未付款。"
+          }
+        }
+      ],
+      "previousNotes": [
+        "主代理瀏覽器點開始預訂，選12月1日週二，時間06:45，確認後展開中式套餐NT$120及飲料/溫度規格與新增購物車控制；餐廳資訊核對寶安街25號、02-29109565。未加入購物車、未下單、未付款。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理瀏覽器點開始預訂，選12月1日週二，時間06:45，確認後展開中式套餐NT$120及飲料/溫度規格與新增購物車控制；餐廳資訊核對寶安街25號、02-29109565。未加入購物車、未下單、未付款。 另核對Maps點餐供應商指向同一iCHEF；Maps評論只顯示部分內容且未成功切換最新，保留階段限制。",
+        "sources": [
+          "https://shop.ichefpos.com/store/x8_1Hr28/ordering",
+          "https://shop.ichefpos.com/store/x8_1Hr28/information",
+          "https://www.google.com/maps/search/茉羚+新店+寶安街25號"
+        ]
+      }
+    },
+    {
+      "id": "maps-locallocal",
+      "name": "Local Local Coffee 咖啡再地",
+      "branch": null,
+      "category": "咖啡廳",
+      "categories": [
+        "咖啡廳"
+      ],
+      "address": "新北市新店區民權路42巷18號",
+      "coordinates": null,
+      "coordinateSource": null,
+      "sources": [
+        "https://shop.ichefpos.com/store/1fMl8tFa/ordering",
+        "https://shop.ichefpos.com/store/1fMl8tFa/information"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://shop.ichefpos.com/store/1fMl8tFa/ordering",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "source": "https://shop.ichefpos.com/store/1fMl8tFa/ordering",
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理選11月30日外帶儘快少於15分鐘，進入拿鐵NT$130大小/溫度/甜度與新增購物車介面；資訊頁核對民權路42巷18號及02-8914-7550，未加入購物車或送單。"
+          }
+        }
+      ],
+      "previousNotes": [
+        "主代理選11月30日外帶儘快少於15分鐘，進入拿鐵NT$130大小/溫度/甜度與新增購物車介面；資訊頁核對民權路42巷18號及02-8914-7550，未加入購物車或送單。 既有母清單定位僅供研究，網站等待獨立來源座標，不從Google複製座標至OSM地圖。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理選11月30日外帶儘快少於15分鐘，進入拿鐵NT$130大小/溫度/甜度與新增購物車介面；資訊頁核對民權路42巷18號及02-8914-7550，未加入購物車或送單。",
+        "sources": [
+          "https://shop.ichefpos.com/store/1fMl8tFa/ordering",
+          "https://shop.ichefpos.com/store/1fMl8tFa/information"
+        ]
+      }
+    },
+    {
+      "id": "osm-node-11934162577",
+      "name": "起家雞新店北新店",
+      "branch": null,
+      "category": "炸雞",
+      "categories": [
+        "炸雞"
+      ],
+      "address": "231新北市新店區北新路二段220號",
+      "coordinates": [
+        24.9770963,
+        121.5430198
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/11934162577",
+      "sources": [
+        "https://order.ocard.co/cheogajip_taiwan/KDNL0Q",
+        "https://www.cheogajip.com.tw/store-detail/Cheogajip-XindianBeixin/"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://order.ocard.co/cheogajip_taiwan/KDNL0Q",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "source": "https://order.ocard.co/cheogajip_taiwan/KDNL0Q",
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理由品牌官方連出的Ocard選新店北新店，核對北新路二段220號與02-29185968，選外帶自取與即時訂單，畫面等候約25分鐘；展開起多力分享餐大去骨NT$839的口味/配餐/飲品與加入購物車控制。未加入購物車或送單。外送公告最低400元，滿700折抵運費文字有50/60元差異，未套用地址試算。"
+          }
+        }
+      ],
+      "previousNotes": [
+        "主代理由品牌官方連出的Ocard選新店北新店，核對北新路二段220號與02-29185968，選外帶自取與即時訂單，畫面等候約25分鐘；展開起多力分享餐大去骨NT$839的口味/配餐/飲品與加入購物車控制。未加入購物車或送單。外送公告最低400元，滿700折抵運費文字有50/60元差異，未套用地址試算。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理由品牌官方連出的Ocard選新店北新店，核對北新路二段220號與02-29185968，選外帶自取與即時訂單，畫面等候約25分鐘；展開起多力分享餐大去骨NT$839的口味/配餐/飲品與加入購物車控制。未加入購物車或送單。外送公告最低400元，滿700折抵運費文字有50/60元差異，未套用地址試算。",
+        "sources": [
+          "https://order.ocard.co/cheogajip_taiwan/KDNL0Q",
+          "https://www.cheogajip.com.tw/store-detail/Cheogajip-XindianBeixin/"
+        ]
+      },
+      "logo": {
+        "url": "assets/logos/cheogajip.jpg",
+        "background": "#ffffff"
+      }
+    },
+    {
+      "id": "osm-node-14295391912",
+      "name": "OuiOui說好法式甜點",
+      "branch": null,
+      "category": "甜點",
+      "categories": [
+        "甜點"
+      ],
+      "address": "116臺北市文山區萬和里6鄰汀州路四段144號",
+      "coordinates": [
+        25.0050424,
+        121.535705
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/14295391912",
+      "sources": [
+        "https://www.ouioui.com.tw/",
+        "https://www.ouioui.com.tw/products/經典義式提拉米蘇",
+        "https://www.ouioui.com.tw/cart"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://www.ouioui.com.tw/",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "source": "https://www.ouioui.com.tw/",
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理實讀官網取貨說明，開6吋微醺提拉米蘇NT$1080加入測試購物車，進結帳前頁確認自取地址並用日期選擇器選2026-12-03 13:00；未輸入任何聯絡/付款資料，未按立即下單。首頁須提前3天與結帳提示隔日後取貨有差異，採提前3天保守說明，不宣稱所有時段可接單。"
+          }
+        }
+      ],
+      "previousNotes": [
+        "主代理實讀官網取貨說明，開6吋微醺提拉米蘇NT$1080加入測試購物車，進結帳前頁確認自取地址並用日期選擇器選2026-12-03 13:00；未輸入任何聯絡/付款資料，未按立即下單。首頁須提前3天與結帳提示隔日後取貨有差異，採提前3天保守說明，不宣稱所有時段可接單。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理實讀官網取貨說明，開6吋微醺提拉米蘇NT$1080加入測試購物車，進結帳前頁確認自取地址並用日期選擇器選2026-12-03 13:00；未輸入任何聯絡/付款資料，未按立即下單。首頁須提前3天與結帳提示隔日後取貨有差異，採提前3天保守說明，不宣稱所有時段可接單。",
+        "sources": [
+          "https://www.ouioui.com.tw/",
+          "https://www.ouioui.com.tw/products/經典義式提拉米蘇",
+          "https://www.ouioui.com.tw/cart"
+        ]
+      }
+    },
+    {
+      "id": "osm-node-3521865793",
+      "name": "美術系壽司景美店",
+      "branch": null,
+      "category": "日式料理",
+      "categories": [
+        "日式料理"
+      ],
+      "address": "116台北市文山區景文街43號",
+      "coordinates": [
+        24.9919464,
+        121.541408
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/3521865793",
+      "sources": [
+        "https://fineartsushi.oddle.me/zh_TW",
+        "https://fineartsushi.oddle.me/zh_TW/stores"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "deliveryNotes": "未確認",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://fineartsushi.oddle.me/zh_TW",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "source": "https://fineartsushi.oddle.me/zh_TW",
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理展開雙人分享餐NT$409必選規格，選兩份主餐與炙燒，點增加後選自取；四店中明確選景美店景文街43號，畫面選中當日2026-11-30 12:45-13:00最早取餐時段。商店頁另核對02-29348089及分店自取/外送時段。未提交訂單、未填個資或付款。"
+          }
+        }
+      ],
+      "previousNotes": [
+        "主代理展開雙人分享餐NT$409必選規格，選兩份主餐與炙燒，點增加後選自取；四店中明確選景美店景文街43號，畫面選中當日2026-11-30 12:45-13:00最早取餐時段。商店頁另核對02-29348089及分店自取/外送時段。未提交訂單、未填個資或付款。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理展開雙人分享餐NT$409必選規格，選兩份主餐與炙燒，點增加後選自取；四店中明確選景美店景文街43號，畫面選中當日2026-11-30 12:45-13:00最早取餐時段。商店頁另核對02-29348089及分店自取/外送時段。未提交訂單、未填個資或付款。",
+        "sources": [
+          "https://fineartsushi.oddle.me/zh_TW",
+          "https://fineartsushi.oddle.me/zh_TW/stores"
+        ]
+      }
+    },
+    {
+      "id": "osm-node-3521485194",
+      "name": "可不可熟成紅茶台北景美",
+      "branch": null,
+      "category": "咖啡廳 | 飲料店",
+      "categories": [
+        "咖啡廳 | 飲料店"
+      ],
+      "address": "116台北市文山區景文街43號",
+      "coordinates": [
+        24.991987,
+        121.5414055
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/3521485194",
+      "sources": [
+        "https://order.ocard.co/kebuke/mZz9Dm",
+        "https://kebuke.com/"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "deliveryNotes": "公告各距離達門檻運費0元；實際地址未試算，5km上限有衝突",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://order.ocard.co/kebuke/mZz9Dm",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "source": "https://order.ocard.co/kebuke/mZz9Dm",
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理由品牌Ocard選台北景美，核對景文街43號；關公告後選外帶自取，顯示即時訂單約20分鐘。展開熟成紅茶NT$35大小/冰量/甜度/加料及加入購物車。未送單。外送公告稱距離上限5km，但同頁列5-6km最低600元，存在衝突；各距離最低消費300/400/400/450/500/600元，不能推定所有地址免運。"
+          }
+        }
+      ],
+      "previousNotes": [
+        "主代理由品牌Ocard選台北景美，核對景文街43號；關公告後選外帶自取，顯示即時訂單約20分鐘。展開熟成紅茶NT$35大小/冰量/甜度/加料及加入購物車。未送單。外送公告稱距離上限5km，但同頁列5-6km最低600元，存在衝突；各距離最低消費300/400/400/450/500/600元，不能推定所有地址免運。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理由品牌Ocard選台北景美，核對景文街43號；關公告後選外帶自取，顯示即時訂單約20分鐘。展開熟成紅茶NT$35大小/冰量/甜度/加料及加入購物車。未送單。外送公告稱距離上限5km，但同頁列5-6km最低600元，存在衝突；各距離最低消費300/400/400/450/500/600元，不能推定所有地址免運。",
+        "sources": [
+          "https://order.ocard.co/kebuke/mZz9Dm",
+          "https://kebuke.com/"
+        ]
+      }
+    },
+    {
+      "id": "osm-node-13290646953",
+      "name": "艾波索新店大坪林門市",
+      "branch": null,
+      "category": "烘焙",
+      "categories": [
+        "烘焙"
+      ],
+      "address": "231新北市新店區民權路42巷4號",
+      "coordinates": [
+        24.9831179,
+        121.5404216
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/13290646953",
+      "sources": [
+        "https://aposo2035.oddle.me/zh_TW",
+        "https://www.aposo2035.com.tw/pages/aposotore",
+        "https://aposo2035.oddle.me/zh_TW/stores"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "deliveryNotes": "未確認；品牌列滿1500免運，分店地址適用待試算",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://aposo2035.oddle.me/zh_TW",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "source": "https://aposo2035.oddle.me/zh_TW",
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理實讀大坪林分店民權路42巷4號及02-89146001；展開開心果奶凍草莓4吋NT$880與蠟燭規格，點增加選自取，在14店中選大坪林，畫面選中2026-11-30 12:45-13:00。分店頁自取12:30-20:30、外送12:30-20:00。未填個資、未送單付款。品牌公告升級汽車200、上樓另200元，並非分店試算費用。"
+          }
+        }
+      ],
+      "previousNotes": [
+        "主代理實讀大坪林分店民權路42巷4號及02-89146001；展開開心果奶凍草莓4吋NT$880與蠟燭規格，點增加選自取，在14店中選大坪林，畫面選中2026-11-30 12:45-13:00。分店頁自取12:30-20:30、外送12:30-20:00。未填個資、未送單付款。品牌公告升級汽車200、上樓另200元，並非分店試算費用。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理實讀大坪林分店民權路42巷4號及02-89146001；展開開心果奶凍草莓4吋NT$880與蠟燭規格，點增加選自取，在14店中選大坪林，畫面選中2026-11-30 12:45-13:00。分店頁自取12:30-20:30、外送12:30-20:00。未填個資、未送單付款。品牌公告升級汽車200、上樓另200元，並非分店試算費用。",
+        "sources": [
+          "https://aposo2035.oddle.me/zh_TW",
+          "https://www.aposo2035.com.tw/pages/aposotore",
+          "https://aposo2035.oddle.me/zh_TW/stores"
+        ]
+      }
+    },
+    {
+      "id": "osm-node-11937913645",
+      "name": "Pizza Bear Cafe 新店店",
+      "branch": null,
+      "category": "披薩 | 咖啡廳",
+      "categories": [
+        "披薩 | 咖啡廳"
+      ],
+      "address": "新北市新店區行政街19巷1號1樓",
+      "coordinates": [
+        24.9667272,
+        121.5429148
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/11937913645",
+      "sources": [
+        "https://pizzabearcafe.oddle.me/zh_TW",
+        "https://pizzabearcafe.oddle.me/zh_TW/stores"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "store-delivery"
+      ],
+      "notes": "支援店家外送。實際可用時間與商品庫存依門市為準。",
+      "deliveryNotes": "60元（民權路42巷4號、12月1日12:00-12:30、579元商品試算，未套優惠）",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://pizzabearcafe.oddle.me/zh_TW",
+          "services": [
+            "store-delivery"
+          ],
+          "serviceScope": "store",
+          "source": "https://pizzabearcafe.oddle.me/zh_TW",
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理核對行政街19巷1號1樓與02-29177778，選佩佩豬披薩NT$579，外送以已公開的艾波索門市民權路42巷4號作假設地址，非使用者地址；選2026-12-01 12:00-12:30。購物車列差額111、運費60、合計750元。未按去結帳、未填個資或送單，測試商品已清空。此入口沒有自取選項，官網要求自取來電。"
+          }
+        }
+      ],
+      "previousNotes": [
+        "主代理核對行政街19巷1號1樓與02-29177778，選佩佩豬披薩NT$579，外送以已公開的艾波索門市民權路42巷4號作假設地址，非使用者地址；選2026-12-01 12:00-12:30。購物車列差額111、運費60、合計750元。未按去結帳、未填個資或送單，測試商品已清空。此入口沒有自取選項，官網要求自取來電。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核對行政街19巷1號1樓與02-29177778，選佩佩豬披薩NT$579，外送以已公開的艾波索門市民權路42巷4號作假設地址，非使用者地址；選2026-12-01 12:00-12:30。購物車列差額111、運費60、合計750元。未按去結帳、未填個資或送單，測試商品已清空。此入口沒有自取選項，官網要求自取來電。",
+        "sources": [
+          "https://pizzabearcafe.oddle.me/zh_TW",
+          "https://pizzabearcafe.oddle.me/zh_TW/stores"
+        ]
+      }
+    },
+    {
+      "id": "osm-node-4384259027",
+      "name": "福圓號大坪林門市",
+      "branch": null,
+      "address": "231新北市新店區民權路21號",
+      "category": "烘焙",
+      "categories": [
+        "烘焙"
+      ],
+      "coordinates": [
+        24.9827927,
+        121.541839
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/4384259027",
+      "sources": [
+        "https://fyh1971.com/",
+        "https://fyh.aidc.work/shop/pickup",
+        "https://fyh.aidc.work/shop/pickup/checkout"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "deliveryNotes": "未確認",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://fyh.aidc.work/shop/pickup",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "source": "https://fyh1971.com/",
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理由官網門市取貨預購進入官方aidc商店，加入A20黑糖饅頭16元，進結帳選大坪林門市（民權路21號、02-29177979），填選取貨日2026-12-01。畫面規則17:00前可隔日、週末不開放；當日申請須另電洽。未提供個資、未按送出訂單，測試商品已移除。沒有取貨時段欄，僅確認預訂日期。"
+          }
+        }
+      ],
+      "previousNotes": [
+        "主代理由官網門市取貨預購進入官方aidc商店，加入A20黑糖饅頭16元，進結帳選大坪林門市（民權路21號、02-29177979），填選取貨日2026-12-01。畫面規則17:00前可隔日、週末不開放；當日申請須另電洽。未提供個資、未按送出訂單，測試商品已移除。沒有取貨時段欄，僅確認預訂日期。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理由官網門市取貨預購進入官方aidc商店，加入A20黑糖饅頭16元，進結帳選大坪林門市（民權路21號、02-29177979），填選取貨日2026-12-01。畫面規則17:00前可隔日、週末不開放；當日申請須另電洽。未提供個資、未按送出訂單，測試商品已移除。沒有取貨時段欄，僅確認預訂日期。",
+        "sources": [
+          "https://fyh1971.com/",
+          "https://fyh.aidc.work/shop/pickup",
+          "https://fyh.aidc.work/shop/pickup/checkout"
+        ]
+      }
+    },
+    {
+      "id": "osm-node-8385313702",
+      "name": "八方雲集",
+      "branch": "新店中興店",
+      "address": "新北市新店區中正路7號",
+      "category": "水餃",
+      "categories": [
+        "水餃"
+      ],
+      "coordinates": [
+        24.969268,
+        121.545616
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/8385313702",
+      "sources": [
+        "https://ezorder.8way.com.tw/1144"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "deliveryNotes": "未確認",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://ezorder.8way.com.tw/1144",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "source": "https://ezorder.8way.com.tw/1144",
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理核新店中興店中正路7號、02-29146679，選招牌鍋貼7元加入測試購物車，進去結帳，核店名地址及外帶已選、當日取餐時間14:36與電話姓名欄，未填個資、未按下一步、未選支付或送單。營業11:00-19:30。門市名為中興，勿依道路誤稱中正店。"
+          }
+        }
+      ],
+      "previousNotes": [
+        "主代理核新店中興店中正路7號、02-29146679，選招牌鍋貼7元加入測試購物車，進去結帳，核店名地址及外帶已選、當日取餐時間14:36與電話姓名欄，未填個資、未按下一步、未選支付或送單。營業11:00-19:30。門市名為中興，勿依道路誤稱中正店。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理核新店中興店中正路7號、02-29146679，選招牌鍋貼7元加入測試購物車，進去結帳，核店名地址及外帶已選、當日取餐時間14:36與電話姓名欄，未填個資、未按下一步、未選支付或送單。營業11:00-19:30。門市名為中興，勿依道路誤稱中正店。",
+        "sources": [
+          "https://ezorder.8way.com.tw/1144"
+        ]
+      }
+    },
+    {
+      "id": "osm-node-7818765784",
+      "name": "起家雞",
+      "branch": "萬芳辛亥店",
+      "address": "台北市文山區辛亥路四段238號",
+      "category": "其他餐飲類別",
+      "categories": [
+        "其他餐飲類別"
+      ],
+      "coordinates": [
+        25.0018408,
+        121.5550134
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/7818765784",
+      "sources": [
+        "https://order.ocard.co/cheogajip_taiwan/w6Bd4w"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "deliveryNotes": "公告按區域距離計價，滿400可外送，滿700最高折50；實際費用未確認",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://order.ocard.co/cheogajip_taiwan/w6Bd4w",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "source": "https://order.ocard.co/cheogajip_taiwan/w6Bd4w",
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理由品牌店表選萬芳辛亥店，店家資訊辛亥路四段238號、02-2935-0010；選外帶自取，顯示即時訂單等候約25分鐘。開辣味洋釀並選小去骨，加入購物車按鈕小計339元可用；全雞、半半及半雞售完。未送出訂單或提供個資。"
+          }
+        }
+      ],
+      "previousNotes": [
+        "主代理由品牌店表選萬芳辛亥店，店家資訊辛亥路四段238號、02-2935-0010；選外帶自取，顯示即時訂單等候約25分鐘。開辣味洋釀並選小去骨，加入購物車按鈕小計339元可用；全雞、半半及半雞售完。未送出訂單或提供個資。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理由品牌店表選萬芳辛亥店，店家資訊辛亥路四段238號、02-2935-0010；選外帶自取，顯示即時訂單等候約25分鐘。開辣味洋釀並選小去骨，加入購物車按鈕小計339元可用；全雞、半半及半雞售完。未送出訂單或提供個資。",
+        "sources": [
+          "https://order.ocard.co/cheogajip_taiwan/w6Bd4w"
+        ]
+      },
+      "logo": {
+        "url": "assets/logos/cheogajip.jpg",
+        "background": "#ffffff"
+      }
+    },
+    {
+      "id": "osm-node-2061784661",
+      "name": "肯德基",
+      "branch": "新店光明餐廳",
+      "address": "新北市新店區光明街1之1號1-5樓",
+      "category": "小吃",
+      "categories": [
+        "小吃"
+      ],
+      "coordinates": [
+        24.9591207,
+        121.5381512
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/2061784661",
+      "sources": [
+        "https://www.kfcclub.com.tw/searchShop",
+        "https://www.kfcclub.com.tw/menu?menuId=1"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "deliveryNotes": "未確認",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://www.kfcclub.com.tw/",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "source": "https://www.kfcclub.com.tw/searchShop",
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理由官方查詢餐廳→預訂快取，選新北市／新店區／新店光明餐廳，清單地址光明街1之1號1-5樓；確認2026-11-30 14:50後頁首保留正確分店與時間。開比司吉第二件半價89元，可見金黃比司吉x2及蜂蜜糖球x2、加入購物車按鈕。未提供個資、未送單。"
+          }
+        }
+      ],
+      "previousNotes": [
+        "主代理由官方查詢餐廳→預訂快取，選新北市／新店區／新店光明餐廳，清單地址光明街1之1號1-5樓；確認2026-11-30 14:50後頁首保留正確分店與時間。開比司吉第二件半價89元，可見金黃比司吉x2及蜂蜜糖球x2、加入購物車按鈕。未提供個資、未送單。"
+      ],
+      "latestOrderingReview": {
+        "status": "confirmed",
+        "checkedAt": "2026-11-30",
+        "evidence": "主代理由官方查詢餐廳→預訂快取，選新北市／新店區／新店光明餐廳，清單地址光明街1之1號1-5樓；確認2026-11-30 14:50後頁首保留正確分店與時間。開比司吉第二件半價89元，可見金黃比司吉x2及蜂蜜糖球x2、加入購物車按鈕。未提供個資、未送單。",
+        "sources": [
+          "https://www.kfcclub.com.tw/searchShop",
+          "https://www.kfcclub.com.tw/menu?menuId=1"
+        ]
+      }
+    },
+    {
+      "id": "maps-pastaio-xindian",
+      "name": "PASTAIO",
+      "branch": "新店店",
+      "address": "新北市新店區北新路一段78號1樓",
+      "category": "麵食",
+      "categories": [
+        "麵食"
+      ],
+      "coordinates": null,
+      "coordinateSource": null,
+      "sources": [
+        "https://linktr.ee/pastaiotaipei",
+        "https://forms.gle/tDvpsHNTxiKXNRH37",
+        "https://docs.google.com/forms/d/e/1FAIpQLSdpFav8_3d6Wen3neGRtvyxCscPmnfg2_6ccVmhqTjMr21qlQ/viewform?usp=send_form"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "限2026聖誕套餐預購：11/16–12/27受理，11/26–2027/01/01取貨；至少提前3日預購及付清。外帶12:00–15:30、17:30–20:00。",
+      "deliveryNotes": "未確認",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdpFav8_3d6Wen3neGRtvyxCscPmnfg2_6ccVmhqTjMr21qlQ/viewform",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "source": "https://linktr.ee/pastaiotaipei",
+          "verifiedAt": "2026-11-30",
+          "validUntil": "2026-12-27",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理實讀官方Linktree的新店店專屬表單連結。表單提供烤雞套餐1480元/牛排1680元、數量、外帶、日期時間及付款方式。實選外帶、2026-12-04、下午12:00、烤雞1份，狀態已選；姓名電話電子郵件保持空白，未提交或付款。僅確認此季節預購，不套用inline其他分店日常外帶。內用10%不套用外帶服務費；外帶費用仍未確認。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-node-5108743119",
+      "name": "樂田麵包屋",
+      "branch": "捷運萬隆門市",
+      "address": "臺北市文山區羅斯福路五段214號",
+      "category": "烘焙",
+      "categories": [
+        "烘焙"
+      ],
+      "coordinates": [
+        25.0013264,
+        121.5393036
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/5108743119",
+      "sources": [
+        "https://gakuden.oddle.me/zh_TW/",
+        "https://gakuden.oddle.me/zh_TW/stores",
+        "https://web.metro.taipei/pages2026/WebStation/038",
+        "https://www.openstreetmap.org/node/5108743119"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "餐盒須提前4日預訂，限系統開放日期與時段自取；結帳需Oddle Pass登入。提袋及其他費用依購物車顯示。",
+      "deliveryNotes": "未確認",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://gakuden.oddle.me/zh_TW/",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "source": "https://gakuden.oddle.me/zh_TW/",
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理在Oddle商店核萬隆214號、02-7751-5051、出口2內；另以台北捷運萬隆站官方地址214號與原始OSM地下B1節點交叉核身分，未混用出口2街面245號。餐盒A註明今訂4天後取；主代理將自取時間改到12/04 15:00–15:30並完成下一步，購物車明確顯示萬隆門市、12/04日期時間、A餐盒2份240元及大腰提袋2元合計242，去結帳可用。先前去結帳呈Oddle Pass登入，未登入、未填個資或送單。12/05無可用時段不套用。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-node-4143947791",
+      "name": "找餐吃什麼",
+      "branch": null,
+      "address": "新北市新店區文化路21巷2號",
+      "category": "早午餐",
+      "categories": [
+        "早午餐"
+      ],
+      "coordinates": [
+        24.9796616,
+        121.5432007
+      ],
+      "coordinateSource": "https://www.openstreetmap.org/node/4143947791",
+      "sources": [
+        "https://iding.tw/store/46e124fe"
+      ],
+      "verifiedAt": "2026-11-30",
+      "services": [
+        "pickup"
+      ],
+      "notes": "支援線上點餐自取。實際可用時間與商品庫存依門市為準。",
+      "deliveryNotes": "未確認",
+      "ordering": [
+        {
+          "label": "官方線上點餐",
+          "type": "website",
+          "url": "https://iding.tw/store/46e124fe",
+          "services": [
+            "pickup"
+          ],
+          "serviceScope": "store",
+          "source": "https://iding.tw/store/46e124fe",
+          "verifiedAt": "2026-11-30",
+          "verification": {
+            "method": "browser",
+            "checkedAt": "2026-11-30",
+            "scope": "store",
+            "pageExists": true,
+            "evidence": "主代理核店家詳情文化路21巷2號、02-8911-9250；更改時段僅列12/02、12/03，選07:30確認後頁首12/02週三07:30。開麥香雞堡52元，加蛋加起司及醬料調整可用，加入購物車按鈕可用。未提交訂單。"
+          }
+        }
+      ]
     }
   ],
   "coverage": {
-    "district": "新北市新店區",
+    "district": "新店區及大坪林站周邊",
     "brands": [
       "麥當勞",
       "50 嵐",
@@ -1619,7 +3622,10 @@
       "蛋白盒子",
       "八方雲集",
       "堤亞漢堡",
-      "輕靚美"
+      "輕靚美",
+      "GO早早午餐",
+      "JK早午餐",
+      "穀咕咕 MealBox"
     ],
     "checkedAt": "2026-11-30",
     "counts": {
@@ -1636,12 +3642,41 @@
       "新店大豐早餐": 1,
       "早安美芝城": 1,
       "蛋白盒子": 1,
-      "八方雲集": 3,
+      "八方雲集": 5,
       "堤亞漢堡": 1,
-      "輕靚美": 1
+      "輕靚美": 1,
+      "GO早早午餐": 1,
+      "JK早午餐": 1,
+      "穀咕咕 MealBox": 1
     },
-    "note": "原三品牌15家，加上已查核早餐、便當與麵食17家，共32家；僅收錄已核對門市，不代表新店區完整名單。",
-    "total": 32
+    "note": "保留既有32家，新增5家經官方訂餐與取餐方式查核、位於大坪林捷運站直線3公里內的門市，共37家；不是範圍內完整店家名單。",
+    "total": 37,
+    "districts": [
+      "新北市新店區",
+      "台北市文山區"
+    ],
+    "latestExpansion": {
+      "checkedAt": "2026-11-30",
+      "referencePoint": {
+        "name": "捷運大坪林站",
+        "coordinates": [
+          24.982899,
+          121.541351
+        ],
+        "coordinateSource": "https://www.google.com/maps/place/大坪林/data=!4m7!3m6!1s0x346801f9408c0863:0xb8dabcb2612b9c36!8m2!3d24.982899!4d121.541351!16s%2Fm%2F04f4gtf"
+      },
+      "radiusMeters": 3000,
+      "distanceMethod": "haversine-straight-line",
+      "earthRadiusMeters": 6371008.8,
+      "storeIds": [
+        "gozao-breakfast",
+        "jk-brunch",
+        "lecoucou-xindian",
+        "8way-jingwen",
+        "8way-jingmei-xinglong"
+      ],
+      "note": "本批新增門市均在參考站點直線3公里內；距離不是步行距離，既有店家仍保留。"
+    }
   },
   "listingPolicy": {
     "allowedServices": [

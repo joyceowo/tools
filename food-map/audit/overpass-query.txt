@@ -1,0 +1,1 @@
+[out:json][timeout:40];(nwr(around:3000,24.982899,121.541351)[amenity~"^(restaurant|fast_food|cafe|food_court|ice_cream|bar|pub)$"];nwr(around:3000,24.982899,121.541351)[shop~"^(bakery|confectionery|deli|pastry|tea|coffee)$"];);out center tags;

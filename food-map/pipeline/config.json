@@ -1,0 +1,12 @@
+{
+  "google_mode": "off",
+  "max_google_calls_per_run": 10,
+  "max_google_calls_per_day": 50,
+  "max_page_bytes": 524288,
+  "http_timeout_seconds": 10,
+  "website_checks_per_run": 10,
+  "links_per_site": 4,
+  "host_interval_seconds": 1,
+  "reference": [24.982899, 121.541351],
+  "radius_meters": 3000
+}

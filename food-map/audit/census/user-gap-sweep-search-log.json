@@ -1,0 +1,227 @@
+[
+  {
+    "checked_at": "2026-11-30",
+    "action": "search",
+    "query": "\"客家小舖\" \"北新\"",
+    "result": "已執行公開搜尋；該批結果用於小店與同址異名線索，逐店閱讀及限制見findings；非道路全量枚舉。"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "search",
+    "query": "\"新店\" \"新明街\" \"小吃\"",
+    "result": "已執行公開搜尋；該批結果用於小店與同址異名線索，逐店閱讀及限制見findings；非道路全量枚舉。"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "search",
+    "query": "\"新店\" \"新生街\" \"早餐\"",
+    "result": "已執行公開搜尋；該批結果用於小店與同址異名線索，逐店閱讀及限制見findings；非道路全量枚舉。"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "search",
+    "query": "\"北新路一段297巷\" \"醬師父\"",
+    "result": "已執行公開搜尋；該批結果用於小店與同址異名線索，逐店閱讀及限制見findings；非道路全量枚舉。"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "search",
+    "query": "\"新店\" \"北新路一段297巷\" 滷味 早餐",
+    "result": "已執行公開搜尋；該批結果用於小店與同址異名線索，逐店閱讀及限制見findings；非道路全量枚舉。"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "search",
+    "query": "\"新店\" \"中華路\" 巷弄 麵食 小吃",
+    "result": "已執行公開搜尋；該批結果用於小店與同址異名線索，逐店閱讀及限制見findings；非道路全量枚舉。"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "search",
+    "query": "\"秀子早餐店\" \"新生街14號\"",
+    "result": "已執行公開搜尋；該批結果用於小店與同址異名線索，逐店閱讀及限制見findings；非道路全量枚舉。"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "search",
+    "query": "\"醬師父\" \"297巷23\" facebook",
+    "result": "已執行公開搜尋；該批結果用於小店與同址異名線索，逐店閱讀及限制見findings；非道路全量枚舉。"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "search",
+    "query": "\"客家滷味\" \"客家小舖\" \"新店\"",
+    "result": "已執行公開搜尋；該批結果用於小店與同址異名線索，逐店閱讀及限制見findings；非道路全量枚舉。"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "search",
+    "query": "\"上醬炭烤\" \"光明街210號\"",
+    "result": "已執行公開搜尋；該批結果用於小店與同址異名線索，逐店閱讀及限制見findings；非道路全量枚舉。"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.mirrormedia.mg/external/amp/mirrordaily_19882",
+    "result": "Cache miss；上醬地址未從此全文確認"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://leafyeh.com/post-117104204/",
+    "result": "已開舊頭家牛肉麵食記；工具find新生街無匹配，地址改從實讀Tripadvisor核"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.foodyas.com/TW/Xindian/106487865784078/醬師父---炸雞燉飯義大利麵",
+    "result": "工具不可存取，醬師父改讀vocus正文"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://footinder.app/places/642a2916a99b7dfe5fea33d6",
+    "result": "逾時；秀子早餐改讀新生街商業列表正文"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://evavin.com/shop/cupid-bbq-xindian-guangming",
+    "result": "已讀正文：邱比特串燒光明183號，門面向北新路；第三方營業自述未直接採信"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.bizlion.com.tw/Eat/WhatEat/StoreIntro?storeId=5172",
+    "result": "已讀店家名稱、光明街41號、電話與麵線/綠豆算介紹"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.findcompany.com.tw/trademark/02407372_112081169",
+    "result": "Cache miss，未據此獨立核醬師父地址"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://mygov.tw/city/新北市/新店區/新生街",
+    "result": "已讀民間商業列表正文，秀子早餐新生14號/91903230、新鮮豆漿3巷2號1樓路旁/49970762；名冊不是官方現況核定"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.popdaily.com.tw/forum/food/1493060?is_app=true",
+    "result": "Cache miss，未讀全文"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.skybni.com/新店捷運特色商店介紹.html",
+    "result": "實讀Fun Food豐舞新明3號1樓，與原OSM英文名交叉核"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://ham0931.pixnet.net/blog/posts/1032177728",
+    "result": "實讀秀英壹零麵食中華54巷10號；文為2017不推定當前營業"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.foodyas.com/TW/Xindian/176548742375761/淞月湯包館",
+    "result": "工具不可存取，僅保留索引與母表同址線索，不稱全文已核"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://vocus.cc/article/68dc76bdfd89780001836b32",
+    "result": "實讀醬師父北新一段297巷23號及電話，現況仍pending"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.tripadvisor.com.tw/Restaurant_Review-g13808475-d15359766-Reviews-Tou_Jia_Beef_Noodle_Restaurant-Xindian_New_Taipei.html",
+    "result": "實讀頭家牛肉麵新生3巷2號，舊資料、電話差異待核"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.mirrormedia.mg/story/20250911food001",
+    "result": "開啟為無關台南小吃文章，排除，不作新店候選證據"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.mirrormedia.mg/external/mirrordaily_19882",
+    "result": "Cache miss，上醬全文仍不可讀"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://needmorefood.com/address/新北市新店區北新路一段297巷-1.html",
+    "result": "Cache miss，未將道路彙整索引當全量已核"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.facebook.com/jiang.shifupastaa",
+    "result": "由vocus作者所列官粉點開，Cache miss"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.facebook.com/profile.php?id=61576396833765",
+    "result": "由邱比特介紹的官粉點開，Cache miss"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://mygov.tw/company/91903230",
+    "result": "由列表點秀子個別頁，Cache miss"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://mygov.tw/company/49970762",
+    "result": "由列表點新鮮豆漿個別頁，Cache miss"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.xindian.ntpc.gov.tw/uploaddowndoc?file=xindian07%2F202510031538210.pdf&filedisplay=%E2%97%8F%E6%96%B0%E5%BA%97%E5%8D%80%E5%85%AC%E6%89%80%E6%B4%BB%E5%8B%95%E4%B8%80%E8%A6%BD%E8%A1%A8_11401003%28%E5%BD%99%E6%95%B4%29.pdf&flag=doc",
+    "result": "Cache miss；玉麵堂只見搜尋索引，未列本輪已閱讀發現"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://tw.news.yahoo.com/正男報食事-永和人喜極而泣-上醬炭烤-搬到新店再出發-雞排依舊鹹甜涮嘴-085900819.html",
+    "result": "404，未讀全文；上醬住所以另一實讀頁核"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.youtube.com/watch?v=klz4ypZymKQ",
+    "result": "Error fetching；未將淞月影片視為已觀看"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://trade.1111.com.tw/Comp_Info?vNo=262573",
+    "result": "實讀商家自述加熱客家滷味297巷8號與電話；客家小舖同店身分仍不明"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://footinder.com.tw/新北市新店區/39359/",
+    "result": "實讀上醬炭烤光明210號，資料較舊不稱現況已確認"
+  },
+  {
+    "checked_at": "2026-11-30",
+    "action": "read_local_and_compare",
+    "paths": [
+      "food-map/audit/census/master-census.csv",
+      "food-map/audit/osm-restaurants.json"
+    ],
+    "result": "只讀完整master名稱/完整地址/原始OSM_ID，按11筆候選名稱及街道門牌比對。原OSM核豐舞9777682373英文名Fun Food及新明3號；淞月6969436660、客家小舖6969436661原始標籤/位置。未改任何共用資料，未採Google坐標。"
+  }
+]

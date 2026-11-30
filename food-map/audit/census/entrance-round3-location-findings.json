@@ -1,0 +1,269 @@
+[
+  {
+    "id": "hands-up-burger",
+    "name": "舉手漢堡",
+    "branch": "新店創始店",
+    "address": "新北市新店區中興路一段156號1樓",
+    "checked_at": "2026-11-30",
+    "qualification": "confirmed",
+    "coordinates": [
+      24.963865066,
+      121.54259358
+    ],
+    "coordinateSource": {
+      "type": "government_address",
+      "url": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "dataset": "新北市政府民政局門牌位置數值資料11511",
+      "dataset_page": "https://data.gov.tw/dataset/168887",
+      "metadata_updated_at": "2026-11-10 14:17",
+      "sourceCRS": "EPSG:3826",
+      "targetCRS": "EPSG:4326",
+      "raw_row": {
+        "countycode": "65000",
+        "areacode": "65000060",
+        "village": "中興里",
+        "neighbor": "012",
+        "street、road、section": "中興路一段",
+        "area": "",
+        "lane": "",
+        "alley": "",
+        "number": "１５６號",
+        "x_3826": "304785.931800",
+        "y_3826": "2761884.6892000"
+      },
+      "conversion": "GRS80 TWD97/TM2 zone121 inverse Transverse Mercator (Snyder series to D^6 latitude, D^5 longitude); a=6378137, 1/f=298.257222101, lon0=121, lat0=0, k0=0.9999, falseEasting=250000, falseNorthing=0; output [latitude,longitude]",
+      "independent_conversion_review": "pending: 主代理請用PROJ或等效CRS工具複核；當前無pyproj套件",
+      "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+      "checkedAt": "2026-11-30"
+    },
+    "identity_sources": [
+      "https://morning-web.cinpos.com/store/d75c4328a7b294d64d85f248011bcd29",
+      "https://www.facebook.com/handsupburger/posts/pfbid02VvMzQvzHFyn5LWVbUgRjsrBZM83ZVvARRNMnhYcRRdahk1JK2gfAtFY6CexE6NPfl",
+      "https://www.facebook.com/photo/?fbid=848190887112867&set=pcb.848189060446383",
+      "https://morning-api.cinpos.com/name-card/scan/qrcode/024070",
+      "https://morning-web.cinpos.com/store/d75c4328a7b294d64d85f248011bcd29?orderType=TO_GO"
+    ],
+    "identity_evidence": "分店身分沿用entrance-round3-location-assignment.json既存主代理官方Morning訂餐頁與官方Facebook QR導流核對：舉手漢堡新店創始店，中興路一段156號1F，電話0930093895，食品業者登錄F-200175213-00000-3；來源為identity_sources所列Morning store/d75c4328a7b294d64d85f248011bcd29及qrcode/024070。本輪未重新動態核地址；本輪QR文字工具不可存取。",
+    "matching_reason": "政府原始列65000060=新店區，道路段/巷/弄/門牌號與分店地址精確相同；只NFKC全形數字正規化及去1樓/1F，沒有模糊近址或道路中心；門牌點不等於櫃檯位置。",
+    "source_urls": [
+      "https://data.gov.tw/dataset/168887",
+      "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file"
+    ],
+    "dataset_version": "11511；詮釋資料2026-11-10更新；2026-11-30當次下載",
+    "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+    "access_limits": "web工具不支援text/csv；預設shell DNS失敗後經核准讀公開下載；CSV共1,995,627列，精確匹配於第1,072,934列前取得全部5筆並停止讀取；未保存整份CSV。第一次漏配為全形數字，第二次核欄位後NFKC精確比對成功。",
+    "osm_attempt": "本輪重新檢查原始OSM餐飲快照(2026-11-29T17:01:56Z)，無這5分店完全匹配；同名小樂寶橋/民權、麵匡匡景美/木柵、蛋白盒子景美均不同址不套用；小樂民族180 Nominatim公開URL工具不可存取，未取得其座標。",
+    "next_step": "主代理以獨立CRS工具複核X/Y轉換及分店官方地址，確認後合併；本檔confirmed僅指精確政府門牌證據，不是新增服務動態確認"
+  },
+  {
+    "id": "mian-kuang-kuang-zhonghua",
+    "name": "麵匡匡",
+    "branch": "新店中華店",
+    "address": "新北市新店區中華路89號",
+    "checked_at": "2026-11-30",
+    "qualification": "confirmed",
+    "coordinates": [
+      24.968859291,
+      121.539189521
+    ],
+    "coordinateSource": {
+      "type": "government_address",
+      "url": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "dataset": "新北市政府民政局門牌位置數值資料11511",
+      "dataset_page": "https://data.gov.tw/dataset/168887",
+      "metadata_updated_at": "2026-11-10 14:17",
+      "sourceCRS": "EPSG:3826",
+      "targetCRS": "EPSG:4326",
+      "raw_row": {
+        "countycode": "65000",
+        "areacode": "65000060",
+        "village": "中華里",
+        "neighbor": "001",
+        "street、road、section": "中華路",
+        "area": "",
+        "lane": "",
+        "alley": "",
+        "number": "８９號",
+        "x_3826": "304440.018300",
+        "y_3826": "2762436.5024000"
+      },
+      "conversion": "GRS80 TWD97/TM2 zone121 inverse Transverse Mercator (Snyder series to D^6 latitude, D^5 longitude); a=6378137, 1/f=298.257222101, lon0=121, lat0=0, k0=0.9999, falseEasting=250000, falseNorthing=0; output [latitude,longitude]",
+      "independent_conversion_review": "pending: 主代理請用PROJ或等效CRS工具複核；當前無pyproj套件",
+      "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+      "checkedAt": "2026-11-30"
+    },
+    "identity_sources": [
+      "https://order.quickclick.cc/tw/food/P_MXemK9lmm/"
+    ],
+    "identity_evidence": "分店身分沿用entrance-round3-location-assignment.json既存主代理快一點官方訂餐頁https://order.quickclick.cc/tw/food/P_MXemK9lmm/核對：麵匡匡新店中華店，新北市新店區中華路89號，電話02-8919-3698。本輪重新實讀文字頁僅見麵匡匡_新店中華店名稱與自取選單，未重新動態核地址或電話。",
+    "matching_reason": "政府原始列65000060=新店區，道路段/巷/弄/門牌號與分店地址精確相同；只NFKC全形數字正規化及去1樓/1F，沒有模糊近址或道路中心；門牌點不等於櫃檯位置。",
+    "source_urls": [
+      "https://data.gov.tw/dataset/168887",
+      "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file"
+    ],
+    "dataset_version": "11511；詮釋資料2026-11-10更新；2026-11-30當次下載",
+    "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+    "access_limits": "web工具不支援text/csv；預設shell DNS失敗後經核准讀公開下載；CSV共1,995,627列，精確匹配於第1,072,934列前取得全部5筆並停止讀取；未保存整份CSV。第一次漏配為全形數字，第二次核欄位後NFKC精確比對成功。",
+    "osm_attempt": "本輪重新檢查原始OSM餐飲快照(2026-11-29T17:01:56Z)，無這5分店完全匹配；同名小樂寶橋/民權、麵匡匡景美/木柵、蛋白盒子景美均不同址不套用；小樂民族180 Nominatim公開URL工具不可存取，未取得其座標。",
+    "next_step": "主代理以獨立CRS工具複核X/Y轉換及分店官方地址，確認後合併；本檔confirmed僅指精確政府門牌證據，不是新增服務動態確認"
+  },
+  {
+    "id": "xiaole-gengxin",
+    "name": "小樂精緻麵食館",
+    "branch": "耕莘店",
+    "address": "新北市新店區民族路180號",
+    "checked_at": "2026-11-30",
+    "qualification": "confirmed",
+    "coordinates": [
+      24.976353457,
+      121.537029993
+    ],
+    "coordinateSource": {
+      "type": "government_address",
+      "url": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "dataset": "新北市政府民政局門牌位置數值資料11511",
+      "dataset_page": "https://data.gov.tw/dataset/168887",
+      "metadata_updated_at": "2026-11-10 14:17",
+      "sourceCRS": "EPSG:3826",
+      "targetCRS": "EPSG:4326",
+      "raw_row": {
+        "countycode": "65000",
+        "areacode": "65000060",
+        "village": "百和里",
+        "neighbor": "012",
+        "street、road、section": "民族路",
+        "area": "",
+        "lane": "",
+        "alley": "",
+        "number": "１８０號",
+        "x_3826": "304218.689600",
+        "y_3826": "2763265.7259000"
+      },
+      "conversion": "GRS80 TWD97/TM2 zone121 inverse Transverse Mercator (Snyder series to D^6 latitude, D^5 longitude); a=6378137, 1/f=298.257222101, lon0=121, lat0=0, k0=0.9999, falseEasting=250000, falseNorthing=0; output [latitude,longitude]",
+      "independent_conversion_review": "pending: 主代理請用PROJ或等效CRS工具複核；當前無pyproj套件",
+      "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+      "checkedAt": "2026-11-30"
+    },
+    "identity_sources": [
+      "https://shop.ichefpos.com/store/uhO7c1y4/ordering",
+      "https://shop.ichefpos.com/store/uhO7c1y4/information"
+    ],
+    "identity_evidence": "分店身分沿用entrance-round3-location-assignment.json既存主代理iCHEF官方ordering及information頁核對：小樂精緻麵食館耕莘店，新北市新店區民族路180號，電話0965-069-359；來源https://shop.ichefpos.com/store/uhO7c1y4/information及同店ordering。本輪information文字擷取零行，未重新動態核地址或電話；不同址寶橋店及民權店不套用。",
+    "matching_reason": "政府原始列65000060=新店區，道路段/巷/弄/門牌號與分店地址精確相同；只NFKC全形數字正規化及去1樓/1F，沒有模糊近址或道路中心；門牌點不等於櫃檯位置。",
+    "source_urls": [
+      "https://data.gov.tw/dataset/168887",
+      "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file"
+    ],
+    "dataset_version": "11511；詮釋資料2026-11-10更新；2026-11-30當次下載",
+    "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+    "access_limits": "web工具不支援text/csv；預設shell DNS失敗後經核准讀公開下載；CSV共1,995,627列，精確匹配於第1,072,934列前取得全部5筆並停止讀取；未保存整份CSV。第一次漏配為全形數字，第二次核欄位後NFKC精確比對成功。",
+    "osm_attempt": "本輪重新檢查原始OSM餐飲快照(2026-11-29T17:01:56Z)，無這5分店完全匹配；同名小樂寶橋/民權、麵匡匡景美/木柵、蛋白盒子景美均不同址不套用；小樂民族180 Nominatim公開URL工具不可存取，未取得其座標。",
+    "next_step": "主代理以獨立CRS工具複核X/Y轉換及分店官方地址，確認後合併；本檔confirmed僅指精確政府門牌證據，不是新增服務動態確認"
+  },
+  {
+    "id": "proteinbox-beixin",
+    "name": "蛋白盒子",
+    "branch": "新店北新店",
+    "address": "新北市新店區北新路一段219號",
+    "checked_at": "2026-11-30",
+    "qualification": "confirmed",
+    "coordinates": [
+      24.965292221,
+      121.540429843
+    ],
+    "coordinateSource": {
+      "type": "government_address",
+      "url": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "dataset": "新北市政府民政局門牌位置數值資料11511",
+      "dataset_page": "https://data.gov.tw/dataset/168887",
+      "metadata_updated_at": "2026-11-10 14:17",
+      "sourceCRS": "EPSG:3826",
+      "targetCRS": "EPSG:4326",
+      "raw_row": {
+        "countycode": "65000",
+        "areacode": "65000060",
+        "village": "新生里",
+        "neighbor": "009",
+        "street、road、section": "北新路一段",
+        "area": "",
+        "lane": "",
+        "alley": "",
+        "number": "２１９號",
+        "x_3826": "304566.824700",
+        "y_3826": "2762041.8958000"
+      },
+      "conversion": "GRS80 TWD97/TM2 zone121 inverse Transverse Mercator (Snyder series to D^6 latitude, D^5 longitude); a=6378137, 1/f=298.257222101, lon0=121, lat0=0, k0=0.9999, falseEasting=250000, falseNorthing=0; output [latitude,longitude]",
+      "independent_conversion_review": "pending: 主代理請用PROJ或等效CRS工具複核；當前無pyproj套件",
+      "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+      "checkedAt": "2026-11-30"
+    },
+    "identity_sources": [
+      "https://order.ocard.co/theproteinbox/m3OdJm"
+    ],
+    "identity_evidence": "分店身分沿用entrance-round3-location-assignment.json既存主代理Ocard官方訂餐頁https://order.ocard.co/theproteinbox/m3OdJm核對：蛋白盒子新店北新店，新北市新店區北新路一段219號，電話02-8914-5074。本輪另開同店d.ocard.co/theproteinbox/m3OdJm，文字工具零行，未重新動態核地址或電話；景美店不套用。",
+    "matching_reason": "政府原始列65000060=新店區，道路段/巷/弄/門牌號與分店地址精確相同；只NFKC全形數字正規化及去1樓/1F，沒有模糊近址或道路中心；門牌點不等於櫃檯位置。",
+    "source_urls": [
+      "https://data.gov.tw/dataset/168887",
+      "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file"
+    ],
+    "dataset_version": "11511；詮釋資料2026-11-10更新；2026-11-30當次下載",
+    "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+    "access_limits": "web工具不支援text/csv；預設shell DNS失敗後經核准讀公開下載；CSV共1,995,627列，精確匹配於第1,072,934列前取得全部5筆並停止讀取；未保存整份CSV。第一次漏配為全形數字，第二次核欄位後NFKC精確比對成功。",
+    "osm_attempt": "本輪重新檢查原始OSM餐飲快照(2026-11-29T17:01:56Z)，無這5分店完全匹配；同名小樂寶橋/民權、麵匡匡景美/木柵、蛋白盒子景美均不同址不套用；小樂民族180 Nominatim公開URL工具不可存取，未取得其座標。",
+    "next_step": "主代理以獨立CRS工具複核X/Y轉換及分店官方地址，確認後合併；本檔confirmed僅指精確政府門牌證據，不是新增服務動態確認"
+  },
+  {
+    "id": "lecoucou-xindian",
+    "name": "穀咕咕 MealBox",
+    "branch": "新店總店",
+    "address": "新北市新店區北新路三段65巷14號1樓",
+    "checked_at": "2026-11-30",
+    "qualification": "confirmed",
+    "coordinates": [
+      24.981131769,
+      121.540799578
+    ],
+    "coordinateSource": {
+      "type": "government_address",
+      "url": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "dataset": "新北市政府民政局門牌位置數值資料11511",
+      "dataset_page": "https://data.gov.tw/dataset/168887",
+      "metadata_updated_at": "2026-11-10 14:17",
+      "sourceCRS": "EPSG:3826",
+      "targetCRS": "EPSG:4326",
+      "raw_row": {
+        "countycode": "65000",
+        "areacode": "65000060",
+        "village": "大同里",
+        "neighbor": "003",
+        "street、road、section": "北新路三段",
+        "area": "",
+        "lane": "６５巷",
+        "alley": "",
+        "number": "１４號",
+        "x_3826": "304597.165600",
+        "y_3826": "2763796.5057000"
+      },
+      "conversion": "GRS80 TWD97/TM2 zone121 inverse Transverse Mercator (Snyder series to D^6 latitude, D^5 longitude); a=6378137, 1/f=298.257222101, lon0=121, lat0=0, k0=0.9999, falseEasting=250000, falseNorthing=0; output [latitude,longitude]",
+      "independent_conversion_review": "pending: 主代理請用PROJ或等效CRS工具複核；當前無pyproj套件",
+      "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+      "checkedAt": "2026-11-30"
+    },
+    "identity_sources": [
+      "https://lecoucou.oddle.me/zh_TW",
+      "https://lecoucou.oddle.me/zh_TW/stores",
+      "https://tw-eats.oddle.me/menus/lecoucou"
+    ],
+    "identity_evidence": "本輪實讀官方Oddle店面資訊https://lecoucou.oddle.me/zh_TW/stores，直接列穀穀Le CouCou Cafe|穀咕咕MealBox新店總店、新北市新店區北新路三段65巷14號1樓、電話+886 2 2918 8922、樂谷股份有限公司統編82892556；與assignment既存主代理官方訂餐頁身分一致。此分店身分資料為本輪公開來源實讀，取餐流程仍沿用主代理另行動態查核。",
+    "matching_reason": "政府原始列65000060=新店區，道路段/巷/弄/門牌號與分店地址精確相同；只NFKC全形數字正規化及去1樓/1F，沒有模糊近址或道路中心；門牌點不等於櫃檯位置。",
+    "source_urls": [
+      "https://data.gov.tw/dataset/168887",
+      "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file"
+    ],
+    "dataset_version": "11511；詮釋資料2026-11-10更新；2026-11-30當次下載",
+    "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+    "access_limits": "web工具不支援text/csv；預設shell DNS失敗後經核准讀公開下載；CSV共1,995,627列，精確匹配於第1,072,934列前取得全部5筆並停止讀取；未保存整份CSV。第一次漏配為全形數字，第二次核欄位後NFKC精確比對成功。",
+    "osm_attempt": "本輪重新檢查原始OSM餐飲快照(2026-11-29T17:01:56Z)，無這5分店完全匹配；同名小樂寶橋/民權、麵匡匡景美/木柵、蛋白盒子景美均不同址不套用；小樂民族180 Nominatim公開URL工具不可存取，未取得其座標。",
+    "next_step": "主代理以獨立CRS工具複核X/Y轉換及分店官方地址，確認後合併；本檔confirmed僅指精確政府門牌證據，不是新增服務動態確認"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-11-30",
+  "agent": "root",
+  "queries": [
+    "https://www.google.com/maps/search/新店+中興路一段+早餐+便當/",
+    "https://www.google.com/maps/search/新店+北新路一段297巷+麵食/"
+  ],
+  "review_ids": [
+    "maps-mn-breakfast",
+    "maps-bloom-zhongxing",
+    "maps-women-pasta-alley",
+    "osm-node-3590042797",
+    "maps-no18-noodles",
+    "maps-weiyi-jpfood",
+    "maps-haoshizai-jianan",
+    "maps-jamkitchen-xindian",
+    "maps-hao-lunchbox",
+    "maps-roufanwan",
+    "maps-everyday-breakfast",
+    "maps-zhongxingze",
+    "maps-fanmian-297",
+    "maps-huizhu-tomato",
+    "maps-mianzhiyuan",
+    "maps-zhangxiaoping"
+  ],
+  "new_website_stores": 0,
+  "grid_complete": false,
+  "category_complete": false,
+  "notes": "未找到本輪可新增且完成點餐驗證的店家；未以搜尋結果或菜單作為上架證據。保留待查，兩筆疑似舊店不同名條目待去重。"
+}

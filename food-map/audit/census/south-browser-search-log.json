@@ -1,0 +1,31 @@
+{
+  "agent": "census_south",
+  "checked_at": "2026-11-30",
+  "status": "受限：此subagent未提供IAB或其他browser surface",
+  "google_maps_complete": false,
+  "completed_categories": 0,
+  "logs": [
+    {
+      "q": "https://www.google.com/maps/search/小木屋鬆餅+新店大坪林店/",
+      "source": "mcp__cua_repl.createBrowserTab(iab, visible=false)",
+      "results": [],
+      "error": "Browser is not available: iab",
+      "cap_warning": "尚未讀取Maps結果，不能推斷上限",
+      "need_subdivision": "待可用瀏覽分頁",
+      "status": "未成功開啟"
+    },
+    {
+      "q": "cua.getState()",
+      "source": "mcp__cua_repl",
+      "results": {
+        "browsers": [],
+        "native_chrome_window_titles": [
+          "盤點新店線上餐廳 - Google Chrome",
+          "Telegram Group Calendar - Google 試算表 - Google Chrome"
+        ]
+      },
+      "notes": "未操作其他人原生Chrome視窗與分頁，避免共用焦點衝突；root的IAB能力不能推定此subagent也有。",
+      "status": "工具能力盤點"
+    }
+  ]
+}

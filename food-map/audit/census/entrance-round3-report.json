@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-11-30",
+  "candidates": 77,
+  "subagent_source_reviewed": 77,
+  "main_browser_reviewed": 11,
+  "main_evidence_reviewed": 66,
+  "service_confirmed": 11,
+  "service_pending": 66,
+  "confirmed_and_currently_in_radius": 6,
+  "new_website_ids": [
+    "maps-pastaio-xindian",
+    "osm-node-5108743119",
+    "osm-node-4143947791"
+  ],
+  "website_saved": 64,
+  "website_active": 62,
+  "approved_independent_locations": 5,
+  "additional_coordinate_gaps": [
+    "gozao-breakfast",
+    "jk-brunch",
+    "jsp-daxin",
+    "tia-sanmin",
+    "xiaobitan-mei-er-mei"
+  ],
+  "limitations": [
+    "77筆均有本輪來源查核；主代理11筆實際操作，66筆僅複核證據，保持待查",
+    "5筆原定位缺口已用政府門牌補齊；另5筆既有店家的Google來源座標清理後尚缺獨立定位，服務確認與定位狀態分開",
+    "未完成全區五階段普查；未送單、付款、登入或傳訊",
+    "PASTAIO僅限2026聖誕套餐預購，2026-12-27後隱藏入口",
+    "網站檔案已更新；未執行遠端部署"
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "checked_at": "2026-11-30",
+  "events": [
+    {
+      "match_id": "50lan",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"50嵐\" \"北新\" \"線上點餐\" \"66\""
+      ],
+      "candidate_urls": [
+        "https://order.nidin.shop/menu/1569"
+      ],
+      "new_source_urls": [],
+      "result": "替代來源反搜未取得可免登入且能核本分店時段的新入口；本輪再開1569回502，不能推定服務停用。",
+      "limitations": "502研究工具錯誤；前輪會員登入後訂購尚未驗證。"
+    },
+    {
+      "match_id": "osm-node-2355618188",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"八方雲集\" \"北新路一段255\" 訂餐"
+      ],
+      "candidate_urls": [
+        "https://ezorder.8way.com.tw/0744"
+      ],
+      "new_source_urls": [
+        "https://merchantlist.i-pass.com.tw/list/index/A20240809093127?page=163"
+      ],
+      "result": "替代來源搜尋找到一卡通商家表以新店中華店列北新一段255號；實開商家表Cache miss，搜尋摘錄只補分店名稱線索。本輪0744研究工具不可存取，未解決前輪今日未營業障礙。",
+      "limitations": "本輪工具不可存取；前輪顯示今日沒營業。"
+    },
+    {
+      "match_id": "osm-node-9207746621",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"小木屋鬆餅\" \"大坪林\" \"線上點餐\" -site:foodpanda.com.tw -site:ubereats.com"
+      ],
+      "candidate_urls": [
+        "https://order.nidin.shop/menu/14848"
+      ],
+      "new_source_urls": [],
+      "result": "反搜未取得替代門市入口；本輪14848只回單張圖片空殼，未能驗證登入後時段；前輪主代理已核民權13號資料保留。",
+      "limitations": "研究工具僅圖片空殼；前輪需登入。"
+    },
+    {
+      "match_id": "dafeng-breakfast",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"新店大豐早餐\" \"線上點餐\""
+      ],
+      "candidate_urls": [
+        "https://iding.tw/store/3a4fed38"
+      ],
+      "new_source_urls": [],
+      "result": "反搜未取得替代入口；本輪微碧頁只有APP、登入及註冊，未解決前輪時段變更問題，不把預設時段當實際選取。",
+      "limitations": "研究工具僅登入/APP；前輪時段按鈕未完成。"
+    },
+    {
+      "match_id": "jsp-beixin",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"呷尚寶\" \"中興路一段283\" 點餐"
+      ],
+      "candidate_urls": [
+        "https://iding.tw/store/e75018ad"
+      ],
+      "new_source_urls": [
+        "https://twjsp.com.tw/location?area_id=&city_id=&page=9"
+      ],
+      "result": "本輪讀官方門市表，確列新店區北新店中興路一段283號；重開微碧僅APP/登入註冊。解決店名與地址對應，取餐時段變更仍需主代理操作。",
+      "limitations": "研究工具僅登入/APP；前輪時段按鈕未完成。"
+    },
+    {
+      "match_id": "tia-sanmin",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"堤亞漢堡\" \"三民\" \"訂餐\""
+      ],
+      "candidate_urls": [
+        "https://iding.tw/store/9c9fe67c"
+      ],
+      "new_source_urls": [],
+      "result": "三民訂餐反搜未取得可信替代入口；本輪微碧Cache miss，未能解決預設時間無法變更，保留前輪分店證據。",
+      "limitations": "Cache miss；前輪預設時間未實選。"
+    },
+    {
+      "match_id": "mkk-wanlong",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"麵匡匡\" \"萬隆\" \"線上點餐\""
+      ],
+      "candidate_urls": [
+        "https://order-rc.quickclick.cc/tw/food/P_L7AbDwYW7/?p=mkk"
+      ],
+      "new_source_urls": [],
+      "result": "反搜未取得新的本分店自主入口；本輪快一點URL工具不可存取，前輪指定時間未套用問題仍待主代理處理。",
+      "limitations": "研究工具不可存取；前輪選時後頁首未變。"
+    },
+    {
+      "match_id": "osm-node-3860006657",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"石川日式食堂\" \"線上點餐\""
+      ],
+      "candidate_urls": [
+        "https://shop.ichefpos.com/store/yleumvJR/ordering"
+      ],
+      "new_source_urls": [],
+      "result": "反搜未取得可預訂的新入口；本輪iCHEF僅Google Tag Manager空殼，不能由空殼推定有預訂；需營業時段再核。",
+      "limitations": "研究工具只讀JS空殼；前輪打烊不接單。"
+    },
+    {
+      "match_id": "50lan-bitan",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"50嵐\" \"碧潭\" \"你訂\" -site:ubereats.com -site:foodpanda.com.tw",
+        "\"50嵐\" \"碧潭\" site:nidin.shop",
+        "\"50嵐碧潭店\" 點餐 -site:foodpanda.com.tw -site:ubereats.com"
+      ],
+      "candidate_urls": [
+        "https://order.nidin.shop/menu/1711"
+      ],
+      "new_source_urls": [],
+      "result": "以碧潭/你訂反搜及site:nidin.shop再搜，未找到可靠替代URL；本輪1711只回圖片空殼，不能消除前輪分店不存在問題。",
+      "limitations": "只讀圖片空殼；前輪分店不存在未排除。"
+    },
+    {
+      "match_id": "sunfood-sanmin",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"三富便當\" \"三民\" \"線上點餐\"",
+        "\"三富便當\" \"三民路99\" 訂餐 -site:foodpanda.com.tw -site:ubereats.com"
+      ],
+      "candidate_urls": [
+        "https://order.nidin.shop/menu/4015"
+      ],
+      "new_source_urls": [],
+      "result": "三富三民訂餐反搜未取得可靠替代URL；本輪4015只回圖片，未能解決前輪持續載入；不把圖片視為分店與取餐證明。",
+      "limitations": "只讀圖片空殼；前輪持續載入未排除。"
+    },
+    {
+      "match_id": "maps-daily-zhonghua",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"達利早餐\" \"新店中華\" \"訂餐\""
+      ],
+      "candidate_urls": [
+        "https://eats.quickclick.cc/togo/21570?p=daliybreakfast"
+      ],
+      "new_source_urls": [],
+      "result": "以新店中華訂餐反搜未取得可靠替代URL；本輪快一點工具不可存取，未繞過前輪LINE登入限制。",
+      "limitations": "研究工具不可存取；前輪LINE登入未繞過。"
+    },
+    {
+      "match_id": "osm-node-2961064555",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"水巷茶弄\" \"北新\" \"線上點餐\""
+      ],
+      "candidate_urls": [
+        "https://www.eathere.com.tw/MaceWebPhone/storelist.php?ChainID=3544735"
+      ],
+      "new_source_urls": [],
+      "result": "北新線上點餐反搜未取得分店替代入口；本輪食在麻吉候選轉到通用order.php條款/登入資料，沒有本分店資訊；發現競業連結使用限制，停止深入此來源。",
+      "limitations": "轉至通用條款/登入；條款對類似服務者連結另有限制，未深入。"
+    },
+    {
+      "match_id": "osm-node-2209949948",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"鬍鬚張\" \"新店北新\" \"點餐\"",
+        "\"鬍鬚張\" \"北宜路一段3\" \"APP\"",
+        "\"鬍鬚張\" \"APP\" 線上點餐 官方"
+      ],
+      "candidate_urls": [],
+      "new_source_urls": [
+        "https://apps.apple.com/tw/app/%E9%AC%8D%E9%AC%9A%E5%BC%B5/id1462410125",
+        "https://lockline.chiliman.com.tw/members_lafresh/line_login_quickclick_liff?crmm_id=11000371&mt=&storeM_no=424&tn="
+      ],
+      "result": "本輪以北新/APP及北宜一段3號反搜，讀App Store正式說明，實際開放門市仍以APP取餐清單為準。搜尋另出現外帶掃碼網址，實開為京簡康台北伊通店，非本店，予以排除；未取得鬍鬚張碧潭分店入口。",
+      "limitations": "未使用APP；新掃碼頁為他分店，未改參數。"
+    },
+    {
+      "match_id": "osm-node-4143918621",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"清心福全\" \"北新路三段62\" 訂餐"
+      ],
+      "candidate_urls": [],
+      "new_source_urls": [
+        "https://www.easycard.com.tw/_upload/files/2025071805.pdf"
+      ],
+      "result": "本輪精確地址反搜出悠遊付官方2025線上通路名單列新店北新店北新三段62號，僅支持曾為線上通路，未含訂餐網址。本輪打開doteat品牌選店頁僅四個導覽文字，未讀到分店，不以歷史支付名單當現行流程。",
+      "limitations": "品牌選店頁動態空殼，未驗證本店。"
+    },
+    {
+      "match_id": "maps-forward-kitchen",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"前進餐館\" \"點餐\"",
+        "\"前進餐館\" \"新店\" -site:ubereats.com -site:foodpanda.com.tw"
+      ],
+      "candidate_urls": [
+        "https://idin.today/store/558"
+      ],
+      "new_source_urls": [
+        "https://dinbendon.net/do/idine?shop=602106"
+      ],
+      "result": "本輪搜尋前進餐館訂餐與新店，找到訂便當公用菜單描述從德正41遷中正54巷15，屬身分線索；重開idin.today/558仍工具不可存取。未找到本店官方替代可操作入口，訂便當菜單不視為店家接單系統。",
+      "limitations": "候選工具不可存取；公用菜單不證明店家接單。"
+    },
+    {
+      "match_id": "osm-node-2621123969",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"吉野家\" \"新店\" \"中正路126\" 點餐"
+      ],
+      "candidate_urls": [
+        "https://yoshinoya.nidin.shop/menu/2057"
+      ],
+      "new_source_urls": [
+        "https://yoshinoya.com.tw/portfolio-types/new-taipei-city/",
+        "https://yoshinoya.com.tw/portfolio-item/store-16/"
+      ],
+      "result": "本輪反搜後讀吉野家官方新北店表及新店店明細，確認中正126號；分店明細未見點餐鏈。舊你訂2057工具不可存取，未發現可取代舊入口的自主點餐，不納UE/FP。",
+      "limitations": "舊入口工具不可存取；官方門市頁無自主點餐鏈。"
+    },
+    {
+      "match_id": "osm-node-3522835293",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"少點鹽\" \"萬隆\" \"訂餐\""
+      ],
+      "candidate_urls": [],
+      "new_source_urls": [
+        "https://www.healthittaipei.com.tw/page/news/show.aspx?lang=TW&num=48"
+      ],
+      "result": "本輪找到並讀取少點鹽官方2022門市公告，將文山萬隆羅斯福五段186號與lin.ee/hA7TbNJ明確標為訂餐連結，補足原短鏈分店歸屬；實開短鏈工具不可存取，未確認LINE ID與實際商品/時段，不猜ID。",
+      "limitations": "短鏈工具不可存取；未登入或猜LINE ID。"
+    },
+    {
+      "match_id": "osm-node-5863510939",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "site:goodcake.com.tw \"訂購\" \"蛋糕\"",
+        "site:goodcake.com.tw \"生日\" \"預訂\""
+      ],
+      "candidate_urls": [],
+      "new_source_urls": [],
+      "result": "本輪精確官網訂購/生日預訂反搜未取得額外有效頁；再讀官網列景隆101號及2026營業異動，頁面僅訂單查詢/加入購物車框架，未見可核實商品與取餐日，不能因購物車文字升級。",
+      "limitations": "動態商品與時段無法由可讀頁驗證。"
+    },
+    {
+      "match_id": "osm-node-9221345594",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "site:hongyehcake.com.tw \"新店\" \"自取\"",
+        "site:hongyehcake.com.tw/products \"新店店\""
+      ],
+      "candidate_urls": [],
+      "new_source_urls": [
+        "https://www.hongyehcake.com.tw/",
+        "https://www.hongyehcake.com.tw/collections/%E9%96%80%E5%B8%82%E8%87%AA%E5%8F%96",
+        "https://www.hongyehcake.com.tw/products/%E5%8E%9F%E5%91%B3%E9%AE%AE%E5%A5%B6%E6%B2%B9%E9%A6%99%E8%8D%89%E8%9B%8B%E7%B3%956%E5%90%8B-12%E5%90%8B%E5%94%AE%E5%83%B9%E5%90%AB%E9%81%8B%E8%B2%BB"
+      ],
+      "result": "本輪讀官網→門市自取分類，公開文字顯示等待/異常框架，點鮮奶油香草蛋糕進到宅配含運商品；頁中找自取與新店均無匹配。另精確產品+新店搜尋僅回門市資訊，新店存在不證明商品可選新店自取。",
+      "limitations": "分類頁等待/異常；所開商品未見新店自取。"
+    },
+    {
+      "match_id": "osm-node-9775314372",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"星島海南雞飯\" \"線上點餐\"",
+        "\"星島海南雞飯\" \"新店\" LINE -site:foodpanda.com.tw -site:ubereats.com"
+      ],
+      "candidate_urls": [
+        "https://page.line.me/605mrtxr"
+      ],
+      "new_source_urls": [],
+      "result": "本輪搜尋星島海南雞飯線上點餐及新店LINE，結果iCHEF為松山店而非中正139號，不採用他店入口；再開605mrtxr工具不可存取，無法確認本店有效訂餐表單。",
+      "limitations": "LINE工具不可存取；反搜松山店排除。"
+    },
+    {
+      "match_id": "mcdonalds-beixin-3",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"麥當勞\" \"北新路一段329\" \"點餐\"",
+        "site:mcdonalds.com/tw \"北新路一段329\""
+      ],
+      "candidate_urls": [],
+      "new_source_urls": [],
+      "result": "本輪以北新一段329號點餐、官方網域地址反搜，未取得分店特定可操作頁；共用實讀官方APP說明確認品牌提供手機外帶與歡樂送，但部分餐廳不適用，無法據此確認北新三分店。",
+      "limitations": "未操作APP；品牌頁明示部分餐廳不適用。"
+    },
+    {
+      "match_id": "mcdonalds-zhongzheng-3",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"麥當勞\" \"中正路331\" \"點餐\"",
+        "site:mcdonalds.com/tw \"中正路331\""
+      ],
+      "candidate_urls": [
+        "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+      ],
+      "new_source_urls": [],
+      "result": "本輪以中正331號點餐、官方網域地址反搜，未取得分店特定可操作頁；共用實讀官方APP說明仍要求以餐廳與APP顯示為準，未操作此店商品與時段。",
+      "limitations": "未操作APP；品牌頁明示部分餐廳不適用。"
+    },
+    {
+      "match_id": "osm-node-7699355956",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"五星級K炸雞\" 訂餐"
+      ],
+      "candidate_urls": [
+        "https://page.line.me/acw8999i"
+      ],
+      "new_source_urls": [],
+      "result": "本輪以店名訂餐反搜並重讀官方LINE，列興隆四段49-4號、@acw8999i，僅聊天、商品介紹及集點；搜尋摘錄提電話預約，沒有自主表單。Klook兌換券及UE/FP非所需自主點餐入口。",
+      "limitations": "公開LINE聊天/商品/集點，不等於自主點餐。"
+    },
+    {
+      "match_id": "osm-node-2839793679",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"新北市農會文山茶推廣中心\" \"現泡\""
+      ],
+      "candidate_urls": [],
+      "new_source_urls": [],
+      "result": "本輪以中心名稱+現泡反搜，未取得現做飲品點餐證據；再讀官網仍為茶葉/茶包/比賽茶零售，宅配貨到付款滿1500免運。網站可購物與歡迎品茶不能證明現做餐飲預訂自取。",
+      "limitations": "包裝茶電商不等於現做餐飲點餐。"
+    },
+    {
+      "match_id": "maps-oops-zhonghua",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"歐浮找餐\" \"中華路109\" 點餐"
+      ],
+      "candidate_urls": [],
+      "new_source_urls": [
+        "https://www.oopsfoody.com/products/info.php?id=19603&title_id=",
+        "https://www.yangbei.com.tw/life_detail.php?id=1780"
+      ],
+      "result": "本輪精確中華109號反搜並讀官方新店中華店頁，核地址與02-29188285；頁面無分店點餐鏈，頁尾共用新竹地址品牌LINE。第三方食記提店內掃碼僅線索，未取得QR目標URL，不套用品牌好友頁。",
+      "limitations": "本店無點餐鏈；品牌LINE新竹非本店。"
+    },
+    {
+      "match_id": "osm-node-3780638675",
+      "checked_at": "2026-11-30",
+      "action": "search_and_public_open",
+      "queries": [
+        "\"頤品\" \"北新\" \"外帶\" 訂購",
+        "\"頤品\" \"北新館\" 歇業"
+      ],
+      "candidate_urls": [],
+      "new_source_urls": [
+        "https://www.cna.com.tw/news/ahel/202102180274.aspx"
+      ],
+      "result": "本輪北新外帶反搜未得可靠分店入口；再針對北新館歇業搜尋並讀中央社2021-02-18，報導公司決議2021-04-30結束北新館宴會營運。現官方品牌頁僅新莊/高雄，未取得北新恢復營運或自取證據，保留待查並註結束營運歷史。",
+      "limitations": "僅結束營運歷史/品牌他店，無本館現行入口。"
+    }
+  ],
+  "count": 26
+}

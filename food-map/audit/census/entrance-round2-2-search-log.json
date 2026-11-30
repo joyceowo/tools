@@ -1,0 +1,298 @@
+[
+  {
+    "match_id": "osm-node-2667124121",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://tw.tp-tea.com/",
+    "result": "茶湯會官網可讀，列菜單、門市、會員專區，未見本分店可操作點餐；會員註冊不是訂餐證據。"
+  },
+  {
+    "match_id": "osm-node-2839793704",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://store.dudooeat.com/order/store/65fdf815de1845478b4b08c0a6469960",
+    "result": "實際開DUDOO門市網址，研究工具回不可存取；保留歷史確認，不依空殼降級。"
+  },
+  {
+    "match_id": "osm-node-9376359557",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.itsotea.com/zh-tw/store.php",
+    "result": "官方門市頁列新店大坪林店、民權路21-1號、02-29108058，尚未操作本店取餐方式與時段；你訂品牌入口待主代理。"
+  },
+  {
+    "match_id": "osm-node-9613222163",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://online.order.erptaiwan.com/TonKatsu/",
+    "result": "實際讀線上預訂表單，有取餐日期、外帶自取及非會員欄位，訂餐11:00-20:00；分店選單與商品需主代理操作，未送出。"
+  },
+  {
+    "match_id": "osm-node-9207746621",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://restaurant-88540.business.site/",
+    "result": "實開舊商家網站不可存取，不能判定實體店歇業或無自主點餐。"
+  },
+  {
+    "match_id": "osm-node-2772752603",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://www.mos.com.tw/",
+    "result": "官網可讀品牌消息、會員與跨店取資訊，但未驗證大坪林民權45號門市的可操作下單流程。"
+  },
+  {
+    "match_id": "osm-node-9256386973",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://restaurant-36621.business.site/",
+    "result": "實開舊商家網站研究工具不可存取，未取得宣私房小廚有效點餐入口；不因失效舊網址排除。"
+  },
+  {
+    "match_id": "osm-node-2839793663",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://line.me/R/ti/p/%40810msdxo",
+    "result": "實開LINE公開入口研究工具不可存取，尚未核對韓蔬大發分店點餐與取餐方式；不從帳號網址推定可訂。"
+  },
+  {
+    "match_id": "bonbox-dafeng",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://shop.ichefpos.com/store/Tqyo5Zs2/ordering",
+    "result": "本輪實開iCHEF楽坡入口僅讀Google Tag Manager，未讀分店商品或取餐時段。"
+  },
+  {
+    "match_id": "osm-node-12185478402",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://portal.umeshop.ai/store/12732794621901406208/359959859552190464",
+    "result": "實開ume功夫豬入口，僅要求啟用JavaScript；未核對現行分店身分或可選商品。"
+  },
+  {
+    "match_id": "maps-wagyushabu",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://inline.app/order/-MM-iYDHB1_BTKd0cy5Q:inline-live-2/-OfP015AM8pv-QvvN5TG",
+    "result": "實開inline新店民權頁，標題可識別但沒有可讀內容；沒有以訂餐標題確認服務。"
+  },
+  {
+    "match_id": "jk-brunch",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://iding.tw/store/d378465d",
+    "result": "實開JK微碧門市網址回Cache miss，未讀到分店商品/自取時段；保留既有網站證據。"
+  },
+  {
+    "match_id": "dafeng-breakfast",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://iding.tw/store/3a4fed38",
+    "result": "實開新店大豐微碧頁只見登入/註冊及APP導覽，未核取餐；既有確認不因此撤銷。"
+  },
+  {
+    "match_id": "xiaole-gengxin",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://shop.ichefpos.com/store/uhO7c1y4/ordering",
+    "result": "實開小樂耕莘iCHEF，無可讀文字，尚待主代理核分店及自取時間。"
+  },
+  {
+    "match_id": "mcdonalds-zhongxing",
+    "checked_at": "2026-11-30",
+    "action": "shared_source_read",
+    "url": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+    "result": "本輪共用實讀官方APP介紹，品牌有手機外帶及歡樂送，但官方註明部分餐廳不適用；未操作中興門市APP商品與時段，保留歷史品牌入口。",
+    "request_note": "同一官方APP頁只實際開啟一次，共用品牌證據，不代表兩店分別操作"
+  },
+  {
+    "match_id": "mcdonalds-zhongzheng-3",
+    "checked_at": "2026-11-30",
+    "action": "shared_source_read",
+    "url": "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+    "result": "本輪共用實讀官方APP介紹，品牌有手機外帶及歡樂送，但部分餐廳不適用；未操作中正三門市APP商品與時段，保留歷史品牌入口。",
+    "request_note": "同一官方APP頁只實際開啟一次，共用品牌證據，不代表兩店分別操作"
+  },
+  {
+    "match_id": "maps-pinpin-breakfast",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://shop.ichefpos.com/store/7Nl2D5_J/ordering",
+    "result": "實開品品iCHEF只見Google Tag Manager；原有人工確認證據保留，本輪動態取餐待主代理。"
+  },
+  {
+    "match_id": "osm-node-2529318113",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://page.line.me/xat.0000134650.gh2",
+    "result": "實讀丐幫木柵LINE帳號@xat.0000134650.gh2，列木柵路一段162號、02-22369102，與母清單164號有地址衝突；只有聊天電話，未見有效點餐。"
+  },
+  {
+    "match_id": "osm-node-2621123969",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://yoshinoya.nidin.shop/menu/2057",
+    "result": "實開舊Nidin不可存取；另實讀吉野家官方線上點餐頁只列Uber Eats與foodpanda，未取得符合的自主入口，不推定永久沒有服務。"
+  },
+  {
+    "match_id": "osm-node-3860006657",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://shop.ichefpos.com/store/yleumvJR/ordering",
+    "result": "實開石川iCHEF只見Google Tag Manager，無商品/時段可讀；既有打烊狀態需主代理本輪再核。"
+  },
+  {
+    "match_id": "50lan-zhongzheng",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://order.nidin.shop/menu/1769",
+    "result": "實開50嵐中正你訂頁僅一張圖像，未操作分店自取與外送，保留歷史證據。"
+  },
+  {
+    "match_id": "osm-node-8385313702",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://ezorder.8way.com.tw/1144",
+    "result": "本輪實開八方中正門市頁，研究工具不可存取；未核對本輪商品或取餐。"
+  },
+  {
+    "match_id": "jsp-beixin",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://iding.tw/store/e75018ad",
+    "result": "實開呷尚寶北新微碧頁只見APP/登入/註冊，尚未核取餐日期；保留歷史已確認。"
+  },
+  {
+    "match_id": "osm-node-2355618188",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://ezorder.8way.com.tw/0744",
+    "result": "本輪實開八方北新門市頁，研究工具不可存取；不把工具失敗判作服務不存在。"
+  },
+  {
+    "match_id": "osm-node-7699355956",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://page.line.me/acw8999i",
+    "result": "實讀五星K炸雞LINE列@acw8999i、興隆路四段49-4號與02-29381423，有商品介紹與集點，未見下單及取餐流程；不得以LINE Pay當可點餐。"
+  },
+  {
+    "match_id": "osm-node-9247745721",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://menupapa.com/menu/10874?isMenupapa=Y",
+    "result": "實開菜單爸爸候選回Cache miss；母清單無地址，尚未對應店家且無法核自主下單。"
+  },
+  {
+    "match_id": "osm-node-7818765784",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://order.ocard.co/cheogajip_taiwan/?utm_source=official_website&utm_medium=floating_button&utm_campaign=online_order",
+    "result": "實開起家雞品牌Ocard研究工具不可存取，須主代理選萬芳辛亥店並核辛亥路四段238號及取餐；不能用北新店服務套用。"
+  },
+  {
+    "match_id": "50lan-bitan",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://order.nidin.shop/menu/1711",
+    "result": "實開50嵐碧潭你訂只見圖像，尚未核對本輪商品與取餐；保留舊服務記錄。"
+  },
+  {
+    "match_id": "census-6fd773b372ee72",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://eats.quickclick.cc/togo/3187?p=gofoodie_office",
+    "result": "本輪實開P&P快一點回需JavaScript提示，未核有效取餐時段；品牌餐廳介紹或舊免運公告不足通過。"
+  },
+  {
+    "match_id": "maps-forward-kitchen",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://idin.today/store/558",
+    "result": "本輪重開前進餐館入口研究工具不可存取，保留上輪503證據，不推定永久失效。"
+  },
+  {
+    "match_id": "maps-charcoal-lab",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://shop.ichefpos.com/store/X96A-P-1/ordering",
+    "result": "實開炭火實驗室iCHEF只見Google Tag Manager；本輪未核可預訂日期或取餐，須主代理核週三營業設定。"
+  },
+  {
+    "match_id": "maps-daily-zhonghua",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://eats.quickclick.cc/togo/21570?p=daliybreakfast",
+    "result": "本輪重開快一點分店頁不可存取；官方達利入口可讀門市搜尋與預訂明日提醒，但研究工具未載入中華分店清單，不視為已核自取。"
+  },
+  {
+    "match_id": "osm-node-2667124121",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://page.line.me/bua8730m",
+    "result": "實讀品牌LINE僅好友頁，帳號@tptea2005，未見下單"
+  },
+  {
+    "match_id": "osm-node-9207746621",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://shinemood2006.com/shop.php?c=4",
+    "result": "實讀官方門市列民權路13號與02-89193621"
+  },
+  {
+    "match_id": "osm-node-9207746621",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://page.line.me/145hcmis",
+    "result": "實讀官方品牌LINE連你訂品牌頁"
+  },
+  {
+    "match_id": "osm-node-9207746621",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://order.nidin.shop/brand/shinemood/",
+    "result": "實點品牌LINE商品連結，回你訂圖像空殼"
+  },
+  {
+    "match_id": "osm-node-2621123969",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://yoshinoya.com.tw/order/",
+    "result": "實讀官方線上點餐只列Uber Eats與foodpanda"
+  },
+  {
+    "match_id": "maps-daily-zhonghua",
+    "checked_at": "2026-11-30",
+    "action": "open",
+    "url": "https://portal.dailybreakfast.com.tw/",
+    "result": "實讀門市搜尋與預訂明日提醒，未載入分店清單"
+  },
+  {
+    "match_id": "osm-node-2667124121",
+    "checked_at": "2026-11-30",
+    "action": "search",
+    "query": "茶湯會 大坪林 民權23-1 線上點餐",
+    "result": "本輪實際搜尋；只將後續實開且對應的來源納證，無結果不等於無服務"
+  },
+  {
+    "match_id": "osm-node-9207746621",
+    "checked_at": "2026-11-30",
+    "action": "search",
+    "query": "小木屋鬆餅 新店大坪林 線上點餐 你訂",
+    "result": "本輪實際搜尋；只將後續實開且對應的來源納證，無結果不等於無服務"
+  },
+  {
+    "match_id": "osm-node-2621123969",
+    "checked_at": "2026-11-30",
+    "action": "search",
+    "query": "吉野家 新店中正 線上點餐 官方",
+    "result": "本輪實際搜尋；只將後續實開且對應的來源納證，無結果不等於無服務"
+  },
+  {
+    "match_id": "osm-node-9256386973",
+    "checked_at": "2026-11-30",
+    "action": "search",
+    "query": "宣私房小廚 民權61 線上點餐",
+    "result": "本輪實際搜尋；只將後續實開且對應的來源納證，無結果不等於無服務"
+  }
+]

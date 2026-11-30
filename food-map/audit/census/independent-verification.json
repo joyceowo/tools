@@ -1,0 +1,533 @@
+[
+  {
+    "match_id": "mcdonalds",
+    "name": "麥當勞 新店北新一",
+    "ordering_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+    ],
+    "line_url": "",
+    "system": "官方APP",
+    "pickup": "未確認（分店即時可訂）",
+    "delivery": "未確認（分店即時可送）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "品牌官方服務已確認；分店適用待確認",
+    "evidence": [
+      "本輪可讀官方APP頁與FAQ，明示手機點餐可外帶櫃檯自取，歡樂送可由APP下單。",
+      "官方頁明示部分餐廳不適用；本輪未登入APP選擇本門市、未驗證該分店即時可訂。",
+      "歡樂送可能使用pandago / Uber Direct代送；直接向麥當勞成立訂單及售後，與UE/FP平台下單不同。",
+      "本輪可讀官方來源未確認額外服務費、外送費、最低消費；不得填0。"
+    ],
+    "sources": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp/faq.html",
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "可顯示品牌官方APP服務，但自取/外送需註明品牌層級、門市適用及配送門市以APP為準；不得把品牌說明作為逐分店已驗證證據。",
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單"
+  },
+  {
+    "match_id": "mcdonalds-beixin-2",
+    "name": "麥當勞 新店北新二",
+    "ordering_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+    ],
+    "line_url": "",
+    "system": "官方APP",
+    "pickup": "未確認（分店即時可訂）",
+    "delivery": "未確認（分店即時可送）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "品牌官方服務已確認；分店適用待確認",
+    "evidence": [
+      "本輪可讀官方APP頁與FAQ，明示手機點餐可外帶櫃檯自取，歡樂送可由APP下單。",
+      "官方頁明示部分餐廳不適用；本輪未登入APP選擇本門市、未驗證該分店即時可訂。",
+      "歡樂送可能使用pandago / Uber Direct代送；直接向麥當勞成立訂單及售後，與UE/FP平台下單不同。",
+      "本輪可讀官方來源未確認額外服務費、外送費、最低消費；不得填0。"
+    ],
+    "sources": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp/faq.html",
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "可顯示品牌官方APP服務，但自取/外送需註明品牌層級、門市適用及配送門市以APP為準；不得把品牌說明作為逐分店已驗證證據。",
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單"
+  },
+  {
+    "match_id": "mcdonalds-beixin-3",
+    "name": "麥當勞 新店北新三",
+    "ordering_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+    ],
+    "line_url": "",
+    "system": "官方APP",
+    "pickup": "未確認（分店即時可訂）",
+    "delivery": "未確認（分店即時可送）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "品牌官方服務已確認；分店適用待確認",
+    "evidence": [
+      "本輪可讀官方APP頁與FAQ，明示手機點餐可外帶櫃檯自取，歡樂送可由APP下單。",
+      "官方頁明示部分餐廳不適用；本輪未登入APP選擇本門市、未驗證該分店即時可訂。",
+      "歡樂送可能使用pandago / Uber Direct代送；直接向麥當勞成立訂單及售後，與UE/FP平台下單不同。",
+      "本輪可讀官方來源未確認額外服務費、外送費、最低消費；不得填0。"
+    ],
+    "sources": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp/faq.html",
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "可顯示品牌官方APP服務，但自取/外送需註明品牌層級、門市適用及配送門市以APP為準；不得把品牌說明作為逐分店已驗證證據。",
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單"
+  },
+  {
+    "match_id": "mcdonalds-zhongzheng-2",
+    "name": "麥當勞 新店中正二",
+    "ordering_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+    ],
+    "line_url": "",
+    "system": "官方APP",
+    "pickup": "未確認（分店即時可訂）",
+    "delivery": "未確認（分店即時可送）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "品牌官方服務已確認；分店適用待確認",
+    "evidence": [
+      "本輪可讀官方APP頁與FAQ，明示手機點餐可外帶櫃檯自取，歡樂送可由APP下單。",
+      "官方頁明示部分餐廳不適用；本輪未登入APP選擇本門市、未驗證該分店即時可訂。",
+      "歡樂送可能使用pandago / Uber Direct代送；直接向麥當勞成立訂單及售後，與UE/FP平台下單不同。",
+      "本輪可讀官方來源未確認額外服務費、外送費、最低消費；不得填0。"
+    ],
+    "sources": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp/faq.html",
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "可顯示品牌官方APP服務，但自取/外送需註明品牌層級、門市適用及配送門市以APP為準；不得把品牌說明作為逐分店已驗證證據。",
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單"
+  },
+  {
+    "match_id": "mcdonalds-zhongzheng-3",
+    "name": "麥當勞 新店中正三",
+    "ordering_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+    ],
+    "line_url": "",
+    "system": "官方APP",
+    "pickup": "未確認（分店即時可訂）",
+    "delivery": "未確認（分店即時可送）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "品牌官方服務已確認；分店適用待確認",
+    "evidence": [
+      "本輪可讀官方APP頁與FAQ，明示手機點餐可外帶櫃檯自取，歡樂送可由APP下單。",
+      "官方頁明示部分餐廳不適用；本輪未登入APP選擇本門市、未驗證該分店即時可訂。",
+      "歡樂送可能使用pandago / Uber Direct代送；直接向麥當勞成立訂單及售後，與UE/FP平台下單不同。",
+      "本輪可讀官方來源未確認額外服務費、外送費、最低消費；不得填0。"
+    ],
+    "sources": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp/faq.html",
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "可顯示品牌官方APP服務，但自取/外送需註明品牌層級、門市適用及配送門市以APP為準；不得把品牌說明作為逐分店已驗證證據。",
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單"
+  },
+  {
+    "match_id": "mcdonalds-zhongxing",
+    "name": "麥當勞 新店中興",
+    "ordering_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+    ],
+    "line_url": "",
+    "system": "官方APP",
+    "pickup": "未確認（分店即時可訂）",
+    "delivery": "未確認（分店即時可送）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "品牌官方服務已確認；分店適用待確認",
+    "evidence": [
+      "本輪可讀官方APP頁與FAQ，明示手機點餐可外帶櫃檯自取，歡樂送可由APP下單。",
+      "官方頁明示部分餐廳不適用；本輪未登入APP選擇本門市、未驗證該分店即時可訂。",
+      "歡樂送可能使用pandago / Uber Direct代送；直接向麥當勞成立訂單及售後，與UE/FP平台下單不同。",
+      "本輪可讀官方來源未確認額外服務費、外送費、最低消費；不得填0。"
+    ],
+    "sources": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp/faq.html",
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "可顯示品牌官方APP服務，但自取/外送需註明品牌層級、門市適用及配送門市以APP為準；不得把品牌說明作為逐分店已驗證證據。",
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單"
+  },
+  {
+    "match_id": "mcdonalds-ankang",
+    "name": "麥當勞 新店安康",
+    "ordering_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+    ],
+    "line_url": "",
+    "system": "官方APP",
+    "pickup": "未確認（分店即時可訂）",
+    "delivery": "未確認（分店即時可送）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "品牌官方服務已確認；分店適用待確認",
+    "evidence": [
+      "本輪可讀官方APP頁與FAQ，明示手機點餐可外帶櫃檯自取，歡樂送可由APP下單。",
+      "官方頁明示部分餐廳不適用；本輪未登入APP選擇本門市、未驗證該分店即時可訂。",
+      "歡樂送可能使用pandago / Uber Direct代送；直接向麥當勞成立訂單及售後，與UE/FP平台下單不同。",
+      "本輪可讀官方來源未確認額外服務費、外送費、最低消費；不得填0。"
+    ],
+    "sources": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html",
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp/faq.html",
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdelivery2.html"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "可顯示品牌官方APP服務，但自取/外送需註明品牌層級、門市適用及配送門市以APP為準；不得把品牌說明作為逐分店已驗證證據。",
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單",
+    "scope_note": "既有座標可能超出3公里；交由主Agent依統一站點中心實算，範圍判定不以店名行政區推定。"
+  },
+  {
+    "match_id": "50lan",
+    "name": "50 嵐 新店北新店",
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/1569"
+    ],
+    "line_url": "",
+    "system": "你訂",
+    "pickup": "未確認（分店即時可訂）",
+    "delivery": "未確認（分店即時可送）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": [
+      "本輪有實際開啟此門市nidin URL，但一般web無法解析可訂菜單或自取/外送條件。",
+      "既有資料有2026-11-29人工瀏覽器驗證，僅保留歷史；本輪未獨立重現，不表示店家不支援。"
+    ],
+    "sources": [
+      "https://order.nidin.shop/menu/1569"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "保留既有2026-11-29取餐條件歷史；需可執行JavaScript的頁面重驗。外送門檻不是免運證據，外送費及服務費維持未確認。",
+    "url_access": "web工具兩次502；無法判定停用",
+    "prior_verification": {
+      "method": "browser",
+      "checkedAt": "2026-11-29",
+      "pageExists": true,
+      "merchantMatches": true,
+      "pickupConfirmed": true,
+      "deliveryConfirmed": true,
+      "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
+      "deliveryThreshold": "滿250元，3公里內。"
+    },
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單"
+  },
+  {
+    "match_id": "50lan-zhongzheng",
+    "name": "50 嵐 新店中正店",
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/1769"
+    ],
+    "line_url": "",
+    "system": "你訂",
+    "pickup": "未確認（分店即時可訂）",
+    "delivery": "未確認（分店即時可送）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": [
+      "本輪有實際開啟此門市nidin URL，但一般web無法解析可訂菜單或自取/外送條件。",
+      "既有資料有2026-11-29人工瀏覽器驗證，僅保留歷史；本輪未獨立重現，不表示店家不支援。"
+    ],
+    "sources": [
+      "https://order.nidin.shop/menu/1769"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "保留既有2026-11-29取餐條件歷史；需可執行JavaScript的頁面重驗。外送門檻不是免運證據，外送費及服務費維持未確認。",
+    "url_access": "web可開啟HTML；只有圖像shell，無法讀取門市/商品/取餐選項",
+    "prior_verification": {
+      "method": "browser",
+      "checkedAt": "2026-11-29",
+      "pageExists": true,
+      "merchantMatches": true,
+      "pickupConfirmed": true,
+      "deliveryConfirmed": true,
+      "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
+      "deliveryThreshold": "滿250元，2公里內；每日18:00後不提供外送。"
+    },
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單"
+  },
+  {
+    "match_id": "50lan-bitan",
+    "name": "50 嵐 碧潭店",
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/1711"
+    ],
+    "line_url": "",
+    "system": "你訂",
+    "pickup": "未確認（分店即時可訂）",
+    "delivery": "未確認（分店即時可送）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": [
+      "本輪有實際開啟此門市nidin URL，但一般web無法解析可訂菜單或自取/外送條件。",
+      "既有資料有2026-11-29人工瀏覽器驗證，僅保留歷史；本輪未獨立重現，不表示店家不支援。"
+    ],
+    "sources": [
+      "https://order.nidin.shop/menu/1711"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "保留既有2026-11-29取餐條件歷史；需可執行JavaScript的頁面重驗。外送門檻不是免運證據，外送費及服務費維持未確認。",
+    "url_access": "web可開啟HTML；只有圖像shell，無法讀取門市/商品/取餐選項",
+    "prior_verification": {
+      "method": "browser",
+      "checkedAt": "2026-11-29",
+      "pageExists": true,
+      "merchantMatches": true,
+      "pickupConfirmed": true,
+      "deliveryConfirmed": true,
+      "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
+      "deliveryThreshold": "滿250元可送3公里內；滿1000元可送3.1至12公里。"
+    },
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單"
+  },
+  {
+    "match_id": "50lan-gengxin",
+    "name": "50 嵐 耕莘店",
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/1755"
+    ],
+    "line_url": "",
+    "system": "你訂",
+    "pickup": "未確認（分店即時可訂）",
+    "delivery": "未確認（分店即時可送）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": [
+      "本輪有實際開啟此門市nidin URL，但一般web無法解析可訂菜單或自取/外送條件。",
+      "既有資料有2026-11-29人工瀏覽器驗證，僅保留歷史；本輪未獨立重現，不表示店家不支援。"
+    ],
+    "sources": [
+      "https://order.nidin.shop/menu/1755"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "保留既有2026-11-29取餐條件歷史；需可執行JavaScript的頁面重驗。外送門檻不是免運證據，外送費及服務費維持未確認。",
+    "url_access": "web可開啟HTML；只有圖像shell，無法讀取門市/商品/取餐選項",
+    "prior_verification": {
+      "method": "browser",
+      "checkedAt": "2026-11-29",
+      "pageExists": true,
+      "merchantMatches": true,
+      "pickupConfirmed": true,
+      "deliveryConfirmed": true,
+      "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
+      "deliveryThreshold": "滿250元，3公里內。"
+    },
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單"
+  },
+  {
+    "match_id": "50lan-baoqiao",
+    "name": "50 嵐 寶橋店",
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/1759"
+    ],
+    "line_url": "",
+    "system": "你訂",
+    "pickup": "未確認（分店即時可訂）",
+    "delivery": "未確認（分店即時可送）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": [
+      "本輪有實際開啟此門市nidin URL，但一般web無法解析可訂菜單或自取/外送條件。",
+      "既有資料有2026-11-29人工瀏覽器驗證，僅保留歷史；本輪未獨立重現，不表示店家不支援。"
+    ],
+    "sources": [
+      "https://order.nidin.shop/menu/1759"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "保留既有2026-11-29取餐條件歷史；需可執行JavaScript的頁面重驗。外送門檻不是免運證據，外送費及服務費維持未確認。",
+    "url_access": "web可開啟HTML；只有圖像shell，無法讀取門市/商品/取餐選項",
+    "prior_verification": {
+      "method": "browser",
+      "checkedAt": "2026-11-29",
+      "pageExists": true,
+      "merchantMatches": true,
+      "pickupConfirmed": true,
+      "deliveryConfirmed": true,
+      "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
+      "deliveryThreshold": "滿250元，3公里內。"
+    },
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單"
+  },
+  {
+    "match_id": "50lan-minquan",
+    "name": "50 嵐 新店民權店",
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/1689"
+    ],
+    "line_url": "",
+    "system": "你訂",
+    "pickup": "未確認（分店即時可訂）",
+    "delivery": "未確認（分店即時可送）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": [
+      "本輪有實際開啟此門市nidin URL，但一般web無法解析可訂菜單或自取/外送條件。",
+      "既有資料有2026-11-29人工瀏覽器驗證，僅保留歷史；本輪未獨立重現，不表示店家不支援。"
+    ],
+    "sources": [
+      "https://order.nidin.shop/menu/1689"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "保留既有2026-11-29取餐條件歷史；需可執行JavaScript的頁面重驗。外送門檻不是免運證據，外送費及服務費維持未確認。",
+    "url_access": "web可開啟HTML；只有圖像shell，無法讀取門市/商品/取餐選項",
+    "prior_verification": {
+      "method": "browser",
+      "checkedAt": "2026-11-29",
+      "pageExists": true,
+      "merchantMatches": true,
+      "pickupConfirmed": true,
+      "deliveryConfirmed": true,
+      "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
+      "deliveryThreshold": "滿250元，3公里內。"
+    },
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單"
+  },
+  {
+    "match_id": "50lan-ankang",
+    "name": "50 嵐 安康店",
+    "ordering_urls": [
+      "https://order.nidin.shop/menu/1709"
+    ],
+    "line_url": "",
+    "system": "你訂",
+    "pickup": "未確認（分店即時可訂）",
+    "delivery": "未確認（分店即時可送）",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": [
+      "本輪有實際開啟此門市nidin URL，但一般web無法解析可訂菜單或自取/外送條件。",
+      "既有資料有2026-11-29人工瀏覽器驗證，僅保留歷史；本輪未獨立重現，不表示店家不支援。"
+    ],
+    "sources": [
+      "https://order.nidin.shop/menu/1709"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "保留既有2026-11-29取餐條件歷史；需可執行JavaScript的頁面重驗。外送門檻不是免運證據，外送費及服務費維持未確認。",
+    "url_access": "web可開啟HTML；只有圖像shell，無法讀取門市/商品/取餐選項",
+    "prior_verification": {
+      "method": "browser",
+      "checkedAt": "2026-11-29",
+      "pageExists": true,
+      "merchantMatches": true,
+      "pickupConfirmed": true,
+      "deliveryConfirmed": true,
+      "evidence": "已開啟本門市訂購資訊→怎取餐，確認自取、外送與外送門檻。",
+      "deliveryThreshold": "滿250元，3公里內。"
+    },
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單",
+    "scope_note": "既有座標可能超出3公里；交由主Agent依統一站點中心實算，範圍判定不以店名行政區推定。"
+  },
+  {
+    "match_id": "osm-node-3809467542",
+    "name": "Q Burger",
+    "ordering_urls": [
+      "https://apps.apple.com/tw/app/q-burger%E7%B7%9A%E4%B8%8A%E8%A8%82%E9%A4%90/id6738704034"
+    ],
+    "line_url": "",
+    "system": "Q Burger官方APP",
+    "pickup": "官方分店公告支援APP點餐快取；即時可訂未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "官方分店公告支持自取；APP分店操作未驗證",
+    "evidence": [
+      "官方2025-08-18新店中興店開幕公告的搜尋索引可讀，地址中興路三段156號1樓，明示APP點餐快取及官方下載短連結。",
+      "公告直接開啟兩次為web 502；官方首頁及APP Store條目本輪可讀。",
+      "未登入APP、未實際選擇該門市、未驗證本輪菜單/供應與費用，不宣稱完成APP操作。"
+    ],
+    "sources": [
+      "https://www.qburger.com.tw/article/40-%E3%80%90%E6%96%B0%E5%BA%97%E4%B8%AD%E8%88%88%E5%BA%97-0",
+      "https://www.qburger.com.tw/",
+      "https://apps.apple.com/tw/app/q-burger%E7%B7%9A%E4%B8%8A%E8%A8%82%E9%A4%90/id6738704034"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "可保留為官方分店公告支持自取，明示公告日期與APP內當日適用未確認；不可標記分店即時下單已驗證。",
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單"
+  },
+  {
+    "match_id": "osm-node-3522835293",
+    "name": "少點鹽健康餐盒專賣",
+    "ordering_urls": [
+      "https://lin.ee/hA7TbNJ"
+    ],
+    "line_url": "https://lin.ee/hA7TbNJ",
+    "system": "LINE官方帳號（官方指引，流程待驗證）",
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "官方分店訂餐LINE已找到；實際可訂流程未確認",
+    "evidence": [
+      "本輪成功可讀官方萬隆分店頁（不含kind參數）：地址羅斯福路五段186號，明示訂餐在這並列https://lin.ee/hA7TbNJ。",
+      "LINE短鏈與既有@081tckgm長鏈本輪web工具無法存取；未登入或檢查聊天選單，故未驗證可訂品項、自取/外送及訂單成立機制。",
+      "官方品牌介紹有600元外送免運、0至3公里依門市距離計算；屬品牌政策，不直接當萬隆分店最低消費或固定外送費。",
+      "官方購物須知分開即食包冷凍宅配與便當配送；2000元免運/160元運費屬冷凍宅配，不可套用現做便當。"
+    ],
+    "sources": [
+      "https://www.healthittaipei.com.tw/page/news/show.aspx?lang=TW&num=48",
+      "https://www.healthittaipei.com.tw/page/about/index.aspx?kind=3&lang=TW",
+      "https://www.healthittaipei.com.tw/page/cart/help.aspx",
+      "https://lin.ee/hA7TbNJ"
+    ],
+    "checked_at": "2026-11-30",
+    "recommendation": "保留母清單與官方LINE線索，嚴格已驗證網站名單暫列待確認；不得因官方訂餐指引即宣稱LINE可完成線上自取/外送。",
+    "qualification": "pending",
+    "verification_method": "公開web頁面與官方搜尋索引；未登入、未付款、未送出訂單"
+  }
+]

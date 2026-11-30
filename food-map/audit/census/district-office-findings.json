@@ -1,0 +1,693 @@
+[
+  {
+    "match_id": "maps-eat-enjoy-xindian",
+    "id": "maps-eat-enjoy-xindian",
+    "name": "意享美式廚房新店店",
+    "category": "早午餐",
+    "address": "新北市新店區北新路一段88巷1-1號",
+    "coordinates": [
+      24.9677435,
+      121.5422183
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E6%84%8F%E4%BA%AB%E7%BE%8E%E5%BC%8F%E5%BB%9A%E6%88%BF%E6%96%B0%E5%BA%97%E5%BA%97/data=!4m7!3m6!1s0x3468018b55edde19:0xaad5884834a23423!8m2!3d24.9677435!4d121.5422183",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E6%84%8F%E4%BA%AB%E7%BE%8E%E5%BC%8F%E5%BB%9A%E6%88%BF%E6%96%B0%E5%BA%97%E5%BA%97/data=!4m7!3m6!1s0x3468018b55edde19:0xaad5884834a23423!8m2!3d24.9677435!4d121.5422183",
+      "https://linkgoods.com/eatenjoy",
+      "https://eatingenjoy.oddle.me/zh_TW",
+      "https://eatingenjoy.oddle.me/zh_TW/stores"
+    ],
+    "ordering_urls": [
+      "https://eatingenjoy.oddle.me/zh_TW"
+    ],
+    "pickup": "已確認：新店分店及2026/11/30自取11:45–12:15可選",
+    "delivery": "已確認：官方新店門市列外送12:15–21:00；指定地址與費用未試算",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "已確認官方線上自取與門市外送設定；個別配送地址及費用待確認",
+    "qualification": "confirmed",
+    "checked_at": "2026-11-30",
+    "evidence": "Maps商家官網→官方LINKGOODS→外帶外送Oddle。實際讀新店店地址電話，展開自取11:45–21:00與外送12:15–21:00。點粉紅醬雞蓉義大利麵220元→增加→自取→新店店，選中後顯示2026/11/30最早11:45–12:15。未送出訂單、未付款。附近OSM同址名為麥香早餐，未證實是否舊店，不合併或刪除該紀錄。",
+    "address_verified": true,
+    "system": "Oddle"
+  },
+  {
+    "match_id": "osm-node-6969436660",
+    "id": "osm-node-6969436660",
+    "name": "淞月湯包菜飯館",
+    "category": "麵食",
+    "address": "新北市新店區北新路一段297巷10號",
+    "coordinates": [
+      24.9677396,
+      121.5411078
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E6%B7%9E%E6%9C%88%E6%B9%AF%E5%8C%85%E8%8F%9C%E9%A3%AF%E9%A4%A8/data=!4m7!3m6!1s0x3468018b31553b71:0x2ee14d5e3fda9273!8m2!3d24.9677396!4d121.5411078",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E6%B7%9E%E6%9C%88%E6%B9%AF%E5%8C%85%E8%8F%9C%E9%A3%AF%E9%A4%A8/data=!4m7!3m6!1s0x3468018b31553b71:0x2ee14d5e3fda9273!8m2!3d24.9677396!4d121.5411078"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps店名地址定位已讀，未完成自主點餐查核",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "主Agent實際讀取Maps一般餐飲／道路或分類搜尋結果。商家座標來自可見Maps連結。非完整網格或類別查核；不能只憑Maps有點餐入口認定符合資格。",
+    "address_verified": true
+  },
+  {
+    "match_id": "osm-node-4033147890",
+    "id": "osm-node-4033147890",
+    "name": "七張米粉湯",
+    "category": "麵食",
+    "address": "新北市新店區北新路一段239號",
+    "coordinates": [
+      24.965976,
+      121.540545
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E4%B8%83%E5%BC%B5%E7%B1%B3%E7%B2%89%E6%B9%AF/data=!4m7!3m6!1s0x3468018b08311243:0x2cfefdb21dee1f48!8m2!3d24.965976!4d121.540545",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E4%B8%83%E5%BC%B5%E7%B1%B3%E7%B2%89%E6%B9%AF/data=!4m7!3m6!1s0x3468018b08311243:0x2cfefdb21dee1f48!8m2!3d24.965976!4d121.540545"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps店名地址定位已讀，未完成自主點餐查核",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "主Agent實際讀取Maps一般餐飲／道路或分類搜尋結果。商家座標來自可見Maps連結。非完整網格或類別查核；不能只憑Maps有點餐入口認定符合資格。",
+    "address_verified": true
+  },
+  {
+    "match_id": "maps-hugu-beixin",
+    "id": "maps-hugu-beixin",
+    "name": "呼穀壽喜燒 新店北新店",
+    "category": "其他餐飲類別",
+    "address": "新北市新店區北新路一段231號2樓",
+    "coordinates": [
+      24.9655183,
+      121.5404682
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E5%91%BC%E7%A9%80%E5%A3%BD%E5%96%9C%E7%87%92%20%E6%96%B0%E5%BA%97%E5%8C%97%E6%96%B0%E5%BA%97/data=!4m7!3m6!1s0x3468013d68410417:0x5d8780f7722d528d!8m2!3d24.9655183!4d121.5404682",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E5%91%BC%E7%A9%80%E5%A3%BD%E5%96%9C%E7%87%92%20%E6%96%B0%E5%BA%97%E5%8C%97%E6%96%B0%E5%BA%97/data=!4m7!3m6!1s0x3468013d68410417:0x5d8780f7722d528d!8m2!3d24.9655183!4d121.5404682"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps店名地址定位已讀，未完成自主點餐查核",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "主Agent實際讀取Maps一般餐飲／道路或分類搜尋結果。商家座標來自可見Maps連結。非完整網格或類別查核；不能只憑Maps有點餐入口認定符合資格。",
+    "address_verified": true
+  },
+  {
+    "match_id": "maps-pooz-xindian",
+    "id": "maps-pooz-xindian",
+    "name": "Pooz噗滋手工窯烤披薩",
+    "category": "其他餐飲類別",
+    "address": "新北市新店區大新街18號",
+    "coordinates": [
+      24.9683,
+      121.5433615
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/Pooz%E5%99%97%E6%BB%8B%E6%89%8B%E5%B7%A5%E7%AA%AF%E7%83%A4%E6%8A%AB%E8%96%A9/data=!4m7!3m6!1s0x346801f35089baf5:0x25af5f2be0242e15!8m2!3d24.9683!4d121.5433615",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/Pooz%E5%99%97%E6%BB%8B%E6%89%8B%E5%B7%A5%E7%AA%AF%E7%83%A4%E6%8A%AB%E8%96%A9/data=!4m7!3m6!1s0x346801f35089baf5:0x25af5f2be0242e15!8m2!3d24.9683!4d121.5433615"
+    ],
+    "ordering_urls": [
+      "https://lin.ee/eANOg8x"
+    ],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps列LINE，但只讀到加好友頁",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "實際讀Maps店家、點餐提供者Uber Eats／foodpanda／lin.ee。LINE短鏈成功轉到@825cvgrn加好友頁，未取得對話或點餐流程，不能認定已支援線上訂購。",
+    "address_verified": true,
+    "line_url": "https://line.me/R/ti/p/@825cvgrn",
+    "system": "LINE（流程待確認）"
+  },
+  {
+    "match_id": "maps-shack-xindian",
+    "id": "maps-shack-xindian",
+    "name": "The Shack 野菇屋 Pizza 新店捷運站店",
+    "category": "其他餐飲類別",
+    "address": "新北市新店區北新路一段1號1樓",
+    "coordinates": [
+      24.9587471,
+      121.5373165
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/The%20Shack%20%E9%87%8E%E8%8F%87%E5%B1%8B%20Pizza%20%E6%96%B0%E5%BA%97%E6%8D%B7%E9%81%8B%E7%AB%99%E5%BA%97/data=!4m7!3m6!1s0x34680189505d2f17:0x44858ee7bfc88656!8m2!3d24.9587471!4d121.5373165",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/The%20Shack%20%E9%87%8E%E8%8F%87%E5%B1%8B%20Pizza%20%E6%96%B0%E5%BA%97%E6%8D%B7%E9%81%8B%E7%AB%99%E5%BA%97/data=!4m7!3m6!1s0x34680189505d2f17:0x44858ee7bfc88656!8m2!3d24.9587471!4d121.5373165"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps店名地址定位已讀，未完成自主點餐查核",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "主Agent實際讀取Maps一般餐飲／道路或分類搜尋結果。商家座標來自可見Maps連結。非完整網格或類別查核；不能只憑Maps有點餐入口認定符合資格。",
+    "address_verified": true
+  },
+  {
+    "match_id": "osm-node-3695581479",
+    "id": "osm-node-3695581479",
+    "name": "開喜閣再來",
+    "category": "其他餐飲類別",
+    "address": "新北市新店區北新路一段88巷1號",
+    "coordinates": [
+      24.9677911,
+      121.542019
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E9%96%8B%E5%96%9C%E9%96%A3%E5%86%8D%E4%BE%86/data=!4m7!3m6!1s0x3468018b527feb85:0x87bc25f781d4f858!8m2!3d24.9677911!4d121.542019",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E9%96%8B%E5%96%9C%E9%96%A3%E5%86%8D%E4%BE%86/data=!4m7!3m6!1s0x3468018b527feb85:0x87bc25f781d4f858!8m2!3d24.9677911!4d121.542019"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps店名地址定位已讀，未完成自主點餐查核",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "主Agent實際讀取Maps一般餐飲／道路或分類搜尋結果。商家座標來自可見Maps連結。非完整網格或類別查核；不能只憑Maps有點餐入口認定符合資格。",
+    "address_verified": true
+  },
+  {
+    "match_id": "osm-node-9777682373",
+    "id": "osm-node-9777682373",
+    "name": "Fun Food 豐舞",
+    "category": "其他餐飲類別",
+    "address": "新北市新店區新明街3號1樓",
+    "coordinates": [
+      24.9680267,
+      121.5410123
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/Fun%20Food%20%E8%B1%90%E8%88%9E/data=!4m7!3m6!1s0x3468018a9fda6ee3:0x375e060bf7a93533!8m2!3d24.9680267!4d121.5410123",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/Fun%20Food%20%E8%B1%90%E8%88%9E/data=!4m7!3m6!1s0x3468018a9fda6ee3:0x375e060bf7a93533!8m2!3d24.9680267!4d121.5410123"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps店名地址定位已讀，未完成自主點餐查核",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "主Agent實際讀取Maps一般餐飲／道路或分類搜尋結果。商家座標來自可見Maps連結。非完整網格或類別查核；不能只憑Maps有點餐入口認定符合資格。",
+    "address_verified": true
+  },
+  {
+    "match_id": "maps-nonghao-zhonghua",
+    "id": "maps-nonghao-zhonghua",
+    "name": "儂好小館",
+    "category": "其他餐飲類別",
+    "address": "新北市新店區中華路66號",
+    "coordinates": [
+      24.9690571,
+      121.5392285
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E5%84%82%E5%A5%BD%E5%B0%8F%E9%A4%A8/data=!4m7!3m6!1s0x346801f52fb1c689:0x72a63937fe62e58!8m2!3d24.9690571!4d121.5392285",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E5%84%82%E5%A5%BD%E5%B0%8F%E9%A4%A8/data=!4m7!3m6!1s0x346801f52fb1c689:0x72a63937fe62e58!8m2!3d24.9690571!4d121.5392285"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps點餐頁僅見Uber Eats",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "實讀Maps商家地址中華路66號、官網為FB儂好中華店；點餐提供者頁當下僅見Uber Eats。未證實另無店家自主訂餐，保留待查。",
+    "address_verified": true
+  },
+  {
+    "match_id": "maps-pastaio-xindian",
+    "id": "maps-pastaio-xindian",
+    "name": "PASTAIO 手工義大利麵 新店店",
+    "category": "麵食",
+    "address": "新北市新店區北新路一段78號",
+    "coordinates": [
+      24.9672316,
+      121.5421665
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/PASTAIO%20%E6%89%8B%E5%B7%A5%E7%BE%A9%E5%A4%A7%E5%88%A9%E9%BA%B5%20%E6%96%B0%E5%BA%97%E5%BA%97/data=!4m7!3m6!1s0x346801aaf09a9f3d:0x4a2c33c325e48f97!8m2!3d24.9672316!4d121.5421665",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/PASTAIO%20%E6%89%8B%E5%B7%A5%E7%BE%A9%E5%A4%A7%E5%88%A9%E9%BA%B5%20%E6%96%B0%E5%BA%97%E5%BA%97/data=!4m7!3m6!1s0x346801aaf09a9f3d:0x4a2c33c325e48f97!8m2!3d24.9672316!4d121.5421665"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：商家官網入口是訂位",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "Maps官網連到inline.app/booking/-MIO72OwII3MuR3lD6XC:inline-live-1?language=en，開啟分頁標題Book Now／online bookings。訂位非點餐，不以此認定自取。",
+    "address_verified": true
+  },
+  {
+    "match_id": "osm-node-9773293007",
+    "id": "osm-node-9773293007",
+    "name": "超人鱸魚",
+    "category": "其他餐飲類別",
+    "address": "新北市新店區北新路一段349號",
+    "coordinates": [
+      24.9691934,
+      121.5417635
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E8%B6%85%E4%BA%BA%E9%B1%B8%E9%AD%9A/data=!4m7!3m6!1s0x346801f6205f6f85:0x23b160dd8e2473a4!8m2!3d24.9691934!4d121.5417635",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E8%B6%85%E4%BA%BA%E9%B1%B8%E9%AD%9A/data=!4m7!3m6!1s0x346801f6205f6f85:0x23b160dd8e2473a4!8m2!3d24.9691934!4d121.5417635"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps店名地址定位已讀，未完成自主點餐查核",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "主Agent實際讀取Maps一般餐飲／道路或分類搜尋結果。商家座標來自可見Maps連結。非完整網格或類別查核；不能只憑Maps有點餐入口認定符合資格。",
+    "address_verified": true
+  },
+  {
+    "match_id": "maps-yangzijian-xindian",
+    "id": "maps-yangzijian-xindian",
+    "name": "揚子江川味館",
+    "category": "其他餐飲類別",
+    "address": "新北市新店區中華路31號1樓",
+    "coordinates": [
+      24.967473,
+      121.540389
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E6%8F%9A%E5%AD%90%E6%B1%9F%E5%B7%9D%E5%91%B3%E9%A4%A8/data=!4m7!3m6!1s0x3468018b24580b4b:0x60d87e907d380c41!8m2!3d24.967473!4d121.540389",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E6%8F%9A%E5%AD%90%E6%B1%9F%E5%B7%9D%E5%91%B3%E9%A4%A8/data=!4m7!3m6!1s0x3468018b24580b4b:0x60d87e907d380c41!8m2!3d24.967473!4d121.540389"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps店名地址定位已讀，未完成自主點餐查核",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "主Agent實際讀取Maps一般餐飲／道路或分類搜尋結果。商家座標來自可見Maps連結。非完整網格或類別查核；不能只憑Maps有點餐入口認定符合資格。",
+    "address_verified": true
+  },
+  {
+    "match_id": "osm-node-2355618188",
+    "id": "osm-node-2355618188",
+    "name": "八方雲集 新店中華店",
+    "category": "麵食",
+    "address": "新北市新店區北新路一段255號",
+    "coordinates": [
+      24.966319,
+      121.540745
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E5%85%AB%E6%96%B9%E9%9B%B2%E9%9B%86%20%E6%96%B0%E5%BA%97%E4%B8%AD%E8%8F%AF%E5%BA%97/data=!4m7!3m6!1s0x3468018b1032ae45:0x2cce074e72886ac6!8m2!3d24.966319!4d121.540745",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E5%85%AB%E6%96%B9%E9%9B%B2%E9%9B%86%20%E6%96%B0%E5%BA%97%E4%B8%AD%E8%8F%AF%E5%BA%97/data=!4m7!3m6!1s0x3468018b1032ae45:0x2cce074e72886ac6!8m2!3d24.966319!4d121.540745"
+    ],
+    "ordering_urls": [
+      "https://ezorder.8way.com.tw/0744"
+    ],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "暫不可訂：官方系統顯示今日沒有營業",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "Maps點餐提供者含8way.com.tw商家首選，實際開啟官方分店菜單、核對地址；新店中華店載入顯示今日沒有營業，中興店點招牌鍋貼明示『今日沒有營業，目前無法提供點餐服務』。不等同永久歇業，保留營業時段複查，不本次上架。",
+    "address_verified": true,
+    "system": "八方雲集官方訂餐"
+  },
+  {
+    "match_id": "osm-node-8385313702",
+    "id": "osm-node-8385313702",
+    "name": "八方雲集 新店中興店",
+    "category": "麵食",
+    "address": "新北市新店區中正路7號",
+    "coordinates": [
+      24.9692996,
+      121.5455124
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E5%85%AB%E6%96%B9%E9%9B%B2%E9%9B%86%20%E6%96%B0%E5%BA%97%E4%B8%AD%E8%88%88%E5%BA%97/data=!4m7!3m6!1s0x346801f2fd943e61:0x7550ac3d1525694d!8m2!3d24.9692996!4d121.5455124",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E5%85%AB%E6%96%B9%E9%9B%B2%E9%9B%86%20%E6%96%B0%E5%BA%97%E4%B8%AD%E8%88%88%E5%BA%97/data=!4m7!3m6!1s0x346801f2fd943e61:0x7550ac3d1525694d!8m2!3d24.9692996!4d121.5455124"
+    ],
+    "ordering_urls": [
+      "https://ezorder.8way.com.tw/1144"
+    ],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "暫不可訂：官方系統顯示今日沒有營業",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "Maps點餐提供者含8way.com.tw商家首選，實際開啟官方分店菜單、核對地址；新店中華店載入顯示今日沒有營業，中興店點招牌鍋貼明示『今日沒有營業，目前無法提供點餐服務』。不等同永久歇業，保留營業時段複查，不本次上架。",
+    "address_verified": true,
+    "system": "八方雲集官方訂餐"
+  },
+  {
+    "match_id": "maps-just-a-bear-xindian",
+    "id": "maps-just-a-bear-xindian",
+    "name": "只是一隻熊 Just a Bear 新店熊",
+    "category": "早餐",
+    "address": "新北市新店區中華路145號",
+    "coordinates": [
+      24.9701762,
+      121.5382209
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E5%8F%AA%E6%98%AF%E4%B8%80%E9%9A%BB%E7%86%8A%20Just%20a%20Bear%20%E6%96%B0%E5%BA%97%E7%86%8A/data=!4m7!3m6!1s0x346801f56a7114a9:0x8362aaa528f46086!8m2!3d24.9701762!4d121.5382209",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E5%8F%AA%E6%98%AF%E4%B8%80%E9%9A%BB%E7%86%8A%20Just%20a%20Bear%20%E6%96%B0%E5%BA%97%E7%86%8A/data=!4m7!3m6!1s0x346801f56a7114a9:0x8362aaa528f46086!8m2!3d24.9701762!4d121.5382209",
+      "https://just-abear.com/"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：官網及新店熊菜單未見線上訂購入口",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "實際由Maps官網進just-abear.com，讀新店熊菜單與導覽，目前找到菜單、分店及FB連結；不能用菜單當線上點餐，也不能據此斷言沒有其他自主入口。",
+    "address_verified": true
+  },
+  {
+    "match_id": "osm-node-4143947791",
+    "id": "osm-node-4143947791",
+    "name": "找餐吃什麼",
+    "category": "早餐",
+    "address": "新北市新店區文化路21巷2號",
+    "coordinates": [
+      24.979623,
+      121.543243
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E6%89%BE%E9%A4%90%E5%90%83%E4%BB%80%E9%BA%BC/data=!4m7!3m6!1s0x3468016f559c6e8d:0x9630aea518a5e54e!8m2!3d24.979623!4d121.543243",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E6%89%BE%E9%A4%90%E5%90%83%E4%BB%80%E9%BA%BC/data=!4m7!3m6!1s0x3468016f559c6e8d:0x9630aea518a5e54e!8m2!3d24.979623!4d121.543243",
+      "https://gbf.tw/df39k",
+      "https://p4.groupbuyforms.tw/df39k"
+    ],
+    "ordering_urls": [
+      "https://gbf.tw/df39k"
+    ],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps官網點餐表單導向404",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "Maps商家官網gbf.tw/df39k實際開啟後轉p4.groupbuyforms.tw/df39k，顯示404找不到頁面。該入口本次不能使用；保留尋找替代官方入口。",
+    "address_verified": true
+  },
+  {
+    "match_id": "maps-zhongxingze",
+    "id": "maps-zhongxingze",
+    "name": "中興澤腿庫飯便當",
+    "category": "便當",
+    "address": "新北市新店區中興路一段285號",
+    "coordinates": [
+      24.9686199,
+      121.545324
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E4%B8%AD%E8%88%88%E6%BE%A4%E8%85%BF%E5%BA%AB%E9%A3%AF%E4%BE%BF%E7%95%B6/data=!4m7!3m6!1s0x346801f31f9f362d:0x755278f03e6a211f!8m2!3d24.9686199!4d121.545324",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E4%B8%AD%E8%88%88%E6%BE%A4%E8%85%BF%E5%BA%AB%E9%A3%AF%E4%BE%BF%E7%95%B6/data=!4m7!3m6!1s0x346801f31f9f362d:0x755278f03e6a211f!8m2!3d24.9686199!4d121.545324"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps店名地址定位已讀，未完成自主點餐查核",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "主Agent實際讀取Maps一般餐飲／道路或分類搜尋結果。商家座標來自可見Maps連結。非完整網格或類別查核；不能只憑Maps有點餐入口認定符合資格。",
+    "address_verified": true
+  },
+  {
+    "match_id": "maps-mupian-beixin",
+    "id": "maps-mupian-beixin",
+    "name": "正宗木片便當北新店",
+    "category": "便當",
+    "address": "新北市新店區北新路一段65號",
+    "coordinates": [
+      24.9599684,
+      121.5381667
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E6%AD%A3%E5%AE%97%E6%9C%A8%E7%89%87%E4%BE%BF%E7%95%B6%E5%8C%97%E6%96%B0%E5%BA%97/data=!4m7!3m6!1s0x3468018839090b31:0x7c1049fb4d59380!8m2!3d24.9599684!4d121.5381667",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E6%AD%A3%E5%AE%97%E6%9C%A8%E7%89%87%E4%BE%BF%E7%95%B6%E5%8C%97%E6%96%B0%E5%BA%97/data=!4m7!3m6!1s0x3468018839090b31:0x7c1049fb4d59380!8m2!3d24.9599684!4d121.5381667"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps店名地址定位已讀，未完成自主點餐查核",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "主Agent實際讀取Maps一般餐飲／道路或分類搜尋結果。商家座標來自可見Maps連結。非完整網格或類別查核；不能只憑Maps有點餐入口認定符合資格。",
+    "address_verified": true
+  },
+  {
+    "match_id": "maps-guanshan-xindian",
+    "id": "maps-guanshan-xindian",
+    "name": "關山便當新店總店",
+    "category": "便當",
+    "address": "新北市新店區北新路一段199號",
+    "coordinates": [
+      24.964974,
+      121.540174
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E9%97%9C%E5%B1%B1%E4%BE%BF%E7%95%B6%E6%96%B0%E5%BA%97%E7%B8%BD%E5%BA%97/data=!4m7!3m6!1s0x3468018bb224eb61:0x8e74eac1e2136327!8m2!3d24.964974!4d121.540174",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E9%97%9C%E5%B1%B1%E4%BE%BF%E7%95%B6%E6%96%B0%E5%BA%97%E7%B8%BD%E5%BA%97/data=!4m7!3m6!1s0x3468018bb224eb61:0x8e74eac1e2136327!8m2!3d24.964974!4d121.540174"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps店名地址定位已讀，未完成自主點餐查核",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "主Agent實際讀取Maps一般餐飲／道路或分類搜尋結果。商家座標來自可見Maps連結。非完整網格或類別查核；不能只憑Maps有點餐入口認定符合資格。",
+    "address_verified": true
+  },
+  {
+    "match_id": "maps-wanshi-xindian",
+    "id": "maps-wanshi-xindian",
+    "name": "萬世排骨便當",
+    "category": "便當",
+    "address": "新北市新店區新生街5巷1號",
+    "coordinates": [
+      24.9658603,
+      121.5402686
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E8%90%AC%E4%B8%96%E6%8E%92%E9%AA%A8%E4%BE%BF%E7%95%B6/data=!4m7!3m6!1s0x3468014c00faab2f:0x6091d8457c1a1dec!8m2!3d24.9658603!4d121.5402686",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E8%90%AC%E4%B8%96%E6%8E%92%E9%AA%A8%E4%BE%BF%E7%95%B6/data=!4m7!3m6!1s0x3468014c00faab2f:0x6091d8457c1a1dec!8m2!3d24.9658603!4d121.5402686"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps店名地址定位已讀，未完成自主點餐查核",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "主Agent實際讀取Maps一般餐飲／道路或分類搜尋結果。商家座標來自可見Maps連結。非完整網格或類別查核；不能只憑Maps有點餐入口認定符合資格。",
+    "address_verified": true
+  },
+  {
+    "match_id": "maps-chishang-baoxin",
+    "id": "maps-chishang-baoxin",
+    "name": "池上木片便當 寶新店",
+    "category": "便當",
+    "address": "新北市新店區北新路二段82號",
+    "coordinates": [
+      24.9728144,
+      121.5430903
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/%E6%B1%A0%E4%B8%8A%E6%9C%A8%E7%89%87%E4%BE%BF%E7%95%B6%20%E5%AF%B6%E6%96%B0%E5%BA%97/data=!4m7!3m6!1s0x346801f3fc2c08a5:0xf32e45ecab9cb3de!8m2!3d24.9728144!4d121.5430903",
+    "source_urls": [
+      "https://www.google.com/maps/search/捷運新店區公所站+餐廳/",
+      "https://www.google.com/maps/place/%E6%B1%A0%E4%B8%8A%E6%9C%A8%E7%89%87%E4%BE%BF%E7%95%B6%20%E5%AF%B6%E6%96%B0%E5%BA%97/data=!4m7!3m6!1s0x346801f3fc2c08a5:0xf32e45ecab9cb3de!8m2!3d24.9728144!4d121.5430903"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待確認：Maps點餐提供者僅見foodpanda",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "evidence": "實際點開Maps商家及點餐提供者頁，僅顯示foodpanda；未把第三方媒合平台納入官網訂餐，也不推定店家完全沒有自主服務。",
+    "address_verified": true
+  },
+  {
+    "id": "osm-node-9821556417",
+    "match_id": "osm-node-9821556417",
+    "name": "羅丹薩咖啡",
+    "source_urls": [
+      "https://www.rodanthe-cafe.com/"
+    ],
+    "checked_at": "2026-11-30",
+    "status": "待確認：官網瀏覽器憑證日期錯誤",
+    "qualification": "pending",
+    "evidence": "Maps商家確認中正路28號及官網rodanthe-cafe.com；實際開啟HTTPS得到ERR_CERT_DATE_INVALID，未繞過安全警告，無法確認訂餐入口。"
+  },
+  {
+    "match_id": "maps-hakka-luwei-xindian",
+    "id": "maps-hakka-luwei-xindian",
+    "name": "客家滷味",
+    "category": "滷味",
+    "address": "新北市新店區北新路一段297巷8號",
+    "address_verified": true,
+    "coordinates": [
+      24.9677063,
+      121.5410957
+    ],
+    "coordinates_verified": true,
+    "google_maps_verified": true,
+    "google_maps_url": "https://www.google.com/maps/place/客家滷味/data=!4m7!3m6!1s0x3468018b36d6ea17:0x93ba40f9622759a0!8m2!3d24.9677063!4d121.5410957",
+    "source_urls": [
+      "https://www.google.com/maps/place/客家滷味/data=!4m7!3m6!1s0x3468018b36d6ea17:0x93ba40f9622759a0!8m2!3d24.9677063!4d121.5410957",
+      "https://www.facebook.com/1024love0126/",
+      "https://trade.1111.com.tw/Comp_Info?vNo=262573",
+      "https://www.google.com/search?q=客家滷味+新店+評論#lrd=0x3468018b36d6ea17:0x93ba40f9622759a0,1,,,,&rft=line",
+      "https://line.me/R/ti/p/@025idbdc"
+    ],
+    "ordering_urls": [
+      "https://line.me/R/ti/p/@025idbdc"
+    ],
+    "pickup": "未確認：業主稱LINE可點餐自取，尚未驗商品與日期時間",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "待查核：已找到業主提供的官方LINE ID及加入入口；自助下單流程未驗證",
+    "qualification": "pending",
+    "checked_at": "2026-11-30",
+    "review_method": "browser_review",
+    "line_id": "@025idbdc",
+    "ordering_mode": "LINE點餐；人工接單或自助系統待驗",
+    "possible_duplicate_of": "osm-node-6969436661",
+    "access_limits": "Google搜尋評論面板可免登入搜尋；LINE只顯示加入好友QR頁，未顯示自主選餐流程",
+    "evidence": "使用者指出漏店後主代理實讀Maps客家滷味商家，核北新一段297巷8號、02-2912-8072與導流Facebook。Maps點餐提供者只列Uber Eats，排除作為自主入口。公開粉專核相同店名、地址電話，未見可用LINE連結。Maps當次可見業主回應提及電話或LINE先點餐，另一評論提及櫃檯掃碼加LINE；僅記摘要作入口線索，未大量匯出評論。點LINE主題篩選出現登入要求，未取得最新排序與QR。原母表客家小舖OSM節點距此約8公尺但缺地址，列可能同店異名待核，不直接合併或刪除。 | 主代理在內建瀏覽器由Google搜尋商家→查看所有Google評論→搜尋評論，輸入line，不登入即可取得結果。YuTing Weng的3年前評論詢問LINE點餐，業主3年前回覆明確提供@025idbdc並稱官方Line點餐。依ID開page.line.me/025idbdc，轉line.me/R/ti/p/@025idbdc?from=page&searchId=025idbdc加入好友QR頁；公開頁未顯示店名地址及選餐流程。確認業主提供ID及可開啟加入入口，尚未驗自助選餐/時段，不送訊息、不加好友、不登入。更正前次將Maps部分內容頁登入提示泛化為Google評論不可搜尋；Google搜尋評論面板可免登入搜尋。",
+    "recommendation": "優先核實官方LINE ID或櫃檯QR目標網址，再驗商品、有效自取日期時間及費用；同步核客家小舖是否同店。未取得入口前保留母清單待查，不上架正式點餐網站。",
+    "previous_reviews": [
+      {
+        "checked_at": "2026-11-30",
+        "status": "待查核：漏店補登；已有LINE點餐線索但未取得有效入口",
+        "access_limits": "Maps評論主題篩選要求登入，停止；Facebook關閉非必要登入提示後可讀公開頁，未登入；未取得QR或LINE連結"
+      }
+    ],
+    "line_url": "https://line.me/R/ti/p/@025idbdc",
+    "next_step": "用可允許公開方式驗證LINE內選餐商品與有效自取時間；未確認前保留待查，勿傳訊或送單"
+  }
+]

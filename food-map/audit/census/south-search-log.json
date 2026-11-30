@@ -1,0 +1,1348 @@
+{
+  "agent": "census_south",
+  "checked_at": "2026-11-30",
+  "assigned_grid_ids": [
+    "G250-R11-C11",
+    "G250-R11-C12"
+  ],
+  "limitations": [
+    "無Google Maps/Places API權限",
+    "web無法直接讀取Google Maps；一般搜尋不提供逐格完整商家集",
+    "42筆是既有CSV格內候選，非本次Maps發現",
+    "未完成所有逐類逐店查核；未完成三輪補漏，不能稱收斂"
+  ],
+  "google_maps_complete": false,
+  "google_maps_completed_categories": 0,
+  "category_coverage": [
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "早餐",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "早午餐",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "便當",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "自助餐",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "小吃",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "麵店",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "飯類",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "水餃",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "滷味",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "炸物",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "鹹酥雞",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "火鍋",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "燒烤",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "牛排",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "義大利麵",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "披薩",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "漢堡",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "中式料理",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "台式料理",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "日式料理",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "韓式料理",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "泰式料理",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "越南料理",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "異國料理",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "素食",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "健康餐盒",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "咖啡廳",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "飲料店",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "甜點",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "冰品",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "烘焙",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "宵夜",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "外帶店",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C11",
+      "category": "其他餐飲類別",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "早餐",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "早午餐",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "便當",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "自助餐",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "小吃",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "麵店",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "飯類",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "水餃",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "滷味",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "炸物",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "鹹酥雞",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "火鍋",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "燒烤",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "牛排",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "義大利麵",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "披薩",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "漢堡",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "中式料理",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "台式料理",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "日式料理",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "韓式料理",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "泰式料理",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "越南料理",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "異國料理",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "素食",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "健康餐盒",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "咖啡廳",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "飲料店",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "甜點",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "冰品",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "烘焙",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "宵夜",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "外帶店",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    },
+    {
+      "grid_id": "G250-R11-C12",
+      "category": "其他餐飲類別",
+      "status": "未搜尋（Google Maps）",
+      "web_status": "區域多詞交叉初查，非逐格逐類完成"
+    }
+  ],
+  "logs": [
+    {
+      "q": "大坪林 大豐路 北新路三段 早餐 餐廳 Google 地圖",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "大坪林 大豐路 便當 自助餐 小吃 餐廳 Google 地圖",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "大坪林 北新路三段 大豐路 麵店 水餃 滷味 Google 地圖",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "site:google.com/maps \"大豐路\" 餐廳",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "實際執行但工具回覆截斷，未能檢視；不宣稱取得商家結果。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "site:google.com/maps \"北新路三段\" \"大坪林\" 餐廳",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "實際執行但工具回覆截斷，未能檢視；不宣稱取得商家結果。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"飛碟早餐\" \"新店\" 訂餐",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "飛碟早餐",
+          "evidence": "本次執行店名加訂餐關鍵字搜尋，未取得此分店可驗證的自主點餐入口；保留未確認。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/13481893429"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"千壽司\" \"寶安街\" 訂餐",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "千壽司",
+          "evidence": "分店資料核對寶安街38號。只找到2026/06/27到店由店員提供QR Code點餐紀錄，無遠端自取/自主外送訂餐證據；保留待確認，不能把內用掃碼當符合。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/13410524584",
+            "https://www.fonfood.com/store/814489/branch",
+            "https://home.gamer.com.tw/artwork.php?sn=6356722"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"小木屋鬆餅\" \"民權路13\" 訂餐",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "小木屋鬆餅",
+          "evidence": "品牌官網核對新北大坪林店地址民權路13號、電話02-8919-3621；你訂官方成功案例確認品牌採用你訂，但尚無此分店實際訂餐網址，不能推定分店支援。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/9207746621",
+            "https://shinemood2006.com/shop.php?c=6",
+            "https://nidin.shop/shinemood_nidin/"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "大坪林 \"北新路三段105巷\" 餐廳 咖啡",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "大坪林 \"北新路三段65巷\" 早餐 便當 麵",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "新店 \"寶安街\" 小吃 麵 水餃 飯",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"小木屋鬆餅\" \"大坪林\" \"線上點餐\"",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "小木屋鬆餅",
+          "evidence": "品牌官網核對新北大坪林店地址民權路13號、電話02-8919-3621；你訂官方成功案例確認品牌採用你訂，但尚無此分店實際訂餐網址，不能推定分店支援。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/9207746621",
+            "https://shinemood2006.com/shop.php?c=6",
+            "https://nidin.shop/shinemood_nidin/"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"小木屋鬆餅\" \"大坪林\" \"order\"",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "小木屋鬆餅",
+          "evidence": "品牌官網核對新北大坪林店地址民權路13號、電話02-8919-3621；你訂官方成功案例確認品牌採用你訂，但尚無此分店實際訂餐網址，不能推定分店支援。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/9207746621",
+            "https://shinemood2006.com/shop.php?c=6",
+            "https://nidin.shop/shinemood_nidin/"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"千壽司\" \"新店\" \"線上點餐\"",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "千壽司",
+          "evidence": "分店資料核對寶安街38號。只找到2026/06/27到店由店員提供QR Code點餐紀錄，無遠端自取/自主外送訂餐證據；保留待確認，不能把內用掃碼當符合。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/13410524584",
+            "https://www.fonfood.com/store/814489/branch",
+            "https://home.gamer.com.tw/artwork.php?sn=6356722"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"帕米義麵屋\" 訂餐 線上",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "帕米義麵屋",
+          "evidence": "可核對北新路三段82號；搜尋結果主要Uber Eats與電話，未取得店家自主訂餐網址；無法因未找到而排除。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/9415461376",
+            "https://footinder.com.tw/新北市新店區/8354/",
+            "https://ifoodie.tw/post/6752689b7be9c3a9986b3802"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"小蔬杭\" \"大坪林\" \"外帶\" \"線上\"",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "大坪林 北新路三段65巷 105巷 二十張路 早餐 早午餐 便當 自助餐",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "大坪林 寶安街 民權路 小吃 麵店 飯類 水餃",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "大坪林 寶安街 北新路三段 滷味 炸物 鹹酥雞 火鍋",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "大坪林 北新路三段105巷 寶安街 燒烤 牛排 義大利麵 披薩",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "大坪林 北新路三段65巷 寶安街 漢堡 中式料理 台式料理 日式料理",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "大坪林 二十張路 寶安街 韓式料理 泰式料理 越南料理 異國料理",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "大坪林 北新路三段105巷 寶安街 素食 健康餐盒 咖啡廳 飲料店",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "大坪林 寶安街 北新路三段 甜點 冰品 烘焙 宵夜 外帶店 餐飲",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"摩斯漢堡\" \"大坪林\" \"MOS Order\"",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "摩斯漢堡",
+          "evidence": "本次執行店名加訂餐關鍵字搜尋，未取得此分店可驗證的自主點餐入口；保留未確認。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/2772752603"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"穀咕咕\" \"線上訂餐\"",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "穀咕咕 MealBox",
+          "evidence": "本次可讀Oddle品牌介紹明列自取、外送/宅配及商品連往lecoucou.oddle.me；點入專屬網址web回Cache miss，未複核即時接單能力。既有CSV已有新店總店自取/外送確認記錄，本次不得據此宣稱完成新驗證。",
+          "source_urls": [
+            "https://lecoucou.oddle.me/zh_TW",
+            "https://www.google.com/maps/place/穀穀LeCouCouCafe穀咕咕MealBox/data=!4m6!3m5!1s0x34680138fcaaa4cf:0xc07111f1bc51dc1e!8m2!3d24.9811175!4d121.5408022!16s%2Fg%2F11h4fj46vn",
+            "https://lecoucou.oddle.me/zh_TW/stores",
+            "https://tw-eats.oddle.me/menus/lecoucou"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"帕米義麵屋\" \"LINE\"",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "帕米義麵屋",
+          "evidence": "可核對北新路三段82號；搜尋結果主要Uber Eats與電話，未取得店家自主訂餐網址；無法因未找到而排除。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/9415461376",
+            "https://footinder.com.tw/新北市新店區/8354/",
+            "https://ifoodie.tw/post/6752689b7be9c3a9986b3802"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"三三活力早餐\" \"線上\"",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "三三活力早餐",
+          "evidence": "本次執行店名加訂餐關鍵字搜尋，未取得此分店可驗證的自主點餐入口；保留未確認。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/3503443033"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"小木屋鬆餅\" \"線上點餐\" 大坪林 nidin",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "小木屋鬆餅",
+          "evidence": "品牌官網核對新北大坪林店地址民權路13號、電話02-8919-3621；你訂官方成功案例確認品牌採用你訂，但尚無此分店實際訂餐網址，不能推定分店支援。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/9207746621",
+            "https://shinemood2006.com/shop.php?c=6",
+            "https://nidin.shop/shinemood_nidin/"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"小木屋鬆餅\" \"新北大坪林\" LINE",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "小木屋鬆餅",
+          "evidence": "品牌官網核對新北大坪林店地址民權路13號、電話02-8919-3621；你訂官方成功案例確認品牌採用你訂，但尚無此分店實際訂餐網址，不能推定分店支援。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/9207746621",
+            "https://shinemood2006.com/shop.php?c=6",
+            "https://nidin.shop/shinemood_nidin/"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"千壽司\" \"外帶\" \"ichef\"",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "千壽司",
+          "evidence": "分店資料核對寶安街38號。只找到2026/06/27到店由店員提供QR Code點餐紀錄，無遠端自取/自主外送訂餐證據；保留待確認，不能把內用掃碼當符合。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/13410524584",
+            "https://www.fonfood.com/store/814489/branch",
+            "https://home.gamer.com.tw/artwork.php?sn=6356722"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"帕米義麵屋\" \"快一點\"",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "帕米義麵屋",
+          "evidence": "可核對北新路三段82號；搜尋結果主要Uber Eats與電話，未取得店家自主訂餐網址；無法因未找到而排除。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/9415461376",
+            "https://footinder.com.tw/新北市新店區/8354/",
+            "https://ifoodie.tw/post/6752689b7be9c3a9986b3802"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"可口豬腳大王\" \"北新路\" 訂餐",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "可口豬腳大王",
+          "evidence": "地址衝突：既有OSM/CSV119號，公開近期文章與商家彙整129號；未直接讀取Maps，地址座標保留原值並待核對；未找到自主訂餐入口。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/2839793703",
+            "https://footinder.com.tw/新北市新店區/32217/",
+            "https://www.bigfang.tw/blog/post/25479922"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"雞肉本家\" \"二十張路\" 訂餐",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "雞肉本家",
+          "evidence": "本次執行店名加訂餐關鍵字搜尋，未取得此分店可驗證的自主點餐入口；保留未確認。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/13893853505"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"味譚\" \"新店\" 訂餐",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"四月羊咖啡館\" 訂餐",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "四月羊咖啡館",
+          "evidence": "本次執行店名加訂餐關鍵字搜尋，未取得此分店可驗證的自主點餐入口；保留未確認。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/12855388701"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"小木屋\" \"大坪林\" site:order.nidin.shop",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"堤亞漢堡\" 訂餐",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "堤亞漢堡",
+          "evidence": "收單機構公開清單列堤亞漢堡北新店北新路3段65巷11號1樓；一般搜尋混入永和同名歇業，不可用異地歇業排除本店；本店訂餐入口仍未確認。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/13481893426"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"宣私房小廚\" 訂餐",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "宣私房小廚",
+          "evidence": "公開商業資料顯示宣宣私房小廚地址民權路61號旁；同名異地結果混雜，尚無官方點餐入口。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/9256386973",
+            "https://www.findcompany.com.tw/宣宣私房小廚/87321351"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"永哥港式點心坊\" 線上訂餐",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "永哥港式點心坊",
+          "evidence": "新北觀光旅遊網業者提供頁核對寶安街36號；找到電話、社群、訂位與菜單，尚未找到有效自主訂餐入口。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/4384259020",
+            "https://newtaipei.travel/zh-tw/shop/detail/403059"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"瑞義意麵\" 線上 點餐",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "瑞義意麵",
+          "evidence": "反查只找到鄰店Olí官網作位置說明；未取得瑞義自主訂餐入口。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/4160758328",
+            "https://kitchenstaffoli.wixsite.com/olirestauranteybar"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"寶安越南美食坊\" 訂餐",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "寶安越南美食坊",
+          "evidence": "社群轉載資料核對寶安街10號、電話02-29126655；未取得官方自主訂餐網址，保留未確認。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/9736334992",
+            "https://www.foodyas.com/TW/Xinbei/109873504819376/寶安越南美食坊"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"肉骨潘\" 訂餐 新店",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [
+        {
+          "name": "肉骨潘",
+          "evidence": "近期文章只說店內掃碼點餐，另有非官方文章稱無外送，未取得官方遠端自取入口；不採非官方無外送說法當結論。",
+          "source_urls": [
+            "https://www.openstreetmap.org/node/9182753605",
+            "https://pekoblog.tw/bakkutpan/",
+            "https://go.17eat.com/290/"
+          ]
+        }
+      ],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "\"佳香豆漿\" \"寶安\" 訂餐",
+      "source": "web.search_query（一般搜尋引擎，非Maps結果集）",
+      "results": [],
+      "notes": "結果為區域候選與既有項反查；空results表示無新可驗證格內項，非宣稱查無店家。多詞查詢不算逐類完成。",
+      "grid_ids": [
+        "G250-R11-C11",
+        "G250-R11-C12"
+      ],
+      "checked_at": "2026-11-30",
+      "cap_warning": "來源未提供每格結果總數或是否截斷；不能視為完整名單",
+      "need_subdivision": "待判定，缺Maps結果數；未捏造125m搜尋紀錄",
+      "status": "部分搜尋，未完成Maps查核"
+    },
+    {
+      "q": "https://www.google.com/maps/search/餐廳/@24.9817748,121.5401108,19z",
+      "source": "web.open",
+      "results": [],
+      "notes": "兩格同批曾遇輸出截斷；後續西南格單獨重試明確回報URL not accessible。",
+      "cap_warning": "無法讀取Maps結果",
+      "need_subdivision": "待Maps查詢能力",
+      "grid_ids": [
+        "G250-R11-C11"
+      ],
+      "status": "工具受限"
+    },
+    {
+      "q": "https://www.google.com/maps/search/餐廳/@24.9817748,121.5425912,19z",
+      "source": "web.open",
+      "results": [],
+      "notes": "兩格同批曾遇輸出截斷；後續西南格單獨重試明確回報URL not accessible。",
+      "cap_warning": "無法讀取Maps結果",
+      "need_subdivision": "待Maps查詢能力",
+      "grid_ids": [
+        "G250-R11-C12"
+      ],
+      "status": "工具受限"
+    },
+    {
+      "q": "https://shinemood2006.com/",
+      "source": "web.open / web.click",
+      "results": [
+        "可讀，品牌官網"
+      ],
+      "cap_warning": null,
+      "need_subdivision": false,
+      "status": "來源存取紀錄",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "q": "https://shinemood2006.com/shop.php?c=6",
+      "source": "web.open / web.click",
+      "results": [
+        "可讀，新北大坪林民權路13號"
+      ],
+      "cap_warning": null,
+      "need_subdivision": false,
+      "status": "來源存取紀錄",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "q": "https://www.fonfood.com/store/62423",
+      "source": "web.open / web.click",
+      "results": [
+        "可讀，再來咖啡105巷11-1號；點Google評分連結Cache miss"
+      ],
+      "cap_warning": null,
+      "need_subdivision": false,
+      "status": "來源存取紀錄",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "q": "https://tw-eats.oddle.me/menus/lecoucou",
+      "source": "web.open / web.click",
+      "results": [
+        "可讀，品牌自取/外送宅配及商品鏈結"
+      ],
+      "cap_warning": null,
+      "need_subdivision": false,
+      "status": "來源存取紀錄",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "q": "https://lecoucou.oddle.me/?referrer=oddle-eats&utm_medium=item_card&utm_source=oddle-eats-tw",
+      "source": "web.open / web.click",
+      "results": [
+        "web.click失敗 Cache miss，不是不存在證明"
+      ],
+      "cap_warning": null,
+      "need_subdivision": false,
+      "status": "來源存取紀錄",
+      "checked_at": "2026-11-30"
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+[
+  {
+    "match_id": "50lan-minquan",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://order.nidin.shop/menu/1689"
+    ],
+    "result": "候選當次重開僅回圖像，未能讀出分店或取餐控制。",
+    "access_limits": "文字擷取不呈現你訂動態內容；歷史登入限制仍未解除",
+    "tool_references": [
+      "turn1550view1"
+    ],
+    "next_step": "主代理視需要於公開流程重試；不登入，保留待查",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "maps-wagyushabu",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://inline.app/order/-MM-iYDHB1_BTKd0cy5Q:inline-live-2/-OfP015AM8pv-QvvN5TG?language=zh-tw"
+    ],
+    "result": "當次重開標題明示和牛涮新店民權店，正文零行；不把頁名當取餐證據。",
+    "access_limits": "動態正文不可讀；前輪人機驗證未繞過",
+    "tool_references": [
+      "turn1550view2"
+    ],
+    "next_step": "允許存取時由主代理核分店、商品與可選時間",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "osm-node-9376359557",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://order.nidin.shop/menu/17375"
+    ],
+    "result": "你訂候選當次回一圖像，沒有可讀新商品、時段或分店地址。",
+    "access_limits": "動態內容；未登入",
+    "tool_references": [
+      "turn1550view3"
+    ],
+    "next_step": "主代理可公開重試，歷史門市證據另保留",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "gozao-breakfast",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://iding.tw/store/90a1fe5c"
+    ],
+    "result": "微碧當次頁名GO早早午餐，正文只列APP、登入、註冊。",
+    "access_limits": "無可讀分店地址或取餐時段",
+    "tool_references": [
+      "turn1552view0"
+    ],
+    "next_step": "主代理核寶橋路2號旁門市與公開預約流程",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "jsp-daxin",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://iding.tw/store/d461b152"
+    ],
+    "result": "微碧當次頁名呷尚寶大新店，正文平台廣告、APP與登入註冊，未取得商品時段。",
+    "access_limits": "動態分店正文不呈現",
+    "tool_references": [
+      "turn1552view1"
+    ],
+    "next_step": "核二十張路62號及取餐日期方式",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "xiaobitan-mei-er-mei",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://iding.tw/store/5510e717"
+    ],
+    "result": "微碧當次頁名小碧潭美而美，正文僅APP與登入註冊。",
+    "access_limits": "未取得中央路129號分店正文",
+    "tool_references": [
+      "turn1552view2"
+    ],
+    "next_step": "由主代理公開核分店商品及取餐日期",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "maps-charcoal-lab",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://shop.ichefpos.com/store/X96A-P-1/ordering"
+    ],
+    "result": "iCHEF當次重開只回Google Tag Manager鏈結，無可讀店名地址商品。",
+    "access_limits": "動態空殼",
+    "tool_references": [
+      "turn1552view3"
+    ],
+    "next_step": "主代理核永新街72號1樓分店及取餐控制",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "50lan-baoqiao",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://order.nidin.shop/menu/1759"
+    ],
+    "result": "你訂寶橋候選當次重開僅回圖像。",
+    "access_limits": "未讀出寶橋224門市與取餐時段",
+    "tool_references": [
+      "turn1552view4"
+    ],
+    "next_step": "主代理核分店商品與取餐時間，未知費用仍待查",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "mingde-minquan",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://order.nidin.shop/menu/25921"
+    ],
+    "result": "你訂25921當次工具仍只回圖像，不能以本次擷取恢復已停用入口。",
+    "access_limits": "本次無分店正文；前輪主代理已確認門市不存在",
+    "tool_references": [
+      "turn1552view5"
+    ],
+    "next_step": "保留歷史active:false，由現行官方來源尋替代入口",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "maps-eat-enjoy-xindian",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://eatingenjoy.oddle.me/zh_TW",
+      "https://eatingenjoy.oddle.me/zh_TW/stores"
+    ],
+    "result": "Oddle stores當次核新店北新一段88巷1-1號與02-29109179；僅林口段列自取外送時段，新店段無取餐時間。首頁可讀套餐義麵漢堡等分類，未能選新店時段。",
+    "access_limits": "品牌商品與林口時段不可套用新店",
+    "tool_references": [
+      "turn1554view0",
+      "turn1574view3"
+    ],
+    "next_step": "主代理試選新店及有效取餐日期；缺時段維持待查",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "osm-node-12185478402",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://portal.umeshop.ai/store/12732794621901406208/359959859552190464"
+    ],
+    "result": "UME當次正文明確要求啟用JavaScript，未取得分店資訊。",
+    "access_limits": "JavaScript空殼",
+    "tool_references": [
+      "turn1554view1"
+    ],
+    "next_step": "主代理核二十張路30號功夫豬及可選取餐流程",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "osm-node-9775314399",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://order.nidin.shop/menu/23734"
+    ],
+    "result": "你訂23734當次重開仍只回一圖像。",
+    "access_limits": "未呈現中正116號功夫茶分店正文",
+    "tool_references": [
+      "turn1554view2"
+    ],
+    "next_step": "主代理核分店商品與有效時段",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "osm-node-2667124121",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://tw.tp-tea.com/",
+      "https://page.line.me/bua8730m",
+      "https://tw.tp-tea.com/store"
+    ],
+    "result": "當次讀茶湯會官網與LINE公開頁；LINE顯示@tptea2005；由官網門市專區續點後遭Please wait驗證，未取得民權23-1門市入口。",
+    "access_limits": "門市頁人機驗證，未繞過；品牌LINE非分店點餐證據",
+    "tool_references": [
+      "turn1554view3",
+      "turn1554view4",
+      "turn1566view2"
+    ],
+    "next_step": "合法公開分店頁再查；由主代理核有效訂餐",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "jing-beauty-zhuangjing",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://lin.ee/k2ZjqOH",
+      "https://mymarcy.tw/jing-beauty/"
+    ],
+    "result": "LINE短網址當次工具不可存取；續搜莊敬店點餐，找到部落格LINE訂餐短網址線索，不能當官方或服務確認。",
+    "access_limits": "短網址不可讀，未加好友或傳訊",
+    "tool_references": [
+      "turn1554view5",
+      "turn1568search2"
+    ],
+    "next_step": "由官方可讀貼文確認分店點餐連結，線索reurl.cc/qV0nYq另待核",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。",
+    "search_queries": [
+      "原粹 新店 線上點餐",
+      "Pooz 新店 線上點餐",
+      "輕靚美 莊敬 點餐",
+      "小蔬杭 新店 線上訂餐"
+    ]
+  },
+  {
+    "match_id": "maps-pooz-xindian",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://lin.ee/eANOg8x",
+      "https://line.me/R/ti/p/@825cvgrn",
+      "https://page.line.me/@825cvgrn"
+    ],
+    "result": "當次開Pooz兩既有LINE連結皆不可讀；另試page.line.me/@825cvgrn仍不可讀。",
+    "access_limits": "工具不支援LINE短網址/帳號頁，未登入加好友",
+    "tool_references": [
+      "turn1557view0",
+      "turn1557view1",
+      "turn1574view2"
+    ],
+    "next_step": "查Pooz大新街18號官方公開貼文，取得可操作入口再交主代理",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "osm-node-2772748899",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://www.yitiaotong.com/yitiaotong/"
+    ],
+    "result": "一条通官網候選當次開啟逾時，未取得門市訂餐文字。",
+    "access_limits": "Timeout fetching",
+    "tool_references": [
+      "turn1557view2"
+    ],
+    "next_step": "官網恢復時核北新三段143分店，分清訂位與取餐",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "osm-node-3780638676",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://www.how-dine.com.tw/",
+      "https://p3.groupbuyforms.tw/hgqfv",
+      "https://howdine.cc/27年菜選單",
+      "https://p3.groupbuyforms.tw/hgqfv?utm_source=howdine_web&utm_medium=website&utm_campaign=cny_takeout_2027&utm_content=menu"
+    ],
+    "result": "豪鼎官網當次可讀，年菜外帶按鈕經howdine.cc正式轉向p3.groupbuyforms.tw/hgqfv帶2027年菜參數；目的頁工具不可讀。新證據補足官方導流，但未取得北新205門市時段。",
+    "access_limits": "團購表單目的頁不可存取；季節預購未完成分店服務核實",
+    "tool_references": [
+      "turn1557view3",
+      "turn1557view4",
+      "turn1566view1"
+    ],
+    "next_step": "主代理開官方年菜外帶表單核取貨門市/日期/商品，停於送單前",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "osm-node-6024241232",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://original.cyberbiz.co/",
+      "https://surplus-food.ntpc.gov.tw/uploaddowndoc?file=news%2F202004242301436.pdf&filedisplay=2020新北市政府惜食分享餐廳多元配送方式.pdf&flag=doc"
+    ],
+    "result": "原粹Cyberbiz當次工具不可存取；續搜找到新北市2020官方配送表，原粹舊址寶安街58巷2號、電話02-89147185，列熱食自送但自有網站為非熱食。不能套用現址現況。",
+    "access_limits": "購物商城不可讀；政府配送資料過舊且舊址",
+    "tool_references": [
+      "turn1557view5",
+      "turn1568search12"
+    ],
+    "next_step": "取得北新三段206巷1弄7號現行官方熱食點餐入口",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。",
+    "search_queries": [
+      "原粹 新店 線上點餐",
+      "Pooz 新店 線上點餐",
+      "輕靚美 莊敬 點餐",
+      "小蔬杭 新店 線上訂餐"
+    ]
+  },
+  {
+    "match_id": "osm-node-9247745721",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://menupapa.com/menu/10874?isMenupapa=Y"
+    ],
+    "result": "菜單爸爸10874當次回Cache miss，母候選仍無地址，無法配對本店。",
+    "access_limits": "存取失敗及身分不足",
+    "tool_references": [
+      "turn1560view0"
+    ],
+    "next_step": "先核OSM節點店址，官方鏈結確認身分後再核取餐",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "mcdonalds",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+    ],
+    "result": "本輪實讀共用麥當勞官方APP介紹，列手機外帶與歡樂送；官方仍註部分餐廳不適用，沒有操作北新二段102號分店。",
+    "access_limits": "品牌APP介紹，分店未操作",
+    "tool_references": [
+      "turn1560view1"
+    ],
+    "next_step": "合法APP公開選北新二段102號核服務商品日期，不由品牌推定",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "mcdonalds-zhongxing",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://www.mcdonalds.com/tw/zh-tw/digital/mcdapp.html"
+    ],
+    "result": "本輪與北新店共用當次實讀官方APP來源，列外帶與歡樂送且部分餐廳不適用；未操作中興三段1之4號分店。",
+    "access_limits": "品牌共用來源，非分店動態核實",
+    "tool_references": [
+      "turn1560view1"
+    ],
+    "next_step": "合法APP核中興分店商品與有效取餐時間",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "osm-node-3809467542",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://apps.apple.com/tw/app/q-burger%E7%B7%9A%E4%B8%8A%E8%A8%82%E9%A4%90/id6738704034"
+    ],
+    "result": "App Store當次核Q Burger線上訂餐與饗樂餐飲開發者；說明為品牌會員與訂餐APP，未列中興三段156分店流程。",
+    "access_limits": "只能讀APP商店介紹，無分店商品時段",
+    "tool_references": [
+      "turn1560view2"
+    ],
+    "next_step": "主代理在允許APP或公開頁核中興門市",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "osm-node-9773292986",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://page.line.me/kih1077v"
+    ],
+    "result": "當次LINE公開頁核路易莎北新店、02-29148080、@kih1077v，只有聊天/電話/FB及營業時間；營業時間不可當取餐預約。",
+    "access_limits": "未見公開可操作訂餐入口；未加好友",
+    "tool_references": [
+      "turn1560view3"
+    ],
+    "next_step": "查分店公開官方貼文或有效訂餐連結",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "osm-node-3891423028",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://www.miao-guanyin.com.tw/h/order?key=hd1ry",
+      "https://www.miao-guanyin.com.tw/",
+      "https://www.miao-guanyin.com.tw/h/NewsInfo?cont=29930&key=hd1ry"
+    ],
+    "result": "當次order候選不可讀；續讀官網購物列表是冷凍包與飲品，開幕公告再次核北新三段161號及02-29133636。未見現做餐點取餐時間。",
+    "access_limits": "購物入口不等於分店現做點餐，order頁不可存取",
+    "tool_references": [
+      "turn1560view4",
+      "turn1574view0",
+      "turn1574view1"
+    ],
+    "next_step": "由主代理釐清購物自取資格與門市有效取餐日期",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  },
+  {
+    "match_id": "osm-node-2919811074",
+    "checked_at": "2026-11-30",
+    "method": "web.open/click/search_query",
+    "attempted_urls": [
+      "https://greenlife.oddle.me/zh_TW/stores"
+    ],
+    "result": "當次Oddle stores仍只列台大二活羅斯福四段85號2樓、02-23637288與時段；不對應新店北新三段105巷2號。",
+    "access_limits": "錯分店，未取得新店入口",
+    "tool_references": [
+      "turn1560view5"
+    ],
+    "next_step": "尋新店現行官方自主訂餐入口，台大頁不套用",
+    "note": "擷取可能為搜尋服務快取；當次重開不等於瀏覽器即時操作；不登入、不繞驗證、不送單。"
+  }
+]

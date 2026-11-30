@@ -1,0 +1,435 @@
+[
+  {
+    "name": "禾豐安麵食館",
+    "category": "麵店",
+    "address": "新北市新店區寶安街52號",
+    "coordinates": {
+      "lat": 24.983506,
+      "lng": 121.5418899
+    },
+    "google_maps_url": "",
+    "source_urls": [
+      "https://www.iyp.com.tw/tax/91548605",
+      "https://marukoblog.tw/hefengan.html",
+      "https://www.foodpanda.com.tw/restaurant/caq0/he-feng-an-mian-shi-guan"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "近期食記與商業資料一致，舊稱小同安。反查只找到平台點餐與食記，不能認定無自主點餐；保留待查。 地圖直接讀取失敗；未完成Google Maps商家查核。 座標沿用既有OSM，非本次Google驗證。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R12-C12"
+    ],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": "https://www.openstreetmap.org/node/12855279101"
+  },
+  {
+    "name": "P&P House義式鄉村料理",
+    "category": "義大利麵 | 披薩",
+    "address": "新北市新店區民權路42巷6弄2號",
+    "coordinates": null,
+    "google_maps_url": "",
+    "source_urls": [
+      "https://eats.quickclick.cc/togo/3187?p=gofoodie_office",
+      "https://monsteresee.com/pp-house-takeout/"
+    ],
+    "ordering_urls": [
+      "https://eats.quickclick.cc/togo/3187?p=gofoodie_office"
+    ],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "快一點",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "目前搜尋索引明列店名地址、取餐方式「送自」及商品；實際open僅JavaScript提示。2021食記所列LINE帳號pphouse2010只能作歷史線索，尚未驗證現行流程。 地圖直接讀取失敗；未完成Google Maps商家查核。 未取得可靠座標，不指定網格歸屬。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": ""
+  },
+  {
+    "name": "茉羚",
+    "category": "早餐 | 早午餐",
+    "address": "新北市新店區寶安街25號",
+    "coordinates": {
+      "lat": 24.9821729,
+      "lng": 121.541965
+    },
+    "google_maps_url": "",
+    "source_urls": [
+      "https://lovetpe.com/food/UTzdx2-have%20a%20nice%20day%E7%BE%8E%E5%91%B3%E5%BB%9A%E6%88%BF.html"
+    ],
+    "ordering_urls": [
+      "https://shop.ichefpos.com/store/x8_1Hr28/ordering"
+    ],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "iCHEF",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "搜尋取得iCHEF網址，open僅Google Tag Manager空殼，無法本次確認取餐方式。既有OSM位置在本次兩格以南，跨界發現保留。 地圖直接讀取失敗；未完成Google Maps商家查核。 座標沿用既有OSM，非本次Google驗證。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": "https://www.openstreetmap.org/node/9182753606"
+  },
+  {
+    "name": "蘇杭餐廳大坪林店",
+    "category": "中式料理",
+    "address": "新北市新店區民權路25號2樓",
+    "coordinates": null,
+    "google_maps_url": "",
+    "source_urls": [
+      "https://suhung.oddle.me/zh_TW/stores",
+      "https://suhung.oddle.me/zh_TW",
+      "https://tw-eats.oddle.me/menus/suhung"
+    ],
+    "ordering_urls": [
+      "https://suhung.oddle.me/zh_TW"
+    ],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "Oddle",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "官方stores頁核對分店地址與電話02-2910-7522。Oddle官方目錄列自取、外送/宅配；品牌主頁滿1000免運。仍需驗證選取大坪林分店後的服務及費用，不將品牌服務直接套分店。 地圖直接讀取失敗；未完成Google Maps商家查核。 未取得可靠座標，不指定網格歸屬。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": ""
+  },
+  {
+    "name": "三媽臭臭鍋",
+    "category": "火鍋",
+    "address": "新北市新店區民權路42巷6弄1號",
+    "coordinates": {
+      "lat": 24.9832864,
+      "lng": 121.5403152
+    },
+    "google_maps_url": "",
+    "source_urls": [
+      "https://zisong.tw/guide/xindian-delivery.html",
+      "https://lololo223344.pixnet.net/blog/posts/15335211125"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "找到電話外送線索，未找到自主線上訂購證據；不可因電話外送推為可線上點餐。 地圖直接讀取失敗；未完成Google Maps商家查核。 座標沿用既有OSM，非本次Google驗證。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R12-C11"
+    ],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": "https://www.openstreetmap.org/node/11015800941"
+  },
+  {
+    "name": "味勝食堂",
+    "category": "便當",
+    "address": "新北市新店區民權路42巷21號",
+    "coordinates": null,
+    "google_maps_url": "",
+    "source_urls": [
+      "https://zisong.tw/guide/xindian-delivery.html"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "僅彙整站電話外送線索，反查未找到可驗自主訂購網址。 地圖直接讀取失敗；未完成Google Maps商家查核。 未取得可靠座標，不指定網格歸屬。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": ""
+  },
+  {
+    "name": "Peace & Love Cafe",
+    "category": "咖啡廳",
+    "address": "新北市新店區民權路42巷18號",
+    "coordinates": null,
+    "google_maps_url": "",
+    "source_urls": [
+      "https://jbyayafly.com/peace-love-cafe/"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "近期金流特店索引仍見舊名稱，但CSV同址為Local Local Coffee；需識別改名或重複，不可新增重複門市。 地圖直接讀取失敗；未完成Google Maps商家查核。 未取得可靠座標，不指定網格歸屬。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": ""
+  },
+  {
+    "name": "安妞韓國烤肉食堂",
+    "category": "韓式料理 | 燒烤",
+    "address": "新北市新店區民權路42巷17號",
+    "coordinates": null,
+    "google_maps_url": "",
+    "source_urls": [
+      "https://ifoodie.tw/explore/%E6%96%B0%E5%8C%97%E5%B8%82/list/%E6%96%B0%E5%BA%97%E6%B0%91%E6%AC%8A%E8%B7%AF"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "彙整站顯示線上訂位，未找到線上自取或自主外送。訂位不符合納入條件。 地圖直接讀取失敗；未完成Google Maps商家查核。 未取得可靠座標，不指定網格歸屬。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": ""
+  },
+  {
+    "name": "千壽司",
+    "category": "日式料理",
+    "address": "新北市新店區寶安街38號",
+    "coordinates": {
+      "lat": 24.9826237,
+      "lng": 121.5420575
+    },
+    "google_maps_url": "",
+    "source_urls": [
+      "https://mooh.co/blog-4/moohfoodie/",
+      "https://home.gamer.com.tw/artwork.php?sn=6356722"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "近期個人紀錄僅店內QR Code點餐，不足認定線上自取；此店既有座標在本次格以南。 地圖直接讀取失敗；未完成Google Maps商家查核。 座標沿用既有OSM，非本次Google驗證。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": "https://www.openstreetmap.org/node/13410524584"
+  },
+  {
+    "name": "MUSKOX Caf’e Bistro",
+    "category": "咖啡廳 | 早午餐",
+    "address": "新北市新店區寶安街76巷2號",
+    "coordinates": null,
+    "google_maps_url": "",
+    "source_urls": [
+      "https://kakapengpeng.com/cafe/743e385e-4f2d-446c-aa4c-364859103e5a",
+      "https://mymarcy.tw/muskox-cafe-bistro/"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "咖啡館清單與近期食記一致，未驗自主點餐。 地圖直接讀取失敗；未完成Google Maps商家查核。 未取得可靠座標，不指定網格歸屬。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": ""
+  },
+  {
+    "name": "劉媽媽大口水餃",
+    "category": "水餃",
+    "address": "新北市新店區寶安街31號",
+    "coordinates": null,
+    "google_maps_url": "",
+    "source_urls": [
+      "https://lovetpe.com/food/P4Sa-%E5%8A%89%E5%AA%BD%E5%AA%BD%E5%A4%A7%E5%8F%A3%E6%B0%B4%E9%A4%83.html"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "僅第三方地址及電話資料，現行營業及訂購方式待驗。 地圖直接讀取失敗；未完成Google Maps商家查核。 未取得可靠座標，不指定網格歸屬。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": ""
+  },
+  {
+    "name": "甜心櫻桃咖啡 Cherry Chérie Café",
+    "category": "甜點 | 咖啡廳",
+    "address": "新北市新店區寶安街32號",
+    "coordinates": null,
+    "google_maps_url": "",
+    "source_urls": [
+      "https://lovetpe.com/area/xinbei-475-39-1.html"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "僅第三方品牌總部地址，是否提供現場取餐待驗。 地圖直接讀取失敗；未完成Google Maps商家查核。 未取得可靠座標，不指定網格歸屬。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": ""
+  },
+  {
+    "name": "FOX Coffee",
+    "category": "咖啡廳",
+    "address": "新北市新店區寶安街66之1號",
+    "coordinates": {
+      "lat": 24.9840097,
+      "lng": 121.5417809
+    },
+    "google_maps_url": "",
+    "source_urls": [
+      "https://cafenomad.tw/shop/92871cda-65b3-4845-872c-e1bb45c04f13",
+      "https://blog.udn.com/gowhere369/51850866"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "第三方/歷史來源地址60-1號，既有OSM為66之1號，地址衝突保留待核，不覆寫座標。 地圖直接讀取失敗；未完成Google Maps商家查核。 座標沿用既有OSM，非本次Google驗證。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [
+      "G250-R12-C12"
+    ],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": "https://www.openstreetmap.org/node/3145515544"
+  },
+  {
+    "name": "知味自助餐",
+    "category": "自助餐",
+    "address": "新北市新店區民權路42巷59弄7號",
+    "coordinates": null,
+    "google_maps_url": "",
+    "source_urls": [
+      "https://footinder.app/places/6429bb95a99b7dfe5fea0333",
+      "https://www.findcompany.com.tw/%E7%9F%A5%E5%91%B3%E8%87%AA%E5%8A%A9%E9%A4%90%E5%BA%97"
+    ],
+    "ordering_urls": [],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "第三方商業與餐廳資料地址一致；自主訂購與目前營業待查。 地圖直接讀取失敗；未完成Google Maps商家查核。 未取得可靠座標，不指定網格歸屬。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": ""
+  },
+  {
+    "name": "紅葉蛋糕新店店",
+    "category": "烘焙 | 甜點",
+    "address": "新北市新店區民權路5號",
+    "coordinates": {
+      "lat": 24.9827803,
+      "lng": 121.5428292
+    },
+    "google_maps_url": "",
+    "source_urls": [
+      "https://www.hongyehcake.com.tw/pages/store",
+      "https://www.hongyehcake.com.tw/collections/%E9%96%80%E5%B8%82%E8%87%AA%E5%8F%96"
+    ],
+    "ordering_urls": [
+      "https://www.hongyehcake.com.tw/collections/%E9%96%80%E5%B8%82%E8%87%AA%E5%8F%96"
+    ],
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "system": "CYBERBIZ",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "status": "未確認",
+    "evidence": "官網核對新店店地址電話並提供門市自取入口，但入口目前顯示搶購等待頁，無法確認新店可選與結帳。官方Maps embed讀取失敗；embed視窗中心不當作店家座標。 地圖直接讀取失敗；未完成Google Maps商家查核。 座標沿用既有OSM，非本次Google驗證。",
+    "checked_at": "2026-11-30",
+    "grid_ids": [],
+    "search_grid_ids": [
+      "G250-R12-C11",
+      "G250-R12-C12"
+    ],
+    "coordinate_source": "https://www.openstreetmap.org/node/9221345594"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "match_id": "census-6fd773b372ee72",
+    "name": "P&P House義式鄉村料理",
+    "ordering_urls": [
+      "https://eats.quickclick.cc/togo/3187?p=gofoodie_office"
+    ],
+    "status": "待瀏覽器驗證",
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "evidence": "已先讀母清單ID。本child嘗試建立獨立iab瀏覽器tab失敗：Browser is not available: iab；cua.getState回browsers=[]。未操作共享原生Chrome。此筆不是已開啟點餐頁的成功瀏覽紀錄。",
+    "checked_at": "2026-11-30",
+    "grid_ids": []
+  },
+  {
+    "match_id": "census-4dd19ac266fbdd",
+    "name": "茉羚",
+    "ordering_urls": [
+      "https://shop.ichefpos.com/store/x8_1Hr28/ordering"
+    ],
+    "status": "待瀏覽器驗證",
+    "pickup": "未確認",
+    "delivery": "未確認",
+    "service_fee": "未確認",
+    "delivery_fee": "未確認",
+    "min_order": "未確認",
+    "evidence": "已先讀母清單ID。本child嘗試建立獨立iab瀏覽器tab失敗：Browser is not available: iab；cua.getState回browsers=[]。未操作共享原生Chrome。此筆不是已開啟點餐頁的成功瀏覽紀錄。",
+    "checked_at": "2026-11-30",
+    "grid_ids": []
+  }
+]

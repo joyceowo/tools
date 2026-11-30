@@ -141,3 +141,7 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Food Map credentials, request counters and resumable private jobs
+.food-map-private/
+__pycache__/

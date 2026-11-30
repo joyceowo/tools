@@ -1,0 +1,249 @@
+[
+  {
+    "match_id": "hands-up-burger",
+    "qualification": "confirmed",
+    "coordinates": [
+      24.9638651,
+      121.5425936
+    ],
+    "coordinateSource": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+    "source_kind": "government_address",
+    "identity_sources": [
+      "https://morning-web.cinpos.com/store/d75c4328a7b294d64d85f248011bcd29",
+      "https://www.facebook.com/handsupburger/posts/pfbid02VvMzQvzHFyn5LWVbUgRjsrBZM83ZVvARRNMnhYcRRdahk1JK2gfAtFY6CexE6NPfl",
+      "https://www.facebook.com/photo/?fbid=848190887112867&set=pcb.848189060446383",
+      "https://morning-api.cinpos.com/name-card/scan/qrcode/024070",
+      "https://morning-web.cinpos.com/store/d75c4328a7b294d64d85f248011bcd29?orderType=TO_GO"
+    ],
+    "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+    "checked_at": "2026-11-30",
+    "evidence": "主代理複核政府完整門牌與分店地址一致；EPSG3826原始X/Y用pyproj 3.8.0 / PROJ CRS 3826→4326 always_xy獨立轉換，與代理TM反算差距小於0.05公尺。門牌點，不宣稱櫃檯位置。",
+    "raw_coordinate_record": {
+      "type": "government_address",
+      "url": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "dataset": "新北市政府民政局門牌位置數值資料11511",
+      "dataset_page": "https://data.gov.tw/dataset/168887",
+      "metadata_updated_at": "2026-11-10 14:17",
+      "sourceCRS": "EPSG:3826",
+      "targetCRS": "EPSG:4326",
+      "raw_row": {
+        "countycode": "65000",
+        "areacode": "65000060",
+        "village": "中興里",
+        "neighbor": "012",
+        "street、road、section": "中興路一段",
+        "area": "",
+        "lane": "",
+        "alley": "",
+        "number": "１５６號",
+        "x_3826": "304785.931800",
+        "y_3826": "2761884.6892000"
+      },
+      "conversion": "GRS80 TWD97/TM2 zone121 inverse Transverse Mercator (Snyder series to D^6 latitude, D^5 longitude); a=6378137, 1/f=298.257222101, lon0=121, lat0=0, k0=0.9999, falseEasting=250000, falseNorthing=0; output [latitude,longitude]",
+      "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+      "checkedAt": "2026-11-30",
+      "agent_conversion_review_at_handoff": "pending: 主代理請用PROJ或等效CRS工具複核；當前無pyproj套件",
+      "main_conversion_review": "已由主代理pyproj 3.8.0獨立完成EPSG3826→EPSG4326複核；詳外層projection_review"
+    },
+    "projection_review": {
+      "tool": "pyproj 3.8.0",
+      "operation": "Inverse of Taiwan 2-degree TM zone 121 + TWD97 to WGS 84 (1) (with axis order normalized for visualization)",
+      "difference_from_agent_m": 0.000103
+    }
+  },
+  {
+    "match_id": "mian-kuang-kuang-zhonghua",
+    "qualification": "confirmed",
+    "coordinates": [
+      24.9688593,
+      121.5391895
+    ],
+    "coordinateSource": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+    "source_kind": "government_address",
+    "identity_sources": [
+      "https://order.quickclick.cc/tw/food/P_MXemK9lmm/"
+    ],
+    "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+    "checked_at": "2026-11-30",
+    "evidence": "主代理複核政府完整門牌與分店地址一致；EPSG3826原始X/Y用pyproj 3.8.0 / PROJ CRS 3826→4326 always_xy獨立轉換，與代理TM反算差距小於0.05公尺。門牌點，不宣稱櫃檯位置。",
+    "raw_coordinate_record": {
+      "type": "government_address",
+      "url": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "dataset": "新北市政府民政局門牌位置數值資料11511",
+      "dataset_page": "https://data.gov.tw/dataset/168887",
+      "metadata_updated_at": "2026-11-10 14:17",
+      "sourceCRS": "EPSG:3826",
+      "targetCRS": "EPSG:4326",
+      "raw_row": {
+        "countycode": "65000",
+        "areacode": "65000060",
+        "village": "中華里",
+        "neighbor": "001",
+        "street、road、section": "中華路",
+        "area": "",
+        "lane": "",
+        "alley": "",
+        "number": "８９號",
+        "x_3826": "304440.018300",
+        "y_3826": "2762436.5024000"
+      },
+      "conversion": "GRS80 TWD97/TM2 zone121 inverse Transverse Mercator (Snyder series to D^6 latitude, D^5 longitude); a=6378137, 1/f=298.257222101, lon0=121, lat0=0, k0=0.9999, falseEasting=250000, falseNorthing=0; output [latitude,longitude]",
+      "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+      "checkedAt": "2026-11-30",
+      "agent_conversion_review_at_handoff": "pending: 主代理請用PROJ或等效CRS工具複核；當前無pyproj套件",
+      "main_conversion_review": "已由主代理pyproj 3.8.0獨立完成EPSG3826→EPSG4326複核；詳外層projection_review"
+    },
+    "projection_review": {
+      "tool": "pyproj 3.8.0",
+      "operation": "Inverse of Taiwan 2-degree TM zone 121 + TWD97 to WGS 84 (1) (with axis order normalized for visualization)",
+      "difference_from_agent_m": 4.4e-05
+    }
+  },
+  {
+    "match_id": "xiaole-gengxin",
+    "qualification": "confirmed",
+    "coordinates": [
+      24.9763535,
+      121.53703
+    ],
+    "coordinateSource": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+    "source_kind": "government_address",
+    "identity_sources": [
+      "https://shop.ichefpos.com/store/uhO7c1y4/ordering",
+      "https://shop.ichefpos.com/store/uhO7c1y4/information"
+    ],
+    "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+    "checked_at": "2026-11-30",
+    "evidence": "主代理複核政府完整門牌與分店地址一致；EPSG3826原始X/Y用pyproj 3.8.0 / PROJ CRS 3826→4326 always_xy獨立轉換，與代理TM反算差距小於0.05公尺。門牌點，不宣稱櫃檯位置。",
+    "raw_coordinate_record": {
+      "type": "government_address",
+      "url": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "dataset": "新北市政府民政局門牌位置數值資料11511",
+      "dataset_page": "https://data.gov.tw/dataset/168887",
+      "metadata_updated_at": "2026-11-10 14:17",
+      "sourceCRS": "EPSG:3826",
+      "targetCRS": "EPSG:4326",
+      "raw_row": {
+        "countycode": "65000",
+        "areacode": "65000060",
+        "village": "百和里",
+        "neighbor": "012",
+        "street、road、section": "民族路",
+        "area": "",
+        "lane": "",
+        "alley": "",
+        "number": "１８０號",
+        "x_3826": "304218.689600",
+        "y_3826": "2763265.7259000"
+      },
+      "conversion": "GRS80 TWD97/TM2 zone121 inverse Transverse Mercator (Snyder series to D^6 latitude, D^5 longitude); a=6378137, 1/f=298.257222101, lon0=121, lat0=0, k0=0.9999, falseEasting=250000, falseNorthing=0; output [latitude,longitude]",
+      "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+      "checkedAt": "2026-11-30",
+      "agent_conversion_review_at_handoff": "pending: 主代理請用PROJ或等效CRS工具複核；當前無pyproj套件",
+      "main_conversion_review": "已由主代理pyproj 3.8.0獨立完成EPSG3826→EPSG4326複核；詳外層projection_review"
+    },
+    "projection_review": {
+      "tool": "pyproj 3.8.0",
+      "operation": "Inverse of Taiwan 2-degree TM zone 121 + TWD97 to WGS 84 (1) (with axis order normalized for visualization)",
+      "difference_from_agent_m": 2.4e-05
+    }
+  },
+  {
+    "match_id": "proteinbox-beixin",
+    "qualification": "confirmed",
+    "coordinates": [
+      24.9652922,
+      121.5404298
+    ],
+    "coordinateSource": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+    "source_kind": "government_address",
+    "identity_sources": [
+      "https://order.ocard.co/theproteinbox/m3OdJm"
+    ],
+    "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+    "checked_at": "2026-11-30",
+    "evidence": "主代理複核政府完整門牌與分店地址一致；EPSG3826原始X/Y用pyproj 3.8.0 / PROJ CRS 3826→4326 always_xy獨立轉換，與代理TM反算差距小於0.05公尺。門牌點，不宣稱櫃檯位置。",
+    "raw_coordinate_record": {
+      "type": "government_address",
+      "url": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "dataset": "新北市政府民政局門牌位置數值資料11511",
+      "dataset_page": "https://data.gov.tw/dataset/168887",
+      "metadata_updated_at": "2026-11-10 14:17",
+      "sourceCRS": "EPSG:3826",
+      "targetCRS": "EPSG:4326",
+      "raw_row": {
+        "countycode": "65000",
+        "areacode": "65000060",
+        "village": "新生里",
+        "neighbor": "009",
+        "street、road、section": "北新路一段",
+        "area": "",
+        "lane": "",
+        "alley": "",
+        "number": "２１９號",
+        "x_3826": "304566.824700",
+        "y_3826": "2762041.8958000"
+      },
+      "conversion": "GRS80 TWD97/TM2 zone121 inverse Transverse Mercator (Snyder series to D^6 latitude, D^5 longitude); a=6378137, 1/f=298.257222101, lon0=121, lat0=0, k0=0.9999, falseEasting=250000, falseNorthing=0; output [latitude,longitude]",
+      "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+      "checkedAt": "2026-11-30",
+      "agent_conversion_review_at_handoff": "pending: 主代理請用PROJ或等效CRS工具複核；當前無pyproj套件",
+      "main_conversion_review": "已由主代理pyproj 3.8.0獨立完成EPSG3826→EPSG4326複核；詳外層projection_review"
+    },
+    "projection_review": {
+      "tool": "pyproj 3.8.0",
+      "operation": "Inverse of Taiwan 2-degree TM zone 121 + TWD97 to WGS 84 (1) (with axis order normalized for visualization)",
+      "difference_from_agent_m": 0.000119
+    }
+  },
+  {
+    "match_id": "lecoucou-xindian",
+    "qualification": "confirmed",
+    "coordinates": [
+      24.9811318,
+      121.5407996
+    ],
+    "coordinateSource": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+    "source_kind": "government_address",
+    "identity_sources": [
+      "https://lecoucou.oddle.me/zh_TW",
+      "https://lecoucou.oddle.me/zh_TW/stores",
+      "https://tw-eats.oddle.me/menus/lecoucou"
+    ],
+    "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+    "checked_at": "2026-11-30",
+    "evidence": "主代理複核政府完整門牌與分店地址一致；EPSG3826原始X/Y用pyproj 3.8.0 / PROJ CRS 3826→4326 always_xy獨立轉換，與代理TM反算差距小於0.05公尺。門牌點，不宣稱櫃檯位置。",
+    "raw_coordinate_record": {
+      "type": "government_address",
+      "url": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+      "dataset": "新北市政府民政局門牌位置數值資料11511",
+      "dataset_page": "https://data.gov.tw/dataset/168887",
+      "metadata_updated_at": "2026-11-10 14:17",
+      "sourceCRS": "EPSG:3826",
+      "targetCRS": "EPSG:4326",
+      "raw_row": {
+        "countycode": "65000",
+        "areacode": "65000060",
+        "village": "大同里",
+        "neighbor": "003",
+        "street、road、section": "北新路三段",
+        "area": "",
+        "lane": "６５巷",
+        "alley": "",
+        "number": "１４號",
+        "x_3826": "304597.165600",
+        "y_3826": "2763796.5057000"
+      },
+      "conversion": "GRS80 TWD97/TM2 zone121 inverse Transverse Mercator (Snyder series to D^6 latitude, D^5 longitude); a=6378137, 1/f=298.257222101, lon0=121, lat0=0, k0=0.9999, falseEasting=250000, falseNorthing=0; output [latitude,longitude]",
+      "license": "政府資料開放授權條款-第1版 https://data.gov.tw/license",
+      "checkedAt": "2026-11-30",
+      "agent_conversion_review_at_handoff": "pending: 主代理請用PROJ或等效CRS工具複核；當前無pyproj套件",
+      "main_conversion_review": "已由主代理pyproj 3.8.0獨立完成EPSG3826→EPSG4326複核；詳外層projection_review"
+    },
+    "projection_review": {
+      "tool": "pyproj 3.8.0",
+      "operation": "Inverse of Taiwan 2-degree TM zone 121 + TWD97 to WGS 84 (1) (with axis order normalized for visualization)",
+      "difference_from_agent_m": 3.5e-05
+    }
+  }
+]

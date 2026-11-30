@@ -1,0 +1,44 @@
+{
+  "match_id": "census-d8baae78a7c86c",
+  "name": "蘇杭餐廳大坪林店",
+  "qualification": "confirmed",
+  "decision": "接受納入：有分店層級線上自取直接證據；外送可顯示官方列有服務，但指定地址與費用未確認。",
+  "pickup": "已確認（採信root直接操作之大坪林分店自取選店、日期與可選時段證據）",
+  "delivery": "官方列有服務；個別地址可配送及實際運費未確認",
+  "service_fee": "未確認",
+  "delivery_fee": "未確認（官方首頁公告滿1000元免運；其餘運費由輸入地址試算）",
+  "min_order": "未確認（滿1000元為免運門檻，不等同最低消費）",
+  "ordering_urls": [
+    "https://suhung.oddle.me/zh_TW"
+  ],
+  "line_url": "",
+  "system": "Oddle",
+  "checked_at": "2026-11-30",
+  "review_reason": [
+    "root提供的直接操作證據已超越HTTP存在、一般菜單或品牌說明：從Maps連入官方Oddle後，能指定蘇杭-大坪林店（民權路25號2樓）自取、2026-11-30與12:30–12:45起可選時段。這足以證明分店本身設定線上自取，無須送出付費訂單。",
+    "獨立驗證者本輪實際讀取同一Oddle首頁及stores頁，可交叉核對經營公司蘇杭企業股份有限公司、門市名稱、地址、電話及官方說明選擇外送或自取的線上訂餐流程。",
+    "公開web未呈現stores的展開時段，我未操作動態點餐。分店可選日期/時段及配送時段僅屬root直接觀察證據，不能宣稱為我親自重現。",
+    "首頁明示配送6公里、輸入地址計算運費及滿1000元免運；沒有完整適用條件或結帳費明細，服務費、實際外送費、最低消費維持未確認。"
+  ],
+  "personally_checked": [
+    {
+      "source": "https://suhung.oddle.me/zh_TW/stores",
+      "source_access_result": "成功可讀；列蘇杭-大坪林店、新北市新店區民權路25號2樓、02-2910-7522及經營公司；未呈現展開取餐/配送時段。"
+    },
+    {
+      "source": "https://suhung.oddle.me/zh_TW",
+      "source_access_result": "成功可讀；明示註冊、選擇外送或自取、選餐及結帳流程；配送6KM、輸入地址計算運費、滿1000元免運。"
+    }
+  ],
+  "provided_evidence": [
+    {
+      "source": "audit/census/root-findings.json",
+      "observer": "root",
+      "source_access_result": "已讀取root記錄；root以CUA操作Maps與Oddle商品→自取→蘇杭-大坪林店→2026/11/30→可選時段，並展開官方stores分店自取/配送時段。獨立驗證者未親自操作。"
+    }
+  ],
+  "limitations": [
+    "未登入、未送出訂單、未付款、未輸入配送地址。",
+    "確認系統提供線上自取設定，不保證所有使用者所選日期與餐點皆可即時接單。"
+  ]
+}

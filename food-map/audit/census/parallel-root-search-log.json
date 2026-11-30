@@ -1,0 +1,254 @@
+[
+  {
+    "match_id": "osm-node-9182753606",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://shop.ichefpos.com/store/x8_1Hr28/ordering",
+      "https://shop.ichefpos.com/store/x8_1Hr28/information",
+      "https://www.google.com/maps/search/茉羚+新店+寶安街25號"
+    ],
+    "result": "主代理瀏覽器點開始預訂，選12月1日週二，時間06:45，確認後展開中式套餐NT$120及飲料/溫度規格與新增購物車控制；餐廳資訊核對寶安街25號、02-29109565。未加入購物車、未下單、未付款。 另核對Maps點餐供應商指向同一iCHEF；Maps評論只顯示部分內容且未成功切換最新，保留階段限制。",
+    "status": "confirmed"
+  },
+  {
+    "match_id": "maps-locallocal",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://shop.ichefpos.com/store/1fMl8tFa/ordering",
+      "https://shop.ichefpos.com/store/1fMl8tFa/information"
+    ],
+    "result": "主代理選11月30日外帶儘快少於15分鐘，進入拿鐵NT$130大小/溫度/甜度與新增購物車介面；資訊頁核對民權路42巷18號及02-8914-7550，未加入購物車或送單。",
+    "status": "confirmed"
+  },
+  {
+    "match_id": "osm-node-3860006657",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://shop.ichefpos.com/store/yleumvJR/ordering"
+    ],
+    "result": "主代理實讀打烊中、明天11:30開始營業、不接受訂餐；公告每週一休與午晚餐取餐說明，菜單存在不能證明當下可用。",
+    "status": "pending"
+  },
+  {
+    "match_id": "census-6fd773b372ee72",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://eats.quickclick.cc/togo/3187?p=gofoodie_office"
+    ],
+    "result": "主代理核對民權路42巷6弄2號，點我要點餐進商品/購物車；公告週一休、外送免運門檻500元。尚未驗證取餐時段；畫面我知道了同時接受服務條款，未點選，不以公告推定可訂。",
+    "status": "pending"
+  },
+  {
+    "match_id": "osm-node-2961064555",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://www.eathere.com.tw/MaceWebPhone/storelist.php?ChainID=3544735"
+    ],
+    "result": "主代理瀏覽器官網連出的點餐系統導向會員登入，提供手機/LINE/Google登入，未登入，不能核對北新分店與取餐。",
+    "status": "pending"
+  },
+  {
+    "match_id": "osm-node-4143918621",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://chingshin.doteat.tw/branch"
+    ],
+    "result": "主代理讀到六個空alert及線上點餐/會員/我的訂單導覽；點線上點餐仍無分店或餐點，未確認可用。",
+    "status": "pending"
+  },
+  {
+    "match_id": "osm-node-11934162577",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://order.ocard.co/cheogajip_taiwan/KDNL0Q",
+      "https://www.cheogajip.com.tw/store-detail/Cheogajip-XindianBeixin/"
+    ],
+    "result": "主代理由品牌官方連出的Ocard選新店北新店，核對北新路二段220號與02-29185968，選外帶自取與即時訂單，畫面等候約25分鐘；展開起多力分享餐大去骨NT$839的口味/配餐/飲品與加入購物車控制。未加入購物車或送單。外送公告最低400元，滿700折抵運費文字有50/60元差異，未套用地址試算。",
+    "status": "confirmed"
+  },
+  {
+    "match_id": "osm-node-14295391912",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://www.ouioui.com.tw/",
+      "https://www.ouioui.com.tw/products/經典義式提拉米蘇",
+      "https://www.ouioui.com.tw/cart"
+    ],
+    "result": "主代理實讀官網取貨說明，開6吋微醺提拉米蘇NT$1080加入測試購物車，進結帳前頁確認自取地址並用日期選擇器選2026-12-03 13:00；未輸入任何聯絡/付款資料，未按立即下單。首頁須提前3天與結帳提示隔日後取貨有差異，採提前3天保守說明，不宣稱所有時段可接單。",
+    "status": "confirmed"
+  },
+  {
+    "match_id": "osm-node-3780638676",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://p3.groupbuyforms.tw/hgqfv"
+    ],
+    "result": "主代理讀官方2027年菜外帶表單，可選除夕/初二及2月2-4日11:00/16:00，商品數量與到店自取；官方聲明圖片列LINE @howdine。但公開表單文字未核實自取門市地址，尚未對應北新三段205號，不把品牌年菜套分店。未填個資或送單。",
+    "status": "pending"
+  },
+  {
+    "match_id": "osm-node-12185478402",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://portal.umeshop.ai/store/12732794621901406208/359959859552190464"
+    ],
+    "result": "主代理可讀功夫豬私廚好麵積分商家頁與進店/自提宅配文案；點進店未出現商品或取餐，無現行門市地址，不足確認訂餐。",
+    "status": "pending"
+  },
+  {
+    "match_id": "osm-node-5863510939",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://www.goodcake.com.tw/"
+    ],
+    "result": "主代理實讀景隆街101號、週六日13-18營業，今日商品為11/29菜單；生日蛋糕頁圖片替代文字明示即日起不再接受圓形生日蛋糕預訂，頁面未見有效商品選購與取餐時間。購物車導覽存在不代表有接單。",
+    "status": "pending"
+  },
+  {
+    "match_id": "osm-node-3521865793",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://fineartsushi.oddle.me/zh_TW",
+      "https://fineartsushi.oddle.me/zh_TW/stores"
+    ],
+    "result": "主代理展開雙人分享餐NT$409必選規格，選兩份主餐與炙燒，點增加後選自取；四店中明確選景美店景文街43號，畫面選中當日2026-11-30 12:45-13:00最早取餐時段。商店頁另核對02-29348089及分店自取/外送時段。未提交訂單、未填個資或付款。",
+    "status": "confirmed"
+  },
+  {
+    "match_id": "osm-node-3521485194",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://order.ocard.co/kebuke/mZz9Dm",
+      "https://kebuke.com/"
+    ],
+    "result": "主代理由品牌Ocard選台北景美，核對景文街43號；關公告後選外帶自取，顯示即時訂單約20分鐘。展開熟成紅茶NT$35大小/冰量/甜度/加料及加入購物車。未送單。外送公告稱距離上限5km，但同頁列5-6km最低600元，存在衝突；各距離最低消費300/400/400/450/500/600元，不能推定所有地址免運。",
+    "status": "confirmed"
+  },
+  {
+    "match_id": "maps-daily-zhonghua",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://portal.dailybreakfast.com.tw/",
+      "https://eats.quickclick.cc/togo/21570?p=daliybreakfast"
+    ],
+    "result": "主代理官方門市入口搜尋中華，核對中華路68號1樓、02-29180578及06:00-13:30。點分店快一點21570，只列自取；按我要點餐導LINE登入，未登入，尚未核實商品與時段。",
+    "status": "pending"
+  },
+  {
+    "match_id": "osm-node-13290646953",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://aposo2035.oddle.me/zh_TW",
+      "https://www.aposo2035.com.tw/pages/aposotore",
+      "https://aposo2035.oddle.me/zh_TW/stores"
+    ],
+    "result": "主代理實讀大坪林分店民權路42巷4號及02-89146001；展開開心果奶凍草莓4吋NT$880與蠟燭規格，點增加選自取，在14店中選大坪林，畫面選中2026-11-30 12:45-13:00。分店頁自取12:30-20:30、外送12:30-20:00。未填個資、未送單付款。品牌公告升級汽車200、上樓另200元，並非分店試算費用。",
+    "status": "confirmed"
+  },
+  {
+    "match_id": "maps-charcoal-lab",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://shop.ichefpos.com/store/X96A-P-1/ordering"
+    ],
+    "result": "主代理實讀分店永新街72號1樓、02-29185600；點餐頁顯示週三11:00開始營業且不接受訂餐。公告歡迎提早預訂與菜單不能替代當下可操作取餐證據，保留待查。",
+    "status": "pending"
+  },
+  {
+    "match_id": "maps-forward-kitchen",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://idin.today/store/558"
+    ],
+    "result": "主代理瀏覽器開啟回503 Service Temporarily Unavailable。暫時伺服器錯誤不代表永久無服務。",
+    "status": "pending"
+  },
+  {
+    "match_id": "osm-node-9221345594",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://www.hongyehcake.com.tw/products/earlgraycake-pickup"
+    ],
+    "result": "主代理從門市自取類別開伯爵蛋糕，可購規格與五天前預訂公告存在；此商品運送方式列仁愛/天母/永和/新莊/新竹/三重，未列新店。尚未確認其他商品可新店自取，不能用品牌自取推定分店。未送單。",
+    "status": "pending"
+  },
+  {
+    "match_id": "osm-node-11937913645",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://pizzabearcafe.oddle.me/zh_TW",
+      "https://pizzabearcafe.oddle.me/zh_TW/stores"
+    ],
+    "result": "主代理核對行政街19巷1號1樓與02-29177778，選佩佩豬披薩NT$579，外送以已公開的艾波索門市民權路42巷4號作假設地址，非使用者地址；選2026-12-01 12:00-12:30。購物車列差額111、運費60、合計750元。未按去結帳、未填個資或送單，測試商品已清空。此入口沒有自取選項，官網要求自取來電。",
+    "status": "confirmed"
+  },
+  {
+    "match_id": "osm-node-2621123969",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://yoshinoya.nidin.shop/menu/2057"
+    ],
+    "result": "主代理瀏覽器截圖明示門市已下架，沒有分店菜單；僅代表此入口狀態，不能推定實體店歇業或沒有其他自主訂餐。",
+    "status": "pending"
+  },
+  {
+    "match_id": "osm-node-9775314399",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://order.nidin.shop/menu/23734"
+    ],
+    "result": "主代理核對中正路116號及0229181020，展開功夫茶王NT$50尺寸甜度溫度，按鈕為登入後訂購；尚未合法登入核對自取/外送時段，維持待查。",
+    "status": "pending"
+  },
+  {
+    "match_id": "osm-node-3412155594",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://tntsteakhouse.oddle.me/en_TW/stores"
+    ],
+    "result": "主代理實讀官方Oddle僅中和興南路二段50號與永和永亨路69號，未列景美店；官網平台服務費/金流費及較高價格公告為所列分店，不能套景美。",
+    "status": "pending"
+  },
+  {
+    "match_id": "osm-node-2526186864",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://shop.linexlab.com/order/3good"
+    ],
+    "result": "主代理實讀木柵路一段225號、0222366636、17:00-23:50、尚未營業與LINE @515xmdab，但沒有可操作商品與有效取餐時間；平台授權關係尚待查，未送單。",
+    "status": "pending"
+  },
+  {
+    "match_id": "maps-weiyi-jpfood",
+    "checked_at": "2026-11-30",
+    "action": "browser_review",
+    "sources": [
+      "https://shop.ichefpos.com/store/Ymz_p5ur/ordering"
+    ],
+    "result": "主代理實際讀iCHEF分店菜單，明示打烊中、明天11:00開始營業、不接受訂餐。未能選取餐時段，菜單本身不當有效點餐證據。",
+    "status": "pending"
+  }
+]

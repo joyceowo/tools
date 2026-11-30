@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-11-30",
+  "complete": false,
+  "requested_grids": [
+    "G250-R12-C11",
+    "G250-R12-C12"
+  ],
+  "tool_access": "此child只有原生Windows app inventory，沒有瀏覽器provider；root的iab成功不代表child有相同權限。",
+  "actions": [
+    {
+      "action": "cua.createBrowserTab",
+      "browser": "iab",
+      "url": "https://www.google.com/maps/search/新店民權路42巷+餐廳/",
+      "options": {
+        "visible": false
+      },
+      "result": "Browser is not available: iab",
+      "maps_businesses_read": false
+    },
+    {
+      "action": "cua.getState",
+      "result": "browsers=[]；原生Windows apps包含Chrome",
+      "maps_businesses_read": false
+    }
+  ],
+  "not_attempted": [
+    "逐店Google Maps瀏覽",
+    "商家顯示更多",
+    "P&P點餐互動",
+    "茉羚點餐互動",
+    "34類逐格瀏覽"
+  ],
+  "resolution": "請root以自身可用iab代查或提供child可使用的瀏覽器provider。未擅自操作共用Chrome視窗。"
+}
