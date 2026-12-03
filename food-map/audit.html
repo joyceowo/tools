@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="搜尋大坪林周邊餐飲盤點紀錄、LINE線索與不符合原因。">
+  <title>盤點紀錄 · 新店食光</title>
+  <link rel="stylesheet" href="audit-page.css?v=20261130">
+  <script defer src="audit-search.js?v=20261130-master14"></script><script defer src="audit-page.js?v=20261130-master14"></script>
+</head>
+<body><main>
+  <nav aria-label="頁面導覽"><a href="index.html">返回訂餐地圖</a><a href="audit/restaurant-audit.csv" download>下載完整查核 CSV</a> <a href="audit/qualification-registry.csv" download>下載符合判定與去重紀錄</a></nav>
+  <header><p class="eyebrow">新店食光</p><h1>盤點紀錄</h1><p>符合：已找到店家直接訂餐入口，包含店家回覆提供的LINE ID。待確認：證據不足或查核未完成。已確認不符合：有明確店家聲明或官方公告支持。排除Uber Eats、foodpanda；保留所有盤點紀錄及查核原因。</p></header>
+  <form id="audit-search" role="search"><label for="audit-query">店名、地址、LINE ID 或紀錄 ID</label><div class="controls"><input id="audit-query" type="search" placeholder="例如：客家、@025idbdc" autocomplete="off"><label for="audit-status" class="sr-only">查核狀態</label><select id="audit-status"><option value="all">全部狀態</option><option value="qualified">符合</option><option value="pending">待確認</option><option value="confirmed_unqualified">已確認不符合</option></select><button type="submit">搜尋</button></div></form>
+  <p id="audit-summary" role="status" aria-live="polite">正在讀取盤點紀錄…</p>
+  <p id="audit-date" class="muted"></p>
+  <section id="audit-results" aria-label="盤點搜尋結果"></section>
+  <nav class="pagination" aria-label="結果分頁"><button id="audit-prev" type="button" disabled>上一頁</button><span id="audit-page-number"></span><button id="audit-next" type="button" disabled>下一頁</button></nav>
+  <footer><p>「符合」依目前取得的店家直接訂餐入口或店家回覆提供的LINE ID判定；「待確認」接續尚未完成的查核；「已確認不符合」需有明確否定證據，無新線索時才略過例行重查。範圍外另由地址／範圍欄標示。查核日期未填者會明示未記錄。</p><p>定位來源與店家線索包含 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a>。來源連結用於核對；一般查核來源不一律視為官方。</p></footer>
+  <noscript>此頁搜尋需要 JavaScript；仍可使用上方完整查核 CSV。</noscript>
+</main></body></html>

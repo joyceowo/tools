@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#245d1d"><meta name="description" content="新店外帶訂餐地圖，搜尋可線上點餐自取或店家外送的店家。">
+  <title>外帶訂餐地圖 · 新店食光</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="styles.css?v=20261130-address20">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script defer src="map-records.js?v=20261130-address20"></script><script defer src="address-search.js?v=20261130-address1"></script><script defer src="app.js?v=20261130-address20"></script>
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-breakfast" viewBox="0 0 24 24"><path d="M4 3v6q2 4 4 0V3M6 3v18M16 21V3q-7 7 0 10"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 11h18M7 8h3m3 0h2"/></symbol>
+    <symbol id="i-noodles" viewBox="0 0 24 24"><path d="M2 11h20q-2 9-10 9T2 11Zm4 10h12M8 8q-2-2 0-4m4 4q-2-2 0-4m4 4q-2-2 0-4"/></symbol>
+    <symbol id="i-burger" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 18 0H3Zm0 6h18q0 5-4 5H7q-4 0-4-5Zm0-3 4 1 5-1 5 1 4-1M8 6h.01M12 5h.01M16 6h.01"/></symbol>
+    <symbol id="i-drink" viewBox="0 0 24 24"><path d="M5 7h14l-2 14H7L5 7Zm-1-3h16M12 7l3-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9M5 9v12h14V9M9 21v-8h6v8"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 10v7m0-11v.1"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="15" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-10H6M9 21h.01M18 21h.01"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-12 12M11 4H4v17h17v-7"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+    <symbol id="i-pickup" viewBox="0 0 24 24"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></symbol>
+    <symbol id="i-delivery" viewBox="0 0 24 24"><path d="M2 5h12v12H2V5Zm12 5h4l4 4v3h-8M2 17h2m6 0h6m4 0h2"/><circle cx="7" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M1 21h22M8 17l-1 4m9-4 1 4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11c0 5-4 8-9 8H8l-5 3 1-6a8 8 0 0 1-2-5c0-5 4-8 10-8s9 3 9 8Z"/><path d="M7 11h10M7 7h7"/></symbol>
+  </defs></svg>
+  <div class="app-shell">
+    <header class="site-header"><div class="brand-lockup"><span class="site-emblem"><svg class="icon" aria-hidden="true"><use href="#i-breakfast"/></svg></span><div><h1>新店食光</h1><p class="subtitle">新店美食・直接訂餐</p></div></div><button id="address-picker" class="region-picker" type="button" aria-label="選擇距離起點地址" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span id="address-label">選擇地址</span><svg class="icon picker-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button></header>
+    <main>
+      <form id="search-form" class="search-bar" role="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label for="search" class="sr-only">搜尋店家名稱或分店</label><input id="search" type="search" placeholder="搜尋店家名稱或分店" autocomplete="off"><button id="clear-search" class="icon-button" type="button" aria-label="清除搜尋" hidden>×</button><button id="filter-toggle" class="icon-button filter-toggle" type="button" aria-label="篩選與地圖設定" aria-expanded="false" aria-controls="service-filters"><svg class="icon"><use href="#i-filter"/></svg></button></form>
+      <div id="service-filters" class="service-filters" hidden><label for="service">訂餐服務</label><select id="service"><option value="all">全部符合店家</option><option value="pickup">線上訂餐自取</option><option value="store-delivery">店家外送</option></select><label class="map-label-option" for="show-store-names"><input id="show-store-names" type="checkbox">顯示所有店家名稱</label></div>
+      <div id="categories" class="categories" role="group" aria-label="餐點分類"></div>
+      <div class="results-bar"><span id="result-summary" role="status" aria-live="polite">正在讀取店家…</span></div>
+      <section id="map-view" aria-label="地圖找店">
+        <div class="map-stage"><div id="map" aria-label="新店店家地圖"></div><button id="search-map-area" class="search-map-area" type="button">移動地圖自動搜尋</button><button id="reset-map" class="map-reset icon-button" type="button" aria-label="顯示全部盤點店家" title="顯示全部盤點店家"><svg class="icon"><use href="#i-target"/></svg></button><p id="map-message" class="map-message" role="status" hidden></p></div>
+        <section id="map-sheet" class="map-sheet" data-state="collapsed" aria-label="店家資訊面板" hidden>
+          <button id="sheet-handle" class="sheet-handle" type="button" aria-label="收合店家資訊" aria-expanded="true"><span class="sheet-grip" aria-hidden="true"></span><span id="sheet-summary" class="sr-only">店家資訊</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <div id="sheet-detail-body" class="sheet-body"><section id="store-detail" class="detail-card" aria-label="店家詳情"></section></div>
+
+        </section>
+      </section>
+      <section id="list-view" class="content-view" aria-labelledby="list-title" hidden><h2 id="list-title">店家清單</h2><div id="store-list" class="store-list"></div></section>
+      <section id="about-view" class="content-view about-view" aria-labelledby="about-title" hidden><h2 id="about-title">關於外帶訂餐地圖</h2><p>收集新店附近可以直接向店家訂餐的好選擇。</p><h3>收錄方式</h3><p>已確認入口包含可線上點餐自取／店家外送的系統，以及店家回覆提供LINE ID的入口，或已核實有效且符合本店身分的官方LINE帳號。LINE人工聯繫入口另標示，自助選餐、取餐方式與費用未經驗證時不推定；未找到符合標準的店家自取／外送入口者列為「待確認」，不顯示於主地圖，保留盤點紀錄與原因。訂餐入口包含官方 APP、LINE、你訂及店家使用的點餐系統。</p><p>店家外送指由店家受理訂單與售後的官方服務，可能委託代送；實際配送範圍依送達地址判定。不提供 foodpanda、Uber Eats 等第三方外送平台入口。實際營業時間、可選服務與供應品項，請以店家訂餐頁為準。</p><h3>店家查核紀錄</h3><p><a href="audit.html">搜尋全部盤點紀錄、LINE 線索與不符合原因</a></p><p>大坪林站三公里餐飲母清單保留符合與不符合店家；待確認與已確認不符合店家僅保留在完整盤點紀錄，不在主地圖與推薦清單顯示。只有已確認入口提供訂餐服務按鈕。</p><p><a href="audit/restaurant-audit.csv" download>下載店家查核 CSV</a> · <a href="audit/reviewed-restaurants.csv" download>下載已有查核紀錄</a></p><p id="data-date"></p></section>
+    </main>
+    <footer class="data-attribution">部分定位資料：新北市政府民政局・<a href="https://data.gov.tw/dataset/168887" target="_blank" rel="noopener noreferrer">新北市門牌位置數值資料11511</a>、臺北市政府・<a href="https://data.taipei/dataset/detail?id=b7c8e724-1e98-45ee-a0bd-f3840623ed97" target="_blank" rel="noopener noreferrer">臺北市門牌位置數值資料</a>（<a href="https://data.gov.tw/license" target="_blank" rel="noopener noreferrer">政府資料開放授權條款第1版</a>，經坐標轉換）。</footer>
+    <nav class="bottom-nav" aria-label="主要導覽"><button data-view="map" aria-current="page"><svg class="icon"><use href="#i-map"/></svg><span>地圖探索</span></button><button data-view="list"><svg class="icon"><use href="#i-list"/></svg><span>店家清單</span></button><button data-view="about"><svg class="icon"><use href="#i-info"/></svg><span>關於</span></button></nav>
+  </div>
+  <dialog id="address-dialog" aria-labelledby="address-title">
+    <div class="address-dialog-heading"><h2 id="address-title">選擇距離起點</h2><button id="close-address" class="icon-button" type="button" aria-label="關閉地址選擇">×</button></div>
+    <p class="address-help">搜尋新店區門牌，或在地圖選擇位置。</p>
+    <form id="address-form" class="address-form"><label class="sr-only" for="address-query">輸入地址</label><input id="address-query" placeholder="例如：北新路三段24號" type="search" autocomplete="off" maxlength="120"><button id="address-submit" type="submit">搜尋</button></form>
+    <p id="address-status" role="status" aria-live="polite"></p><div id="address-results" class="address-results"></div>
+    <div class="address-dialog-actions"><button id="pick-map-address" type="button">在地圖選位置</button><button id="clear-address" type="button">清除地址與距離</button></div>
+    <p class="address-credit">門牌來源：<a href="https://data.gov.tw/dataset/168887" target="_blank" rel="noopener noreferrer">新北市政府民政局</a>・政府資料開放授權條款第1版。距離為直線距離。</p>
+  </dialog><noscript><p>請啟用 JavaScript，以使用店家搜尋與地圖。</p></noscript>
+</body>
+</html>

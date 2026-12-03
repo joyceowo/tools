@@ -535,7 +535,7 @@ $('copy-diagnostic').onclick=async()=>{try{await navigator.clipboard.writeText(s
 $('download-script').onclick=async()=>{
   try{
     const id=sheetId($('settings-sheet').value);let key=$('settings-key').value.trim();if(!/^[\w-]{24,128}$/.test(key))key=crypto.randomUUID()+crypto.randomUUID().slice(0,8);$('settings-key').value=key;
-    const response=await fetch('Code.gs');if(!response.ok)throw new Error('無法下載連接程式，請重新整理後再試。');
+    const response=await fetch('connection-template.txt');if(!response.ok)throw new Error('無法下載連接程式，請重新整理後再試。');
     download((await response.text()).replaceAll('__SHEET_ID__',id).replaceAll('__ACCESS_KEY__',key),'Code.gs','text/plain;charset=utf-8');rememberConnectionDraft();showError('settings-error','');toast('連接程式已下載，連接密碼已保存在此裝置。');
   }catch(e){showError('settings-error',e.message);}
 };
