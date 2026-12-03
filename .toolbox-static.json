@@ -74,19 +74,14 @@
     "food-map/map-records.js": "836a8d80779a9e441ecb440a316c77a966e2933c08ec58de63db6f24ec0aaca9",
     "food-map/stores.json": "e37a0ea034f7bc1c9aefe87ad783754849a825467ea616de7e44b06427841030",
     "food-map/styles.css": "4cb9bdaa7567e912e5aa95d63b03ad9e930556860278e1f79e4716c6d62a4c42",
-    "group-calendar/app.js": "1f0bb63ea04cc224eb8259724bde42e05610b0333f46ad1b76bea66e3036c3f0",
-    "group-calendar/assets/rilakkuma-calendar-header-v1.png": "5213c7233d13218932c2eaec2e899a9639e6041f4ffb7f283592a357a33039f1",
-    "group-calendar/assets/rilakkuma-calendar-header-v1.webp": "334b0a07a31484f58ff38fa1dba34a8d8cd1bf4a07cc6bc01d55b440025aaacb",
-    "group-calendar/assets/rilakkuma-dessert-header-clean.png": "dfb2f107a08718037cd18890ddb1135ebe5d3c2ce1b418ba28d65079431adda5",
-    "group-calendar/assets/rilakkuma-dessert-header-clean.webp": "900c7e8bc62bffab4a5dfcada2e412c0738ad20883b25e77ba994b1fde0dcf52",
+    "group-calendar/app.js": "40b18b2fe2648a61b0eab2bc2c7063be26bdeaa4b17412f20617ac8d0eca7591",
     "group-calendar/assets/rilakkuma-theme-preview.png": "8cfb36377f0b2d6800e83499bb5fa4d16daf06c23ff3db7306c2483f6460dc2b",
-    "group-calendar/cache.js": "707df7ea7fc87fb1e271d5b10ee22360751934a28afe4065820177557bc51976",
     "group-calendar/config.js": "817dcc5751d86cab5918ba2dcbc8c3e2331e63cc56c572b01ae31b083764650e",
-    "group-calendar/index.html": "962088ae8334390f78ceadd35eacdb5098742c405fe822cc623acab3bd49e54f",
-    "group-calendar/model.js": "dd9167f882c399ee1c12acd07ee2d43c1435a39be58fe47d246e6a595ecfbad6",
-    "group-calendar/styles.css": "482e4b91b3a0df4b42904b9c26ca7be3be523ae8a2afac9f9d4869e32b9d0338",
-    "group-calendar/sw.js": "7547b18074a658d16dfe125ce883e7ab029148e80dd2ae163f4f6486195138ee",
-    "group-calendar/transport.js": "47867872e4612566bf5ce120fcf1ee3bedd4f6af78fdfeb9985790ce2af2a81f",
+    "group-calendar/index.html": "bc38b318ab66fd02ebce26f9b0345cabb44ed0a8f6539752b4feae77d8d945ed",
+    "group-calendar/model.js": "a79331b7527e418e31060f9012e3027b046c14c6e27473e18703b9b639621b9f",
+    "group-calendar/styles.css": "d2ca74d6887f6295f5eb8e226e5f309931443d26cbc574d1dae0343c861617b2",
+    "group-calendar/sw.js": "1661ef9021fcd47df70d8c1108ee76f38355bbde48f7dec3540354c5d7f7f70f",
+    "group-calendar/transport.js": "4ec630546c85c7e48680a2875f8fa7284fcf2923902dafccd51d2f28cda5b277",
     "shop-ledger/analytics.js": "4607b074b6c62f5532da930ef27bdc559aeceec71e41a97fe30dc0650202c595",
     "shop-ledger/annual-window.js": "69778883d73da6b9b7e0a6863d78094823afebc510c5bf77458536d189b33f3d",
     "shop-ledger/app-shell.css": "1681885bb87b418c29a07357a87ec574ecf066cca680c721a3f6d3bb7819a39c",
@@ -180,10 +175,10 @@
     "tricount/robots.txt": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95"
   },
   "source_revisions": {
-    "attendance": "80e87d76cf78794140b8539ef58ad5aa89ad63ff",
-    "food-map": "80e87d76cf78794140b8539ef58ad5aa89ad63ff",
-    "shop-ledger": "80e87d76cf78794140b8539ef58ad5aa89ad63ff",
-    "tricount": "80e87d76cf78794140b8539ef58ad5aa89ad63ff",
-    "group-calendar": "80e87d76cf78794140b8539ef58ad5aa89ad63ff"
+    "attendance": "833ad0f5c178485ea16494c60b282c67fd9bb09a",
+    "food-map": "833ad0f5c178485ea16494c60b282c67fd9bb09a",
+    "shop-ledger": "833ad0f5c178485ea16494c60b282c67fd9bb09a",
+    "tricount": "833ad0f5c178485ea16494c60b282c67fd9bb09a",
+    "group-calendar": "833ad0f5c178485ea16494c60b282c67fd9bb09a"
   }
 }

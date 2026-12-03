@@ -44,3 +44,12 @@ class CalendarTransport {
   }
 }
 window.CalendarTransport = CalendarTransport;
+
+// Start the bridge while the independent Telegram SDK is downloading.
+// This hint only starts a connection; the backend still verifies signed initData.
+if (window.CALENDAR_CONFIG?.backendUrl && (window.Telegram?.WebApp?.initData || /(?:^#|&)tgWebAppData=/.test(window.location?.hash || ''))) {
+  try {
+    window.CALENDAR_TRANSPORT = new CalendarTransport(window.CALENDAR_CONFIG.backendUrl);
+    window.CALENDAR_TRANSPORT.ready.catch(() => {});
+  } catch (_) { /* The normal startup path displays configuration errors. */ }
+}
