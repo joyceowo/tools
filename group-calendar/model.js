@@ -9,10 +9,11 @@
   const compare = (a, b) => (a.StartDate + ' ' + (a.Time || '')).localeCompare(b.StartDate + ' ' + (b.Time || '')) || a.EndDate.localeCompare(b.EndDate) || a.Title.localeCompare(b.Title) || a.EventID.localeCompare(b.EventID);
   const select = (events, interval, member = '') => events.filter(e => overlaps(e, interval) && (!member || e.Members.includes(member))).sort(compare);
   function monthWeeks(month, events) {
-    const start = month + '-01', end = addDays(monthAdd(month, 1) + '-01', -1);
+    const start = month + '-01';
     const first = addDays(start, -new Date(start + 'T00:00:00Z').getUTCDay());
     const weeks = [];
-    for (let date = first; date <= end; date = addDays(date, 7)) {
+    for (let week = 0; week < 6; week++) {
+      const date = addDays(first, week * 7);
       const days = Array.from({length: 7}, (_, i) => addDays(date, i));
       const segments = select(events, {start: days[0], end: days[6]})
         .map(event => ({event, start: event.StartDate < days[0] ? days[0] : event.StartDate, end: event.EndDate > days[6] ? days[6] : event.EndDate}))
