@@ -8,7 +8,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const number=v=>new Intl.NumberFormat('zh-TW',{maximumFractionDigits:2}).format(v);
 const money=v=>'NT$ '+number(v/100);
 
-export function createBalanceCalendar({today}){
+export function createBalanceCalendar({today,onPeriod}){
  let coverage=annualWindow(today);
  let rows=[],month=today.slice(0,7),mode='calendar',selected=today;
  function render(input={}){
@@ -16,6 +16,7 @@ export function createBalanceCalendar({today}){
   if(month<coverage.startYear+'-01'||month>today.slice(0,7)){month=today.slice(0,7);selected=today;}
   const currentStatus=yearAvailability(coverage,Number(month.slice(0,4))),previousStatus=yearAvailability(coverage,Number(month.slice(0,4))-1);
   const last=new Date(month+'-01T12:00:00Z');last.setUTCMonth(last.getUTCMonth()+1);last.setUTCDate(0);
+  onPeriod?.(selected || (month===today.slice(0,7)?today:last.toISOString().slice(0,10)),rows,coverage);
   const range={start:month+'-01',end:last.toISOString().slice(0,10)};
   $('calendar-month').textContent=month.slice(0,4)+' 年 '+Number(month.slice(5))+' 月';
   $('calendar-prev').disabled=month<=coverage.startYear+'-01';$('calendar-next').disabled=month>=today.slice(0,7);

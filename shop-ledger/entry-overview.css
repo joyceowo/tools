@@ -1,0 +1,264 @@
+#overview {
+  gap: 8px !important;
+}
+#period-box {
+  margin: 0 0 8px;
+  padding: 0 12px 5px;
+  border-radius: 16px;
+  border: 1px solid #dfdce6;
+  background: white;
+  grid-column: 1/-1;
+  container-type: inline-size;
+}
+#period-box .until {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-size: 17px;
+}
+#period-box button {
+  min-height: 44px;
+  background: none;
+  color: #593696;
+  padding: 0;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+#period-box table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+#period-box :is(td, th) {
+  padding: 5px 0;
+  text-align: right;
+  background: none;
+  color: #27242e;
+  border: 0;
+  font:
+    600 clamp(13px, 4.7cqw, 18px)/1.45 Arial,
+    'Noto Sans TC',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#period-box th {
+  font-size: 14px;
+  color: #625e69;
+}
+#period-box th:first-child {
+  text-align: left;
+  width: 34px;
+}
+#period-box thead th {
+  padding: 0 0 5px;
+}
+#period-box tbody tr {
+  border-top: 1px solid #ece9ef;
+}
+#period-box .negative-amount {
+  color: #a44029;
+}
+#period-box thead {
+  clip: auto !important;
+  clip-path: none !important;
+  opacity: 1;
+  visibility: visible;
+  margin: 0;
+  padding: 0;
+}
+#overview .revenue-day {
+  height: clamp(55px, 15vw, 66px) !important;
+  min-height: 55px !important;
+}
+#period-box :is(table, thead, tbody) {
+  display: block !important;
+  width: 100%;
+  position: static;
+  overflow: visible;
+  height: auto;
+}
+#period-box tr {
+  display: grid !important;
+  grid-template-columns: 32px 1fr 1fr 1.23fr;
+  column-gap: 3px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: white;
+  border-radius: 0;
+}
+#period-box :is(td, th) {
+  display: block !important;
+  grid-area: auto;
+  min-width: 0;
+  width: auto;
+  position: static;
+  align-self: center;
+}
+#period-box th:first-child {
+  width: auto;
+}
+#period-box td {
+  font-size: clamp(13px, 4.8cqw, 17px);
+  font-weight: 400;
+}
+#period-box tbody tr:last-child {
+  border-top: 1px solid #cbc8d1;
+}
+#period-box tbody tr:last-child :is(td, th) {
+  font-weight: 700;
+  color: #25232a;
+}
+#period-box thead th small {
+  display: block;
+  color: #64606b;
+  font:
+    400 12px/1.25 Arial,
+    sans-serif;
+  white-space: nowrap;
+}
+#period-box thead th {
+  align-self: start;
+}
+#period-box tbody tr:nth-child(2) {
+  border: 0;
+}
+@container (max-width:270px) {
+  #period-box tr {
+    grid-template-columns: 30px 1.08fr 0.97fr 1.15fr;
+  }
+  #period-box th {
+    font-size: 13px;
+  }
+  #period-box thead th small {
+    font-size: 11px;
+  }
+}
+#overview #calendar-panel {
+  margin-inline: 0;
+  width: 100%;
+  margin-top: 0;
+  padding: 3px 10px 10px;
+  gap: 0;
+}
+#overview #calendar-panel .calendar-month-nav {
+  margin: 0;
+  padding: 0;
+  min-height: 44px;
+}
+#overview #calendar-panel .calendar-month-nav button {
+  min-height: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding-block: 0;
+  border-color: transparent;
+}
+#overview #calendar-view {
+  margin: 0 0 2px;
+  padding: 0;
+  min-height: 44px;
+}
+#overview #calendar-view button {
+  height: 44px;
+  min-height: 44px;
+  padding-block: 0;
+}
+#overview .calendar-weekdays {
+  margin: 0 0 3px;
+  padding: 0;
+}
+
+#entry-form .entry-type:has(#quick-open:not([hidden])) {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 5px;
+}
+#entry-form .entry-type button {
+  min-width: 0;
+  padding-inline: 2px;
+  min-height: 48px;
+}
+#quick-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #593696;
+  background: white;
+  border: 1px solid #b7a7cf;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#quick-open svg {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 360px) {
+  #quick-open svg {
+    display: none;
+  }
+}
+#quick-open[hidden] {
+  display: none;
+}
+.new-entry .app-header:has(#mode-badge:not(.sync-warning)) {
+  display: none !important;
+}
+#entry-form.quick-mode > :not(.entry-type):not(#quick-content) {
+  display: none !important;
+}
+#entry-form.quick-mode {
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+.new-entry #entry-form .entry-type {
+  margin: 0 0 12px;
+}
+#quick-open[aria-pressed='true'] {
+  border: 2px solid #593696;
+  color: #593696;
+}
+#quick-open[aria-pressed='false'] {
+  border: 2px solid var(--line);
+  color: var(--muted);
+  background: #f2f1f4;
+}
+.new-entry .entry-panel {
+  padding: 15px;
+}
+.new-entry #entry-form {
+  padding: 0;
+  margin: 0;
+}
+#catalog-list .catalog-identity strong,
+#entry-form .entry-type button,
+#entry-form #quick-open {
+  font-size: 16px;
+  font-weight: 600;
+}
+#catalog-list .type-tag {
+  font-size: 13px;
+  font-weight: 600;
+}
+@media (max-width: 410px) {
+  #overview #calendar-panel .calendar-scroll {
+    width: calc(100% + 18px);
+    margin-inline: -9px;
+    overflow-x: auto;
+  }
+  #overview #calendar-panel :is(.calendar-weekdays, .revenue-calendar) {
+    min-width: 308px;
+    gap: 4px clamp(0px, calc((100% - 309px) / 6), 4px);
+    padding-inline: 0;
+    width: 100%;
+    margin-inline: auto;
+  }
+}

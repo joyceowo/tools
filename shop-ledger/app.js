@@ -4,12 +4,13 @@ import {setupDiscardConfirmation} from './discard-confirmation.js';
 import {setupRecordSwipe} from './record-swipe.js';
 import {setupTransactionTools} from './transaction-tools.js';
 import {setupTransactionPeriod} from './transaction-period.js';
-import {annualWindow,assertEntryDate,assertAnnualSupport,yearAvailability} from './annual-window.js';
+import {annualWindow,assertEntryDate,assertAnnualSupport} from './annual-window.js';
 import {isStandalone,launchConnectionUrl,setupPwa} from './pwa.js';
-import {comparisonTone} from './chart-design.js';
+import {setupOverview} from './overview-summary.js';
+import {setupQuickEntry} from './quick-entry.js';
 import {appStatusMessage} from './compact-report-ui.js';
 import {periodLabel} from './period-display.js';
-import { categories, sheetId, validDate, cents, validateRow, totals, shiftDay, taipeiDay, storeName, storeKey, storeLabel } from './ledger.js';
+import { categories, sheetId, validDate, cents, validateRow, shiftDay, taipeiDay, storeName, storeKey, storeLabel } from './ledger.js';
 import { sendGoogle, assertGoogleReply, localRelayAvailable } from './connection.js';
 import {createLedgerClient} from './ledger-client.js';
 import {createLedgerCache} from './ledger-cache.js';
@@ -19,11 +20,10 @@ import {createBalanceCalendar} from './balance-calendar.js';
 import {createDemoRows} from './demo.js';
 import {createStorePicker} from './store-picker.js';
 import {ensureCatalog,validateCatalog,editCatalog,catalogItems,moveCatalogItem,normalizeRows,resolveName,reportScope,reportStoreLabel} from './catalog.js';
-import {checkedRange,presetRange,limitedReportPeriod,annualRange,rangeRows,previousRange,compareRanges} from './reporting.js';
+import {checkedRange,presetRange,limitedReportPeriod,rangeRows} from './reporting.js';
 const $ = id => document.getElementById(id);
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = value => new Intl.NumberFormat('zh-TW', {maximumFractionDigits:2}).format(value);
-const overviewPercent = new Intl.NumberFormat('zh-TW', {maximumFractionDigits:0,signDisplay:'exceptZero'});
 let today = taipeiDay();
 const storage = { get(key, fallback = null) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }, set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { toast('此瀏覽器無法保存設定，關閉分頁前請保留連接連結。'); } }, remove(key) { try {localStorage.removeItem(key);} catch {} } };
 let config = null, demo = true, rows = [], ready = true, page = 1, entryType = 'expense', editing = null, pendingDelete = null, busy = false, lastSync = null, syncFailed = false;
@@ -92,7 +92,7 @@ function returnToReportMenu(){
  activateDestination('#annual',{fromHistory:true});
 }
 const reports=createReports({today,onNavigate:rememberReport,onBack:returnToReportMenu,onStore:selectStore,onContextChange:syncScope,getPeriod:()=>$('range-preset').value,onPeriod:value=>applyRange(presetRange(value,today),value),onLimitedPeriod:()=>{const next=limitedReportPeriod(range,today,$('range-preset').value);applyRange(next.range,next.value);},onRange:next=>openRecords(next),onMonth:month=>{try{openRecords(monthRange(month));}catch(e){toast(e.message);}},onCategory:(name,type,categoryRange=range)=>openRecords(categoryRange,name,type)});
-const balanceCalendar=createBalanceCalendar({today});
+const balanceCalendar=createBalanceCalendar({today,onPeriod:setupOverview($('period-box'))});
 const transactionTools=setupTransactionTools({getRows:displayRows,onChange:({resetScroll=false}={})=>{page=1;renderTable();if(resetScroll)window.scrollTo({top:0,behavior:'instant'});}});
 const transactionPeriod=setupTransactionPeriod({getRange:()=>range,getToday:()=>today,getWindow:()=>annualCoverage,onApply:applyRange});
 function renderStorePicker(currentStore=$('entry-store').value){
@@ -178,12 +178,68 @@ function updateDateBounds(){
 }
 function updateEntryAction(){$('save-button').textContent=busy?'正在確認儲存…':editing?'✓ 儲存修改':entryType==='income'?'儲存收入':'儲存支出';}
 function setBusy(value) { updateDateBounds();busy=value; $('entry-form').querySelectorAll('button,input,select,textarea').forEach(el=>el.disabled=value || (!demo&&(!ready||refreshBusy))); $('cancel-edit').disabled=value||refreshBusy;updateEntryAction();syncEntryHeading(); }
+let quickMode=true;
+const quick=setupQuickEntry($('quick-content'),storage,saveQuick);
+$('quick-open').onclick=()=>{quickMode=true;syncQuick();};
+function syncQuick(){
+ const entering=location.hash==='#entry-panel'&&!editing;
+ const active=entering&&quickMode;
+ document.body.classList.toggle('new-entry',entering);
+ $('quick-open').hidden=!entering;
+ $('quick-open').setAttribute('aria-pressed',String(active));
+ $('entry-form').classList.toggle('quick-mode',active);
+ $('entry-form').noValidate=active;
+ $('quick-content').hidden=!active;
+ $('quick-content').inert=busy||refreshBusy||!ready;
+ document.querySelectorAll('.entry-type [data-type]').forEach(b=>{
+  const selected=!active&&b.dataset.type===entryType;
+  b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected));
+ });
+ if(active&&catalog)quick.render(catalogKey(),catalog,displayRows(),today,annualCoverage);
+}
+
+async function saveQuick(date,store,items,batch){
+ if(busy||refreshBusy||!ready||catalogBusy)throw Error('請等待帳本同步完成。');
+ assertEntryDate(date,annualCoverage);
+ if(!catalog.stores.some(s=>s.active&&s.name===store))throw Error('請選擇啟用中的門市。');
+ const updatedAt=new Date().toISOString();
+ const records=items.map(([name,amount,type],i)=>{
+  const category=resolveName(catalog,'categories',name,type);
+  if(catalog.categories.some(c=>c.name===category&&c.type===type&&!c.active))throw Error(category+' 已停用，請先到管理頁啟用。');
+  return validateRow({id:batch+'_'+i,date,type,category,store,amount,note:'',updatedAt});
+ });
+ const next=ensureCatalog(catalog,records);
+ setBusy(true);
+ const finish=window.appLoading.start('正在儲存收支…');
+ try{
+  if(demo){
+   rows=rows.concat(records);
+   catalog=next;
+   storage.set('jelly-demo-records-v3',rows);
+   storage.set(catalogKey(),catalog);
+  }else{
+   const result=await request(config,'batch',{records,expectedRevision:catalogRevision});
+   const ids=new Set(result.map(r=>r.id));
+   if(!records.every(r=>ids.has(r.id)))throw Error('未收到全部記錄的確認，請重試。');
+   rows=result;lastSync=Date.now();syncFailed=false;
+  }
+  quick.clearSaved();
+  render();
+  toast('已儲存 '+store+' '+records.length+' 筆收支'+(demo?'（示範帳本）':''));
+ }catch(error){
+  if(error.message.includes('不支援的操作'))throw Error('快速記帳需要更新 Google 試算表連接程式 Code.gs，請保留原 ID、密碼並部署新版本。');
+  throw error;
+ }finally{finish();setBusy(false);}
+}
+
 function syncEntryHeading(){
+ syncQuick();
  const inEntry=location.hash==='#entry-panel';
  $('cancel-edit').hidden=!(inEntry&&editing);
  if(inEntry)$('page-title').textContent=editing?'修改記錄':pageTitles['entry-panel'];
 }
 function renderSyncState(){
+  $('mode-badge').classList.toggle('sync-warning',!demo&&(!ready||refreshBusy||syncFailed));
   $('mode-badge').textContent=demo?'示範帳本':refreshBusy?'同步中':syncFailed?'同步失敗':ready?'已連接':'尚未連接';
   $('app-status').textContent=appStatusMessage({demo,ready,syncFailed:syncFailed&&!refreshBusy});$('app-status').hidden=!$('app-status').textContent;
   $('sync-label').textContent=demo?'示範帳本僅保存在此裝置':refreshBusy?'同步中':syncFailed?'上次更新失敗':lastSync?'已同步':'尚未同步';
@@ -204,19 +260,7 @@ function render() {
   $('range-start').value=range.start;$('range-end').value=range.end;$('range-context').textContent=periodLabel(range,today);
   syncScope();
   if(destination==='#overview'){
-   const selected=scopedRows(),current=annualRange(Number(today.slice(0,4)),today),summary=totals(rangeRows(selected,current));
-   const comparisons=compareRanges(selected,current,previousRange(current,'year'));
-   for(const row of comparisons){
-    const change=$(row.metric+'-change'),percent=row.percent;
-    change.textContent=percent===null?'—':overviewPercent.format(percent)+'%';
-    change.className='comparison-change '+comparisonTone(row.metric,percent);
-    const reason=yearAvailability(annualCoverage,Number(today.slice(0,4)))||yearAvailability(annualCoverage,Number(today.slice(0,4))-1)||(!row.currentCount?'今年無記錄':!row.previousCount?'去年同期無記錄':row.previous===0?'去年同期為零，不計比例':row.previous<0?'去年同期為負值，不計比例':'');
-    change.setAttribute('aria-label','較去年同期增減：'+(percent===null?reason:change.textContent));
-   }
-   $('overview-year-title').textContent=today.slice(0,4)+' 年累計';
-   for(const key of ['income','expense','balance'])$(key+'-value').innerHTML=yearAvailability(annualCoverage,Number(today.slice(0,4)))?'—':money(summary[key]/100).split('.').map((part,i)=>'<span>'+(i?'.':'')+part+'</span>').join('');
-   $('balance-value').classList.toggle('negative-amount',summary.balance<0);
-
+   const selected=scopedRows();
    balanceCalendar.render({rows:selected,today,coverage:annualCoverage});
   }else if(destination==='#transactions')renderTable();
   else if(destination==='#annual')renderReports();
@@ -367,13 +411,14 @@ $('settings-import-link').onclick=()=>{
   }catch(e){showError('settings-error',e.message);}
 };
 $('toggle-key').onclick=()=>{const hide=$('settings-key').type==='password';$('settings-key').type=hide?'text':'password';$('toggle-key').textContent=hide?'隱藏':'顯示';};
-document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{setType(b.dataset.type);pendingId=null;storeDraft();});
+document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{quickMode=false;setType(b.dataset.type);syncQuick();pendingId=null;storeDraft();});
 function activateDestination(hash,{fromHistory=false,resetScroll=false}={}){
  const id=hash.slice(1),destination=pageTitles[id]?id:'overview';
  if(activeScrollKey)pageScroll.set(activeScrollKey,window.scrollY);
  catalogSorter.cancel();transactionTools.close();transactionPeriod.close();
  $('transaction-tools').hidden=destination!=='transactions';
  if(destination==='annual'&&fromHistory)reports.restoreView(history.state?.reportView||null);
+ if(destination==='entry-panel'&&activeDestination!==destination&&!editing)quickMode=!(activeDestination===null&&($('entry-amount').value||$('entry-note').value));
  activeDestination=destination;
  activeScrollKey=destination==='annual'?'annual:'+(reports.isHome()?'menu':reports.getView()):destination;
  document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.id!==destination);
@@ -432,7 +477,7 @@ recordsMedia.addEventListener('change',()=>{
 });
 $('entry-form').addEventListener('input',()=>{pendingId=null;storeDraft();});
 $('entry-form').addEventListener('submit',async e=>{
-  e.preventDefault();if(busy||refreshBusy||(!demo&&!ready))return;
+  e.preventDefault();if(quickMode&&!editing||busy||refreshBusy||(!demo&&!ready))return;
   let finishLoading=()=>{},saving=false;
   try{
     if(taipeiDay().slice(0,4)!==today.slice(0,4))throw Error('年度已切換，請先重新整理帳本；輸入內容已保留。');

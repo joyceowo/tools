@@ -19,7 +19,7 @@ function doPost(e) {
     if (LEDGER_SHEET_ID.startsWith('__') || LEDGER_ACCESS_KEY.startsWith('__') || !/^[\w-]{24,128}$/.test(LEDGER_ACCESS_KEY)) throw ledgerError_('NOT_CONFIGURED','請先設定試算表 ID 與連接密碼。');
     if (body.key !== LEDGER_ACCESS_KEY) throw ledgerError_('KEY_MISMATCH','連接密碼與已部署程式不同。');
     if (body.sheet !== LEDGER_SHEET_ID) throw ledgerError_('SHEET_MISMATCH','試算表 ID 與已部署程式不同。');
-    if (['diagnose','list','create','update','delete','catalog'].indexOf(body.action) < 0) throw new Error('不支援的操作。');
+    if (['diagnose','list','create','batch','update','delete','catalog'].indexOf(body.action) < 0) throw new Error('不支援的操作。');
     lock = LockService.getScriptLock();
     if (!lock.tryLock(15000)) throw new Error('帳本正忙碌，請稍後重試。');
     let book;
@@ -75,7 +75,9 @@ function doPost(e) {
       tabs.forEach(function(t){if(ledgerInitialize_(book,t))initialized=true;});
       if(initialized)SpreadsheetApp.flush();
     }
-    if (body.action !== 'list') {
+    if(body.action==='batch'){
+      ledgerBatch_(book,body,tabs,ids,settings);
+    }else if (body.action !== 'list') {
       const r = body.record;
       if (!r || typeof r.id !== 'string' || !/^[\w-]{1,100}$/.test(r.id)) throw new Error('記錄 ID 無效。');
       const targetYear=body.action==='create'?Number(String(r.date).slice(0,4)):body.originalYear;
@@ -129,6 +131,50 @@ function ledgerInitialize_(book,tab){
   ledgerEnsureWidth_(sheet);sheet.getRange(1,1,1,8).setValues([LEDGER_HEADERS]);sheet.setFrozenRows(1);
   sheet.getRange('A:D').setNumberFormat('@');sheet.getRange('F:H').setNumberFormat('@');sheet.getRange('E:E').setNumberFormat('#,##0.00');
   tab.width=8;return true;
+}
+// Validate the entire group under the existing script lock before writing any rows.
+function ledgerBatch_(book,body,tabs,ids,settings){
+  const records=body.records;
+  if(!Array.isArray(records)||!records.length)throw Error('請新增收支。');
+  const seen=new Set(),first=records[0];
+  records.forEach(function(r){
+    ledgerValidate_(r);
+    if(!r.store||!r.store.trim()||r.store!==first.store||r.date!==first.date)throw Error('快速記帳須為同門市、同日期。');
+    if(seen.has(r.id))throw Error('記錄 ID 重複。');
+    seen.add(r.id);
+  });
+  const tab=tabs.find(t=>t.year===Number(first.date.slice(0,4)));
+  if(!tab)throw Error('日期超出年度範圍。');
+  if(records.some(r=>ids[r.id])){
+    const existing=new Map(tab.rows.map(r=>[r.id,r]));
+    if(records.every(r=>existing.has(r.id)&&ledgerSame_(r,existing.get(r.id))))return;
+    throw Error('部分記錄已存在或已修改，請重新整理後確認。');
+  }
+  if(settings.revision!==body.expectedRevision)throw ledgerError_('CATALOG_CONFLICT','門市或分類已變更，請重新整理。');
+  const catalog=settings.catalog;
+  if(catalog){
+    const store=catalog.stores.find(s=>s.name===first.store||s.aliases.includes(first.store));
+    if(store&&!store.active)throw Error('門市已停用。');
+    const count=catalog.categories.length;
+    records.forEach(function(r){
+      const item=catalog.categories.find(c=>c.type===r.type&&(c.name===r.category||c.aliases.includes(r.category)));
+      if(item&&!item.active)throw Error('分類已停用。');
+      if(!item)catalog.categories.push({id:'cat-'+r.id,name:r.category,aliases:[],active:true,type:r.type});
+    });
+    if(count!==catalog.categories.length){
+      settings.catalog=ledgerCatalogValidate_(catalog);
+      book.getSheetByName('日日果凍設定').getRange(2,1,1,2).setValues([[++settings.revision,JSON.stringify(settings.catalog)]]);
+    }
+  }
+  ledgerInitialize_(book,tab);
+  const sheet=tab.sheet,stamp=new Date().toISOString(),last=sheet.getLastRow();
+  ledgerStoreColumn_(sheet,tab.width);
+  const required=last+records.length;
+  if(required>sheet.getMaxRows())sheet.insertRowsAfter(sheet.getMaxRows(),required-sheet.getMaxRows());
+  const data=records.map(r=>ledgerValues_(r,stamp));
+  sheet.getRange(last+1,1,data.length,8).setValues(data);
+  SpreadsheetApp.flush();
+  data.forEach(v=>tab.rows.push(ledgerRecord_(v)));
 }
 function ledgerExpected_(body,current){
   if(body.expectedUpdatedAt!==current.updatedAt||!body.expectedRecord||body.expectedRecord.id!==current.id||!ledgerSame_(body.expectedRecord,current))throw ledgerError_('RECORD_CONFLICT','這筆資料已在其他裝置或試算表修改，請重新整理確認後再編輯。輸入內容已保留。');
