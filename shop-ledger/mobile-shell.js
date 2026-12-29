@@ -8,7 +8,7 @@ export function setupMobileShell(){
   root.style.setProperty('--record-toolbar-height',document.body.classList.contains('transactions-page')&&innerWidth<=760?scope.getBoundingClientRect().height+'px':'0px');
   root.style.setProperty('--report-toolbar-height',document.body.classList.contains('report-detail-page')&&innerWidth<=760?reportPeriod.getBoundingClientRect().height+'px':'0px');
   const viewport=window.visualViewport,height=viewport?.height||innerHeight;
-  const typing=document.activeElement?.matches('input:not([type=checkbox]),textarea,select');
+  const typing=(document.activeElement?.shadowRoot?.activeElement||document.activeElement)?.matches('input:not([type=checkbox]),textarea,select');
   if(!typing)largestHeight=innerHeight;
   const keyboard=typing&&largestHeight-height>140;
   document.body.classList.toggle('keyboard-open',Boolean(keyboard));

@@ -1,3 +1,4 @@
+import {setupGroupedRecords} from './grouped-records.js';
 import {setupCatalogSort} from './catalog-sort.js';
 import {setupMobileShell} from './mobile-shell.js';
 import {setupDiscardConfirmation} from './discard-confirmation.js';
@@ -38,17 +39,6 @@ const confirmDiscard = setupDiscardConfirmation();
 const recordsMedia=window.matchMedia('(max-width:760px)');
 setupRecordSwipe($('records-body'), recordsMedia);
 let recordLimit=20;
-let recordViewportAnchor=null,recordLayoutMobile=recordsMedia.matches,recordScrollFrame=null;
-function rememberRecordAnchor(){
- if(activeDestination!=='transactions'||recordsMedia.matches!==recordLayoutMobile)return;
- const edge=Math.max(0,$('scope-panel').getBoundingClientRect().bottom);
- const node=[...$('records-body').querySelectorAll('[data-record-id]')].find(n=>n.getBoundingClientRect().bottom>edge);
- if(node)recordViewportAnchor={id:node.dataset.recordId,top:node.getBoundingClientRect().top};
-}
-window.addEventListener('scroll',()=>{
- if(recordScrollFrame!==null)return;
- recordScrollFrame=requestAnimationFrame(()=>{recordScrollFrame=null;rememberRecordAnchor();});
-},{passive:true});
 const restoreCatalogScroll=()=>requestAnimationFrame(()=>window.scrollTo({top:catalogScroll,behavior:'instant'}));
 let storeScope='*',range=presetRange('month',today),catalog=null,catalogRevision=0,catalogSupported=false,catalogBusy=false,managementKind='stores',catalogEditing=null;
 let normalizedSource=null,normalizedCatalog=null,normalizedRows=[],catalogSource=null,catalogInput=null,pickerCatalog=null,pickerRows=null;
@@ -198,40 +188,52 @@ function syncQuick(){
  if(active&&catalog)quick.render(catalogKey(),catalog,displayRows(),today,annualCoverage);
 }
 
-async function saveQuick(date,store,items,batch){
- if(busy||refreshBusy||!ready||catalogBusy)throw Error('請等待帳本同步完成。');
+const grouped=setupGroupedRecords({$,escapeHtml,money,confirmDiscard,commit:commitRecords,
+ getState:()=>({view:displayRows(),rows,catalog,annualCoverage,revision:catalogRevision,blocked:busy||refreshBusy||!ready})});
+
+async function saveQuick(date,groups,batch){
  assertEntryDate(date,annualCoverage);
- if(!catalog.stores.some(s=>s.active&&s.name===store))throw Error('請選擇啟用中的門市。');
+ let index=0;
  const updatedAt=new Date().toISOString();
- const records=items.map(([name,amount,type],i)=>{
-  const category=resolveName(catalog,'categories',name,type);
-  if(catalog.categories.some(c=>c.name===category&&c.type===type&&!c.active))throw Error(category+' 已停用，請先到管理頁啟用。');
-  return validateRow({id:batch+'_'+i,date,type,category,store,amount,note:'',updatedAt});
+ const records=groups.flatMap(([store,items])=>{
+  if(store!=='共同支出'&&!catalog.stores.some(s=>s.active&&s.name===store))throw Error('請選擇啟用中的門市。');
+  return items.map(([name,amount,type])=>{
+   const category=resolveName(catalog,'categories',name,type);
+   if(catalog.categories.some(c=>c.name===category&&c.type===type&&!c.active))throw Error(category+' 已停用，請先到管理頁啟用。');
+   return validateRow({id:batch+'_'+index++,date,type,category,store,amount,note:'',updatedAt});
+  });
  });
+ await commitRecords(records);
+}
+
+async function commitRecords(records,edit=null){
+ if(busy||refreshBusy||!ready||catalogBusy)throw Error('請等待帳本同步完成。');
+ const oldIds=new Set(edit?.expectedRecords.map(r=>r.id));
  const next=ensureCatalog(catalog,records);
  setBusy(true);
- const finish=window.appLoading.start('正在儲存收支…');
+ const finish=edit?()=>{}:window.appLoading.start('正在儲存收支…');
  try{
   if(demo){
-   rows=rows.concat(records);
-   catalog=next;
-   storage.set('jelly-demo-records-v3',rows);
-   storage.set(catalogKey(),catalog);
+   const saved=rows.filter(r=>!oldIds.has(r.id));
+   saved.splice(edit?rows.findIndex(r=>oldIds.has(r.id)):saved.length,0,...records);
+   try{localStorage.setItem('jelly-demo-records-v3',JSON.stringify(saved))}catch{throw Error('裝置儲存空間不足，未儲存帳目。')}
+   rows=saved;catalog=next;storage.set(catalogKey(),catalog);
   }else{
-   const result=await request(config,'batch',{records,expectedRevision:catalogRevision});
-   const ids=new Set(result.map(r=>r.id));
-   if(!records.every(r=>ids.has(r.id)))throw Error('未收到全部記錄的確認，請重試。');
+   const result=await request(config,edit?'dayUpdate':'batch',{records,expectedRevision:catalogRevision,...edit});
+   const byId=new Map(result.map(r=>[r.id,r]));
+   const fields=['date','store','category','amount','type','note'];
+   if(!records.every(r=>fields.every(k=>byId.get(r.id)?.[k]===r[k]))||
+      [...oldIds].some(id=>!records.some(r=>r.id===id)&&byId.has(id)))throw Error('未收到全部記錄的確認，請重新整理確認。');
    rows=result;lastSync=Date.now();syncFailed=false;
   }
-  quick.clearSaved();
+  if(!edit)quick.clearSaved();
   render();
-  toast('已儲存 '+store+' '+records.length+' 筆收支'+(demo?'（示範帳本）':''));
+  toast((edit?'已更新 '+records[0].date.slice(5).replace('-','/')+' 當日帳目':'已儲存 '+new Set(records.map(r=>r.store)).size+' 間門市')+(demo?'（示範帳本）':''));
  }catch(error){
-  if(error.message.includes('不支援的操作'))throw Error('快速記帳需要更新 Google 試算表連接程式 Code.gs，請保留原 ID、密碼並部署新版本。');
+  if(/不支援的操作|同門市、同日期/.test(error.message))throw Error('請先更新 Google 試算表連接程式 Code.gs，保留原 ID、密碼並部署新版本。');
   throw error;
  }finally{finish();setBusy(false);}
 }
-
 function syncEntryHeading(){
  syncQuick();
  const inEntry=location.hash==='#entry-panel';
@@ -307,51 +309,29 @@ function syncScope(){
  $('report-store-note').hidden=true;$('range-context').textContent=periodLabel(range,today);
 }
 
-function renderTable({append=false}={}) {
+function renderTable() {
   const summary=$('table-summary');
-  const expanded=new Set([...$('records-body').querySelectorAll('tr[data-record-id]:has(details[open])')].map(n=>n.dataset.recordId));
   const type=$('filter-type').value,category=$('filter-category').value,search=$('filter-search').value.trim().toLowerCase();
   const source=reportData().rows,context=JSON.stringify([storeScope,range.start,range.end,type,category,search]);
   if(tableContext!==context){
-   page=1;recordLimit=20;recordViewportAnchor=null;pageScroll.set('transactions',0);append=false;
+   page=1;recordLimit=20;pageScroll.set('transactions',0);
    if(activeDestination==='transactions')window.scrollTo({top:0,behavior:'instant'});
   }
   if(tableSource!==source||tableContext!==context){
-   tableRows=rangeRows(source,range).filter(r=>(type==='all'||r.type===type)&&(!category||r.category===category)&&(!search||(r.category+' '+r.note+' '+storeLabel(storeKey(r))).toLowerCase().includes(search))).sort((a,b)=>b.date.localeCompare(a.date)||b.updatedAt.localeCompare(a.updatedAt));
+   tableRows=rangeRows(source,range).filter(r=>(type==='all'||r.type===type)&&(!category||r.category===category)&&(!search||(r.category+' '+r.note+' '+storeLabel(storeKey(r))).toLowerCase().includes(search))).sort((a,b)=>b.date.localeCompare(a.date));
    tableSource=source;tableContext=context;
   }
   const filtered=tableRows;
-  const pages=Math.max(1,Math.ceil(filtered.length/20));page=Math.min(page,pages);
   $('row-count').textContent=filtered.length;
-  const mobile=recordsMedia.matches,start=mobile?0:(page-1)*20,end=Math.min(filtered.length,mobile?recordLimit:page*20);
-  summary.textContent=(mobile?'查詢共 ':'共 ')+filtered.length+' 筆';
-  $('page-label').textContent=page+' / '+pages;$('prev-page').disabled=page<=1;$('next-page').disabled=page>=pages;
-  $('records-pagination').hidden=mobile||!filtered.length;
-  $('records-page-range').textContent='第 '+(start+1)+'–'+end+' 筆';
-  $('records-more').hidden=!mobile||!filtered.length;
-  $('records-progress').textContent=end<filtered.length?'已顯示 '+end+'／'+filtered.length+' 筆':'已顯示全部 '+filtered.length+' 筆';
-  $('records-load-more').hidden=end>=filtered.length;
-  const existing=append?$('records-body').querySelectorAll('[data-record-id]').length:0;
-  let previousDate=existing?filtered[existing-1]?.date:null;
-  const markup=filtered.slice(append?existing:start,end).map(r=>{
-    const store=storeLabel(storeKey(r)),label=escapeHtml(r.date+' '+store+' '+r.category);
-    const storeMarkup=`<span class="record-store">${escapeHtml(store)}</span>`;
-    const note=r.note?`<details class="record-note"><summary class="category-note" aria-label="${label}，完整備註">${mobile?storeMarkup+'<span class="record-meta-separator" aria-hidden="true">·</span>':''}<span class="record-note-preview">${escapeHtml(r.note)}</span>${mobile?'<span class="record-note-toggle" aria-hidden="true">⌄</span>':''}</summary><p class="record-full-note">${escapeHtml(r.note)}</p></details>`:'';
-    const heading=r.date!==previousDate?`<tr class="record-date-heading"><th colspan="5"><time datetime="${escapeHtml(r.date)}">${escapeHtml(r.date.replaceAll('-','/'))}</time></th></tr>`:'';previousDate=r.date;
-    return heading+`<tr data-record-id="${escapeHtml(r.id)}"><td class="record-meta"><time datetime="${escapeHtml(r.date)}">${escapeHtml(r.date)}</time>${mobile?(note||storeMarkup):storeMarkup}</td>
-      <td><div class="category-cell"><div class="category-name"><button type="button" class="record-category" data-open-record="${escapeHtml(r.id)}" aria-label="查看或修改 ${label}">${escapeHtml(r.category)}</button>${mobile?'':note}</div></div></td>
-      <td class="record-type"><span class="type-tag ${r.type==='expense'?'expense-tag':''}">${r.type==='income'?'收入':'支出'}</span></td>
-      <td class="amount-cell ${r.type}-amount">${r.type==='income'?'+':'−'} ${money(r.amount)}</td>
-      <td><div class="record-actions"><button type="button" class="row-action" data-edit="${escapeHtml(r.id)}" aria-label="修改 ${label}">修改</button><button type="button" class="row-action" data-delete="${escapeHtml(r.id)}" aria-label="刪除 ${label}">刪除</button></div></td></tr>`;
-  }).join('');
-  // Keep the single live count node when replacing a date heading that contains it.
-  if(!append)$('record-active-filters').append(summary);
-  if(append)$('records-body').insertAdjacentHTML('beforeend',markup);
-  else $('records-body').innerHTML=filtered.length?markup:'<tr><td class="empty-cell" colspan="5">'+(!demo&&!ready?'連接試算表後，就能看到你的帳本。':'本期間沒有符合條件的記錄。<br><button type="button" id="records-adjust-period" class="text-button">調整期間</button>')+'</td></tr>';
-  if(mobile&&filtered.length)$('records-body').querySelector('.record-date-heading th').append(summary);
+  summary.textContent='共 '+filtered.length+' 筆';
+  let end=Math.min(recordLimit,filtered.length);
+  // Keep a whole date on screen, including stores beyond the page boundary.
+  while(end<filtered.length&&filtered[end].date===filtered[end-1].date)end++;
+  recordLimit=Math.max(recordLimit,end);
+  grouped(filtered.slice(0,end));
+  $('records-more').hidden=end===filtered.length;
+  $('records-progress').textContent='已顯示 '+end+'／'+filtered.length+' 筆';
   transactionTools.render();
-  if(!append)for(const node of $('records-body').querySelectorAll('tr[data-record-id]'))if(expanded.has(node.dataset.recordId)&&node.querySelector('details'))node.querySelector('details').open=true;
-  requestAnimationFrame(rememberRecordAnchor);
 }
 // Yield a paint so even local saves show feedback without an artificial delay.
 const feedbackPaint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -455,27 +435,13 @@ $('range-preset').onchange=()=>{const preset=$('range-preset').value;if(preset==
 $('range-apply').onclick=()=>{try{applyRange({start:$('range-start').value,end:$('range-end').value});$('range-details').open=true;}catch(e){showError('range-error',e.message);}};
 ['filter-type','filter-category','filter-search'].forEach(id=>$(id).addEventListener('input',()=>{page=1;renderTable();}));
 $('clear-filters').onclick=()=>{$('filter-category').value='';$('filter-type').value='all';$('filter-search').value='';page=1;renderTable();};
-function turnRecordsPage(step){page+=step;renderTable();$('records-start').scrollIntoView({block:'start',behavior:'instant'});$('records-body').querySelector('[data-open-record]')?.focus({preventScroll:true});}
-$('prev-page').onclick=()=>turnRecordsPage(-1);$('next-page').onclick=()=>turnRecordsPage(1);$('refresh-button').onclick=refresh;
+$('refresh-button').onclick=refresh;
 $('records-load-more').onclick=()=>{
- const top=window.scrollY,previous=$('records-body').querySelectorAll('[data-record-id]').length;
- recordLimit+=20;renderTable({append:true});window.scrollTo({top,behavior:'instant'});
- $('records-body').querySelectorAll('[data-open-record]')[previous]?.focus({preventScroll:true});
+ const previous=$('groups').querySelectorAll('.gDay').length;
+ recordLimit+=20;renderTable();
+ $('groups').querySelectorAll('.gDay>summary')[previous]?.focus();
 };
-recordsMedia.addEventListener('change',()=>{
- if(location.hash!=='#transactions'){
-  const index=tableRows.findIndex(r=>r.id===recordViewportAnchor?.id);
-  if(recordsMedia.matches)recordLimit=Math.max(recordLimit,page*20);else if(index>=0)page=Math.floor(index/20)+1;
-  recordLayoutMobile=recordsMedia.matches;return;
- }
- const nodes=[...$('records-body').querySelectorAll('[data-record-id]')],saved=recordViewportAnchor,anchor=nodes.find(n=>n.dataset.recordId===saved?.id)||nodes.find(n=>n.getBoundingClientRect().bottom>Math.max(0,$('scope-panel').getBoundingClientRect().bottom))||nodes[0];
- const index=tableRows.findIndex(r=>r.id===anchor?.dataset.recordId),top=saved?.id===anchor?.dataset.recordId?saved.top:anchor?.getBoundingClientRect().top;
- if(recordsMedia.matches)recordLimit=Math.max(recordLimit,page*20);else if(index>=0)page=Math.floor(index/20)+1;
- recordLayoutMobile=recordsMedia.matches;
- renderTable();const next=[...$('records-body').querySelectorAll('[data-record-id]')].find(n=>n.dataset.recordId===anchor?.dataset.recordId);
- if(next&&top!==undefined)window.scrollBy({top:next.getBoundingClientRect().top-top,behavior:'instant'});
-});
-$('entry-form').addEventListener('input',()=>{pendingId=null;storeDraft();});
+$('entry-form').addEventListener('input',e=>{if(e.target===$('quick-content'))return;pendingId=null;storeDraft();});
 $('entry-form').addEventListener('submit',async e=>{
   e.preventDefault();if(quickMode&&!editing||busy||refreshBusy||(!demo&&!ready))return;
   let finishLoading=()=>{},saving=false;

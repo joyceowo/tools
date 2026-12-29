@@ -3,7 +3,7 @@ export function setupRecordSwipe(body, mobile) {
   let start = null;
   let openRow = null;
   let ignoreClickUntil = 0;
-  const rowAt = target => target.closest?.('tr[data-record-id]');
+  const rowAt = target => target.closest?.('tr[data-record-id]') || target.closest?.('.gSwipe[data-record-id]');
   const close = () => {
     openRow?.classList.remove('swipe-open');
     openRow = null;

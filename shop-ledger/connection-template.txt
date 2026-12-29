@@ -19,7 +19,7 @@ function doPost(e) {
     if (LEDGER_SHEET_ID.startsWith('__') || LEDGER_ACCESS_KEY.startsWith('__') || !/^[\w-]{24,128}$/.test(LEDGER_ACCESS_KEY)) throw ledgerError_('NOT_CONFIGURED','請先設定試算表 ID 與連接密碼。');
     if (body.key !== LEDGER_ACCESS_KEY) throw ledgerError_('KEY_MISMATCH','連接密碼與已部署程式不同。');
     if (body.sheet !== LEDGER_SHEET_ID) throw ledgerError_('SHEET_MISMATCH','試算表 ID 與已部署程式不同。');
-    if (['diagnose','list','create','batch','update','delete','catalog'].indexOf(body.action) < 0) throw new Error('不支援的操作。');
+    if (['diagnose','list','create','batch','dayUpdate','update','delete','catalog'].indexOf(body.action) < 0) throw new Error('不支援的操作。');
     lock = LockService.getScriptLock();
     if (!lock.tryLock(15000)) throw new Error('帳本正忙碌，請稍後重試。');
     let book;
@@ -75,7 +75,9 @@ function doPost(e) {
       tabs.forEach(function(t){if(ledgerInitialize_(book,t))initialized=true;});
       if(initialized)SpreadsheetApp.flush();
     }
-    if(body.action==='batch'){
+    if(body.action==='dayUpdate'){
+      ledgerDayUpdate_(book,body,tabs,ids,settings);
+    }else if(body.action==='batch'){
       ledgerBatch_(book,body,tabs,ids,settings);
     }else if (body.action !== 'list') {
       const r = body.record;
@@ -139,7 +141,7 @@ function ledgerBatch_(book,body,tabs,ids,settings){
   const seen=new Set(),first=records[0];
   records.forEach(function(r){
     ledgerValidate_(r);
-    if(!r.store||!r.store.trim()||r.store!==first.store||r.date!==first.date)throw Error('快速記帳須為同門市、同日期。');
+    if(!r.store||!r.store.trim()||r.date!==first.date)throw Error('快速記帳須為同日期。');
     if(seen.has(r.id))throw Error('記錄 ID 重複。');
     seen.add(r.id);
   });
@@ -150,22 +152,7 @@ function ledgerBatch_(book,body,tabs,ids,settings){
     if(records.every(r=>existing.has(r.id)&&ledgerSame_(r,existing.get(r.id))))return;
     throw Error('部分記錄已存在或已修改，請重新整理後確認。');
   }
-  if(settings.revision!==body.expectedRevision)throw ledgerError_('CATALOG_CONFLICT','門市或分類已變更，請重新整理。');
-  const catalog=settings.catalog;
-  if(catalog){
-    const store=catalog.stores.find(s=>s.name===first.store||s.aliases.includes(first.store));
-    if(store&&!store.active)throw Error('門市已停用。');
-    const count=catalog.categories.length;
-    records.forEach(function(r){
-      const item=catalog.categories.find(c=>c.type===r.type&&(c.name===r.category||c.aliases.includes(r.category)));
-      if(item&&!item.active)throw Error('分類已停用。');
-      if(!item)catalog.categories.push({id:'cat-'+r.id,name:r.category,aliases:[],active:true,type:r.type});
-    });
-    if(count!==catalog.categories.length){
-      settings.catalog=ledgerCatalogValidate_(catalog);
-      book.getSheetByName('日日果凍設定').getRange(2,1,1,2).setValues([[++settings.revision,JSON.stringify(settings.catalog)]]);
-    }
-  }
+  ledgerCheckBatchCatalog_(book,body,settings,records);
   ledgerInitialize_(book,tab);
   const sheet=tab.sheet,stamp=new Date().toISOString(),last=sheet.getLastRow();
   ledgerStoreColumn_(sheet,tab.width);
@@ -175,6 +162,85 @@ function ledgerBatch_(book,body,tabs,ids,settings){
   sheet.getRange(last+1,1,data.length,8).setValues(data);
   SpreadsheetApp.flush();
   data.forEach(v=>tab.rows.push(ledgerRecord_(v)));
+}
+function ledgerCheckBatchCatalog_(book,body,settings,records){
+  if(settings.revision!==body.expectedRevision)throw ledgerError_('CATALOG_CONFLICT','門市或分類已變更，請重新整理。');
+  const catalog=settings.catalog;
+  if(catalog){
+    const count=catalog.categories.length;
+    records.forEach(function(r){
+      const store=catalog.stores.find(s=>s.name===r.store||s.aliases.includes(r.store));
+      if(store&&!store.active)throw Error('門市已停用。');
+      const item=catalog.categories.find(c=>c.type===r.type&&(c.name===r.category||c.aliases.includes(r.category)));
+      if(item&&!item.active)throw Error('分類已停用。');
+      if(!item){
+        const prefix='cat-'+r.id.slice(0,80);
+        let id=prefix,suffix=0;
+        while(catalog.categories.some(c=>c.id===id))id=prefix+'-'+(++suffix);
+        catalog.categories.push({id:id,name:r.category,aliases:[],active:true,type:r.type});
+      }
+    });
+    if(count!==catalog.categories.length){
+      settings.catalog=ledgerCatalogValidate_(catalog);
+      book.getSheetByName('日日果凍設定').getRange(2,1,1,2).setValues([[++settings.revision,JSON.stringify(settings.catalog)]]);
+    }
+  }
+}
+// Validate the whole source date under the script lock, including unfiltered stores.
+// Only touch changed records. Keep other dates and their sheet formulas intact.
+function ledgerDayUpdate_(book,body,tabs,ids,settings){
+ const records=body.records,before=body.expectedRecords,date=body.originalDate;
+ if(!Array.isArray(records)||!records.length||!Array.isArray(before)||!before.length)throw Error('缺少當日帳目。');
+ const tab=tabs.find(t=>String(t.year)===String(date).slice(0,4));
+ if(!tab||!tab.sheet)throw Error('找不到原年度帳目。');
+ const old=new Map(),next=new Map(),current=new Map(tab.rows.map(r=>[r.id,r]));
+ before.forEach(r=>{
+   ledgerValidate_(r);
+   if(r.date!==date||old.has(r.id))throw Error('原始日期或識別碼不正確。');
+   old.set(r.id,r);
+ });
+ records.forEach(r=>{
+   ledgerValidate_(r);
+   if(next.has(r.id)||r.date!==records[0].date||Number(r.date.slice(0,4))!==tab.year)throw Error('當日帳目不可重複或跨年度。');
+   if(!r.store&&!old.has(r.id))throw Error('請選擇門市。');
+   next.set(r.id,r);
+ });
+ const source=tab.rows.filter(r=>r.date===date);
+ // A confirmed retry has the requested values and none of the removed IDs.
+ if(records.every(r=>current.has(r.id)&&ledgerSame_(r,current.get(r.id)))&&
+    before.every(r=>next.has(r.id)||!ids[r.id])&&source.every(r=>next.has(r.id)))return;
+ if(source.length!==old.size||source.some(r=>!old.has(r.id)||!ledgerSame_(old.get(r.id),r)||old.get(r.id).updatedAt!==r.updatedAt)||
+    records.some(r=>!old.has(r.id)&&ids[r.id]))
+   throw ledgerError_('RECORD_CONFLICT','當日帳目已變更，請重新整理帳本後再修改。');
+ const changed=records.filter(r=>!old.has(r.id)||!ledgerSame_(r,old.get(r.id)));
+ ledgerCheckBatchCatalog_(book,body,settings,changed);
+ const sheet=tab.sheet,stamp=new Date().toISOString();
+ ledgerStoreColumn_(sheet,tab.width);
+ const adds=changed.filter(r=>!old.has(r.id));
+ const needed=sheet.getLastRow()+adds.length;
+ if(needed>sheet.getMaxRows())sheet.insertRowsAfter(sheet.getMaxRows(),needed-sheet.getMaxRows());
+ const removed=[];
+ let first=0,patch=[];
+ function flushPatch(){
+   if(patch.length)sheet.getRange(first+2,1,patch.length,8).setValues(patch);
+   patch=[];
+ }
+ tab.rows.forEach((r,index)=>{
+   const wanted=next.get(r.id);
+   if(old.has(r.id)&&!wanted)removed.push(index);
+   if(!wanted||ledgerSame_(wanted,r)){flushPatch();return;}
+   if(!patch.length)first=index;
+   const values=ledgerValues_(wanted,stamp);
+   patch.push(values);tab.rows[index]=ledgerRecord_(values);
+ });
+ flushPatch();
+ if(adds.length){
+   const data=adds.map(r=>ledgerValues_(r,stamp));
+   sheet.getRange(tab.rows.length+2,1,data.length,8).setValues(data);
+   data.forEach(v=>tab.rows.push(ledgerRecord_(v)));
+ }
+ removed.reverse().forEach(i=>{sheet.deleteRow(i+2);tab.rows.splice(i,1);});
+ SpreadsheetApp.flush();
 }
 function ledgerExpected_(body,current){
   if(body.expectedUpdatedAt!==current.updatedAt||!body.expectedRecord||body.expectedRecord.id!==current.id||!ledgerSame_(body.expectedRecord,current))throw ledgerError_('RECORD_CONFLICT','這筆資料已在其他裝置或試算表修改，請重新整理確認後再編輯。輸入內容已保留。');

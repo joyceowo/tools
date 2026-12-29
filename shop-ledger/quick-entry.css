@@ -354,3 +354,209 @@ section .long {
     outline: 2px solid Highlight;
   }
 }
+
+.pills button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 66px;
+  border-width: 1px;
+}
+.pills button[aria-pressed='true'] {
+  border-width: 1px;
+  box-shadow: inset 0 0 0 1px var(--purple);
+}
+.count {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--purple);
+  pointer-events: none;
+}
+.pills button .missing {
+  background: #a44029;
+}
+.localTitle,
+.headline strong {
+  font-weight: 600;
+  font-size: 16px;
+}
+.localTitle,
+.headline {
+  margin-bottom: 5px;
+}
+.combined {
+  border-top: 1px solid #e2dee9;
+  padding: 10px 0 2px;
+}
+.totals small {
+  font-size: 14px;
+}
+.totals .sum b {
+  font-size: 16px;
+  font-weight: 600;
+}
+footer {
+  padding-top: 10px;
+}
+:host(#dayFields) .quick-actions {
+  position: fixed;
+  inset: auto 0 var(--keyboard-inset, 0px);
+  width: min(100%, 540px);
+  margin: auto;
+  padding: 10px 15px max(12px, env(safe-area-inset-bottom));
+  background: white;
+  border-top: 1px solid #ded9e8;
+  z-index: 42;
+}
+:host(#dayFields) .blank .notes,
+:host(#dayFields:not(.showNotes)) .notes:has(input:placeholder-shown) {
+  display: none;
+}
+:host(#dayFields) .pills {
+  position: sticky;
+  top: -10px;
+  background: white;
+  z-index: 5;
+  padding-block: 9px;
+}
+:host(#dayFields) input {
+  scroll-margin-top: 65px;
+}
+:host(#dayFields) .rail-track {
+  position: sticky;
+  top: 51px;
+  z-index: 5;
+}
+.quick-actions .totals {
+  padding: 0 0 7px;
+  font-variant-numeric: tabular-nums;
+}
+.compactLine,
+.compactLabels {
+  display: grid;
+  grid-template-columns: 22% 26% 26% 26%;
+  align-items: center;
+  text-align: right;
+}
+.compactLabels {
+  font-size: 13px;
+  color: #635c70;
+}
+.compactLine {
+  font-size: 16px;
+  min-height: 31px;
+}
+.compactLine + .compactLine {
+  border-top: 1px solid #e6e2ec;
+}
+.compactLine strong {
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15px;
+}
+.compactLine small {
+  display: none;
+}
+.compactLine b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.compactLine > div:nth-child(2) {
+  color: #14664e;
+}
+.compactLine > div:nth-child(3) {
+  color: #a44029;
+}
+.dense .compactLine b {
+  font-size: 14px;
+}
+@media (max-width: 350px) {
+  .compactLine,
+  .compactLine strong {
+    font-size: 14px;
+  }
+  .compactLabels {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  #quick footer {
+    padding-bottom: var(--dock, 164px);
+  }
+}
+:host(#dayFields) footer {
+  padding-bottom: var(--dock, 164px);
+}
+
+.notes {
+  grid-column: 1/-1;
+}
+.notes .noteToggle {
+  font-size: 13px;
+  min-height: 26px;
+  color: #625b71;
+}
+.notes .rowNote {
+  font-size: 14px;
+  font-weight: 400;
+  width: 100%;
+  min-height: 36px;
+}
+:host(#dayFields) .new {
+  padding-block: 6px;
+  row-gap: 0;
+}
+:host(#dayFields) #extras {
+  margin-bottom: 0;
+}
+:host(#dayFields) footer {
+  padding-top: 8px;
+}
+:host(#dayFields) .new:has(.long) .notes {
+  grid-column: 1/-1;
+}
+@media (max-width: 760px) {
+  .quick-actions {
+    position: fixed;
+    z-index: 21;
+    left: 14px;
+    right: 14px;
+    bottom: var(--quick-bottom, var(--mobile-nav-height, 80px));
+    background: white;
+    padding: 10px 15px;
+    border: 1px solid #dfdce6;
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -4px 14px #3019570a;
+  }
+  .quick-actions .action {
+    display: block;
+  }
+  input,
+  .choices,
+  [role='alert'] {
+    scroll-margin-bottom: calc(var(--mobile-nav-height, 80px) + var(--dock, 164px));
+  }
+}
+@media (min-width: 761px) {
+  :host(#quick-content) .quick-actions {
+    position: fixed;
+    bottom: 0;
+    left: var(--dock-left);
+    width: var(--dock-width);
+    z-index: 21;
+    background: white;
+    border-top: 1px solid #dfdce6;
+    padding: 10px 0 16px;
+  }
+  :host(#quick-content) footer {
+    padding-bottom: var(--dock, 164px);
+  }
+}

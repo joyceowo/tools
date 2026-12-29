@@ -1,0 +1,311 @@
+#transactions .transactions-panel {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+#groups,
+#groupSheet {
+  color: #252331;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+#groups button,
+#groupSheet button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0;
+}
+#groups details {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: white;
+}
+#groups .gDay {
+  border: 1px solid #ded9e8;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+#groups summary {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  cursor: pointer;
+  min-height: 49px;
+  font-weight: 650;
+  list-style: none;
+  font-size: 16px;
+}
+#groups summary::-webkit-details-marker {
+  display: none;
+}
+#groups .gDay > summary {
+  background: #f2eff7;
+  padding: 0 12px;
+  color: #352d46;
+}
+#groups .gWrap {
+  position: relative;
+  margin: 0 12px;
+  border-top: 1px solid #e6e3eb;
+}
+
+#groups .gWrap:first-of-type {
+  border: 0;
+}
+#groups summary svg {
+  flex: none;
+  color: #716783;
+}
+#groups details[open] > summary svg {
+  transform: rotate(90deg);
+}
+#groups summary span {
+  overflow-wrap: anywhere;
+}
+#groups .net {
+  margin-left: auto;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+#groups .loss,
+#groupSheet .loss {
+  color: #a44029;
+}
+#groups .gEdit {
+  position: absolute;
+  right: 0;
+  top: 2px;
+  color: #593696;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#groups .gFiltered {
+  font-size: 14px;
+  color: #605a69;
+  margin-bottom: 10px;
+}
+#groups .gStore > summary {
+  min-height: 50px;
+}
+#groups .gStore summary .net {
+  flex-shrink: 0;
+  max-width: 56%;
+}
+#groups .gWrap .gRow {
+  min-height: 44px;
+}
+#groupSheet .fields {
+  grid-template-columns: 66px minmax(0, 1fr) minmax(76px, 29%) 44px;
+}
+#groups .gRows {
+  padding: 0 0 7px 8px;
+}
+#groups .gRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#groups .gRow + .gRow {
+  border-top: 1px solid #f0edf3;
+}
+#groups .gMoney {
+  font-weight: 550;
+}
+#groups .gRow small {
+  display: block;
+  color: #635e70;
+}
+#groups .gType {
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  background: #14664e;
+  border-radius: 5px;
+  text-align: center;
+  padding: 2px;
+}
+#groups .gType.expense {
+  background: #a44029;
+}
+#groups .gEmpty {
+  text-align: center;
+  padding: 24px;
+}
+#groupSheet[open] {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 18px 18px 0 0;
+  background: white;
+  width: min(100%, 540px);
+  max-width: 100%;
+  height: auto;
+  max-height: 95dvh;
+  box-shadow: 0 -8px 34px #22173519;
+  font-size: 16px;
+  overflow: hidden;
+}
+#groupSheet::backdrop {
+  background: #231c364f;
+}
+#groupSheet header {
+  display: grid;
+  grid-template-columns: 60px 1fr 60px;
+  align-items: center;
+  text-align: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid #e6e3eb;
+}
+#groupSheet #gCancel,
+#groupSheet #gAdd {
+  color: #593696;
+  font-weight: 600;
+}
+#groupSheet .gScroll {
+  overflow: auto;
+  padding: 12px 14px;
+  overscroll-behavior: contain;
+}
+#gNotice,
+#gError {
+  font-size: 14px;
+}
+#gNotice:not(:empty) {
+  padding: 9px;
+  background: #f6f4fa;
+  border-radius: 9px;
+  margin-top: 8px;
+}
+@media (max-width: 345px) {
+  #groups .gWrap {
+    margin-inline: 8px;
+  }
+  #groups summary {
+    font-size: 15px;
+  }
+  #groupSheet .gScroll {
+    padding-inline: 8px;
+  }
+}
+
+#groups .dayBox {
+  position: relative;
+}
+#groups .gDay > summary {
+  padding-right: 90px;
+  gap: 4px;
+}
+#groups .gDay > summary span {
+  font-size: 14px;
+}
+#groups .gStore > summary {
+  padding-right: 0;
+}
+#groups .gEdit {
+  right: 12px;
+  font-size: 15px;
+}
+#groupSheet[open] {
+  height: 96dvh;
+  max-height: 96dvh;
+  overflow: hidden;
+}
+#groupSheet .gScroll {
+  flex: 1;
+  min-height: 0;
+  padding: 10px 15px calc(10px + var(--keyboard-inset, 0px));
+  scroll-padding-bottom: 160px;
+}
+body:has(#groupSheet[open]) {
+  overflow: hidden;
+}
+@media (max-width: 350px) {
+  #groups .gDay > summary {
+    padding-left: 6px;
+    padding-right: 74px;
+    gap: 2px;
+  }
+  #groups .gEdit {
+    font-size: 14px;
+    right: 7px;
+  }
+  #groups .gDay > summary span {
+    font-size: 13px;
+  }
+}
+
+#groupSheet #showNotes {
+  color: #593696;
+  font-weight: 600;
+}
+#groupSheet header {
+  flex: none;
+}
+.keyboard-open #quick-content {
+  --quick-bottom: var(--keyboard-inset, 0px);
+}
+@media (max-width: 760px) {
+  .new-entry #entry-form.quick-mode {
+    padding-bottom: var(--keyboard-inset, 0px) !important;
+  }
+}
+#groups .gSwipe {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+#groups .gSwipe + .gSwipe {
+  border-top: 1px solid #f0edf3;
+}
+#groups .gTools {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+}
+#groups .gTools button {
+  width: 58px;
+  color: white;
+  background: #593696;
+}
+#groups .gTools [data-delete] {
+  background: #a44029;
+}
+#groups .gRow {
+  position: relative;
+  background: white;
+}
+#groups .swipe-open .gRow,
+#groups .gTools:focus-within + .gRow {
+  transform: translateX(-116px);
+}
+#groups .gTools:focus-within {
+  z-index: 1;
+}
+#groups #records-adjust-period {
+  color: #593696;
+}
+#transactions #records-more:not([hidden]) {
+  display: grid;
+  justify-items: center;
+}

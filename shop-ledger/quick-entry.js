@@ -9,14 +9,14 @@ export function lastEntries(rows) {
   for (const r of rows) {
     const last = latest.get(r.store);
     if (r.date !== last.date) continue;
-    if (last.id.startsWith('quick-') && !r.id.startsWith(last.id.split('_')[0] + '_')) continue;
+    if (/^quick-[\w-]+_\d+$/.test(last.id) && !r.id.startsWith(last.id.split('_')[0] + '_')) continue;
     if (!result.has(r.store)) result.set(r.store, { day: r.date.slice(5).replace('-', '/'), f: [] });
     result.get(r.store).f.push([r.category, r.amount, r.type]);
   }
   return result;
 }
 
-export function setupQuickEntry(host, storage, submit) {
+export function setupQuickEntry(host, storage, submit, daily = null) {
   const shadow = host.attachShadow({ mode: 'open' });
   shadow.innerHTML = '<link rel="stylesheet" href="quick-entry.css"><div id="quick"></div>';
   const root = shadow.querySelector('#quick'),
@@ -65,31 +65,28 @@ export function setupQuickEntry(host, storage, submit) {
       '<div class="pills" aria-label="選擇門市">' +
       shops
         .map(
-          (s, i) => '<button aria-pressed="' + (active === i) + '" data-store="' + i + '">' + esc(s) + '</button>',
+          (s, i) =>
+            '<button aria-pressed="' +
+            (active === i) +
+            '" data-store="' +
+            i +
+            '">' +
+            esc(s || '未指定') +
+            '<span class="count" hidden></span></button>',
         )
         .join('') +
       '</div>'
     );
   }
 
-  let account, source, settings, clock, resize;
+  let pendingKey, account, source, settings, clock, resize;
   function render(key, catalog, rows, today, coverage) {
     if (account === key && source === rows && settings === catalog && clock === today) return;
-    if (account !== key || clock !== today) {
-      drafts = Object.create(null);
-      day = today;
-    } else {
-      // Refresh suggestions after a sync or single entry while preserving user input.
-      for (const [shop, draft] of Object.entries(drafts)) {
-        if (
-          !draft.extra.some((row) => row.some(Boolean)) &&
-          !draft.f.some(
-            ([, value, checked, type, previous]) => checked || value !== (type === 'income' ? '' : previous),
-          )
-        )
-          delete drafts[shop];
-      }
-    }
+    if (account !== key || !day || (clock !== today && day === clock)) day = today;
+    const draftKey = (date) => 'quick-draft-v2:' + key + ':' + date;
+    pendingKey = draftKey;
+    const loadDay = () => Object.assign(Object.create(null), daily?.data ?? storage.get(pendingKey(day), {}));
+    drafts = loadDay();
     account = key;
     source = rows;
     settings = catalog;
@@ -97,24 +94,39 @@ export function setupQuickEntry(host, storage, submit) {
     minDay = coverage.startYear + '-01-01';
     maxDay = coverage.endYear + '-12-31';
     const stores = catalog.stores.filter((s) => s.active);
-    shops = stores.map((s) => s.name);
+    shops = stores.map((s) => s.name).sort((a, b) => Number(b === '共同支出') - Number(a === '共同支出'));
+    // Keep drafts reachable after a store is renamed or deactivated.
+    if (!daily)
+      for (const name of Object.keys(drafts)) {
+        const renamed = stores.find((s) => s.aliases.includes(name));
+        if (renamed && !drafts[renamed.name]) {
+          drafts[renamed.name] = drafts[name];
+          delete drafts[name];
+        } else if (!shops.includes(name) && name !== '共同支出') shops.push(name);
+      }
 
     const categories = (type) => catalog.categories.filter((c) => c.active && c.type === type).map((c) => c.name);
     names = new Set(categories('expense'));
     incomeNames = categories('income');
-    const previous = lastEntries(rows);
+    const previous = daily ? new Map() : lastEntries(rows);
+    const preferred = daily?.initial ?? storage.get('quick-store-' + account);
+    if (!daily && !catalog.stores.some((s) => s.name === '共同支出' || s.aliases.includes('共同支出')))
+      shops.unshift('共同支出');
     records = shops.map((name) => previous.get(name) || { day: '', f: [] });
-    const preferred = storage.get('quick-store-' + account);
+    const fallback = shops.find((s) => s !== '共同支出') ?? shops[0];
     if (shops.length) {
-      entry(Math.max(0, shops.indexOf(preferred ?? stores.find((s) => s.id === catalog.defaultStore)?.name)));
+      const chosen = shops.includes(preferred)
+        ? preferred
+        : (stores.find((s) => s.id === catalog.defaultStore)?.name ?? fallback);
+      entry(shops.indexOf(chosen));
       return;
     }
     root.innerHTML = '<p>請先到<a href="#management">管理頁</a>新增或啟用門市。</p>';
   }
   function clearSaved() {
-    delete drafts[shops[active]];
+    storage.remove(pendingKey(day));
+    drafts = Object.create(null);
     source = null;
-    day = clock;
   }
   function mark(type) {
     return '<span class="kind ' + type + '">' + (type === 'income' ? '收入' : '支出') + '</span>';
@@ -123,7 +135,7 @@ export function setupQuickEntry(host, storage, submit) {
     const prevLeft = q('.pills')?.scrollLeft;
     const fromKey = shadow.activeElement?.matches('.pills button:focus-visible');
     active = i;
-    storage.set('quick-store-' + account, shops[i]);
+    if (!daily && shops[i] !== '共同支出') storage.set('quick-store-' + account, shops[i]);
     const prev = records[i];
     d = drafts[shops[i]] ??= {
       day: prev.day,
@@ -133,7 +145,7 @@ export function setupQuickEntry(host, storage, submit) {
     root.innerHTML =
       bar() +
       '<main><section><div class="row line"><h2>上次收支　<small>' +
-      d.day +
+      esc(d.day) +
       '</small></h2>' +
       (d.f.some((x) => x[3] === 'expense') ? '<button id="all" class="sub"></button>' : '') +
       '</div>' +
@@ -150,8 +162,18 @@ export function setupQuickEntry(host, storage, submit) {
         )
         .join('') +
       (d.f.length ? '' : '<div class="line left"><small>尚無收支紀錄</small></div>') +
-      '</section><div id="extras"></div></main><footer><div class="row sum" aria-live="polite"></div><div role="alert"></div><button class="action" id="save">儲存帳目</button></footer>';
-    q('#quick-date').oninput = (e) => (day = e.target.value);
+      '</section><div id="extras"></div></main><footer><div class="row sum" aria-live="polite"></div><div role="alert"></div><div class="quick-actions"><button class="action" id="save">儲存帳目</button></div></footer>';
+    if (daily) q('main section').remove();
+    q('#quick-date').onchange = (e) => {
+      if (!e.target.value || !e.target.checkValidity()) {
+        e.target.value = day;
+        return;
+      }
+      day = e.target.value;
+      if (daily) return;
+      drafts = Object.assign(Object.create(null), daily?.data ?? storage.get(pendingKey(day), {}));
+      entry(active);
+    };
     q('.pills').onclick = (e) => {
       const b = e.target.closest('button');
       if (b) entry(Number(b.dataset.store));
@@ -212,10 +234,18 @@ export function setupQuickEntry(host, storage, submit) {
     indicate();
     resize?.disconnect();
     resize = new ResizeObserver(() => {
+      if (!daily) {
+        const bounds = host.getBoundingClientRect();
+        host.style.setProperty('--dock-left', bounds.left + 'px');
+        host.style.setProperty('--dock-width', bounds.width + 'px');
+      }
+      host.style.setProperty('--dock', q('.quick-actions').offsetHeight + 'px');
       reveal();
       indicate();
     });
     resize.observe(rail);
+    resize.observe(document.documentElement);
+    resize.observe(q('.quick-actions'));
     if (fromKey) current.focus({ preventScroll: true });
     rail.onkeydown = (e) => {
       const next =
@@ -327,6 +357,7 @@ export function setupQuickEntry(host, storage, submit) {
         ['income', '收入', new Set(incomeNames)],
         ['expense', '支出', new Set(names)],
       ];
+      if (shops[active] === '共同支出') groups.shift();
       for (const [key, title, items] of groups) {
         for (const draft of Object.values(drafts))
           for (const [name, , kind] of draft.extra) if (kind === key && name) items.add(name);
@@ -442,56 +473,135 @@ export function setupQuickEntry(host, storage, submit) {
       update();
     };
     sync();
+    if (daily) {
+      const note = document.createElement('input');
+      note.className = 'rowNote';
+      note.placeholder = '備註（選填）';
+      note.maxLength = 300;
+      note.value = x[4] || '';
+      note.setAttribute('aria-label', '備註');
+      note.oninput = () => {
+        x[4] = note.value;
+      };
+      note.hidden = false;
+      const box = document.createElement('div');
+      box.className = 'notes';
+      box.append(note);
+      el.append(box);
+    }
     q('#extras').append(el);
   }
-  const selected = () =>
-    d.f
-      .filter((x) => x[2])
-      .map((x) => [x[0], x[1], x[3]])
-      .concat(d.extra);
+
+  const itemsFor = (draft) =>
+    draft
+      ? draft.f
+          .filter((x) => x[2])
+          .map((x) => [x[0], x[1], x[3]])
+          .concat(draft.extra.filter((x) => x[0].trim() || x[1] !== ''))
+      : [];
+  const groups = () => shops.map((name) => [name, itemsFor(drafts[name])]).filter(([, items]) => items.length);
+  const complete = ([name, amount, type]) =>
+    !!(name.trim() && type && Number(amount) > 0 && Number(amount) <= 999999999);
+  function amounts(items) {
+    return summary(...['income', 'expense'].map((type) => sum(items.filter((x) => x[2] === type))));
+  }
   function update() {
     if (q('#all'))
       q('#all').textContent = d.f.every((x) => x[3] !== 'expense' || x[2]) ? '取消全選支出' : '全選支出';
-    const items = selected();
-    q('.sum').innerHTML = summary(
-      sum(items.filter((x) => x[2] === 'income')),
-      sum(items.filter((x) => x[2] === 'expense')),
+    const list = groups(),
+      all = list.flatMap(([, items]) => items),
+      here = itemsFor(d);
+    const multi = list.length > 1 || (list.length === 1 && !here.length);
+    root.querySelectorAll('.pills button').forEach((btn, i) => {
+      const lines = itemsFor(drafts[shops[i]]),
+        badge = btn.querySelector('.count');
+      badge.hidden = !lines.length;
+      badge.title = daily ? '當日有收支' : '有未儲存的收支';
+      badge.classList.toggle(
+        'missing',
+        lines.some((r) => !complete(r)),
+      );
+      btn.setAttribute(
+        'aria-label',
+        shops[i] + (lines.length ? (daily ? '，當日有收支' : '，有未儲存的收支') : ''),
+      );
+    });
+    let area = q('.totals');
+    if (!area) {
+      area = document.createElement('div');
+      area.className = 'totals';
+      area.setAttribute('aria-live', 'polite');
+      q('.sum').replaceWith(area);
+    }
+    const line = (label, items) =>
+      '<div class="compactLine"><strong title="' +
+      esc(label).replaceAll('"', '&quot;') +
+      '">' +
+      esc(label) +
+      '</strong>' +
+      amounts(items) +
+      '</div>';
+    area.innerHTML =
+      '<div class="compactLabels"><span></span><span>收入</span><span>支出</span><span>結餘</span></div>' +
+      line(shops[active] || '未指定', here) +
+      (multi || daily ? line('全部合計', all) : '');
+    q('.quick-actions').prepend(area);
+    area.classList.toggle(
+      'dense',
+      [...area.querySelectorAll('b')].some((el) => el.textContent.length > 7),
     );
-    q('.sum').classList.toggle(
-      'wide',
-      [...root.querySelectorAll('.sum b')].some((b) => b.textContent.length > 7),
-    );
+    const dock = q('.quick-actions');
+    host.style.setProperty('--dock', dock.offsetHeight + 'px');
+    q('#save').textContent = daily ? '儲存當日全部帳目' : all.length ? '儲存全部帳目' : '儲存帳目';
     q('[role=alert]').textContent = '';
+    const kept = Object.fromEntries(Object.entries(drafts).filter(([, v]) => itemsFor(v).length));
+    if (!daily) {
+      if (Object.keys(kept).length) storage.set(pendingKey(day), kept);
+      else storage.remove(pendingKey(day));
+    }
   }
   async function save() {
-    const f = selected()
-      .filter((x) => x[0].trim() || x[1] !== '')
-      .map((x) => [x[0].trim(), +x[1], x[2]]);
-    const err = q('[role=alert]');
-    if (f.some((x) => !x[2])) {
-      err.textContent = '請選擇收入或支出';
-      return;
-    }
-    if (f.some((x) => !x[0] || !x[1])) {
-      err.textContent = '請填寫分類名稱和大於零的金額';
-      return;
-    }
-    if (!f.length) {
-      err.textContent = '請新增收入或支出，或勾選上次收支';
+    const list = groups();
+    if (!list.length) {
+      q('[role=alert]').textContent = '請先勾選或新增收支';
       return;
     }
     if (!q('#quick-date').reportValidity()) return;
-
-    const fingerprint = JSON.stringify([day, shops[active], f]);
-    if (d.fingerprint !== fingerprint) {
-      d.fingerprint = fingerprint;
-      d.batch = 'quick-' + crypto.randomUUID();
+    for (const [store, items] of list) {
+      const bad = items.find((r) => !complete(r));
+      if (bad) {
+        entry(shops.indexOf(store));
+        q('[role=alert]').textContent =
+          store + '：' + (!bad[2] ? '請選擇收支分類' : '請填寫有效金額') + '，尚未儲存任何帳目。';
+        q('[role=alert]').scrollIntoView({ block: 'center' });
+        return;
+      }
     }
+    const fingerprint = JSON.stringify([day, list]);
+    const key = pendingKey(day) + ':retry';
+    const old = daily ? daily.retry : storage.get(key);
+    const retry = old?.fingerprint === fingerprint ? old : { fingerprint, id: 'quick-' + crypto.randomUUID() };
+    if (daily) daily.retry = retry;
+    else storage.set(key, retry);
+    host.inert = true;
+    const button = q('#save');
+    button.disabled = true;
+    button.textContent = '儲存中…';
     try {
-      await submit(day, shops[active], f, d.batch);
-    } catch (error) {
-      err.textContent = error.message;
+      await submit(
+        day,
+        list.map(([s, f]) => [s, f.map(([name, v, t, id, note]) => [name.trim(), Number(v), t, id, note])]),
+        retry.id,
+      );
+      if (!daily) storage.remove(key);
+    } catch (e) {
+      q('[role=alert]').textContent = e.message;
+      q('[role=alert]').scrollIntoView({ block: 'center' });
+    } finally {
+      host.inert = false;
+      button.disabled = false;
+      button.textContent = daily ? '儲存當日全部帳目' : '儲存全部帳目';
     }
   }
-  return { render, clearSaved };
+  return { render, clearSaved, dispose: () => resize?.disconnect() };
 }
