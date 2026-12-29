@@ -262,3 +262,23 @@
     margin-inline: auto;
   }
 }
+.day-stores {
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.day-stores > div {
+  display: grid;
+  grid-template-columns: 23% 25% 25% 27%;
+  align-items: center;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-size: clamp(14px, 4.8cqw, 16px);
+  font-weight: 600;
+  padding: 5px 0;
+}
+.day-stores > div > span:first-child { text-align: left; }
+.day-stores > div:first-child { color: var(--muted); font-size: 13px; font-weight: 400; padding-bottom: 0; }
+.day-stores > div:last-child { border-top: 1px solid var(--line); font-weight: 700; }
+#revenue-day-detail .day-in { color: #14664e; }
+#revenue-day-detail .day-out { color: #a44029; }

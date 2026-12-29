@@ -259,12 +259,13 @@ svg {
   outline: none !important;
 }
 .choices {
-  grid-column: 1/-1;
+  position: fixed;
+  z-index: 45;
   border: 1px solid #dad7e0;
   border-radius: 12px;
   padding: 7px;
   background: white;
-  margin: 3px 0;
+  box-shadow: 0 5px 18px #241a3921;
 }
 .options {
   max-height: 220px;

@@ -119,7 +119,7 @@
     "shop-ledger/annual-window.js": "69778883d73da6b9b7e0a6863d78094823afebc510c5bf77458536d189b33f3d",
     "shop-ledger/app-shell.css": "1681885bb87b418c29a07357a87ec574ecf066cca680c721a3f6d3bb7819a39c",
     "shop-ledger/app.js": "45dc1ba0c28c3f2011db1100e9d090f1d5b08e596801608fd11fe639ad71b62d",
-    "shop-ledger/balance-calendar.js": "6b907a7fbe2415d5032bfba145311323354f01ebc5eb39610c59ad8a4827150f",
+    "shop-ledger/balance-calendar.js": "5a97cb1cc494bb61612fcbdb21ef1a8241e027768631cf8e0b3abacea3f60160",
     "shop-ledger/calendar-data.js": "7d6b1f6ea1aedc4c1c86afb20a494a9e97531c99c7bcc66a9d67c7453619f600",
     "shop-ledger/catalog-sort.js": "6808f0d8e008389ee57e4f0a00efc39366e1161ccc0bedffc8c9c7e812d72033",
     "shop-ledger/catalog.js": "b012ebfff11b90136afed4d44c9496d52de5c78729c81c99bc1c5a9f9bf8ae87",
@@ -133,7 +133,7 @@
     "shop-ledger/connection.js": "c0dcbfddb7d6a26f03a5ee780c7a610a0b29977b083ab02ea169d97c680152b9",
     "shop-ledger/demo.js": "60c90a7297d064c66d23b3155d92c4a8ef7482d586047f3877e43e8b919d844c",
     "shop-ledger/discard-confirmation.js": "b47e176501efb0f4fe730bb17d1d49e03b5829b08a522d19e5e4a0e246af27fb",
-    "shop-ledger/entry-overview.css": "d4ceafa7654552b97b4ef1248fb763aa36a1104497cd1fa1958e0b8bbfb9a859",
+    "shop-ledger/entry-overview.css": "daef802ce62b5b65af088cdd2c4cf174aead72aaf0d59bf200aab1cb4e663a0f",
     "shop-ledger/grouped-records.js": "9b013873697c59e1e76964c89a49fe7bd35097f74aa9c3b1621ca5de36853311",
     "shop-ledger/groups.css": "75967e0e46ee941e906ceaedeaacd3b90c0b6869483571bd70e50fddfc61e445",
     "shop-ledger/icons/apple-touch-icon.png": "dc521f9b21700ab4c0d21b958ea73f58bb43eae142d7d170337b01761d700c61",
@@ -160,8 +160,8 @@
     "shop-ledger/period-display.js": "b9a43956bece6da47ed676452c29a1e22963a73c62cb5c9b15661560ecfe6488",
     "shop-ledger/pwa.css": "9b8b081887e5c73f06cc2c575793c1bbf3820da5b7bab29f69b912c50b02e576",
     "shop-ledger/pwa.js": "96a8fccc3da2d51c45f915f1de0c4c8b348779dab869d3bf6e147aa00d219dfe",
-    "shop-ledger/quick-entry.css": "6cb499d1399e5bbe5725118892d8b84504ebf389b3e6f32fca6ee5cd94f37536",
-    "shop-ledger/quick-entry.js": "75cde269fcc64471e702b976b0fde865b5650907d9e402e6d88de9dfc349f32c",
+    "shop-ledger/quick-entry.css": "30df733eba433e6dcd324cba43d1026c4ea5ec8b08773a879d9ccb61f439fd37",
+    "shop-ledger/quick-entry.js": "09a4e117f9371f84702ce155025dc78b5384ca753c9a14ba260e8a91cd8a74fa",
     "shop-ledger/record-swipe.js": "292d01b43c0615d8efed4ef0dc91403aa16753e3f77ea06a7ad5b280954bad3e",
     "shop-ledger/report-period.css": "fdea30a5468e7406ef77e27d80e1abf8e71f92e5afc04531af730a71452a09b1",
     "shop-ledger/report-period.js": "ec9e98c02b62ae56b40350fd912eba8d3e0b6e3663e6b8863c0206e1bd4f0c54",
@@ -183,7 +183,7 @@
   "source_revisions": {
     "attendance": "80d0f99d0ccda2df557763cb14c81dabb5167865",
     "food-map": "80d0f99d0ccda2df557763cb14c81dabb5167865",
-    "shop-ledger": "57acc964fdad5ee45769782ce71e7810c85b9db2",
+    "shop-ledger": "f64a9b9a50def87b31a35549df933f2d9a01ff5f",
     "tricount": "80d0f99d0ccda2df557763cb14c81dabb5167865",
     "group-calendar": "2efe431c70465ffa4fe617c27b4358bd319039d0"
   }

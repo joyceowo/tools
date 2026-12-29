@@ -2,11 +2,32 @@ import {annualWindow,yearAvailability} from './annual-window.js';
 import {festivalCalendar} from './analytics.js';
 import {balanceCalendarDays,calendarDayValue,shiftCalendarMonth,calendarCompactAmount} from './calendar-data.js';
 import {comparisonTone} from './chart-design.js';
+import {totals} from './ledger.js';
 
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const number=v=>new Intl.NumberFormat('zh-TW',{maximumFractionDigits:2}).format(v);
-const money=v=>'NT$ '+number(v/100);
+
+function dayBreakdown(rows,day){
+ const stores=new Map();
+ for(const record of rows){
+  if(record.date!==day.date)continue;
+  const name=record.store||'';
+  if(!stores.has(name))stores.set(name,[]);
+  stores.get(name).push(record);
+ }
+ const line=(name,{income,expense,balance})=>`<div role="row">
+  <span role="rowheader">${esc(name||'未指定')}</span>
+  <span role="cell" class="day-in">${number(income/100)}</span>
+  <span role="cell" class="day-out">${number(expense/100)}</span>
+  <span role="cell" class="${balance>0?'day-in':balance<0?'day-out':''}">${balance>0?'+':''}${number(balance/100)}</span>
+ </div>`;
+ return `<div class="day-stores" role="table" aria-label="當日各門市收支（元）">
+  <div role="row"><span role="columnheader">門市</span><span role="columnheader">收入</span><span role="columnheader">支出</span><span role="columnheader">結餘</span></div>
+  ${[...stores].map(([name,items])=>line(name,totals(items))).join('')}
+  ${line('全部合計',day)}
+ </div>`;
+}
 
 export function createBalanceCalendar({today,onPeriod}){
  let coverage=annualWindow(today);
@@ -42,7 +63,7 @@ export function createBalanceCalendar({today,onPeriod}){
    if(comparing){
     const value=(item,key)=>item.has?number(item[key]/100):'—';
     detail+=`<table class="calendar-day-comparison"><caption class="sr-only">同月同日收支，金額單位為元</caption><thead><tr><th scope="col">元</th><th scope="col">${month.slice(0,4)}</th><th scope="col">${Number(month.slice(0,4))-1}</th></tr></thead><tbody>${[['income','收入'],['expense','支出'],['balance','結餘']].map(([key,label])=>`<tr><th scope="row">${label}</th><td class="${day.has&&day[key]<0?'negative-amount':''}">${day.future?'—':day.outside?'期間外':(currentStatus||value(day,key))}</td><td class="${day.previous.has&&day.previous[key]<0?'negative-amount':''}">${day.previous.date?(previousStatus||value(day.previous,key)):'無對應日'}</td></tr>`).join('')}</tbody></table>`;
-   }else if(day.has)detail+=`<dl class="day-balance-breakdown"><div><dt>結餘</dt><dd>${money(day.balance)}</dd></div><div><dt>收入</dt><dd>${money(day.income)}</dd></div><div><dt>支出</dt><dd>${money(day.expense)}</dd></div></dl>`;
+   }else if(day.has)detail+=dayBreakdown(rows,day);
    else detail+='<span>'+(currentStatus||(day.future?'尚未到日期':'當日無記錄'))+'</span>';
    if(event)detail+='<span>日期註記：'+esc(event)+'</span>';
   }

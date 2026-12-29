@@ -21,6 +21,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
   shadow.innerHTML = '<link rel="stylesheet" href="quick-entry.css"><div id="quick"></div>';
   const root = shadow.querySelector('#quick'),
     q = (s) => root.querySelector(s);
+  let closeMenu;
   let shops = [],
     records = [],
     names = new Set(),
@@ -132,6 +133,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     return '<span class="kind ' + type + '">' + (type === 'income' ? '收入' : '支出') + '</span>';
   }
   function entry(i) {
+    closeMenu?.();
     const prevLeft = q('.pills')?.scrollLeft;
     const fromKey = shadow.activeElement?.matches('.pills button:focus-visible');
     active = i;
@@ -346,7 +348,33 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       options = panel.firstChild;
     options.id = 'choices-' + crypto.randomUUID();
     pick.setAttribute('aria-controls', options.id);
+    let events;
+    function placeMenu(event) {
+      if (!el.isConnected || !el.getClientRects().length) return close();
+      const viewport = window.visualViewport;
+      const top = viewport?.offsetTop || 0;
+      const upper = Math.max(top, daily ? q('.pills').getBoundingClientRect().bottom : 0);
+      const lower = Math.min(top + (viewport?.height || innerHeight), q('.quick-actions').getBoundingClientRect().top);
+      let field = wrap.getBoundingClientRect();
+      // The keyboard can resize the visible area after the input receives focus.
+      if (event?.type === 'scroll' && (field.top >= lower || field.bottom <= upper)) return close();
+      if (event?.type !== 'scroll' && lower - upper > field.height + 70 && (field.bottom > lower - 6 || field.top < upper + 6)) {
+        const delta = field.bottom > lower - 6 ? field.bottom - lower + 6 : field.top - upper - 6;
+        (host.closest('.gScroll') || window).scrollBy({ top: delta, behavior: 'instant' });
+        field = wrap.getBoundingClientRect();
+      }
+      const row = el.getBoundingClientRect();
+      const above = field.top - upper - 6;
+      const below = lower - field.bottom - 6;
+      const upwards = below < 236 && above > below;
+      options.style.maxHeight = Math.max(0, Math.min(220, (upwards ? above : below) - 16)) + 'px';
+      panel.style.width = row.width + 'px';
+      panel.style.left = row.left + 'px';
+      panel.style.top = (upwards ? field.top - panel.offsetHeight - 5 : field.bottom + 5) + 'px';
+    }
     function close() {
+      events?.abort();
+      if (closeMenu === close) closeMenu = null;
       panel.hidden = true;
       pick.setAttribute('aria-expanded', 'false');
     }
@@ -390,9 +418,23 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       options.scrollTop = 0;
     }
     function openList() {
+      if (closeMenu !== close) {
+        closeMenu?.();
+        closeMenu = close;
+        events = new AbortController();
+        const opts = { signal: events.signal, passive: true };
+        window.addEventListener('resize', placeMenu, opts);
+        window.addEventListener('scroll', placeMenu, { ...opts, capture: true });
+        window.visualViewport?.addEventListener('resize', placeMenu, opts);
+        window.visualViewport?.addEventListener('scroll', placeMenu, opts);
+        document.addEventListener('pointerdown', e => {
+          if (!e.composedPath().includes(el)) close();
+        }, { ...opts, capture: true });
+      }
       panel.hidden = false;
       pick.setAttribute('aria-expanded', 'true');
       list();
+      placeMenu();
     }
     wrap.onclick = (e) => {
       if (e.target === wrap) {
@@ -603,5 +645,5 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       button.textContent = daily ? '儲存當日全部帳目' : '儲存全部帳目';
     }
   }
-  return { render, clearSaved, dispose: () => resize?.disconnect() };
+  return { render, clearSaved, dispose: () => { closeMenu?.(); resize?.disconnect(); } };
 }
