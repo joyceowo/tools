@@ -1,4 +1,4 @@
-import { setupQuickEntry } from './quick-entry.js';
+import { setupQuickEntry, setupNotesToggle } from './quick-entry.js';
 import { validateRow, storeLabel } from './ledger.js';
 import { assertEntryDate } from './annual-window.js';
 import { resolveName } from './catalog.js';
@@ -153,11 +153,7 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
         : '') +
       '<div id="dayFields"></div></div>';
     const host = $('dayFields');
-    $('showNotes').onclick = () => {
-      const on = host.classList.toggle('showNotes');
-      $('showNotes').setAttribute('aria-pressed', String(on));
-      $('showNotes').textContent = on ? '收起' : '備註';
-    };
+    setupNotesToggle(host, $('showNotes'));
     let dirty = false;
     let saving = false;
     const editor = setupQuickEntry(
@@ -194,7 +190,8 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
           }),
         );
         const removed = original.filter((r) => !updated.some((v) => v.id === r.id)).length;
-        const warning = [
+        const deleteDay = updated.length === 0;
+        const warning = deleteDay ? '刪除 ' + date + ' 全部門市共 ' + removed + ' 筆帳目' : [
           day !== date
             ? '將 ' +
               date +
@@ -213,8 +210,9 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
         saving = true;
         $('gCancel').disabled = true;
         try {
-          await commit(updated, { expectedRecords: expected, expectedRevision: revision, originalDate: date });
-          groupState.set(day, true);
+          await commit(updated, { deleteDay, expectedRecords: expected, expectedRevision: revision, originalDate: date });
+          if (deleteDay) groupState.delete(date);
+          else groupState.set(day, true);
           sheet.close();
         } finally {
           saving = false;

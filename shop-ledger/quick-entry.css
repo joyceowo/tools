@@ -414,8 +414,25 @@ footer {
   border-top: 1px solid #ded9e8;
   z-index: 42;
 }
-:host(#dayFields) .blank .notes,
-:host(#dayFields:not(.showNotes)) .notes:has(input:placeholder-shown) {
+#showNotes {
+  min-width: 44px;
+  margin: 0 auto 0 8px;
+}
+#showNotes + #quick-date {
+  max-width: 58%;
+}
+#save.deleting {
+  background: #a44029;
+}
+section .line:has(.notes) {
+  flex-wrap: wrap;
+}
+section .notes {
+  flex-basis: 100%;
+}
+section .line:not(:has(input:checked)) .notes,
+.blank .notes,
+:host(:not(.showNotes)) .notes:has(input:placeholder-shown) {
   display: none;
 }
 :host(#dayFields) .pills {
@@ -505,7 +522,7 @@ footer {
   color: #625b71;
 }
 .notes .rowNote {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   width: 100%;
   min-height: 36px;

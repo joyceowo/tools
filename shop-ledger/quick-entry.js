@@ -16,6 +16,19 @@ export function lastEntries(rows) {
   return result;
 }
 
+export function setupNotesToggle(host, button) {
+  function sync() {
+    const on = host.classList.contains('showNotes');
+    button.setAttribute('aria-pressed', String(on));
+    button.textContent = on ? '收起' : '備註';
+  }
+  button.onclick = () => {
+    host.classList.toggle('showNotes');
+    sync();
+  };
+  sync();
+}
+
 export function setupQuickEntry(host, storage, submit, daily = null) {
   const shadow = host.attachShadow({ mode: 'open' });
   shadow.innerHTML = '<link rel="stylesheet" href="quick-entry.css"><div id="quick"></div>';
@@ -166,6 +179,13 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       (d.f.length ? '' : '<div class="line left"><small>尚無收支紀錄</small></div>') +
       '</section><div id="extras"></div></main><footer><div class="row sum" aria-live="polite"></div><div role="alert"></div><div class="quick-actions"><button class="action" id="save">儲存帳目</button></div></footer>';
     if (daily) q('main section').remove();
+    else {
+      const toggle = document.createElement('button');
+      toggle.id = 'showNotes';
+      toggle.type = 'button';
+      q('#quick-date').before(toggle);
+      setupNotesToggle(host, toggle);
+    }
     q('#quick-date').onchange = (e) => {
       if (!e.target.value || !e.target.checkValidity()) {
         e.target.value = day;
@@ -185,6 +205,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
         box = el.parentElement.querySelector('input'),
         field = el.parentElement.nextElementSibling;
       el.textContent = x[0];
+      addNote(el.closest('.line'), x, 5);
       field.dataset.tone = x[3];
       field.setAttribute('aria-label', x[0] + (x[3] === 'income' ? '收入' : '支出') + '金額');
       field.placeholder = x[3] === 'income' ? fmt(x[4]) : '0';
@@ -515,31 +536,33 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       update();
     };
     sync();
-    if (daily) {
-      const note = document.createElement('input');
-      note.className = 'rowNote';
-      note.placeholder = '備註（選填）';
-      note.maxLength = 300;
-      note.value = x[4] || '';
-      note.setAttribute('aria-label', '備註');
-      note.oninput = () => {
-        x[4] = note.value;
-      };
-      note.hidden = false;
-      const box = document.createElement('div');
-      box.className = 'notes';
-      box.append(note);
-      el.append(box);
-    }
+    addNote(el, x, 4);
     q('#extras').append(el);
+  }
+
+  function addNote(el, x, index) {
+    const note = document.createElement('input');
+    note.className = 'rowNote';
+    note.placeholder = '備註（選填）';
+    note.maxLength = 300;
+    note.value = x[index] || '';
+    note.setAttribute('aria-label', '備註');
+    note.oninput = () => {
+      x[index] = note.value;
+      update();
+    };
+    const box = document.createElement('div');
+    box.className = 'notes';
+    box.append(note);
+    el.append(box);
   }
 
   const itemsFor = (draft) =>
     draft
       ? draft.f
           .filter((x) => x[2])
-          .map((x) => [x[0], x[1], x[3]])
-          .concat(draft.extra.filter((x) => x[0].trim() || x[1] !== ''))
+          .map((x) => [x[0], x[1], x[3], undefined, x[5]])
+          .concat(draft.extra.filter((x) => x[0].trim() || x[1] !== '' || x[3] || x[4]))
       : [];
   const groups = () => shops.map((name) => [name, itemsFor(drafts[name])]).filter(([, items]) => items.length);
   const complete = ([name, amount, type]) =>
@@ -594,7 +617,9 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     );
     const dock = q('.quick-actions');
     host.style.setProperty('--dock', dock.offsetHeight + 'px');
-    q('#save').textContent = daily ? '儲存當日全部帳目' : all.length ? '儲存全部帳目' : '儲存帳目';
+    const deleting = daily && !all.length;
+    q('#save').classList.toggle('deleting', !!deleting);
+    q('#save').textContent = deleting ? '刪除當日全部帳目' : daily ? '儲存當日全部帳目' : all.length ? '儲存全部帳目' : '儲存帳目';
     q('[role=alert]').textContent = '';
     const kept = Object.fromEntries(Object.entries(drafts).filter(([, v]) => itemsFor(v).length));
     if (!daily) {
@@ -604,7 +629,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
   }
   async function save() {
     const list = groups();
-    if (!list.length) {
+    if (!daily && !list.length) {
       q('[role=alert]').textContent = '請先勾選或新增收支';
       return;
     }
@@ -627,6 +652,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     else storage.set(key, retry);
     host.inert = true;
     const button = q('#save');
+    const label = button.textContent;
     button.disabled = true;
     button.textContent = '儲存中…';
     try {
@@ -642,7 +668,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     } finally {
       host.inert = false;
       button.disabled = false;
-      button.textContent = daily ? '儲存當日全部帳目' : '儲存全部帳目';
+      button.textContent = label;
     }
   }
   return { render, clearSaved, dispose: () => { closeMenu?.(); resize?.disconnect(); } };

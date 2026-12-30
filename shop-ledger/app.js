@@ -197,10 +197,10 @@ async function saveQuick(date,groups,batch){
  const updatedAt=new Date().toISOString();
  const records=groups.flatMap(([store,items])=>{
   if(store!=='共同支出'&&!catalog.stores.some(s=>s.active&&s.name===store))throw Error('請選擇啟用中的門市。');
-  return items.map(([name,amount,type])=>{
+  return items.map(([name,amount,type,,note])=>{
    const category=resolveName(catalog,'categories',name,type);
    if(catalog.categories.some(c=>c.name===category&&c.type===type&&!c.active))throw Error(category+' 已停用，請先到管理頁啟用。');
-   return validateRow({id:batch+'_'+index++,date,type,category,store,amount,note:'',updatedAt});
+   return validateRow({id:batch+'_'+index++,date,type,category,store,amount,note:note||'',updatedAt});
   });
  });
  await commitRecords(records);
@@ -228,8 +228,9 @@ async function commitRecords(records,edit=null){
   }
   if(!edit)quick.clearSaved();
   render();
-  toast((edit?'已更新 '+records[0].date.slice(5).replace('-','/')+' 當日帳目':'已儲存 '+new Set(records.map(r=>r.store)).size+' 間門市')+(demo?'（示範帳本）':''));
+  toast((edit?(records.length?'已更新 ':'已刪除 ')+(records[0]?.date||edit.originalDate).slice(5).replace('-','/')+' 當日帳目':'已儲存 '+new Set(records.map(r=>r.store)).size+' 間門市')+(demo?'（示範帳本）':''));
  }catch(error){
+  if(edit?.deleteDay&&/缺少當日帳目/.test(error.message))throw Error('請更新並重新部署 Code.gs 後再刪除整日帳目。');
   if(/不支援的操作|同門市、同日期/.test(error.message))throw Error('請先更新 Google 試算表連接程式 Code.gs，保留原 ID、密碼並部署新版本。');
   throw error;
  }finally{finish();setBusy(false);}
