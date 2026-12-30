@@ -414,15 +414,39 @@ footer {
   border-top: 1px solid #ded9e8;
   z-index: 42;
 }
-#showNotes {
+.entryHeading h2 {
+  margin-right: auto;
+}
+.entryHeading small {
+  display: inline-block;
+  margin-left: 8px;
+}
+.entryHeading button {
+  flex: none;
   min-width: 44px;
-  margin: 0 auto 0 8px;
 }
-#showNotes + #quick-date {
-  max-width: 58%;
+:host(#dayFields) section {
+  padding: 0;
+  margin: 0;
+  border: 0;
 }
-#save.deleting {
-  background: #a44029;
+:host(#dayFields) .entryHeading {
+  border-bottom: 1px solid var(--edge);
+}
+.dayActions {
+  display: grid;
+  grid-template-columns: minmax(92px, 1fr) minmax(0, 2fr);
+  gap: 10px;
+  margin-top: 6px;
+}
+#deleteDay {
+  color: #a44029;
+  border: 1px solid #c78f80;
+  border-radius: 13px;
+}
+.dayActions #save:disabled {
+  background: #eceaf0;
+  color: #686472;
 }
 section .line:has(.notes) {
   flex-wrap: wrap;
@@ -469,6 +493,20 @@ section .line:not(:has(input:checked)) .notes,
   font-size: 16px;
   min-height: 31px;
 }
+.compactLabels > :first-child {
+  text-align: left;
+}
+.storeTotals {
+  max-height: clamp(40px, calc(26dvh - var(--keyboard-inset, 0px)), 186px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.storeTotals .compactLine strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.storeTotals:not(:empty) + .compactLine,
 .compactLine + .compactLine {
   border-top: 1px solid #e6e2ec;
 }

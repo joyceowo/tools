@@ -62,5 +62,13 @@ export function setupTransactionPeriod({getRange,getToday,getWindow,onApply}){
   const controls=[...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled)')].filter(n=>n.getClientRects().length),first=controls[0],last=controls.at(-1);
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
  });
- return {render,close(){if(dialog.open)dialog.close();}};
+ // Monthly details include all posted entries, even those dated later this month.
+ function recordRange(){
+  const month=selectedMonth();
+  if(!month)return getRange();
+  const end=new Date(shiftMonth(month,1)+'-01T12:00:00Z');
+  end.setUTCDate(0);
+  return {start:month+'-01',end:end.toISOString().slice(0,10)};
+ }
+ return {render,recordRange,close(){if(dialog.open)dialog.close();}};
 }

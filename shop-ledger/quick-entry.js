@@ -16,7 +16,7 @@ export function lastEntries(rows) {
   return result;
 }
 
-export function setupNotesToggle(host, button) {
+function setupNotesToggle(host, button) {
   function sync() {
     const on = host.classList.contains('showNotes');
     button.setAttribute('aria-pressed', String(on));
@@ -46,7 +46,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
   const removeIcon =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const fmt = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }),
-    net = (n) => '<b class="' + (n < 0 ? 'neg' : n > 0 ? 'pos' : '') + '">' + (n > 0 ? '+' : '') + fmt(n) + '</b>',
+    net = (n) => '<b class="' + (n < 0 ? 'neg' : n > 0 ? 'pos' : '') + '">' + fmt(n) + '</b>',
     sum = (f) => f.reduce((t, x) => t + Math.round((Number(x[1]) || 0) * 100), 0) / 100;
   const summary = (v, c) =>
     '<div><small>收入</small><b>' +
@@ -108,7 +108,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     minDay = coverage.startYear + '-01-01';
     maxDay = coverage.endYear + '-12-31';
     const stores = catalog.stores.filter((s) => s.active);
-    shops = stores.map((s) => s.name).sort((a, b) => Number(b === '共同支出') - Number(a === '共同支出'));
+    shops = stores.map((s) => s.name);
     // Keep drafts reachable after a store is renamed or deactivated.
     if (!daily)
       for (const name of Object.keys(drafts)) {
@@ -125,7 +125,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     const previous = daily ? new Map() : lastEntries(rows);
     const preferred = daily?.initial ?? storage.get('quick-store-' + account);
     if (!daily && !catalog.stores.some((s) => s.name === '共同支出' || s.aliases.includes('共同支出')))
-      shops.unshift('共同支出');
+      shops.push('共同支出');
     records = shops.map((name) => previous.get(name) || { day: '', f: [] });
     const fallback = shops.find((s) => s !== '共同支出') ?? shops[0];
     if (shops.length) {
@@ -159,10 +159,10 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     };
     root.innerHTML =
       bar() +
-      '<main><section><div class="row line"><h2>上次收支　<small>' +
-      esc(d.day) +
-      '</small></h2>' +
-      (d.f.some((x) => x[3] === 'expense') ? '<button id="all" class="sub"></button>' : '') +
+      '<main><section><div class="row line entryHeading"><h2>' +
+      (daily ? '當日收支' : '上次收支' + (d.day ? '<small>' + esc(d.day) + '</small>' : '')) +
+      '</h2><button type="button" id="showNotes" class="sub">備註</button>' +
+      (d.f.length ? '<button type="button" id="all" class="sub"></button>' : '') +
       '</div>' +
       d.f
         .map(
@@ -176,16 +176,9 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
             '"></div>',
         )
         .join('') +
-      (d.f.length ? '' : '<div class="line left"><small>尚無收支紀錄</small></div>') +
+      (daily || d.f.length ? '' : '<div class="line left"><small>尚無收支紀錄</small></div>') +
       '</section><div id="extras"></div></main><footer><div class="row sum" aria-live="polite"></div><div role="alert"></div><div class="quick-actions"><button class="action" id="save">儲存帳目</button></div></footer>';
-    if (daily) q('main section').remove();
-    else {
-      const toggle = document.createElement('button');
-      toggle.id = 'showNotes';
-      toggle.type = 'button';
-      q('#quick-date').before(toggle);
-      setupNotesToggle(host, toggle);
-    }
+    setupNotesToggle(host, q('#showNotes'));
     q('#quick-date').onchange = (e) => {
       if (!e.target.value || !e.target.checkValidity()) {
         e.target.value = day;
@@ -208,14 +201,11 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       addNote(el.closest('.line'), x, 5);
       field.dataset.tone = x[3];
       field.setAttribute('aria-label', x[0] + (x[3] === 'income' ? '收入' : '支出') + '金額');
-      field.placeholder = x[3] === 'income' ? fmt(x[4]) : '0';
+      if (x[3] === 'expense') field.placeholder = '0';
       box.onchange = () => {
         x[2] = box.checked;
         update();
-        if (x[3] === 'income' && x[2] && !x[1]) {
-          field.placeholder = '輸入金額';
-          field.focus();
-        } else if (x[3] === 'income') field.placeholder = fmt(x[4]);
+        if (x[3] === 'income' && x[2] && !x[1]) field.focus();
       };
       money(el.parentElement.nextElementSibling, x[1], (v) => {
         x[1] = v;
@@ -224,12 +214,25 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     });
     if (q('#all'))
       q('#all').onclick = () => {
-        const on = !d.f.every((x) => x[3] !== 'expense' || x[2]);
+        const on = !d.f.every((x) => x[2]);
         root.querySelectorAll('[type=checkbox]').forEach((el, j) => {
-          if (d.f[j][3] === 'expense') el.checked = d.f[j][2] = on;
+          el.checked = d.f[j][2] = on;
         });
         update();
+        const emptyIncome = d.f.findIndex((x) => x[3] === 'income' && !x[1]);
+        if (on && emptyIncome !== -1) root.querySelectorAll('section .amt')[emptyIncome].focus();
       };
+    if (daily) {
+      const actions = document.createElement('div');
+      actions.className = 'dayActions';
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.id = 'deleteDay';
+      remove.textContent = '刪除當日';
+      remove.onclick = daily.onDelete;
+      actions.append(remove, q('#save'));
+      q('.quick-actions').append(actions);
+    }
     q('#save').onclick = save;
     extras();
     update();
@@ -571,12 +574,17 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     return summary(...['income', 'expense'].map((type) => sum(items.filter((x) => x[2] === type))));
   }
   function update() {
-    if (q('#all'))
-      q('#all').textContent = d.f.every((x) => x[3] !== 'expense' || x[2]) ? '取消全選支出' : '全選支出';
+    if (q('#all')) {
+      q('#all').textContent = d.f.every((x) => x[2]) ? '取消全選' : '全選';
+      root.querySelectorAll('section .amt').forEach((field, index) => {
+        const item = d.f[index];
+        if (item[3] === 'income') field.placeholder = item[2] ? '輸入金額' : fmt(item[4]);
+      });
+    }
     const list = groups(),
       all = list.flatMap(([, items]) => items),
       here = itemsFor(d);
-    const multi = list.length > 1 || (list.length === 1 && !here.length);
+    const showAll = daily || list.length > 1 || (list.length === 1 && !here.length);
     root.querySelectorAll('.pills button').forEach((btn, i) => {
       const lines = itemsFor(drafts[shops[i]]),
         badge = btn.querySelector('.count');
@@ -606,20 +614,24 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       '</strong>' +
       amounts(items) +
       '</div>';
+    const scrollTop = area.querySelector('.storeTotals')?.scrollTop || 0;
+    const subtotals = showAll
+      ? '<div class="storeTotals">' + list.map(([name, items]) => line(name || '未指定', items)).join('') + '</div>'
+      : line(shops[active] || '未指定', here);
     area.innerHTML =
-      '<div class="compactLabels"><span></span><span>收入</span><span>支出</span><span>結餘</span></div>' +
-      line(shops[active] || '未指定', here) +
-      (multi || daily ? line('全部合計', all) : '');
-    q('.quick-actions').prepend(area);
+      '<div class="compactLabels"><span>門市</span><span>收入</span><span>支出</span><span>結餘</span></div>' +
+      subtotals +
+      (showAll ? line('全部合計', all) : '');
+    if (area.parentElement !== q('.quick-actions')) q('.quick-actions').prepend(area);
     area.classList.toggle(
       'dense',
       [...area.querySelectorAll('b')].some((el) => el.textContent.length > 7),
     );
+    if (showAll) area.querySelector('.storeTotals').scrollTop = scrollTop;
     const dock = q('.quick-actions');
     host.style.setProperty('--dock', dock.offsetHeight + 'px');
-    const deleting = daily && !all.length;
-    q('#save').classList.toggle('deleting', !!deleting);
-    q('#save').textContent = deleting ? '刪除當日全部帳目' : daily ? '儲存當日全部帳目' : all.length ? '儲存全部帳目' : '儲存帳目';
+    if (daily) q('#save').disabled = !all.length;
+    q('#save').textContent = daily ? '儲存當日全部帳目' : all.length ? '儲存全部帳目' : '儲存帳目';
     q('[role=alert]').textContent = '';
     const kept = Object.fromEntries(Object.entries(drafts).filter(([, v]) => itemsFor(v).length));
     if (!daily) {
@@ -629,7 +641,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
   }
   async function save() {
     const list = groups();
-    if (!daily && !list.length) {
+    if (!list.length) {
       q('[role=alert]').textContent = '請先勾選或新增收支';
       return;
     }

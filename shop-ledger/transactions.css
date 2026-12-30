@@ -113,9 +113,6 @@
 #record-filter-chips{flex-basis:120px}
 .record-date-heading{display:none}
 #records-body{overflow-anchor:none}
-#records-more{text-align:center;padding:12px}
-#records-progress{margin:0 0 10px;font-size:13px;color:var(--muted)}
-#records-load-more{min-height:48px;min-width:140px;padding:10px 24px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
 #records-adjust-period{min-height:44px}
 #record-period-dialog{max-width:480px;padding:0;background:#fff;color:var(--ink);overflow:hidden}
 #record-period-form{display:flex;flex-direction:column;max-height:inherit;min-height:0}

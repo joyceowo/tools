@@ -8,7 +8,7 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const number=v=>new Intl.NumberFormat('zh-TW',{maximumFractionDigits:2}).format(v);
 
-function dayBreakdown(rows,day){
+function dayBreakdown(rows,day,storeNames){
  const stores=new Map();
  for(const record of rows){
   if(record.date!==day.date)continue;
@@ -16,6 +16,7 @@ function dayBreakdown(rows,day){
   if(!stores.has(name))stores.set(name,[]);
   stores.get(name).push(record);
  }
+ const ordered=new Set([...storeNames.filter(name=>stores.has(name)),...stores.keys()]);
  const line=(name,{income,expense,balance})=>`<div role="row">
   <span role="rowheader">${esc(name||'未指定')}</span>
   <span role="cell" class="day-in">${number(income/100)}</span>
@@ -24,15 +25,16 @@ function dayBreakdown(rows,day){
  </div>`;
  return `<div class="day-stores" role="table" aria-label="當日各門市收支（元）">
   <div role="row"><span role="columnheader">門市</span><span role="columnheader">收入</span><span role="columnheader">支出</span><span role="columnheader">結餘</span></div>
-  ${[...stores].map(([name,items])=>line(name,totals(items))).join('')}
+  ${[...ordered].map(name=>line(name,totals(stores.get(name)))).join('')}
   ${line('全部合計',day)}
  </div>`;
 }
 
-export function createBalanceCalendar({today,onPeriod}){
+export function createBalanceCalendar({today,onPeriod,onDayOpen}){
  let coverage=annualWindow(today);
- let rows=[],month=today.slice(0,7),mode='calendar',selected=today;
+ let rows=[],storeNames=[],month=today.slice(0,7),mode='calendar',selected=today;
  function render(input={}){
+  storeNames=input.storeNames??storeNames;
   today=input.today??today;coverage=input.coverage??coverage;rows=input.rows??rows;
   if(month<coverage.startYear+'-01'||month>today.slice(0,7)){month=today.slice(0,7);selected=today;}
   const currentStatus=yearAvailability(coverage,Number(month.slice(0,4))),previousStatus=yearAvailability(coverage,Number(month.slice(0,4))-1);
@@ -63,7 +65,7 @@ export function createBalanceCalendar({today,onPeriod}){
    if(comparing){
     const value=(item,key)=>item.has?number(item[key]/100):'—';
     detail+=`<table class="calendar-day-comparison"><caption class="sr-only">同月同日收支，金額單位為元</caption><thead><tr><th scope="col">元</th><th scope="col">${month.slice(0,4)}</th><th scope="col">${Number(month.slice(0,4))-1}</th></tr></thead><tbody>${[['income','收入'],['expense','支出'],['balance','結餘']].map(([key,label])=>`<tr><th scope="row">${label}</th><td class="${day.has&&day[key]<0?'negative-amount':''}">${day.future?'—':day.outside?'期間外':(currentStatus||value(day,key))}</td><td class="${day.previous.has&&day.previous[key]<0?'negative-amount':''}">${day.previous.date?(previousStatus||value(day.previous,key)):'無對應日'}</td></tr>`).join('')}</tbody></table>`;
-   }else if(day.has)detail+=dayBreakdown(rows,day);
+   }else if(day.has)detail+=dayBreakdown(rows,day,storeNames);
    else detail+='<span>'+(currentStatus||(day.future?'尚未到日期':'當日無記錄'))+'</span>';
    if(event)detail+='<span>日期註記：'+esc(event)+'</span>';
   }
@@ -71,14 +73,30 @@ export function createBalanceCalendar({today,onPeriod}){
   $('calendar-balance-legend').hidden=comparing;$('calendar-comparison-legend').hidden=!comparing;
   $('calendar-view').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.calendar===mode)));
  }
+ let lastTap=null;
  function changeMonth(next){
+  lastTap=null;
   if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(next)||next<coverage.startYear+'-01'||next>today.slice(0,7)){render();return;}
   month=next;selected=month===today.slice(0,7)?today:null;render();
  }
  $('calendar-prev').onclick=()=>changeMonth(shiftCalendarMonth(month,-1));
  $('calendar-next').onclick=()=>changeMonth(shiftCalendarMonth(month,1));
  $('calendar-today').onclick=()=>changeMonth(today.slice(0,7));
- $('calendar-view').onclick=e=>{const b=e.target.closest('[data-calendar]');if(b){mode=b.dataset.calendar;render();}};
- $('revenue-calendar').onclick=e=>{const b=e.target.closest('[data-date]');if(b){selected=b.dataset.date;render();$('revenue-calendar').querySelector(`[data-date="${selected}"]`)?.focus({preventScroll:true});}};
+ $('calendar-view').onclick=e=>{const b=e.target.closest('[data-calendar]');if(b){lastTap=null;mode=b.dataset.calendar;render();}};
+ // The first tap rebuilds the grid, so match by date instead of DOM node.
+ $('revenue-calendar').onclick=e=>{
+  const button=e.target.closest('[data-date]');
+  if(!button)return;
+  const date=button.dataset.date;
+  if(lastTap?.date===date&&e.timeStamp-lastTap.time<400){
+   lastTap=null;
+   onDayOpen?.(date);
+   return;
+  }
+  lastTap={date,time:e.timeStamp};
+  selected=date;
+  render();
+  $('revenue-calendar').querySelector('[data-date="'+date+'"]')?.focus({preventScroll:true});
+ };
  return {render};
 }

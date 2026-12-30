@@ -1,23 +1,18 @@
-import { setupQuickEntry, setupNotesToggle } from './quick-entry.js';
+import { setupQuickEntry } from './quick-entry.js';
 import { validateRow, storeLabel } from './ledger.js';
 import { assertEntryDate } from './annual-window.js';
 import { resolveName } from './catalog.js';
 
 export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, confirmDiscard }) {
-  const groupState = new Map(),
-    groupPanel = $('groups');
+  const groupPanel = $('groups');
   const sheet = document.createElement('dialog');
   sheet.id = 'groupSheet';
   sheet.setAttribute('aria-labelledby', 'groupTitle');
   document.body.append(sheet);
   const h = escapeHtml;
-  const groupKey = (date, store) => JSON.stringify([date, store]);
   const totalOf = (items) =>
     items.reduce((v, r) => v + (r.type === 'income' ? 1 : -1) * Math.round(r.amount * 100), 0) / 100;
-  const signed = (v) => (v > 0 ? '+' : '') + money(v);
-  const amountTag = (v) => '<b class="net ' + (v < 0 ? 'loss' : '') + '">' + signed(v) + '</b>';
-  const arrow =
-    '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 3 10.5 8l-5 5"/></svg>';
+  const amountTag = (v) => '<b class="net ' + (v < 0 ? 'loss' : v > 0 ? 'gain' : '') + '">' + money(v) + '</b>';
   function grouped(list) {
     const dates = new Map();
     for (const r of list) {
@@ -27,49 +22,28 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
       map.get(r.store).push(r);
     }
     const editors = [];
-    let markup = '',
-      storeIndex = 0;
-    function start(key, def, cls) {
-      return (
-        '<details class="' +
-        cls +
-        '" data-key="' +
-        h(key) +
-        '" ' +
-        ((groupState.get(key) ?? def) ? 'open' : '') +
-        '>'
-      );
-    }
+    let markup = '';
     for (const [date, stores] of dates) {
       const dayItems = [...stores.values()].flat();
       const dow = '日一二三四五六'[new Date(date + 'T12:00:00Z').getUTCDay()];
       const editIndex = editors.push(() => openDay(date, dayItems.length, dayItems[0].store)) - 1;
       markup +=
-        '<div class="dayBox">' +
-        start(date, true, 'gDay') +
-        '<summary>' +
-        arrow +
-        '<span>' +
+        '<div class="dayBox" data-date="' + date + '"><div class="gDay">' +
+        '<div class="gHeading" role="heading" aria-level="2" tabindex="-1"><span>' +
         date.replaceAll('-', '/') +
         '（' +
         dow +
         '）</span>' +
         amountTag(totalOf(dayItems)) +
-        '</summary>';
+        '</div>';
       for (const [store, items] of stores) {
-        const key = groupKey(date, store),
-          index = storeIndex++;
-
         markup +=
-          '<div class="gWrap">' +
-          start(key, index < 2, 'gStore') +
-          '<summary>' +
-          arrow +
-          '<span>' +
+          '<div class="gWrap"><div class="gStore">' +
+          '<div class="gHeading" role="heading" aria-level="3"><span>' +
           h(storeLabel(store)) +
           '</span>' +
           amountTag(totalOf(items)) +
-          '</summary><div class="gRows">';
+          '</div><div class="gRows">';
         for (const r of items) {
           markup +=
             '<div class="gSwipe" data-record-id="' +
@@ -88,14 +62,14 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
             h(r.category) +
             (r.note ? '<small>' + h(r.note) + '</small>' : '') +
             '</span><span class="gMoney">' +
-            (r.type === 'income' ? '+' : '−') +
+            (r.type === 'expense' ? '−' : '') +
             money(r.amount) +
             '</span></button></div>';
         }
-        markup += '</div></details></div>';
+        markup += '</div></div></div>';
       }
       markup +=
-        '</details><button class="gEdit" data-group="' +
+        '</div><button class="gEdit" data-group="' +
         editIndex +
         '" aria-label="' +
         date +
@@ -109,12 +83,6 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
     groupPanel.innerHTML =
       markup ||
       '<p class="gEmpty">這段期間沒有符合條件的記錄。<br><button id="records-adjust-period">調整期間</button></p>';
-    groupPanel.querySelectorAll('details').forEach(
-      (el) =>
-        (el.ontoggle = () => {
-          if (el.isConnected) groupState.set(el.dataset.key, el.open);
-        }),
-    );
     groupPanel.onclick = (e) => {
       const btn = e.target.closest('button');
       if (!btn || btn.closest('[data-delete],[data-edit],#records-adjust-period')) return;
@@ -131,9 +99,9 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
     if (blocked || sheet.open) return;
     const original = view.filter((r) => r.date === date);
     const expected = rows.filter((r) => r.date === date);
-    const names = [
-      ...new Set([...original.map((r) => r.store), ...catalog.stores.filter((s) => s.active).map((s) => s.name)]),
-    ];
+    const existing = new Set(original.map((r) => r.store));
+    const names = catalog.stores.filter((s) => s.active || existing.has(s.name)).map((s) => s.name);
+    for (const name of existing) if (!names.includes(name)) names.push(name);
     if (
       !catalog.stores.some((s) => s.name === '共同支出' || s.aliases.includes('共同支出')) &&
       !names.includes('共同支出')
@@ -147,15 +115,44 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
         extra: original.filter((r) => r.store === name).map((r) => [r.category, r.amount, r.type, r.id, r.note]),
       };
     sheet.innerHTML =
-      '<header><button id="gCancel">取消</button><strong id="groupTitle">修改當日帳目</strong><button id="showNotes" aria-pressed="false">備註</button></header><div class="gScroll">' +
+      '<header><button id="gCancel">取消</button><strong id="groupTitle">修改當日帳目</strong></header><div class="gScroll">' +
       (shown < original.length
         ? '<div id="gNotice">含篩選外的 ' + (original.length - shown) + ' 筆，以下為當日全部門市。</div>'
         : '') +
       '<div id="dayFields"></div></div>';
     const host = $('dayFields');
-    setupNotesToggle(host, $('showNotes'));
     let dirty = false;
     let saving = false;
+    const prompt = $('delete-day-dialog');
+    const keep = $('keep-day'), confirmDelete = $('confirm-delete-day'), error = $('delete-day-error');
+    function askDelete() {
+      if (saving || prompt.open) return;
+      $('delete-day-description').textContent =
+        date.replaceAll('-', '/') + ' 全部 ' + existing.size + ' 間門市，共 ' + expected.length + ' 筆收支。' +
+        (shown < expected.length ? '含篩選外的 ' + (expected.length - shown) + ' 筆。' : '');
+      error.hidden = true;
+      prompt.showModal();
+    }
+    keep.onclick = () => prompt.close();
+    prompt.oncancel = (e) => { if (saving) e.preventDefault(); };
+    confirmDelete.onclick = async () => {
+      if (saving) return;
+      saving = keep.disabled = confirmDelete.disabled = true;
+      error.hidden = true;
+      confirmDelete.textContent = '刪除中…';
+      try {
+        // Always delete the original snapshot, never a newly selected draft date.
+        await commit([], { deleteDay: true, expectedRecords: expected, expectedRevision: revision, originalDate: date });
+        prompt.close();
+        sheet.close();
+      } catch (e) {
+        error.textContent = e.message;
+        error.hidden = false;
+      } finally {
+        saving = keep.disabled = confirmDelete.disabled = false;
+        confirmDelete.textContent = '確認刪除';
+      }
+    };
     const editor = setupQuickEntry(
       host,
       null,
@@ -190,8 +187,7 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
           }),
         );
         const removed = original.filter((r) => !updated.some((v) => v.id === r.id)).length;
-        const deleteDay = updated.length === 0;
-        const warning = deleteDay ? '刪除 ' + date + ' 全部門市共 ' + removed + ' 筆帳目' : [
+        const warning = [
           day !== date
             ? '將 ' +
               date +
@@ -210,16 +206,14 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
         saving = true;
         $('gCancel').disabled = true;
         try {
-          await commit(updated, { deleteDay, expectedRecords: expected, expectedRevision: revision, originalDate: date });
-          if (deleteDay) groupState.delete(date);
-          else groupState.set(day, true);
+          await commit(updated, { expectedRecords: expected, expectedRevision: revision, originalDate: date });
           sheet.close();
         } finally {
           saving = false;
           $('gCancel').disabled = false;
         }
       },
-      { data, initial },
+      { data, initial, onDelete: askDelete },
     );
     sheet.showModal();
     editor.render(
@@ -244,6 +238,7 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
       cancel();
     };
     sheet.onclose = () => {
+      confirmDelete.onclick = keep.onclick = prompt.oncancel = null;
       editor.dispose();
       sheet.replaceChildren();
     };

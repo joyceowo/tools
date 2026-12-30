@@ -27,7 +27,7 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;'
 const money = value => new Intl.NumberFormat('zh-TW', {maximumFractionDigits:2}).format(value);
 let today = taipeiDay();
 const storage = { get(key, fallback = null) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }, set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { toast('此瀏覽器無法保存設定，關閉分頁前請保留連接連結。'); } }, remove(key) { try {localStorage.removeItem(key);} catch {} } };
-let config = null, demo = true, rows = [], ready = true, page = 1, entryType = 'expense', editing = null, pendingDelete = null, busy = false, lastSync = null, syncFailed = false;
+let config = null, demo = true, rows = [], ready = true, entryType = 'expense', editing = null, pendingDelete = null, busy = false, lastSync = null, syncFailed = false;
 let pendingId = null, toastTimer, refreshBusy = false;
 let shareConnection=null;
 let catalogSnapshot='', catalogReturn=false, catalogScroll=0, pendingCatalog=null;
@@ -38,7 +38,6 @@ setupMobileShell();
 const confirmDiscard = setupDiscardConfirmation();
 const recordsMedia=window.matchMedia('(max-width:760px)');
 setupRecordSwipe($('records-body'), recordsMedia);
-let recordLimit=20;
 const restoreCatalogScroll=()=>requestAnimationFrame(()=>window.scrollTo({top:catalogScroll,behavior:'instant'}));
 let storeScope='*',range=presetRange('month',today),catalog=null,catalogRevision=0,catalogSupported=false,catalogBusy=false,managementKind='stores',catalogEditing=null;
 let normalizedSource=null,normalizedCatalog=null,normalizedRows=[],catalogSource=null,catalogInput=null,pickerCatalog=null,pickerRows=null;
@@ -65,9 +64,24 @@ function navigate(hash,{resetScroll=false,state={}}={}){
  activateDestination(hash,{resetScroll});
 }
 function applyRange(next,preset='custom'){if(next.start<annualCoverage.startYear+'-01-01')throw Error('只能查詢 '+annualCoverage.startYear+'～'+annualCoverage.endYear+' 年資料。');range=checkedRange(next.start,next.end,today);$('range-preset').value=preset;$('range-start').value=range.start;$('range-end').value=range.end;showError('range-error','');render();}
-function openRecords(next,category='',type='all'){applyRange(next);$('filter-type').value=type;$('filter-category').value=category;$('filter-search').value='';page=1;renderTable();navigate('#transactions',{resetScroll:true});}
+function openRecords(next,category='',type='all'){applyRange(next);$('filter-type').value=type;$('filter-category').value=category;$('filter-search').value='';navigate('#transactions',{resetScroll:true});}
 function monthRange(month){const last=new Date(month+'-01T12:00:00Z');last.setUTCMonth(last.getUTCMonth()+1);last.setUTCDate(0);return checkedRange(month+'-01',last.toISOString().slice(0,10),today);}
-const scopedRows=()=>reportData().rows;
+// Stable order keeps each store's entries together without changing the ledger.
+function byStore(selection){
+ const order=new Map(selection.stores.map((s,i)=>[s.name,i]));
+ return (a,b)=>(order.get(a.store)??order.size)-(order.get(b.store)??order.size);
+}
+function openCalendarDay(date){
+ const hasRows=reportData().rows.some(r=>r.date===date);
+ if(!hasRows&&date>today){toast('尚未到日期');return;}
+ openRecords(hasRows?monthRange(date.slice(0,7)):{start:date,end:date});
+ const heading=$('groups').querySelector('[data-date="'+date+'"] .gHeading');
+ if(!heading)return;
+ heading.focus({preventScroll:true});
+ const inset=[document.querySelector('.app-header'),$('scope-panel')].reduce((height,el)=>
+  height+(el&&getComputedStyle(el).position==='sticky'?el.offsetHeight:0),8);
+ window.scrollTo({top:window.scrollY+heading.getBoundingClientRect().top-inset,behavior:'instant'});
+}
 function selectStore(scope){storeScope=scope==='*'?'*':Array.isArray(scope)?[...scope]:[scope];render();}
 const storePicker=createStorePicker({getCatalog:()=>catalog,getScope:()=>storeScope,onApply:selectStore});
 function rememberReport(view){
@@ -82,8 +96,8 @@ function returnToReportMenu(){
  activateDestination('#annual',{fromHistory:true});
 }
 const reports=createReports({today,onNavigate:rememberReport,onBack:returnToReportMenu,onStore:selectStore,onContextChange:syncScope,getPeriod:()=>$('range-preset').value,onPeriod:value=>applyRange(presetRange(value,today),value),onLimitedPeriod:()=>{const next=limitedReportPeriod(range,today,$('range-preset').value);applyRange(next.range,next.value);},onRange:next=>openRecords(next),onMonth:month=>{try{openRecords(monthRange(month));}catch(e){toast(e.message);}},onCategory:(name,type,categoryRange=range)=>openRecords(categoryRange,name,type)});
-const balanceCalendar=createBalanceCalendar({today,onPeriod:setupOverview($('period-box'))});
-const transactionTools=setupTransactionTools({getRows:displayRows,onChange:({resetScroll=false}={})=>{page=1;renderTable();if(resetScroll)window.scrollTo({top:0,behavior:'instant'});}});
+const balanceCalendar=createBalanceCalendar({today,onDayOpen:openCalendarDay,onPeriod:setupOverview($('period-box'))});
+const transactionTools=setupTransactionTools({getRows:displayRows,onChange:({resetScroll=false}={})=>{renderTable();if(resetScroll)window.scrollTo({top:0,behavior:'instant'});}});
 const transactionPeriod=setupTransactionPeriod({getRange:()=>range,getToday:()=>today,getWindow:()=>annualCoverage,onApply:applyRange});
 function renderStorePicker(currentStore=$('entry-store').value){
  const stores=catalog?.stores||[];
@@ -263,8 +277,8 @@ function render() {
   $('range-start').value=range.start;$('range-end').value=range.end;$('range-context').textContent=periodLabel(range,today);
   syncScope();
   if(destination==='#overview'){
-   const selected=scopedRows();
-   balanceCalendar.render({rows:selected,today,coverage:annualCoverage});
+   const selection=reportData();
+   balanceCalendar.render({rows:selection.rows,storeNames:selection.stores.map(s=>s.name),today,coverage:annualCoverage});
   }else if(destination==='#transactions')renderTable();
   else if(destination==='#annual')renderReports();
   else if(destination==='#management')renderManagement();
@@ -313,25 +327,21 @@ function syncScope(){
 function renderTable() {
   const summary=$('table-summary');
   const type=$('filter-type').value,category=$('filter-category').value,search=$('filter-search').value.trim().toLowerCase();
-  const source=reportData().rows,context=JSON.stringify([storeScope,range.start,range.end,type,category,search]);
+  const source=reportData().rows,period=transactionPeriod.recordRange();
+  const context=JSON.stringify([storeScope,period.start,period.end,type,category,search]);
   if(tableContext!==context){
-   page=1;recordLimit=20;pageScroll.set('transactions',0);
+   pageScroll.set('transactions',0);
    if(activeDestination==='transactions')window.scrollTo({top:0,behavior:'instant'});
   }
   if(tableSource!==source||tableContext!==context){
-   tableRows=rangeRows(source,range).filter(r=>(type==='all'||r.type===type)&&(!category||r.category===category)&&(!search||(r.category+' '+r.note+' '+storeLabel(storeKey(r))).toLowerCase().includes(search))).sort((a,b)=>b.date.localeCompare(a.date));
+   const storeOrder=byStore(reportData());
+   tableRows=rangeRows(source,period).filter(r=>(type==='all'||r.type===type)&&(!category||r.category===category)&&(!search||(r.category+' '+r.note+' '+storeLabel(storeKey(r))).toLowerCase().includes(search))).sort((a,b)=>b.date.localeCompare(a.date)||storeOrder(a,b));
    tableSource=source;tableContext=context;
   }
   const filtered=tableRows;
   $('row-count').textContent=filtered.length;
   summary.textContent='共 '+filtered.length+' 筆';
-  let end=Math.min(recordLimit,filtered.length);
-  // Keep a whole date on screen, including stores beyond the page boundary.
-  while(end<filtered.length&&filtered[end].date===filtered[end-1].date)end++;
-  recordLimit=Math.max(recordLimit,end);
-  grouped(filtered.slice(0,end));
-  $('records-more').hidden=end===filtered.length;
-  $('records-progress').textContent='已顯示 '+end+'／'+filtered.length+' 筆';
+  grouped(filtered);
   transactionTools.render();
 }
 // Yield a paint so even local saves show feedback without an artificial delay.
@@ -434,14 +444,9 @@ window.addEventListener('load',()=>window.scrollTo({top:0,behavior:'instant'}));
 window.addEventListener('resize',()=>{if(location.hash==='#annual')renderReports();});
 $('range-preset').onchange=()=>{const preset=$('range-preset').value;if(preset==='custom'){$('range-details').open=true;syncScope();}else{$('range-details').open=false;applyRange(presetRange(preset,today),preset);}};
 $('range-apply').onclick=()=>{try{applyRange({start:$('range-start').value,end:$('range-end').value});$('range-details').open=true;}catch(e){showError('range-error',e.message);}};
-['filter-type','filter-category','filter-search'].forEach(id=>$(id).addEventListener('input',()=>{page=1;renderTable();}));
-$('clear-filters').onclick=()=>{$('filter-category').value='';$('filter-type').value='all';$('filter-search').value='';page=1;renderTable();};
+['filter-type','filter-category','filter-search'].forEach(id=>$(id).addEventListener('input',()=>{renderTable();}));
+$('clear-filters').onclick=()=>{$('filter-category').value='';$('filter-type').value='all';$('filter-search').value='';renderTable();};
 $('refresh-button').onclick=refresh;
-$('records-load-more').onclick=()=>{
- const previous=$('groups').querySelectorAll('.gDay').length;
- recordLimit+=20;renderTable();
- $('groups').querySelectorAll('.gDay>summary')[previous]?.focus();
-};
 $('entry-form').addEventListener('input',e=>{if(e.target===$('quick-content'))return;pendingId=null;storeDraft();});
 $('entry-form').addEventListener('submit',async e=>{
   e.preventDefault();if(quickMode&&!editing||busy||refreshBusy||(!demo&&!ready))return;
@@ -560,12 +565,12 @@ $('settings-form').onsubmit=async e=>{
   try{
     candidate=settingsConnection();rememberConnectionDraft();
     const nextRows=await request(candidate,'list');
-    config=candidate;demo=false;ready=true;storeScope='*';rows=nextRows;lastSync=Date.now();syncFailed=false;page=1;recordLimit=20;tableContext='';
+    config=candidate;demo=false;ready=true;storeScope='*';rows=nextRows;lastSync=Date.now();syncFailed=false;tableContext='';
     storage.set('jelly-connection-'+config.sheet,config);storage.set('jelly-pwa-sheet',config.sheet);const url=new URL(location.href);url.searchParams.set('sheet',config.sheet);url.searchParams.delete('api');url.hash='overview';history.replaceState(null,'',url);resetEntry(true);activateDestination('#overview');$('settings-dialog').close();toast('已連接 Google 試算表，可以開始記帳！');
   }catch(err){showError('settings-error',err.message+'\n輸入內容已保留，可按「檢查連線」取得逐項結果。');}finally{refreshBusy=false;button.disabled=false;button.textContent='連接並載入帳本 →';$('close-settings').disabled=false;$('demo-button').disabled=false;$('diagnose-button').disabled=false;$('settings-dialog').removeEventListener('cancel',preventClose);}
 };
 $('demo-button').onclick=()=>{
-  if(busy||refreshBusy)return;storage.remove('jelly-pwa-sheet');annualCoverage=annualWindow(today);demo=true;ready=true;config=null;storeScope='*';reportVisibilitySupported=false;page=1;recordLimit=20;tableContext='';lastSync=null;syncFailed=false;loadDemo();catalog=ensureCatalog(storage.get('jelly-catalog-demo-v1'),rows);catalogSupported=true;const url=new URL(location.href);url.search='';url.hash='overview';history.replaceState(null,'',url);resetEntry(true);activateDestination('#overview');$('settings-dialog').close();toast('已開啟示範帳本，記錄僅保存在此裝置。');
+  if(busy||refreshBusy)return;storage.remove('jelly-pwa-sheet');annualCoverage=annualWindow(today);demo=true;ready=true;config=null;storeScope='*';reportVisibilitySupported=false;tableContext='';lastSync=null;syncFailed=false;loadDemo();catalog=ensureCatalog(storage.get('jelly-catalog-demo-v1'),rows);catalogSupported=true;const url=new URL(location.href);url.search='';url.hash='overview';history.replaceState(null,'',url);resetEntry(true);activateDestination('#overview');$('settings-dialog').close();toast('已開啟示範帳本，記錄僅保存在此裝置。');
 };
 $('copy-link').onclick=async()=>{
   if(!config?.api)return;

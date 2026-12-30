@@ -282,3 +282,5 @@
 .day-stores > div:last-child { border-top: 1px solid var(--line); font-weight: 700; }
 #revenue-day-detail .day-in { color: #14664e; }
 #revenue-day-detail .day-out { color: #a44029; }
+
+.revenue-day { touch-action: manipulation; }

@@ -22,7 +22,7 @@
   min-height: 44px;
   padding: 0;
 }
-#groups details {
+#groups .gDay, #groups .gStore {
   margin: 0;
   padding: 0;
   border: 0;
@@ -34,20 +34,16 @@
   overflow: hidden;
   margin-bottom: 12px;
 }
-#groups summary {
+#groups .gHeading {
   display: flex;
   gap: 7px;
   align-items: center;
-  cursor: pointer;
   min-height: 49px;
   font-weight: 650;
-  list-style: none;
   font-size: 16px;
 }
-#groups summary::-webkit-details-marker {
-  display: none;
-}
-#groups .gDay > summary {
+
+#groups .gDay > .gHeading {
   background: #f2eff7;
   padding: 0 12px;
   color: #352d46;
@@ -61,20 +57,16 @@
 #groups .gWrap:first-of-type {
   border: 0;
 }
-#groups summary svg {
-  flex: none;
-  color: #716783;
-}
-#groups details[open] > summary svg {
-  transform: rotate(90deg);
-}
-#groups summary span {
+#groups .gHeading span {
   overflow-wrap: anywhere;
 }
 #groups .net {
   margin-left: auto;
   overflow-wrap: anywhere;
   text-align: right;
+}
+#groups .net.gain {
+  color: #14664e;
 }
 #groups .loss,
 #groupSheet .loss {
@@ -96,10 +88,10 @@
   color: #605a69;
   margin-bottom: 10px;
 }
-#groups .gStore > summary {
+#groups .gStore > .gHeading {
   min-height: 50px;
 }
-#groups .gStore summary .net {
+#groups .gStore .gHeading .net {
   flex-shrink: 0;
   max-width: 56%;
 }
@@ -201,7 +193,7 @@
   #groups .gWrap {
     margin-inline: 8px;
   }
-  #groups summary {
+  #groups .gHeading {
     font-size: 15px;
   }
   #groupSheet .gScroll {
@@ -212,14 +204,14 @@
 #groups .dayBox {
   position: relative;
 }
-#groups .gDay > summary {
+#groups .gDay > .gHeading {
   padding-right: 90px;
   gap: 4px;
 }
-#groups .gDay > summary span {
+#groups .gDay > .gHeading span {
   font-size: 14px;
 }
-#groups .gStore > summary {
+#groups .gStore > .gHeading {
   padding-right: 0;
 }
 #groups .gEdit {
@@ -241,7 +233,7 @@ body:has(#groupSheet[open]) {
   overflow: hidden;
 }
 @media (max-width: 350px) {
-  #groups .gDay > summary {
+  #groups .gDay > .gHeading {
     padding-left: 6px;
     padding-right: 74px;
     gap: 2px;
@@ -250,15 +242,11 @@ body:has(#groupSheet[open]) {
     font-size: 14px;
     right: 7px;
   }
-  #groups .gDay > summary span {
+  #groups .gDay > .gHeading span {
     font-size: 13px;
   }
 }
 
-#groupSheet #showNotes {
-  color: #593696;
-  font-weight: 600;
-}
 #groupSheet header {
   flex: none;
 }
@@ -304,8 +292,4 @@ body:has(#groupSheet[open]) {
 }
 #groups #records-adjust-period {
   color: #593696;
-}
-#transactions #records-more:not([hidden]) {
-  display: grid;
-  justify-items: center;
 }
