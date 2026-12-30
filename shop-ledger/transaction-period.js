@@ -13,12 +13,40 @@ export function shiftMonth(month,step){
  const date=new Date(month+'-01T12:00:00Z');date.setUTCMonth(date.getUTCMonth()+step);return date.toISOString().slice(0,7);
 }
 
-export function setupTransactionPeriod({getRange,getToday,getWindow,onApply}){
+export function setupTransactionPeriod({getRange,getToday,getWindow,onApply,getDates,onLocate}){
  const $=id=>document.getElementById(id),dialog=$('record-period-dialog'),toggle=$('record-period-toggle');
- let draft='month';
+ let draft='month',dates=new Set(),targetDate='';
+ const locator=$('record-locator'),monthField=$('record-period-month');
+ function renderLocator(){
+  $('record-period-error').hidden=true;
+  locator.hidden=draft!=='month';
+  if(locator.hidden)return;
+  const month=monthField.value,today=getToday();
+  if(!month||month<monthField.min||month>monthField.max){locator.replaceChildren();return;}
+  const last=new Date(shiftMonth(month,1)+'-01T12:00:00Z');
+  last.setUTCDate(0);
+  const offset=(new Date(month+'-01T12:00:00Z').getUTCDay()+6)%7;
+  const days=Array.from({length:last.getUTCDate()},(_,i)=>{
+   const day=month+'-'+String(i+1).padStart(2,'0'),has=dates.has(day)&&day<=today;
+   return `<button type="button" data-locate="${day}" ${has?'':'disabled'} ${day===today?'aria-current="date"':''} aria-label="${day.replaceAll('-','/')} ${has?'查看明細':'無可定位帳目'}">${i+1}</button>`;
+  });
+  locator.innerHTML='<div class="locator-title">點選有記錄的日期定位<button type="button" data-now>回到今天</button></div><div class="locator-grid">'+
+   [...'一二三四五六日'].map(x=>'<span>'+x+'</span>').join('')+'<i></i>'.repeat(offset)+days.join('')+'</div>';
+ }
+ monthField.oninput=renderLocator;
+ locator.onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b||b.disabled)return;
+  const day=b.dataset.locate||getToday();
+  monthField.value=day.slice(0,7);
+  if(!dates.has(day)){renderLocator();$('record-period-error').textContent='今天沒有符合篩選條件的帳目。';$('record-period-error').hidden=false;return;}
+  targetDate=day;
+  onApply(monthRange(monthField.value,getToday(),getWindow().startYear),'custom');
+  dialog.close();
+ };
  const selectedMonth=()=>['today','week','year','lastyear'].includes($('range-preset').value)?null:rangeMonth(getRange(),getToday(),getWindow().startYear);
  function selectDraft(value){
-  draft=value;
+  draft=value;renderLocator();
   $('record-period-options').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.period===value)));
   $('record-month-field').hidden=value!=='month';$('record-custom-fields').hidden=value!=='custom';
   $('record-period-error').hidden=true;
@@ -35,6 +63,7 @@ export function setupTransactionPeriod({getRange,getToday,getWindow,onApply}){
   }
  }
  toggle.onclick=()=>{
+  dates=getDates();
   const range=getRange(),today=getToday(),{startYear}=getWindow();
   const month=selectedMonth(),preset=$('range-preset').value;
   $('record-period-month').min=startYear+'-01';$('record-period-month').max=today.slice(0,7);$('record-period-month').value=range.start.slice(0,7);
@@ -56,7 +85,7 @@ export function setupTransactionPeriod({getRange,getToday,getWindow,onApply}){
  for(const [id,step] of [['record-month-prev',-1],['record-month-next',1]])$(id).onclick=()=>{
   const month=selectedMonth();if(month&&!$(id).disabled)onApply(monthRange(shiftMonth(month,step),getToday(),getWindow().startYear),'custom');
  };
- dialog.addEventListener('close',()=>{toggle.setAttribute('aria-expanded','false');if(location.hash==='#transactions')toggle.focus({preventScroll:true});});
+ dialog.addEventListener('close',()=>{toggle.setAttribute('aria-expanded','false');if(targetDate){onLocate(targetDate);targetDate='';}else if(location.hash==='#transactions')toggle.focus({preventScroll:true});});
  dialog.addEventListener('keydown',e=>{
   if(e.key!=='Tab')return;
   const controls=[...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled)')].filter(n=>n.getClientRects().length),first=controls[0],last=controls.at(-1);

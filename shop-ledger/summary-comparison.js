@@ -21,14 +21,14 @@ export function annualTotalsMarkup(reports,metric,availableWidth){
  const data=annualTotalsData(reports,metric),width=Math.max(220,availableWidth||320),x=coordinates(data,width),zero=x(0),hasValues=data.items.some(r=>r.value!==null);
  return `<div class="total-comparison-head"><span>年份</span><span>${metricNames[metric]}（元）</span><span>年增減</span></div><div class="annual-total-items" role="list" aria-label="三年累計${metricNames[metric]}比較">${[...data.items].reverse().map(r=>`<div class="annual-total-item" role="listitem"><div class="total-comparison-values"><strong>${r.year}</strong><b class="${r.value<0?'negative-amount':''}">${money(r.value)}</b><span class="comparison-change ${comparisonTone(metric,r.change)}">${growth(r.change)}</span></div>${r.partial&&r.previous?.hasRecords?`<p class="annual-total-baseline" aria-label="${r.previous.start} 至 ${r.previous.end}，${metricNames[metric]} ${number(r.previous[metric]/100)} 元">去年同期${metricNames[metric]} <span class="${r.previous[metric]<0?'negative-amount':''}">${money(r.previous[metric])}</span></p>`:''}${r.value===null?'':`<svg class="annual-total-bar" viewBox="0 0 ${width} 20" aria-hidden="true"><line x1="${zero}" x2="${zero}" y1="0" y2="20" class="comparison-zero"/>${r.value===0?`<circle cx="${zero}" cy="10" r="3" fill="${r.color}"/>`:`<rect x="${Math.min(zero,x(r.value))}" y="6" width="${Math.abs(x(r.value)-zero)}" height="8" rx="2" fill="${r.color}"/>`}</svg>`}</div>`).join('')}</div>${hasValues?axis(data,width):''}`;
 }
-export function storeSamePeriodData(rows,range,knownStores=[],page=0,visibleCount=null){
- const items=storeRangeReport(rows,range,'income',knownStores).map(s=>({
+export function storeSamePeriodData(rows,range,knownStores=[],page=0,visibleCount=null,sort='income'){
+ const items=storeRangeReport(rows,range,sort,knownStores).map(s=>({
   store:s.store,hasRecords:s.hasRecords,metrics:Object.keys(metricNames).map(metric=>{
    const current=(metric==='balance'?s.hasRecords:s[metric+'Count']>0)?s[metric]:null;
    const previous=(metric==='balance'?s.previousCount>0:s.previous[metric+'Count']>0)?s.previous[metric]:null;
    return {metric,label:metricNames[metric],current,previous,change:current!==null&&previous!==null?delta(current,previous):null};
   })
- })).sort((a,b)=>Number(b.hasRecords)-Number(a.hasRecords)||(b.metrics[0].current??0)-(a.metrics[0].current??0)||a.store.localeCompare(b.store));
+ }));
  return {...storeBrowsingData(items,page,visibleCount),allItems:items,previousRange:previousRange(range,'year'),...niceChartScale(items.flatMap(s=>s.metrics.flatMap(m=>[m.current,m.previous])))};
 }
 const dateRange=r=>r.start.replaceAll('-','/')+'–'+(r.start.slice(0,4)===r.end.slice(0,4)?r.end.slice(5).replace('-','/'):r.end.replaceAll('-','/'));

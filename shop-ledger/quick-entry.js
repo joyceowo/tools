@@ -49,30 +49,29 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     const field = shadow.activeElement;
     if (!field?.matches('.amt')) return;
     const viewport = window.visualViewport;
-    const top = Math.max(viewport?.offsetTop || 0, document.querySelector('.app-header')?.getBoundingClientRect().bottom || 0) + 6;
+    const upper = daily ? q('.pills') : document.querySelector('.app-header');
+    const top = Math.max(viewport?.offsetTop || 0, upper?.getBoundingClientRect().bottom || 0) + 6;
     const bottom = Math.min((viewport?.offsetTop || 0) + (viewport?.height || innerHeight),
       q('.quick-actions').getBoundingClientRect().top) - 6;
     const rect = field.getBoundingClientRect();
     if (bottom - top < rect.height) return;
     const delta = Math.max(0, rect.bottom - bottom) + Math.min(0, rect.top - top);
-    if (delta) window.scrollBy({ top: delta, behavior: 'instant' });
+    if (delta) (host.closest('.gScroll') || window).scrollBy({ top: delta, behavior: 'instant' });
   }
-  if (!daily) {
-    window.visualViewport?.addEventListener('resize', revealAmount);
-    root.addEventListener('keydown', (e) => {
-      if (e.defaultPrevented || e.isComposing || e.keyCode === 229 || e.altKey || e.metaKey || e.ctrlKey) return;
-      const field = e.target;
-      if (!field.matches('.amt,.pick')) return;
-      const enter = e.key === 'Enter' && field.matches('.amt');
-      if (!enter && (e.key !== 'Tab' || host.classList.contains('showNotes'))) return;
-      const fields = [...root.querySelectorAll('section .amt, #extras .pick, #extras .amt')];
-      const next = fields[fields.indexOf(field) + (e.shiftKey ? -1 : 1)];
-      if (enter) e.preventDefault();
-      if (!next) return;
-      e.preventDefault();
-      next.focus({ preventScroll: true });
-    });
-  }
+  window.visualViewport?.addEventListener('resize', revealAmount);
+  root.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.isComposing || e.keyCode === 229 || e.altKey || e.metaKey || e.ctrlKey) return;
+    const field = e.target;
+    if (!field.matches('.amt,.pick')) return;
+    const enter = e.key === 'Enter' && field.matches('.amt');
+    if (!enter && (e.key !== 'Tab' || host.classList.contains('showNotes'))) return;
+    const fields = [...root.querySelectorAll('section .amt, #extras .pick, #extras .amt')];
+    const next = fields[fields.indexOf(field) + (e.shiftKey ? -1 : 1)];
+    if (enter) e.preventDefault();
+    if (!next) return;
+    e.preventDefault();
+    next.focus({ preventScroll: true });
+  });
   let shops = [],
     records = [],
     names = new Set(),
@@ -111,10 +110,10 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
   }
   function bar() {
     return (
-      '<div class="row"><b>門市</b>' +
+      '<div class="row"><b>門市</b><button type="button" class="rail-toggle" aria-expanded="false" aria-controls="shop-pills" hidden>展開</button>' +
       dateField() +
       '</div>' +
-      '<div class="pills" aria-label="選擇門市">' +
+      '<div id="shop-pills" class="pills" aria-label="選擇門市">' +
       shops
         .map(
           (s, i) =>
@@ -131,12 +130,16 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     );
   }
 
-  let pendingKey, account, source, settings, clock, resize;
+  let pendingKey, account, source, settings, clock, resize, startDate;
+  function start(date) {
+    startDate = date;
+  }
   const unsavedKeys = new Set();
   function render(key, catalog, rows, today, coverage) {
-    if (account === key && source === rows && settings === catalog && clock === today) return;
+    if (!startDate && account === key && source === rows && settings === catalog && clock === today) return;
     if (account !== key) unsavedKeys.clear();
-    if (account !== key || !day || (clock !== today && day === clock)) day = today;
+    if (startDate || account !== key || !day || (clock !== today && day === clock)) day = startDate || today;
+    startDate = null;
     const draftKey = (date) => 'quick-draft-v2:' + key + ':' + date;
     pendingKey = draftKey;
     const loadDay = () => Object.assign(Object.create(null), daily?.data ?? storage.get(pendingKey(day), {}));
@@ -275,23 +278,15 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
         const emptyIncome = d.f.findIndex((x) => x[3] === 'income' && !x[1]);
         if (on && emptyIncome !== -1) root.querySelectorAll('section .amt')[emptyIncome].focus();
       };
-    if (daily) {
-      const actions = document.createElement('div');
-      actions.className = 'dayActions';
-      const remove = document.createElement('button');
-      remove.type = 'button';
-      remove.id = 'deleteDay';
-      remove.textContent = '刪除當日';
-      remove.onclick = daily.onDelete;
-      actions.append(remove, q('#save'));
-      q('.quick-actions').append(actions);
-    }
     q('#save').onclick = save;
     extras();
     update();
     const rail = q('.pills'),
       current = rail.children[i];
+    const toggle = q('.rail-toggle');
+    let expanded = false;
     function reveal() {
+      if (expanded) return;
       const left = current.getBoundingClientRect().left - rail.getBoundingClientRect().left;
       if (left < 0 || left + current.offsetWidth > rail.clientWidth)
         rail.scrollLeft += left + (current.offsetWidth - rail.clientWidth) / 2;
@@ -302,11 +297,20 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     track.append(thumb);
     rail.after(track);
     function indicate() {
-      track.hidden = rail.scrollWidth <= rail.clientWidth;
+      const fits = rail.scrollWidth <= rail.clientWidth;
+      toggle.hidden = !expanded && fits;
+      track.hidden = expanded || fits;
       if (track.hidden) return;
       thumb.style.width = (100 * rail.clientWidth) / rail.scrollWidth + '%';
       thumb.style.transform = 'translateX(' + (100 * rail.scrollLeft) / rail.clientWidth + '%)';
     }
+    toggle.onclick = () => {
+      expanded = rail.classList.toggle('expanded');
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? '收合' : '展開';
+      reveal();
+      indicate();
+    };
     rail.onscroll = indicate;
     rail.scrollLeft = prevLeft || 0;
     reveal();
@@ -341,7 +345,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       drag = false;
     rail.onpointerdown = (e) => {
       drag = false;
-      if (e.pointerType === 'mouse' && e.button === 0) {
+      if (!expanded && e.pointerType === 'mouse' && e.button === 0) {
         origin = e.clientX;
         start = rail.scrollLeft;
       }
@@ -369,6 +373,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       true,
     );
     rail.onwheel = (e) => {
+      if (expanded) return;
       if (e.deltaX || e.ctrlKey) return;
       const before = rail.scrollLeft;
       rail.scrollLeft += e.deltaY;
@@ -376,7 +381,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     };
   }
   function money(el, value, change) {
-    if (!daily) el.enterKeyHint = 'next';
+    el.enterKeyHint = 'next';
     el.value = value === '' ? '' : fmt(value);
     const size = () => el.classList.toggle('long', fmt(Number(el.value.replaceAll(',', '')) || 0).length > 6);
     size();
@@ -384,7 +389,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       el.value = el.value.replaceAll(',', '');
       el.dataset.valid = el.value;
       el.select();
-      if (!daily) requestAnimationFrame(revealAmount);
+      requestAnimationFrame(revealAmount);
     };
     el.oninput = () => {
       const text = el.value.replaceAll(',', '');
@@ -397,6 +402,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       size();
       change(el.value);
       update();
+      requestAnimationFrame(revealAmount);
     };
     el.onblur = () => {
       if (el.value && el.value !== '.') el.value = fmt(el.value);
@@ -427,7 +433,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       options = panel.firstChild;
     options.id = 'choices-' + crypto.randomUUID();
     pick.setAttribute('aria-controls', options.id);
-    if (!daily) pick.enterKeyHint = 'next';
+    pick.enterKeyHint = 'next';
     let highlighted;
     function highlight(option) {
       highlighted?.removeAttribute('aria-selected');
@@ -487,11 +493,9 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       function choice(key, title, item, create) {
         const b = document.createElement('button');
         b.type = 'button';
-        if (!daily) {
-          b.id = options.id + '-' + options.childElementCount;
-          b.tabIndex = -1;
-          if (!create) matches.push(item);
-        }
+        b.id = options.id + '-' + options.childElementCount;
+        b.tabIndex = -1;
+        if (!create) matches.push(item);
         b.dataset.tone = key;
         b.setAttribute('role', 'option');
         b.setAttribute('aria-label', (create ? '＋ 新增' : '') + title + '－' + item);
@@ -562,7 +566,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     };
     el.addEventListener('keydown', (e) => {
       if (e.isComposing || e.keyCode === 229) return;
-      if (!daily && e.target === pick && !e.ctrlKey && !e.altKey && !e.metaKey) {
+      if (e.target === pick && !e.ctrlKey && !e.altKey && !e.metaKey) {
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
           e.preventDefault();
           if (panel.hidden) openList();
@@ -584,19 +588,6 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
         e.preventDefault();
         pick.focus();
         close();
-      }
-      if (e.target === pick && e.key === 'ArrowDown') {
-        e.preventDefault();
-        openList();
-        options.firstChild?.focus();
-      }
-      if (e.target === pick && e.key === 'Enter') {
-        e.preventDefault();
-        if (!panel.hidden) options.firstChild?.focus();
-      }
-      if (options.contains(e.target) && ['ArrowUp', 'ArrowDown'].includes(e.key)) {
-        e.preventDefault();
-        (e.key === 'ArrowDown' ? e.target.nextElementSibling : e.target.previousElementSibling || pick)?.focus();
       }
     });
     el.addEventListener('focusout', (e) => {
@@ -667,18 +658,31 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
   function amounts(items) {
     return summary(...['income', 'expense'].map((type) => sum(items.filter((x) => x[2] === type))));
   }
+  function markRequired(field, missing) {
+    if (missing) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+  }
   function update() {
+    root.querySelectorAll('#extras .new').forEach((row, index) => {
+      const item = d.extra[index];
+      const started = !!(item[0].trim() || item[1] !== '' || item[3] || item[4]);
+      markRequired(row.querySelector('.pick'), started && !item[2]);
+      const amount = row.querySelector('.amt');
+      markRequired(amount, started && !(Number(item[1]) > 0));
+      amount.placeholder = started ? '填金額' : '金額';
+    });
     if (q('#all')) {
       q('#all').textContent = d.f.every((x) => x[2]) ? '取消全選' : '全選';
       root.querySelectorAll('section .amt').forEach((field, index) => {
         const item = d.f[index];
+        markRequired(field, item[2] && !(Number(item[1]) > 0));
         if (item[3] === 'income') field.placeholder = item[2] ? '輸入金額' : fmt(item[4]);
       });
     }
     const list = groups(),
       all = list.flatMap(([, items]) => items),
       here = itemsFor(d);
-    const showAll = daily || list.length > 1 || (list.length === 1 && !here.length);
+    const showAll = list.length > 1;
     root.querySelectorAll('.pills button').forEach((btn, i) => {
       const lines = itemsFor(drafts[shops[i]]),
         badge = btn.querySelector('.count');
@@ -711,22 +715,35 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     const scrollTop = area.querySelector('.storeTotals')?.scrollTop || 0;
     const subtotals = showAll
       ? '<div class="storeTotals">' + list.map(([name, items]) => line(name || '未指定', items)).join('') + '</div>'
-      : line(shops[active] || '未指定', here);
+      : line(list[0]?.[0] || shops[active] || '未指定', list[0]?.[1] || here);
     area.innerHTML =
       '<div class="compactLabels"><span>門市</span><span>收入</span><span>支出</span><span>結餘</span></div>' +
       subtotals +
       (showAll ? line('全部合計', all) : '');
     if (area.parentElement !== q('.quick-actions')) q('.quick-actions').prepend(area);
-    area.classList.toggle(
-      'dense',
-      [...area.querySelectorAll('b')].some((el) => el.textContent.length > 7),
-    );
-    if (showAll) area.querySelector('.storeTotals').scrollTop = scrollTop;
+    const longest = Math.max(...[...area.querySelectorAll('b')].map(el => el.textContent.length));
+    area.classList.toggle('dense', longest > 7);
+    area.classList.toggle('large-values', longest > 9);
+    area.classList.toggle('many', list.length > 3);
+    area.classList.toggle('stacked', [...area.querySelectorAll('strong')].some(el=>el.textContent.length > 5) ||
+      longest > 6);
+    if (showAll) {
+      const scroller = area.querySelector('.storeTotals');
+      scroller.scrollTop = scrollTop;
+      const current = scroller.children[list.findIndex(([name]) => name === shops[active])];
+      if (current) {
+        const row = current.getBoundingClientRect(), box = scroller.getBoundingClientRect();
+        if (row.top < box.top) scroller.scrollTop += row.top - box.top;
+        else if (row.bottom > box.bottom) scroller.scrollTop += row.bottom - box.bottom;
+      }
+    }
     const dock = q('.quick-actions');
     host.style.setProperty('--dock', dock.offsetHeight + 'px');
     if (daily) q('#save').disabled = !all.length;
-    q('#save').textContent = daily ? '儲存當日全部帳目' : all.length ? '儲存全部帳目' : '儲存帳目';
+    q('#save').textContent = daily ? '儲存當日帳目' : all.length ? '儲存全部帳目' : '儲存帳目';
     q('[role=alert]').textContent = '';
+    const pending = all.filter(item => !complete(item)).length;
+    if (pending) q('#save').textContent += '（' + pending + ' 筆待填）';
     if (!daily) {
       const key = pendingKey(day);
       const kept = Object.fromEntries(Object.entries(drafts).filter(([, v]) =>
@@ -751,9 +768,13 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       const bad = items.find((r) => !complete(r));
       if (bad) {
         entry(shops.indexOf(store));
-        q('[role=alert]').textContent =
-          store + '：' + (!bad[2] ? '請選擇收支分類' : '請填寫有效金額') + '，尚未儲存任何帳目。';
-        q('[role=alert]').scrollIntoView({ block: 'center' });
+        const field = q('input[aria-invalid="true"]');
+        const hint = !bad[2] ? '請選擇收支分類' : '請填寫「' + bad[0] + '」的金額';
+        q('[role=alert]').textContent = store + '：' + hint + '，尚未儲存。';
+        if (field) {
+          field.focus({ preventScroll: true });
+          requestAnimationFrame(revealAmount);
+        }
         return;
       }
     }
@@ -784,7 +805,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       button.textContent = label;
     }
   }
-  return { render, clearSaved, hasChanges: () => unsavedKeys.size > 0, discard,
+  return { start, render, clearSaved, hasChanges: () => unsavedKeys.size > 0, discard,
     dispose: () => {
       closeMenu?.();
       resize?.disconnect();

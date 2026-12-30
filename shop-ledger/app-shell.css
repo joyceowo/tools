@@ -21,14 +21,27 @@ html:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
 /* A shared navigation bar sits below the system status area. */
 .sidebar nav a>svg{width:24px;height:24px;flex:none}
 .mobile-nav a>svg{width:24px;height:24px;flex:none}
+body { font-variant-numeric: tabular-nums; --radius: 16px; }
+.page :is(.panel,.management-card) { box-shadow: none; }
+@media (max-width:760px) {
+ #app-main { padding-inline: 14px; }
+ .page :is(.panel,.management-card):not(.transactions-panel,.compact-reports) { padding-inline: 15px; }
+}
+.page :is(.panel,#calendar-panel,.management-card) { border-color: var(--line); border-radius: 16px; }
+.page :is(input:not([type=checkbox],[type=radio]),textarea,select):not(:focus) { border-color: #d6d3dd; }
+.page :is(.button,.save-button,.entry-type button) { border-radius: 12px; font-size: 16px; font-weight: 600; }
+.page :is(.panel h2,.management-card h2) { font-size: 17px; line-height: 1.4; }
+.page :is(input,textarea,select) { font-variant-numeric: tabular-nums; }
 @media(max-width:760px){
  .app-header,body:has(#annual:not([hidden]) .compact-reports) .app-header{position:sticky;top:0;z-index:19;min-height:calc(69px + env(safe-area-inset-top));padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:#F4F2F7;border-bottom:1px solid var(--line);gap:12px}
- .app-header h1,body:has(#annual:not([hidden]) .compact-reports) .app-header h1{font-size:23px;line-height:1.4;margin:0}
+ .app-header h1,body:has(#annual:not([hidden]) .compact-reports) .app-header h1{font-size:22px;line-height:1.4;margin:0}
  #app-main{padding-top:16px}
- .mobile-nav a.active:not(.entry-link){background:none;color:var(--purple)}
- .mobile-nav a.active:not(.entry-link)>svg{stroke-width:2.2}
- .mobile-nav a.active:not(.entry-link)::after{content:'';width:18px;height:2px;background:currentColor;border-radius:2px}
- .mobile-nav a:not(.active)::after,.mobile-nav .entry-link::after{content:'';height:2px}
+ .mobile-nav a.entry-link:not(.active){background:none;color:var(--muted)}
+ .mobile-nav a.entry-link>svg{width:27px;height:27px;border:1.8px solid currentColor;border-radius:50%;padding:2px}
+ .mobile-nav a.active,.mobile-nav a.entry-link.active{background:none;color:var(--purple)}
+ .mobile-nav a.active>svg{stroke-width:2.2}
+ .mobile-nav a.active::after{content:'';width:18px;height:2px;background:currentColor;border-radius:2px}
+ .mobile-nav a:not(.active)::after{content:'';height:2px}
 }
 @media(display-mode:standalone) and (max-width:760px){
  .app-header,body:has(#annual:not([hidden]) .compact-reports) .app-header{padding-top:calc(12px + env(safe-area-inset-top))}
@@ -107,11 +120,28 @@ button:active:not(:disabled),.mobile-nav a:active{filter:brightness(.96)}
 #write-status.problem:not([hidden]) {
   pointer-events: auto;
   flex-wrap: wrap;
-  padding-block: 6px;
+  background: white;
+  color: #842e1d;
+  border: 1px solid #e4b7b0;
+  padding-block: 10px 2px;
+  row-gap: 0;
 }
+#write-status.problem #write-message { flex-basis: 100%; }
+#write-status:not(.problem)::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 2px solid #ffffff66;
+  border-top-color: white;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #write-status:not(.problem)::before { animation: syncing .9s linear infinite; }
+}
+@keyframes syncing { to { transform: rotate(360deg); } }
 #write-status button {
   background: transparent;
-  color: white;
+  color: #59369a;
   border: none;
   font: inherit;
   font-weight: 600;

@@ -32,7 +32,7 @@ let config = null, demo = true, rows = [], ready = true, entryType = 'expense', 
 let pendingId = null, toastTimer, refreshBusy = false;
 let shareConnection=null;
 let catalogSnapshot='', catalogReturn=false, catalogScroll=0, pendingCatalog=null;
-let activeDestination=null,activeScrollKey=null;
+let activeDestination=null,activeScrollKey=null,calendarEntryDate=null;
 const pageScroll=new Map();
 history.scrollRestoration='manual';
 setupMobileShell();
@@ -74,6 +74,9 @@ function byStore(selection){
 }
 function openCalendarDay(date){
  openRecords(monthRange(date.slice(0,7)));
+ locateRecord(date);
+}
+function locateRecord(date){
  const heading=$('groups').querySelector('[data-date="'+date+'"] .gHeading');
  if(!heading)return;
  heading.focus({preventScroll:true});
@@ -95,9 +98,13 @@ function returnToReportMenu(){
  activateDestination('#annual',{fromHistory:true});
 }
 const reports=createReports({today,onNavigate:rememberReport,onBack:returnToReportMenu,onStore:selectStore,onContextChange:syncScope,getPeriod:()=>$('range-preset').value,onPeriod:value=>applyRange(presetRange(value,today),value),onLimitedPeriod:()=>{const next=limitedReportPeriod(range,today,$('range-preset').value);applyRange(next.range,next.value);},onRange:next=>openRecords(next),onMonth:month=>{try{openRecords(monthRange(month));}catch(e){toast(e.message);}},onCategory:(name,type,categoryRange=range)=>openRecords(categoryRange,name,type)});
-const balanceCalendar=createBalanceCalendar({today,onDayOpen:openCalendarDay,onPeriod:setupOverview($('period-box'))});
+function beginCalendarEntry(date){
+ if(editing){toast('請先完成或取消尚未儲存的修改。');return;}
+ navigate('#entry-panel',{resetScroll:true,state:{calendarDate:date}});
+}
+const balanceCalendar=createBalanceCalendar({today,onDayOpen:openCalendarDay,onDayEntry:beginCalendarEntry,onPeriod:setupOverview($('period-box'))});
 const transactionTools=setupTransactionTools({getRows:displayRows,onChange:({resetScroll=false}={})=>{renderTable();if(resetScroll)window.scrollTo({top:0,behavior:'instant'});}});
-const transactionPeriod=setupTransactionPeriod({getRange:()=>range,getToday:()=>today,getWindow:()=>annualCoverage,onApply:applyRange});
+const transactionPeriod=setupTransactionPeriod({getRange:()=>range,getToday:()=>today,getWindow:()=>annualCoverage,onApply:applyRange,getDates:()=>new Set(matchingRows(reportData().rows).map(row=>row.date)),onLocate:locateRecord});
 function renderStorePicker(currentStore=$('entry-store').value){
  const stores=catalog?.stores||[];
  const orderedStores=[...stores.filter(s=>!s.hiddenFromReports),...stores.filter(s=>s.hiddenFromReports)];
@@ -112,6 +119,8 @@ function renderStorePicker(currentStore=$('entry-store').value){
 }
 function updateCategoryOptions(selected=''){
  const options=(catalog?.categories||[]).filter(c=>c.type===entryType&&(c.active||c.name===selected));
+ if(editing&&selected&&!options.some(c=>c.name===selected)&&editing.expectedRecord?.category===selected)
+  options.push({name:selected,active:false});
  $('entry-category').replaceChildren(...options.map(c=>new Option(c.name+(c.active?'':'（已停用）'),c.name,false,c.name===selected)));
 }
 function toast(message) { $('toast').textContent = message; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 4500); }
@@ -226,6 +235,7 @@ async function saveQuick(date,groups,batch){
   });
  });
  await commitRecords(records);
+ if(calendarEntryDate&&!entryHasChanges())history.back();
 }
 
 let pendingWrite=null,writeMode='';
@@ -267,7 +277,7 @@ function beginWrite(job,checkOnly=false){
  const state=statusOf(rows,job);
  if(!checkOnly&&state==='conflict')throw Error('帳目已變更，請重新整理後再試。');
  const proposed=checkOnly||state==='confirmed'?rows:project(rows,job);
- const nextCatalog=ensureCatalog(catalog,proposed);
+ const nextCatalog=ensureCatalog(catalog,proposed,undefined,demo||!catalogRevision);
  if(demo&&!localStorage.getItem('jelly-demo-records-v3'))localStorage.setItem('jelly-demo-records-v3',JSON.stringify(rows));
  saveJournal(job);
  pendingWrite=job;
@@ -307,24 +317,24 @@ async function syncWrite(job,previous,checkOnly){
  });
  if(result.state==='unknown'){
    if(!demo)syncFailed=true;
-   showWriteState('無法確認'+verb+'結果，請連線後核對。','unknown');
+   showWriteState('尚無法確認'+verb+'結果。連線恢復後會自動核對，請勿重複輸入。','unknown');
    return;
  }
  rows=result.rows;
  if(demo){
-   catalog=ensureCatalog(previous.catalog,rows);
+   catalog=ensureCatalog(previous.catalog,rows,undefined,true);
    storage.set(catalogKey(),catalog);
  }else{lastSync=Date.now();syncFailed=false;}
  if(result.state==='confirmed'){
    releaseWrite();
-   toast('已'+verb+'帳目'+(demo?'（示範帳本）':''));
+   toast('✓ 已'+verb+'帳目'+(demo?'（示範帳本）':'，同步完成'));
    return;
  }
  render();
  const conflict=result.state==='conflict';
  const reason=result.reason?.message||'';
  const error=job.payload.deleteDay&&reason.includes('缺少當日帳目')?'請先更新 Code.gs。':reason;
- showWriteState(conflict?'帳目已變更，已載入最新資料，請核對。':verb+'未完成，已還原。'+error,result.state);
+ showWriteState(conflict?'帳目已有其他變更。請核對畫面上的最新資料。':verb+'未完成，已還原畫面。可重試或放棄這次變更。'+error,result.state);
 }
 
 $('write-retry').onclick=()=>{
@@ -335,7 +345,7 @@ $('write-retry').onclick=()=>{
  }else{
    const previous={catalog};
    rows=project(rows,job);
-   catalog=ensureCatalog(catalog,rows);
+   catalog=ensureCatalog(catalog,rows,undefined,demo||!catalogRevision);
    render();
    void syncWrite(job,previous,false);
  }
@@ -368,11 +378,11 @@ function renderSyncState(){
   $('mode-badge').classList.toggle('sync-warning',!demo&&(!ready||refreshBusy||syncFailed));
   $('mode-badge').textContent=demo?'示範帳本':refreshBusy?'同步中':syncFailed?'同步失敗':ready?'已連接':'尚未連接';
   $('app-status').textContent=appStatusMessage({demo,ready,syncFailed:syncFailed&&!refreshBusy});$('app-status').hidden=!$('app-status').textContent;
-  $('sync-label').textContent=pendingWrite?(writeMode==='pending'?'同步中':'同步待處理'):demo?'示範帳本僅保存在此裝置':refreshBusy?'同步中':syncFailed?'上次更新失敗':lastSync?'已同步':'尚未同步';
+  $('sync-label').textContent=pendingWrite?(writeMode==='pending'?'同步中':'同步待處理'):demo?'示範帳本僅保存在此裝置':refreshBusy?'同步中':syncFailed?'上次更新失敗':lastSync?'上次同步 '+new Date(lastSync).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'尚未同步';
 }
 function render() {
   updateDateBounds();
-  if(catalogSource!==rows||catalogInput!==catalog){catalog=ensureCatalog(catalog,rows);catalogSource=rows;catalogInput=catalog;}
+  if(catalogSource!==rows||catalogInput!==catalog){catalog=ensureCatalog(catalog,rows,undefined,demo||!catalogRevision);catalogSource=rows;catalogInput=catalog;}
   if(pickerCatalog!==catalog||pickerRows!==rows){renderStorePicker();pickerCatalog=catalog;pickerRows=rows;}
   storePicker.render();
   const destination=pageTitles[location.hash.slice(1)]?location.hash:'#overview';
@@ -433,6 +443,10 @@ function syncScope(){
  $('report-store-note').hidden=true;$('range-context').textContent=periodLabel(range,today);
 }
 
+function matchingRows(source){
+ const type=$('filter-type').value,category=$('filter-category').value,search=$('filter-search').value.trim().toLowerCase();
+ return source.filter(r=>(type==='all'||r.type===type)&&(!category||r.category===category)&&(!search||(r.category+' '+r.note+' '+storeLabel(storeKey(r))).toLowerCase().includes(search)));
+}
 function renderTable() {
   const summary=$('table-summary');
   const type=$('filter-type').value,category=$('filter-category').value,search=$('filter-search').value.trim().toLowerCase();
@@ -444,7 +458,7 @@ function renderTable() {
   }
   if(tableSource!==source||tableContext!==context){
    const storeOrder=byStore(reportData());
-   tableRows=rangeRows(source,period).filter(r=>(type==='all'||r.type===type)&&(!category||r.category===category)&&(!search||(r.category+' '+r.note+' '+storeLabel(storeKey(r))).toLowerCase().includes(search))).sort((a,b)=>b.date.localeCompare(a.date)||storeOrder(a,b));
+   tableRows=matchingRows(rangeRows(source,period)).sort((a,b)=>b.date.localeCompare(a.date)||storeOrder(a,b));
    tableSource=source;tableContext=context;
   }
   const filtered=tableRows;
@@ -512,7 +526,15 @@ function activateDestination(hash,{fromHistory=false,resetScroll=false}={}){
  catalogSorter.cancel();transactionTools.close();transactionPeriod.close();
  $('transaction-tools').hidden=destination!=='transactions';
  if(destination==='annual'&&fromHistory)reports.restoreView(history.state?.reportView||null);
- if(destination==='entry-panel'&&activeDestination!==destination&&!editing)quickMode=!(activeDestination===null&&($('entry-amount').value||$('entry-note').value));
+ if(destination==='entry-panel'&&activeDestination!==destination&&!editing){
+  calendarEntryDate=history.state?.calendarDate||null;
+  const singleDraft=$('entry-amount').value||$('entry-note').value;
+  quickMode=Boolean(calendarEntryDate)||!(activeDestination===null&&singleDraft);
+  quick.start(calendarEntryDate||today);
+  if(!singleDraft)$('entry-date').value=calendarEntryDate||today;
+ }
+ if(destination==='overview'&&calendarEntryDate)balanceCalendar.restoreSelection(calendarEntryDate);
+ if(destination!=='entry-panel')calendarEntryDate=null;
  activeDestination=destination;
  activeScrollKey=destination==='annual'?'annual:'+(reports.isHome()?'menu':reports.getView()):destination;
  document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.id!==destination);
@@ -534,7 +556,7 @@ window.addEventListener('popstate',()=>{
  }
  if(activeDestination==='entry-panel'&&location.hash!=='#entry-panel'&&!discardEntryEdit(()=>history.back())){
   // Keep the edit entry and its parent while the discard decision is pending.
-  history.pushState(editing?{recordEdit:true}:{},'','#entry-panel');return;
+  history.pushState(editing?{recordEdit:true}:{calendarDate:calendarEntryDate},'','#entry-panel');return;
  }
  activateDestination(location.hash,{fromHistory:true});
 });
@@ -584,7 +606,7 @@ $('records-body').addEventListener('click',e=>{
 });
 function openDelete(id){
  pendingDelete=rows.find(r=>r.id===id);if(!pendingDelete)return;
- $('delete-description').textContent=pendingDelete.date+' · '+pendingDelete.category+' · NT$ '+money(pendingDelete.amount);showError('delete-error','');$('delete-dialog').showModal();
+ $('delete-description').textContent=pendingDelete.date.replaceAll('-','/')+' · '+pendingDelete.category+' · NT$ '+money(pendingDelete.amount);showError('delete-error','');$('delete-dialog').showModal();
 }
 $('entry-delete').onclick=()=>{if(editing&&!busy&&!refreshBusy)openDelete(editing.id);};
 $('cancel-delete').onclick=()=>$('delete-dialog').close();
@@ -671,7 +693,7 @@ $('settings-form').onsubmit=async e=>{
   }catch(err){showError('settings-error',err.message+'\n輸入內容已保留，可按「檢查連線」取得逐項結果。');}finally{refreshBusy=false;button.disabled=false;button.textContent='連接並載入帳本 →';$('close-settings').disabled=false;$('demo-button').disabled=false;$('diagnose-button').disabled=false;$('settings-dialog').removeEventListener('cancel',preventClose);}
 };
 $('demo-button').onclick=()=>{
-  if(busy||refreshBusy)return;storage.remove('jelly-pwa-sheet');annualCoverage=annualWindow(today);demo=true;ready=true;config=null;storeScope='*';reportVisibilitySupported=false;tableContext='';lastSync=null;syncFailed=false;loadDemo();catalog=ensureCatalog(storage.get('jelly-catalog-demo-v1'),rows);catalogSupported=true;const url=new URL(location.href);url.search='';url.hash='overview';history.replaceState(null,'',url);resetEntry(true);activateDestination('#overview');$('settings-dialog').close();toast('已開啟示範帳本，記錄僅保存在此裝置。');
+  if(busy||refreshBusy)return;storage.remove('jelly-pwa-sheet');annualCoverage=annualWindow(today);demo=true;ready=true;config=null;storeScope='*';reportVisibilitySupported=false;tableContext='';lastSync=null;syncFailed=false;loadDemo();catalog=ensureCatalog(storage.get('jelly-catalog-demo-v1'),rows,undefined,true);catalogSupported=true;const url=new URL(location.href);url.search='';url.hash='overview';history.replaceState(null,'',url);resetEntry(true);activateDestination('#overview');$('settings-dialog').close();toast('已開啟示範帳本，記錄僅保存在此裝置。');
 };
 $('copy-link').onclick=async()=>{
   if(!config?.api)return;
@@ -714,7 +736,7 @@ async function init(){
   const cached=!demo&&config?.api&&config.key?await ledgerCache.read(config,annualCoverage):null;
   if(cached){
    rows=cached.rows;annualCoverage=cached.window;catalog=cached.catalog;catalogRevision=cached.catalogRevision;catalogSupported=cached.catalogSupported;reportVisibilitySupported=cached.reportVisibilitySupported;ready=true;
-  }else if(demo){loadDemo();catalog=ensureCatalog(storage.get('jelly-catalog-demo-v1'),rows);catalogSupported=true;}
+  }else if(demo){loadDemo();catalog=ensureCatalog(storage.get('jelly-catalog-demo-v1'),rows,undefined,true);catalogSupported=true;}
   else catalog=ensureCatalog(null,[]);
   resetEntry(true);render();
   activateDestination(location.hash,{fromHistory:true});
@@ -731,13 +753,38 @@ async function init(){
   }
 }
 
+let categoryKind='all';
+function catalogSearch(){
+ return managementKind==='categories'?$('catalog-query').value.trim().toLocaleLowerCase():'';
+}
+function catalogFiltered(){
+ return managementKind==='categories'&&(categoryKind!=='all'||!!catalogSearch());
+}
 function renderManagement(){
  const locked=catalogBusy||busy||refreshBusy;
  $('catalog-status').textContent=!demo&&!catalogSupported?'管理門市與分類前，請先更新連接程式。':'';$('catalog-status').hidden=!$('catalog-status').textContent;
  $('catalog-add-button').textContent=managementKind==='stores'?'＋ 新增門市':'＋ 新增分類';
  $('management-tabs').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.manage===managementKind));b.disabled=locked;});
  $('catalog-list').setAttribute('aria-busy',String(catalogBusy));
- $('catalog-list').innerHTML=catalogItems(pendingCatalog||catalog,managementKind).map(item=>`<article class="catalog-row" data-sort-id="${item.id}" data-sort-group="${managementKind==='categories'?item.type:'stores'}"><button type="button" class="catalog-item" data-catalog-edit="${item.id}" aria-label="編輯${escapeHtml(item.name)}"><span class="catalog-identity">${managementKind==='categories'?`<span class="type-tag ${item.type==='expense'?'expense-tag':''}">${item.type==='income'?'收入':'支出'}</span>`:''}<strong>${escapeHtml(item.name)}</strong><small>${!item.active?'已停用':catalog.defaultStore===item.id?'預設記帳':'啟用中'}${item.hiddenFromReports?' · 報表預設排除':''}</small></span><span class="catalog-chevron" aria-hidden="true">›</span></button><button type="button" class="catalog-sort-handle" data-sort-handle="${item.id}" aria-label="拖拉排序${escapeHtml(item.name)}，亦可使用上下方向鍵"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg></button></article>`).join('')||`<p class="report-empty">尚無${managementKind==='stores'?'門市':'分類'}，點上方新增。</p>`;
+ const categories=managementKind==='categories',query=catalogSearch(),list=$('catalog-list');
+ $('category-tools').hidden=!categories;
+ $('category-types').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===categoryKind)));
+ const items=catalogItems(pendingCatalog||catalog,managementKind).filter(item=>
+  !categories||((categoryKind==='all'||item.type===categoryKind)&&item.name.toLocaleLowerCase().includes(query)));
+ const enabled=items.filter(item=>item.active),disabled=items.filter(item=>!item.active);
+ const showDisabled=!!query||list.querySelector('details')?.open;
+ function row(item){
+  const sortable=item.active&&!catalogFiltered();
+  const status=[catalog.defaultStore===item.id?'預設記帳':'',item.hiddenFromReports?'報表預設排除':''].filter(Boolean).join(' · ');
+  const label=categories?`<span class="type-tag ${item.type==='expense'?'expense-tag':''}">${item.type==='income'?'收入':'支出'}</span>`:'';
+  const handle=sortable?`<button type="button" class="catalog-sort-handle" data-sort-handle="${item.id}" aria-label="拖拉排序${escapeHtml(item.name)}，亦可使用上下方向鍵"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg></button>`:'';
+  return `<article class="catalog-row" ${sortable?'data-sort-id="'+item.id+'" data-sort-group="'+(categories?item.type:'stores')+'"':''}>
+   <button type="button" class="catalog-item" data-catalog-edit="${item.id}" aria-label="編輯${escapeHtml(item.name)}${item.active?'':'（已停用）'}">
+    <span class="catalog-identity">${label}<strong>${escapeHtml(item.name)}</strong>${status?'<small>'+status+'</small>':''}</span>
+    <span class="catalog-chevron" aria-hidden="true">›</span></button>${handle}</article>`;
+ }
+ const archived=disabled.length?`<details class="inactive-items" ${showDisabled?'open':''}><summary>已停用${categories?'分類':'門市'}（${disabled.length}）</summary>${disabled.map(row).join('')}</details>`:'';
+ list.innerHTML=enabled.map(row).join('')+archived||'<p class="report-empty">'+(catalogFiltered()?'沒有符合條件的分類':'尚無項目，請從上方新增。')+'</p>';
  $('catalog-add-button').disabled=locked;
  $('catalog-list').querySelectorAll('button').forEach(el=>el.disabled=locked);
  if($('catalog-dialog').open){
@@ -747,16 +794,24 @@ function renderManagement(){
  }
 }
 const catalogSorter=setupCatalogSort({
- list:$('catalog-list'),isLocked:()=>catalogBusy||busy||refreshBusy,
+ list:$('catalog-list'),isLocked:()=>catalogFiltered()||catalogBusy||busy||refreshBusy,
  onCancel:renderManagement,onError:error=>showError('catalog-error','排序未儲存，已恢復原順序。'+error.message),
  onMove:async(id,position)=>{
   const list=catalogItems(catalog,managementKind),index=list.findIndex(item=>item.id===id);
-  if(index<0||position===index)return;
+  if(catalogFiltered())return;
+  const visiblePosition=position+1;
+  position=list.indexOf(list.filter(item=>item.active)[position]);
+  if(index<0||position<0||position===index)return;
   const item=list[index],next=moveCatalogItem(catalog,managementKind,id,position);
   showError('catalog-error','');
-  await saveCatalog(next,{optimistic:true,message:item.name+'已移至第 '+(position+1)+' 位'});
+  await saveCatalog(next,{optimistic:true,message:item.name+'已移至第 '+visiblePosition+' 位'});
  }
 });
+$('catalog-query').oninput=()=>{catalogSorter.cancel();renderManagement();};
+$('category-types').onclick=e=>{
+ const button=e.target.closest('[data-kind]');if(!button)return;
+ catalogSorter.cancel();categoryKind=button.dataset.kind;renderManagement();
+};
 async function saveCatalog(next,{optimistic=false,message='管理設定已儲存，歷史帳目保留。'}={}){
  if(busy||refreshBusy||catalogBusy)throw Error('帳本正在同步，請稍候。');
  const clean=validateCatalog(next);pendingCatalog=optimistic?clean:null;catalogBusy=true;setBusy(true);
@@ -777,7 +832,9 @@ async function saveCatalog(next,{optimistic=false,message='管理設定已儲存
   render();toast(message);
  }finally{pendingCatalog=null;catalogBusy=false;$('catalog-sort-status').hidden=true;setBusy(false);renderManagement();}
 }
-$('management-tabs').onclick=e=>{const b=e.target.closest('[data-manage]');if(b&&!catalogBusy&&!busy&&!refreshBusy){catalogSorter.cancel();managementKind=b.dataset.manage;showError('catalog-error','');renderManagement();}};
+$('management-tabs').onclick=e=>{const b=e.target.closest('[data-manage]');if(b&&!catalogBusy&&!busy&&!refreshBusy){catalogSorter.cancel();if(managementKind!==b.dataset.manage){
+  $('catalog-query').value='';categoryKind='all';$('catalog-list').replaceChildren();
+ }managementKind=b.dataset.manage;showError('catalog-error','');renderManagement();}};
 function catalogEditorValues(){return {name:$('catalog-edit-name').value,type:$('catalog-edit-type').value,active:$('catalog-edit-active').checked,makeDefault:$('catalog-edit-default').checked,hiddenFromReports:$('catalog-edit-hidden').checked};}
 function openCatalogEditor(id=null){
  if(busy||refreshBusy||catalogBusy)return;
@@ -787,7 +844,7 @@ function openCatalogEditor(id=null){
  $('catalog-edit-name').value=item?.name||'';
  $('catalog-edit-name').placeholder=managementKind==='stores'?'例如：台南店':'例如：人事';
  $('catalog-edit-type-field').hidden=managementKind!=='categories';
- $('catalog-edit-type').value=item?.type||'expense';
+ $('catalog-edit-type').value=item?.type||(categoryKind==='income'?'income':'expense');
  $('catalog-edit-active').checked=item?.active??true;
  $('catalog-edit-default').checked=!!id&&catalog.defaultStore===id;
  $('catalog-edit-hidden').checked=item?.hiddenFromReports??false;

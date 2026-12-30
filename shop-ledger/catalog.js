@@ -42,12 +42,14 @@ export function reportScope(rows,catalog,store='*'){
   const names=new Set(excluded.flatMap(s=>[s.name,...s.aliases]));
   return {rows:rows.filter(r=>r.store&&!names.has(r.store)),stores:stores.filter(s=>!s.hiddenFromReports),excludedCount:excluded.length,keys:reportStoreKeys(catalog)};
 }
-export function ensureCatalog(raw,rows=[],id=()=>crypto.randomUUID()){
+// A saved sheet catalog is authoritative, including an intentionally empty category list.
+// Only initialize from defaults/history before setup or for locally managed demo data.
+export function ensureCatalog(raw,rows=[],id=()=>crypto.randomUUID(),inferCategories=!raw){
   const catalog=raw?validateCatalog(raw):{stores:[],categories:[],defaultStore:''};
-  for(const [type,names] of Object.entries(defaultCategories))for(const name of names)if(!catalog.categories.some(x=>x.type===type&&(x.name===name||x.aliases.includes(name))))catalog.categories.push({id:id(),name,type,aliases:[],active:true});
+  if(inferCategories)for(const [type,names] of Object.entries(defaultCategories))for(const name of names)if(!catalog.categories.some(x=>x.type===type&&(x.name===name||x.aliases.includes(name))))catalog.categories.push({id:id(),name,type,aliases:[],active:true});
   for(const row of rows){
     if(row.store&&!catalog.stores.some(x=>x.name===row.store||x.aliases.includes(row.store)))catalog.stores.push({id:id(),name:row.store,aliases:[],active:true});
-    if(!catalog.categories.some(x=>x.type===row.type&&(x.name===row.category||x.aliases.includes(row.category))))catalog.categories.push({id:id(),name:row.category,type:row.type,aliases:[],active:true});
+    if(inferCategories&&!catalog.categories.some(x=>x.type===row.type&&(x.name===row.category||x.aliases.includes(row.category))))catalog.categories.push({id:id(),name:row.category,type:row.type,aliases:[],active:true});
   }
   return validateCatalog(catalog);
 }

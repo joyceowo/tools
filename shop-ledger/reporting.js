@@ -79,8 +79,12 @@ export function categoryReport(rows,range,type='expense'){
 }
 export function storeRangeReport(rows,range,sort='income',knownStores=[]){
   const current=rangeRows(rows,range),previous=rangeRows(rows,previousRange(range,'year'));
-  return [...new Set([...knownStores,...[...current,...previous].map(r=>r.store||'')])].filter(Boolean).map(store=>{
+  const stores=[...new Set([...knownStores,...[...current,...previous].map(r=>r.store||'')])].filter(Boolean).map(store=>{
     const selected=current.filter(r=>(r.store||'')===store),last=previous.filter(r=>(r.store||'')===store),sum=totals(selected),before=totals(last);
     return {store,...sum,hasRecords:selected.length>0,previous:before,previousCount:last.length,yoy:sum.incomeCount&&before.incomeCount?delta(sum.income,before.income):null};
-  }).sort((a,b)=>b[sort]-a[sort]||a.store.localeCompare(b.store));
+  });
+  if(sort==='default')return stores;
+  const metric=sort==='balanceAsc'?'balance':sort,direction=sort==='balanceAsc'?1:-1;
+  return stores.sort((a,b)=>Number(b.hasRecords)-Number(a.hasRecords)||direction*(a[metric]-b[metric]));
+
 }

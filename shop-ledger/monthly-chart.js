@@ -1,5 +1,5 @@
 import {yearAvailability} from './annual-window.js';
-import {nearestChartMonth} from './reports-data.js';
+import {delta,nearestChartMonth} from './reports-data.js';
 import {monthlyTrendData} from './monthly-trends.js';
 import {metricSeriesStyles as styles,metricBarStyles as barStyles,chartMarker,moneyAxisLabel as short,comparisonTone,yearSeriesStyles,chartSeriesKey,chartColors} from './chart-design.js';
 
@@ -14,6 +14,12 @@ function marker(series,x,y,size,selected=false){
  return chartMarker(seriesStyle(series),x,y,size,selected?'data-selected-point="'+series.key+'"':'',selected);
 }
 
+export function trendReadout(series,month){
+ return series.map((item,index)=>{
+  const value=item.points[month-1].value,base=series[index+1]?.points[month-1].value;
+  return {year:item.year,value,percent:value==null||base==null?null:delta(value,base)};
+ });
+}
 export function createMonthlyChart(container){
  let report=null,month=null,geometry=null,dragging=null,chartMode='amount',chartMetric='income';
  function render(next){
@@ -61,8 +67,8 @@ export function createMonthlyChart(container){
   const empty=availability.length?'':comparison?(!data.hasValues?'近三年沒有此項目的收支記錄，可調整年份或門市。':!report.hasRecords?'本年無收支記錄，圖中顯示歷年已記錄的金額。':!report.months.some(m=>m.previous.hasRecords)?'去年無收支記錄，該年度保留斷點。':''):(!report.hasRecords?'這一年沒有收支記錄，可調整年份或門市。':'');
   container.innerHTML=`${availability.length?'<p class="monthly-comparison-notice">'+availability.map(item=>item.year+' 年：'+item.label).join('；')+'。</p>':''}${empty?'<p class="monthly-empty" role="status">'+empty+'</p>':''}
    <div class="monthly-chart-tools ${comparison?'comparison-tools':''}">${comparison?`<div class="segmented monthly-metric-choices" role="group" aria-label="比較指標">${Object.entries(labels).map(([key,label])=>`<button type="button" data-month-metric-choice="${key}" aria-pressed="${chartMetric===key}">${label}</button>`).join('')}</div>`:''}<small class="chart-unit">元</small></div>
-   <p id="monthly-chart-help" class="sr-only">${comparison?'折線圖':'收入向上、支出向下的長條與結餘折線組合圖'}：橫軸是一至十二月，縱軸為金額，${comparison?'近三年共用刻度，本年紫色菱形，去年藍色虛線方點，前年赭色點線空心圓。下方兩年表格的未完整月份比較至去年同日':'三項共用刻度，支出以流出方向繪於零線下方，下方表格維持原支出金額'}；零線以下為負值，無記錄保留斷點，已記錄的零值仍顯示。點任一月份或左右拖曳，同步查看三項金額與去年同期增減比例。鍵盤可用左右鍵選月份，Home 與 End 跳到年初及年底。詳細金額與年增減顯示於下方比較表。</p>
-   ${comparison?`<div class="monthly-year-legend">${data.series.map(s=>`<span>${chartSeriesKey(seriesStyle(s))}${s.year}${s.unavailable?'（—）':''}</span>`).join('')}</div>`:''}<div class="monthly-plot-panel">${svg}</div><section class="monthly-readout" aria-label="選定月份收支比較"><div class="monthly-nav"><button type="button" data-month-step="-1" aria-label="上一個月">←</button><h3 data-month-title></h3><button type="button" data-month-step="1" aria-label="下一個月">→</button></div><div data-month-detail aria-live="polite"></div></section>`;
+   <p id="monthly-chart-help" class="sr-only">${comparison?'折線圖':'收入向上、支出向下的長條與結餘折線組合圖'}：橫軸是一至十二月，縱軸為金額，${comparison?'近三年共用刻度，本年紫色菱形，去年藍色虛線方點，前年赭色點線空心圓。下方列出所選指標三年金額，未完整月份比較至同日':'三項共用刻度，支出以流出方向繪於零線下方，下方表格維持原支出金額'}；零線以下為負值，無記錄保留斷點，已記錄的零值仍顯示。點任一月份或左右拖曳，同步查看下方比較表。鍵盤可用左右鍵選月份，Home 與 End 跳到年初及年底。詳細金額與年增減顯示於下方比較表。</p>
+   <div class="monthly-plot-panel">${svg}</div><section class="monthly-readout" aria-label="選定月份收支比較"><div class="monthly-nav"><button type="button" data-month-step="-1" aria-label="上一個月">←</button><h3 data-month-title></h3><button type="button" data-month-step="1" aria-label="下一個月">→</button></div><div data-month-detail aria-live="polite"></div></section>`;
   selectMonth(month);
 
  }
@@ -70,7 +76,8 @@ export function createMonthlyChart(container){
   month=Math.max(1,Math.min(12,value));const m=report.months[month-1],xx=geometry.x(month-1),svg=container.querySelector('svg.monthly-interactive-chart');
   const currentStatus=report.coverage?yearAvailability(report.coverage,report.year):'',previousStatus=report.coverage?yearAvailability(report.coverage,report.year-1):'';
   svg.setAttribute('aria-valuenow',month);
-  svg.setAttribute('aria-valuetext',`${month} 月，${Object.keys(labels).map(key=>labels[key]+' '+(currentStatus||(m.hasRecords?money(m[key]):status(m)))+'，去年 '+(previousStatus||(m.previous.hasRecords?money(m.previous[key]):'無記錄'))+'，增減 '+(m.changes.find(c=>c.metric===key).percent===null?'不計比例':signed(m.changes.find(c=>c.metric===key).percent)+'%')).join('；')}`);
+  container.querySelector('[data-month-step="-1"]').disabled=month===1;container.querySelector('[data-month-step="1"]').disabled=month===12;
+  if(chartMode!=='yoy')svg.setAttribute('aria-valuetext',`${month} 月，${Object.keys(labels).map(key=>labels[key]+' '+(currentStatus||(m.hasRecords?money(m[key]):status(m)))+'，去年 '+(previousStatus||(m.previous.hasRecords?money(m.previous[key]):'無記錄'))+'，增減 '+(m.changes.find(c=>c.metric===key).percent===null?'不計比例':signed(m.changes.find(c=>c.metric===key).percent)+'%')).join('；')}`);
   container.querySelector('[data-month-band]').setAttribute('x',geometry.left+(month-1)*geometry.step);
   for(const attr of ['x1','x2'])container.querySelector('[data-month-crosshair]').setAttribute(attr,xx);
   for(const s of geometry.series){
@@ -79,15 +86,28 @@ export function createMonthlyChart(container){
   }
   for(const label of container.querySelectorAll('[data-month-label]')){const selected=Number(label.dataset.monthLabel)===month;label.setAttribute('font-weight',selected?'700':'400');label.setAttribute('fill',selected?chartColors.selection:chartColors.secondary);}
   container.querySelector('[data-month-title]').textContent=month+' 月';
+  if(chartMode==='yoy'){
+   const selected=trendReadout(geometry.series,month);
+   const metric=labels[chartMetric];
+   svg.setAttribute('aria-valuetext',month+' 月'+metric+'，'+selected.map(row=>row.year+' 年 '+(row.value===null?'無資料':money(row.value))).join('，'));
+   const notes=[];
+   if(m.partial)notes.push('各年比較至 '+m.end.slice(5).replace('-','/')+'。');
+   if(selected.some((r,i)=>r.value!=null&&selected[i+1]?.value!=null&&selected[i+1].value<=0))notes.push('去年同期為零或負值，不計比例。');
+   const body=selected.map((row,i)=>`<tr><th scope="row">${chartSeriesKey(seriesStyle(geometry.series[i]))}${row.year} 年</th>
+    <td class="${row.value<0?'negative-amount':''}">${row.value===null?'—':number(row.value/100)}</td>
+    <td class="comparison-change ${comparisonTone(chartMetric,row.percent)}">${row.percent===null?'—':signed(row.percent)+'%'}</td></tr>`).join('');
+   container.querySelector('[data-month-detail]').innerHTML=`<table class="monthly-comparison trend-readout"><thead><tr><th scope="col">年度</th><th scope="col">${metric}（元）</th><th scope="col">年增減</th></tr></thead><tbody>${body}</tbody></table>${notes.length?'<p class="monthly-comparison-notice">'+notes.join(' ')+'</p>':''}`;
+   return;
+  }
   const reasonText={future:'此月份尚未到來，暫不比較。',current_missing:'本月無記錄，暫不比較。',previous_missing:'去年同月無記錄，暫不計比例。',zero_base:'去年為零，不計比例。',negative_base:'去年為負，不計比例。'};
   const notes=[...new Set(m.changes.filter(c=>c.reason&&!(previousStatus&&c.reason==='previous_missing')&&!(currentStatus&&c.reason==='current_missing')).map(c=>['zero_base','negative_base'].includes(c.reason)?labels[c.metric]+'：'+reasonText[c.reason]:reasonText[c.reason]))];
   const rows=m.changes.map(c=>{
    const direction=comparisonTone(c.metric,c.percent);
-   return `<tr data-month-metric="${c.metric}" class="${chartMode==='yoy'&&chartMetric===c.metric?'monthly-selected-metric':''}"><th scope="row">${chartMode==='amount'?(c.metric==='balance'?chartSeriesKey(styles.balance):`<svg class="report-series-key" viewBox="0 0 24 14" aria-hidden="true"><rect x="8" y="${c.metric==='expense'?7:1}" width="8" height="6" rx="1" fill="${barStyles[c.metric].color}"/><line x1="2" x2="22" y1="7" y2="7" stroke="currentColor" stroke-width=".6"/></svg>`):''}${labels[c.metric]}</th><td class="monthly-current${m.hasRecords&&m[c.metric]<0?' negative-amount':''}">${m.hasRecords?number(m[c.metric]/100):'—'}</td><td class="${m.previous.hasRecords&&m.previous[c.metric]<0?'negative-amount':''}">${m.previous.hasRecords?number(m.previous[c.metric]/100):'—'}</td><td class="monthly-growth comparison-change ${direction}">${c.percent===null?'—':signed(c.percent)+'%'}</td></tr>`;
+   return `<tr data-month-metric="${c.metric}"><th scope="row">${c.metric==='balance'?chartSeriesKey(styles.balance):`<svg class="report-series-key" viewBox="0 0 24 14" aria-hidden="true"><rect x="8" y="${c.metric==='expense'?7:1}" width="8" height="6" rx="1" fill="${barStyles[c.metric].color}"/><line x1="2" x2="22" y1="7" y2="7" stroke="currentColor" stroke-width=".6"/></svg>`}${labels[c.metric]}</th><td class="monthly-current${m.hasRecords&&m[c.metric]<0?' negative-amount':''}">${m.hasRecords?number(m[c.metric]/100):'—'}</td><td class="${m.previous.hasRecords&&m.previous[c.metric]<0?'negative-amount':''}">${m.previous.hasRecords?number(m.previous[c.metric]/100):'—'}</td><td class="monthly-growth comparison-change ${direction}">${c.percent===null?'—':signed(c.percent)+'%'}</td></tr>`;
   }).join('');
   const period=currentStatus?'':m.future?status(m):m.hasRecords?'':'無記錄';
-  container.querySelector('[data-month-detail]').innerHTML=`${period?`<p class="monthly-status">${period}</p>`:''}<table class="monthly-comparison"><caption class="sr-only">${report.year} 年 ${month} 月與去年同月收支比較，金額單位為元，增減為相對去年同月百分比</caption><colgroup><col class="metric-col"><col class="amount-col"><col class="amount-col"><col class="growth-col"></colgroup><thead><tr><th scope="col">項目</th><th scope="col">${chartMode==='yoy'?chartSeriesKey(yearSeriesStyles[2]):''}${report.year} 年</th><th scope="col">${chartMode==='yoy'?chartSeriesKey(yearSeriesStyles[1]):''}${report.year-1} 年</th><th scope="col">年增減</th></tr></thead><tbody>${rows}</tbody></table>${notes.length?'<p class="monthly-comparison-notice">'+notes.join(' ')+'</p>':''}`;
-  container.querySelector('[data-month-step="-1"]').disabled=month===1;container.querySelector('[data-month-step="1"]').disabled=month===12;
+  container.querySelector('[data-month-detail]').innerHTML=`${period?`<p class="monthly-status">${period}</p>`:''}<table class="monthly-comparison"><caption class="sr-only">${report.year} 年 ${month} 月與去年同月收支比較，金額單位為元，增減為相對去年同月百分比</caption><colgroup><col class="metric-col"><col class="amount-col"><col class="amount-col"><col class="growth-col"></colgroup><thead><tr><th scope="col">項目</th><th scope="col">${report.year} 年</th><th scope="col">${report.year-1} 年</th><th scope="col">年增減</th></tr></thead><tbody>${rows}</tbody></table>${notes.length?'<p class="monthly-comparison-notice">'+notes.join(' ')+'</p>':''}`;
+
  }
  function selectFromPointer(event){
   const svg=event.target.closest?.('svg.monthly-interactive-chart');if(!svg||!geometry)return;

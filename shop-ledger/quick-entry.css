@@ -437,18 +437,7 @@ footer {
 :host(#dayFields) .entryHeading {
   border-bottom: 1px solid var(--edge);
 }
-.dayActions {
-  display: grid;
-  grid-template-columns: minmax(92px, 1fr) minmax(0, 2fr);
-  gap: 10px;
-  margin-top: 6px;
-}
-#deleteDay {
-  color: #a44029;
-  border: 1px solid #c78f80;
-  border-radius: 13px;
-}
-.dayActions #save:disabled {
+#save:disabled {
   background: #eceaf0;
   color: #686472;
 }
@@ -485,7 +474,7 @@ section .line:not(:has(input:checked)) .notes,
 .compactLine,
 .compactLabels {
   display: grid;
-  grid-template-columns: 22% 26% 26% 26%;
+  grid-template-columns: 28% 24% 24% 24%;
   align-items: center;
   text-align: right;
 }
@@ -494,14 +483,14 @@ section .line:not(:has(input:checked)) .notes,
   color: #635c70;
 }
 .compactLine {
-  font-size: 16px;
+  font-size: clamp(14px, 5cqw, 16px);
   min-height: 31px;
 }
 .compactLabels > :first-child {
   text-align: left;
 }
 .storeTotals {
-  max-height: clamp(40px, calc(26dvh - var(--keyboard-inset, 0px)), 186px);
+  max-height: var(--visible-totals, min(30dvh, 156px));
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -516,10 +505,10 @@ section .line:not(:has(input:checked)) .notes,
 }
 .compactLine strong {
   text-align: left;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 15px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: inherit;
 }
 .compactLine small {
   display: none;
@@ -620,3 +609,57 @@ section .line:not(:has(input:checked)) .notes,
     padding-bottom: var(--dock, 164px);
   }
 }
+
+.quick-actions .totals { container-type: inline-size; }
+.storeTotals .compactLine b { font-weight: 500; }
+
+.totals.many .storeTotals { max-height: var(--visible-totals, 96px); }
+.totals.stacked .compactLine, .totals.stacked .compactLabels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stacked .compactLabels span:first-child { display: none; }
+.stacked .compactLine strong { grid-column: 1/-1; }
+.stacked .compactLine { padding-block: 3px; }
+.stacked .storeTotals { max-height: clamp(54px, var(--visible-totals, 25dvh), 155px); }
+.amt[aria-invalid=true], .picker:has([aria-invalid=true]) {
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px #a44029;
+  background: #fff6f2;
+}
+.amt[aria-invalid=true]::placeholder { color: #983a25; font-size: 14px; }
+.amt[aria-invalid=true] { padding-inline: 5px; }
+.picker:not(:focus-within) { border-color: #d6d3dd; }
+.action { border-radius: 12px; font-size: 16px; }
+@container (max-width: 285px) {
+  .compactLine strong { font-size: 14px; }
+  .compactLine b { font-size: 14px; }
+  .compactLine, .compactLabels { grid-template-columns: 30% 23% 23% 24%; }
+}
+
+@container (max-width: 310px) {
+  .totals.large-values .compactLine,
+  .totals.large-values .compactLabels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+  .large-values .compactLine b { font-size: 13px; letter-spacing: -.35px; }
+}
+
+.row:has(.rail-toggle) {gap: 4px;}
+.row:has(.rail-toggle) > b {white-space: nowrap;}
+.rail-toggle {
+  margin-right: auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 6px;
+  background: transparent;
+  color: var(--purple);
+}
+.pills.expanded {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
+  overflow: visible;
+}
+.pills.expanded button {
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+:host(#dayFields) .pills.expanded { position: static; }

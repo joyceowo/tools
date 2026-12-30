@@ -7,16 +7,17 @@ export function appStatusMessage({demo,ready,syncFailed}){return demo?'':syncFai
 export function reportTotalsMarkup(sum){
  return ['income','expense','balance'].map(k=>`<div class="report-total ${k}"><span>${metricNames[k]}${k==='income'?'(元)':''}</span><strong class="${sum[k]<0?'negative-amount':''}">${sum.incomeCount+sum.expenseCount?number(sum[k]/100):'無記錄'}</strong></div>`).join('');
 }
+const shareLabel=value=>value>0&&value<0.1?'&lt;0.1%':new Intl.NumberFormat('zh-TW',{maximumFractionDigits:1}).format(value)+'%';
 export function categoryRowsMarkup(groups,type,limit=5){
  if(!groups.length)return '<p class="report-empty">此期間無記錄。</p>';
  const validShares=groups.every(g=>Number.isFinite(g.value)&&g.value>=0&&Number.isFinite(g.share)&&g.share>=0&&g.share<=100)&&groups.some(g=>g.value>0);
  const listed=groups.slice(0,limit),remaining=groups.slice(limit);
- const row=g=>`<button type="button" class="compact-category-row" data-category="${esc(g.name)}" data-category-type="${type}"><span>${esc(g.name)}</span><strong class="${g.value<0?'negative-amount':''}">${number(g.value/100)}</strong><small>${validShares?number(g.share)+'%':'—'}</small>${validShares?`<i aria-hidden="true"><b style="width:${g.share}%"></b></i>`:''}</button>`;
+ const row=g=>`<button type="button" class="compact-category-row" data-category="${esc(g.name)}" data-category-type="${type}"><span>${esc(g.name)}</span><strong class="${g.value<0?'negative-amount':''}">${number(g.value/100)}</strong><small>${validShares?shareLabel(g.share):'—'}</small>${validShares?`<i aria-hidden="true"><b style="width:${g.share}%"></b></i>`:''}</button>`;
  return `<div class="category-share-list"><div class="compact-category-head"><span>分類</span><span>金額（元）</span><span>占比</span></div>${listed.map(row).join('')}${remaining.length?`<details class="report-extra"><summary>其他 ${remaining.length} 類</summary>${remaining.map(row).join('')}</details>`:''}</div>`;
 
 }
 export function currentStoresData(rows,range,metric,knownStores,page=0,visibleCount=null){
- const all=storeRangeReport(rows,range,metric,knownStores).sort((a,b)=>Number(b.hasRecords)-Number(a.hasRecords)||b[metric]-a[metric]||a.store.localeCompare(b.store));
+ const all=storeRangeReport(rows,range,metric,knownStores);
  return {all,...storeBrowsingData(all,page,visibleCount),...niceChartScale(all.flatMap(s=>s.hasRecords?['income','expense','balance'].map(k=>s[k]):[]))};
 }
 export function currentStoresMarkup(data,availableWidth){

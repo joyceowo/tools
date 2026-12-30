@@ -165,3 +165,13 @@
  #record-period-options button[aria-pressed=true]{border-color:Highlight;color:Highlight}
  .transactions-page #scope-panel{background:Canvas}
 }
+
+.locator-title {display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted)}
+#record-locator button {background:transparent;color:var(--purple);font:inherit;min-height:44px;border:0;border-radius:10px;cursor:pointer;font-weight:600}
+.locator-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.locator-grid span {font-size:13px;color:var(--muted)}
+#record-locator .locator-grid button {position:relative;padding:0;color:var(--ink)}
+#record-locator button:disabled {color:#898492;font-weight:400;cursor:default}
+#record-locator button[aria-current] {outline:1px solid var(--purple);outline-offset:-2px}
+.locator-grid button:enabled::after {content:'';position:absolute;bottom:4px;left:calc(50% - 2px);width:4px;height:4px;background:var(--purple);border-radius:50%}
+#record-locator button:enabled:hover {background:#f3f0f8}

@@ -31,7 +31,7 @@
 #groups .gDay {
   border: 1px solid #ded9e8;
   border-radius: 16px;
-  overflow: hidden;
+  overflow: clip;
   margin-bottom: 12px;
 }
 #groups .gHeading {
@@ -44,6 +44,9 @@
 }
 
 #groups .gDay > .gHeading {
+  position: sticky;
+  top: 0;
+  z-index: 4;
   background: #f2eff7;
   padding: 0 12px;
   color: #352d46;
@@ -163,7 +166,7 @@
 }
 #groupSheet header {
   display: grid;
-  grid-template-columns: 60px 1fr 60px;
+  grid-template-columns: 76px 1fr 76px;
   align-items: center;
   text-align: center;
   padding: 6px 10px;
@@ -293,3 +296,23 @@ body:has(#groupSheet[open]) {
 #groups #records-adjust-period {
   color: #593696;
 }
+
+#groupSheet #deleteDay {
+  color: var(--peach);
+  font-size: 16px;
+  font-weight: 600;
+  justify-self: end;
+  padding-inline: 4px;
+  min-height: 44px;
+}
+#groupSheet #gCancel { justify-self: start; min-width: 44px; }
+#groupTitle { font-size: 17px; }
+@media (max-width:760px) {
+  #groups .gDay > .gHeading {
+    top: calc(var(--app-header-height, 69px) + var(--record-toolbar-height, 0px));
+  }
+}
+#groups .gDay > .gHeading .gEdit { min-height: 44px; }
+#groups .gWrap { scroll-margin-top: calc(var(--app-header-height, 0px) + var(--record-toolbar-height, 0px) + 54px); }
+
+.keyboard-open :is(#dayFields, #quick-content) { --visible-totals: 36px; }

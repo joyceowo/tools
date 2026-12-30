@@ -11,6 +11,7 @@ export function createReports({today,onStore,onContextChange,onLimitedPeriod,onP
  let coverage=annualWindow(today);
  let source=[],knownStores=[],allStoreLabel='全部門市',scope='*',range={start:today.slice(0,7)+'-01',end:today},demo=true,view='rhythm',menu=true,monthlyYear=Number(today.slice(0,4)),monthlyReady=false;
  let categoryComparison='current',storeComparison='current',storeYoyPage=0,storeYoyContext='',currentStorePage=0,currentStoreContext='',monthlyMode='amount';
+ let storeSort='default';
  let currentStoreVisible=5,storeYoyVisible=5;
  const mobileStores=()=>window.matchMedia('(max-width:760px)').matches;
  const monthlyChart=createMonthlyChart($('monthly-chart'));
@@ -48,7 +49,10 @@ export function createReports({today,onStore,onContextChange,onLimitedPeriod,onP
   context((scope==='*'?allStoreLabel:scope)+' · '+monthlyYear+' 年');
   const partial=data.months.find(m=>m.partial);
   $('monthly-period-note').textContent=data.end.endsWith('-12-31')?'1–12 月完整年度。':'截至 '+data.end.slice(5).replace('-','/')+(partial?'，'+partial.month+' 月尚未完整。':'。');
-  monthlyChart.setMode(monthlyMode);monthlyChart.render({...data,history:monthlyCashflow(scoped(),monthlyYear-2,today),coverage});
+  // Match the same day cutoff for all three lines without hiding later historical months.
+  const cutoff=partial?.end.slice(5);
+  const historyRows=cutoff?scoped().filter(r=>r.date.slice(5,7)!==cutoff.slice(0,2)||r.date.slice(5)<=cutoff):scoped();
+  monthlyChart.setMode(monthlyMode);monthlyChart.render({...data,history:monthlyCashflow(historyRows,monthlyYear-2,today),coverage});
  }
  function renderComparison(){
   context((scope==='*'?allStoreLabel:scope)+' · '+range.start+' ～ '+range.end);
@@ -74,7 +78,7 @@ export function createReports({today,onStore,onContextChange,onLimitedPeriod,onP
  function renderStoreYoy(){
   const key=range.start+'|'+range.end;
   if(key!==storeYoyContext){storeYoyContext=key;storeYoyPage=0;storeYoyVisible=5;}
-  const data=storeSamePeriodData(source,range,knownStores,storeYoyPage,mobileStores()?storeYoyVisible:null);storeYoyPage=data.page;
+  const data=storeSamePeriodData(source,range,knownStores,storeYoyPage,mobileStores()?storeYoyVisible:null,storeSort);storeYoyPage=data.page;
   $('store-period-comparison').innerHTML=storeSamePeriodMarkup(data,range,$('store-period-comparison').clientWidth,today);
  }
  function renderStores(){
@@ -84,7 +88,7 @@ export function createReports({today,onStore,onContextChange,onLimitedPeriod,onP
 
   const key=range.start+'|'+range.end;
   if(key!==currentStoreContext){currentStoreContext=key;currentStorePage=0;currentStoreVisible=5;}
-  const data=currentStoresData(source,range,'income',knownStores,currentStorePage,mobileStores()?currentStoreVisible:null);currentStorePage=data.page;
+  const data=currentStoresData(source,range,storeSort,knownStores,currentStorePage,mobileStores()?currentStoreVisible:null);currentStorePage=data.page;
   $('store-ranking').innerHTML=currentStoresMarkup(data,$('store-ranking').clientWidth);
 
  }
@@ -105,8 +109,13 @@ export function createReports({today,onStore,onContextChange,onLimitedPeriod,onP
  $('report-picker').onclick=e=>{const b=e.target.closest('[data-report-view]');if(b)chooseView(b.dataset.reportView);};
  $('report-back').onclick=()=>{if(onBack&&history.state?.reportView)onBack();else showMenu();};
  $('total-view').onclick=e=>{const b=e.target.closest('[data-chart-mode]');if(b){monthlyMode=b.dataset.chartMode;renderTotal();onContextChange();}};
- $('category-overview').onclick=e=>{const b=e.target.closest('[data-category]');if(b&&!b.disabled)onCategory(b.dataset.category,b.dataset.categoryType,b.dataset.categoryPeriod==='previous'?previousRange(range,'year'):range);};
+ $('category-overview').onclick=e=>{const b=e.target.closest('[data-category]')||e.target.closest('.category-comparison-row')?.querySelector('.category-comparison-name');if(b&&!b.disabled)onCategory(b.dataset.category,b.dataset.categoryType,b.dataset.categoryPeriod==='previous'?previousRange(range,'year'):range);};
  $('category-view').onclick=e=>{const b=e.target.closest('[data-category-view]');if(b){categoryComparison=b.dataset.categoryView;renderCategories();}};
+ $('store-sort').onchange=e=>{
+  storeSort=e.target.value;
+  currentStorePage=storeYoyPage=0;
+  renderStores();
+ };
  $('store-view').onclick=e=>{const b=e.target.closest('[data-store-view]');if(b){storeComparison=b.dataset.storeView;renderStores();onContextChange();}};
  $('store-period-comparison').onclick=e=>{
   const more=e.target.closest('[data-store-more]');if(more){showMoreStores(more.dataset.storeMore);return;}

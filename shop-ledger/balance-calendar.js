@@ -21,16 +21,17 @@ function dayBreakdown(rows,day,storeNames){
   <span role="rowheader">${esc(name||'未指定')}</span>
   <span role="cell" class="day-in">${number(income/100)}</span>
   <span role="cell" class="day-out">${number(expense/100)}</span>
-  <span role="cell" class="${balance>0?'day-in':balance<0?'day-out':''}">${balance>0?'+':''}${number(balance/100)}</span>
+  <span role="cell" class="${balance>0?'day-in':balance<0?'day-out':''}">${number(balance/100)}</span>
  </div>`;
- return `<div class="day-stores" role="table" aria-label="當日各門市收支（元）">
+ const stacked=[...stores.keys()].some(name=>name.length>5)||[day.income,day.expense].some(v=>v>=10000000);
+ return `<div class="day-stores${stacked?' stacked':''}" role="table" aria-label="當日各門市收支（元）">
   <div role="row"><span role="columnheader">門市</span><span role="columnheader">收入</span><span role="columnheader">支出</span><span role="columnheader">結餘</span></div>
   ${[...ordered].map(name=>line(name,totals(stores.get(name)))).join('')}
   ${line('全部合計',day)}
  </div>`;
 }
 
-export function createBalanceCalendar({today,onPeriod,onDayOpen}){
+export function createBalanceCalendar({today,onPeriod,onDayOpen,onDayEntry}){
  let coverage=annualWindow(today);
  let rows=[],storeNames=[],month=today.slice(0,7),mode='calendar',selected=today;
  function render(input={}){
@@ -61,7 +62,8 @@ export function createBalanceCalendar({today,onPeriod,onDayOpen}){
   const day=days.find(d=>d.date===selected),event=eventOn(selected);
   let detail='';
   if(day){
-   detail=`<strong>${day.date}</strong>`;
+   const canOpen=day.has&&!currentStatus&&!day.future;
+   detail=`<div class="day-detail-heading"><strong>${day.date.replaceAll('-','/')}</strong>${canOpen?'<button type="button" data-day-records>查看明細 ›</button>':''}</div>`;
    if(comparing){
     const value=(item,key)=>item.has?number(item[key]/100):'—';
     detail+=`<table class="calendar-day-comparison"><caption class="sr-only">同月同日收支，金額單位為元</caption><thead><tr><th scope="col">元</th><th scope="col">${month.slice(0,4)}</th><th scope="col">${Number(month.slice(0,4))-1}</th></tr></thead><tbody>${[['income','收入'],['expense','支出'],['balance','結餘']].map(([key,label])=>`<tr><th scope="row">${label}</th><td class="${day.has&&day[key]<0?'negative-amount':''}">${day.future?'—':day.outside?'期間外':(currentStatus||value(day,key))}</td><td class="${day.previous.has&&day.previous[key]<0?'negative-amount':''}">${day.previous.date?(previousStatus||value(day.previous,key)):'無對應日'}</td></tr>`).join('')}</tbody></table>`;
@@ -73,6 +75,9 @@ export function createBalanceCalendar({today,onPeriod,onDayOpen}){
   $('calendar-balance-legend').hidden=comparing;$('calendar-comparison-legend').hidden=!comparing;
   $('calendar-view').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.calendar===mode)));
  }
+ $('revenue-day-detail').onclick=e=>{
+  if(selected&&e.target.closest('[data-day-records]')&&rows.some(row=>row.date===selected))onDayOpen?.(selected);
+ };
  let lastTap=null;
  function changeMonth(next){
   lastTap=null;
@@ -90,7 +95,7 @@ export function createBalanceCalendar({today,onPeriod,onDayOpen}){
   const date=button.dataset.date;
   if(lastTap?.date===date&&e.timeStamp-lastTap.time<400){
    lastTap=null;
-   if(rows.some(row=>row.date===date))onDayOpen?.(date);
+   if(date<=today)onDayEntry?.(date);
    return;
   }
   lastTap={date,time:e.timeStamp};
@@ -98,5 +103,11 @@ export function createBalanceCalendar({today,onPeriod,onDayOpen}){
   render();
   $('revenue-calendar').querySelector('[data-date="'+date+'"]')?.focus({preventScroll:true});
  };
- return {render};
+ function restoreSelection(date){
+  if(date>today||date<coverage.startYear+'-01-01')return;
+  lastTap=null;
+  month=date.slice(0,7);
+  selected=date;
+ }
+ return {render,restoreSelection};
 }

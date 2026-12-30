@@ -35,6 +35,7 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
         dow +
         '）</span>' +
         amountTag(totalOf(dayItems)) +
+        '<button class="gEdit" data-group="' + editIndex + '" aria-label="' + date + ' 修改當日">修改當日</button>' +
         '</div>';
       for (const [store, items] of stores) {
         markup +=
@@ -68,12 +69,7 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
         }
         markup += '</div></div></div>';
       }
-      markup +=
-        '</div><button class="gEdit" data-group="' +
-        editIndex +
-        '" aria-label="' +
-        date +
-        ' 修改當日">修改當日</button></div>';
+      markup += '</div></div>';
     }
     if (
       markup &&
@@ -115,7 +111,7 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
         extra: original.filter((r) => r.store === name).map((r) => [r.category, r.amount, r.type, r.id, r.note]),
       };
     sheet.innerHTML =
-      '<header><button id="gCancel">取消</button><strong id="groupTitle">修改當日帳目</strong></header><div class="gScroll">' +
+      '<header><button id="gCancel">取消</button><strong id="groupTitle">修改當日帳目</strong><button type="button" id="deleteDay">刪除當日</button></header><div class="gScroll">' +
       (shown < original.length
         ? '<div id="gNotice">含篩選外的 ' + (original.length - shown) + ' 筆，以下為當日全部門市。</div>'
         : '') +
@@ -133,6 +129,7 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
       error.hidden = true;
       prompt.showModal();
     }
+    $('deleteDay').onclick = askDelete;
     keep.onclick = () => prompt.close();
     prompt.oncancel = (e) => { if (saving) e.preventDefault(); };
     confirmDelete.onclick = async () => {
@@ -190,9 +187,9 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
         const warning = [
           day !== date
             ? '將 ' +
-              date +
+              date.replaceAll('-', '/') +
               ' 全部門市的帳目移到 ' +
-              day +
+              day.replaceAll('-', '/') +
               (rows.some((r) => r.date === day) ? '，並與原有帳目合併' : '')
             : '',
           removed ? '移除 ' + removed + ' 筆原有收支' : '',
@@ -213,7 +210,7 @@ export function setupGroupedRecords({ $, escapeHtml, money, getState, commit, co
           $('gCancel').disabled = false;
         }
       },
-      { data, initial, onDelete: askDelete },
+      { data, initial },
     );
     sheet.showModal();
     editor.render(

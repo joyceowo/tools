@@ -250,13 +250,13 @@
 }
 @media (max-width: 410px) {
   #overview #calendar-panel .calendar-scroll {
-    width: calc(100% + 18px);
-    margin-inline: -9px;
+    width: 100%;
+    margin-inline: 0;
     overflow-x: auto;
   }
   #overview #calendar-panel :is(.calendar-weekdays, .revenue-calendar) {
-    min-width: 308px;
-    gap: 4px clamp(0px, calc((100% - 309px) / 6), 4px);
+    min-width: 0;
+    gap: 4px clamp(2px, calc((100% - 290px) / 6), 4px);
     padding-inline: 0;
     width: 100%;
     margin-inline: auto;
@@ -269,7 +269,7 @@
 }
 .day-stores > div {
   display: grid;
-  grid-template-columns: 23% 25% 25% 27%;
+  grid-template-columns: minmax(5.3em, 1.2fr) repeat(3, minmax(0, 1fr));
   align-items: center;
   text-align: right;
   overflow-wrap: anywhere;
@@ -284,3 +284,36 @@
 #revenue-day-detail .day-out { color: #a44029; }
 
 .revenue-day { touch-action: manipulation; }
+
+.day-detail-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+}
+.day-detail-heading button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--purple);
+  background: transparent;
+  border: none;
+  min-height: 44px;
+  cursor: pointer;
+}
+#overview .revenue-day-detail { padding-top: 4px; margin-top: 12px; }
+.day-stores [role=rowheader] { text-wrap: balance; }
+.day-stores [role=cell] { font-weight: 500; }
+.day-stores > div:last-child [role=cell] { font-weight: 700; }
+.new-entry .entry-panel:has(.quick-mode) { min-height: 0; height: auto; border-top: 1px solid var(--line); }
+.new-entry #entry-panel #entry-form.quick-mode { padding-bottom: var(--keyboard-inset, 0px); }
+
+@container (max-width: 480px) {
+  .day-stores.stacked > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .day-stores.stacked [role=rowheader] { grid-column: 1 / -1; }
+  .day-stores.stacked [role=columnheader]:first-child { display: none; }
+}
+
+@media (max-width: 360px) {
+  #overview #calendar-panel .revenue-day { padding-inline: 0; }
+  #overview #calendar-panel .day-balance-amount { font-size: 11px; letter-spacing: -.5px; }
+}
