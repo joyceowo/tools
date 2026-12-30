@@ -16,6 +16,15 @@ export function lastEntries(rows) {
   return result;
 }
 
+// An exact category beats a partial match. Never infer a type for the same name
+// in income and expenses, or silently select a new category.
+export function defaultCategoryIndex(matches, term) {
+  if (!term || !matches.length) return -1;
+  const exact = matches.findIndex(name => name === term);
+  const index = exact === -1 ? 0 : exact;
+  return matches.indexOf(matches[index], index + 1) === -1 ? index : -1;
+}
+
 function setupNotesToggle(host, button) {
   function sync() {
     const on = host.classList.contains('showNotes');
@@ -35,6 +44,35 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
   const root = shadow.querySelector('#quick'),
     q = (s) => root.querySelector(s);
   let closeMenu;
+  // Keep focus on the input so the software keyboard stays open between rows.
+  function revealAmount() {
+    const field = shadow.activeElement;
+    if (!field?.matches('.amt')) return;
+    const viewport = window.visualViewport;
+    const top = Math.max(viewport?.offsetTop || 0, document.querySelector('.app-header')?.getBoundingClientRect().bottom || 0) + 6;
+    const bottom = Math.min((viewport?.offsetTop || 0) + (viewport?.height || innerHeight),
+      q('.quick-actions').getBoundingClientRect().top) - 6;
+    const rect = field.getBoundingClientRect();
+    if (bottom - top < rect.height) return;
+    const delta = Math.max(0, rect.bottom - bottom) + Math.min(0, rect.top - top);
+    if (delta) window.scrollBy({ top: delta, behavior: 'instant' });
+  }
+  if (!daily) {
+    window.visualViewport?.addEventListener('resize', revealAmount);
+    root.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || e.isComposing || e.keyCode === 229 || e.altKey || e.metaKey || e.ctrlKey) return;
+      const field = e.target;
+      if (!field.matches('.amt,.pick')) return;
+      const enter = e.key === 'Enter' && field.matches('.amt');
+      if (!enter && (e.key !== 'Tab' || host.classList.contains('showNotes'))) return;
+      const fields = [...root.querySelectorAll('section .amt, #extras .pick, #extras .amt')];
+      const next = fields[fields.indexOf(field) + (e.shiftKey ? -1 : 1)];
+      if (enter) e.preventDefault();
+      if (!next) return;
+      e.preventDefault();
+      next.focus({ preventScroll: true });
+    });
+  }
   let shops = [],
     records = [],
     names = new Set(),
@@ -94,8 +132,10 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
   }
 
   let pendingKey, account, source, settings, clock, resize;
+  const unsavedKeys = new Set();
   function render(key, catalog, rows, today, coverage) {
     if (account === key && source === rows && settings === catalog && clock === today) return;
+    if (account !== key) unsavedKeys.clear();
     if (account !== key || !day || (clock !== today && day === clock)) day = today;
     const draftKey = (date) => 'quick-draft-v2:' + key + ':' + date;
     pendingKey = draftKey;
@@ -138,9 +178,22 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     root.innerHTML = '<p>請先到<a href="#management">管理頁</a>新增或啟用門市。</p>';
   }
   function clearSaved() {
+    unsavedKeys.delete(pendingKey(day));
     storage.remove(pendingKey(day));
     drafts = Object.create(null);
     source = null;
+  }
+  function discard() {
+    closeMenu?.();
+    for (const key of unsavedKeys) {
+      storage.remove(key);
+      storage.remove(key + ':retry');
+    }
+    unsavedKeys.clear();
+    drafts = Object.create(null);
+    day = '';
+    source = null;
+    host.classList.remove('showNotes');
   }
   function mark(type) {
     return '<span class="kind ' + type + '">' + (type === 'income' ? '收入' : '支出') + '</span>';
@@ -323,6 +376,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     };
   }
   function money(el, value, change) {
+    if (!daily) el.enterKeyHint = 'next';
     el.value = value === '' ? '' : fmt(value);
     const size = () => el.classList.toggle('long', fmt(Number(el.value.replaceAll(',', '')) || 0).length > 6);
     size();
@@ -330,6 +384,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       el.value = el.value.replaceAll(',', '');
       el.dataset.valid = el.value;
       el.select();
+      if (!daily) requestAnimationFrame(revealAmount);
     };
     el.oninput = () => {
       const text = el.value.replaceAll(',', '');
@@ -372,12 +427,25 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       options = panel.firstChild;
     options.id = 'choices-' + crypto.randomUUID();
     pick.setAttribute('aria-controls', options.id);
+    if (!daily) pick.enterKeyHint = 'next';
+    let highlighted;
+    function highlight(option) {
+      highlighted?.removeAttribute('aria-selected');
+      highlighted = option;
+      if (!option) return pick.removeAttribute('aria-activedescendant');
+      option.setAttribute('aria-selected', 'true');
+      pick.setAttribute('aria-activedescendant', option.id);
+      const bounds = options.getBoundingClientRect(), rect = option.getBoundingClientRect();
+      if (rect.bottom > bounds.bottom) options.scrollTop += rect.bottom - bounds.bottom;
+      else if (rect.top < bounds.top) options.scrollTop += rect.top - bounds.top;
+    }
     let events;
     function placeMenu(event) {
       if (!el.isConnected || !el.getClientRects().length) return close();
       const viewport = window.visualViewport;
       const top = viewport?.offsetTop || 0;
-      const upper = Math.max(top, daily ? q('.pills').getBoundingClientRect().bottom : 0);
+      const upper = Math.max(top, daily ? q('.pills').getBoundingClientRect().bottom :
+        document.querySelector('.app-header')?.getBoundingClientRect().bottom || 0);
       const lower = Math.min(top + (viewport?.height || innerHeight), q('.quick-actions').getBoundingClientRect().top);
       let field = wrap.getBoundingClientRect();
       // The keyboard can resize the visible area after the input receives focus.
@@ -397,6 +465,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       panel.style.top = (upwards ? field.top - panel.offsetHeight - 5 : field.bottom + 5) + 'px';
     }
     function close() {
+      highlight(null);
       events?.abort();
       if (closeMenu === close) closeMenu = null;
       panel.hidden = true;
@@ -404,6 +473,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     }
     function list() {
       const term = x[2] ? '' : pick.value.trim();
+      const matches = [];
       options.replaceChildren();
       const groups = [
         ['income', '收入', new Set(incomeNames)],
@@ -417,6 +487,11 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       function choice(key, title, item, create) {
         const b = document.createElement('button');
         b.type = 'button';
+        if (!daily) {
+          b.id = options.id + '-' + options.childElementCount;
+          b.tabIndex = -1;
+          if (!create) matches.push(item);
+        }
         b.dataset.tone = key;
         b.setAttribute('role', 'option');
         b.setAttribute('aria-label', (create ? '＋ 新增' : '') + title + '－' + item);
@@ -440,6 +515,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
         }
       if (term) for (const [key, title, items] of groups) if (!items.has(term)) choice(key, title, term, true);
       options.scrollTop = 0;
+      highlight(options.children[defaultCategoryIndex(matches, term)]);
     }
     function openList() {
       if (closeMenu !== close) {
@@ -485,7 +561,25 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       openList();
     };
     el.addEventListener('keydown', (e) => {
-      if (e.isComposing) return;
+      if (e.isComposing || e.keyCode === 229) return;
+      if (!daily && e.target === pick && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (panel.hidden) openList();
+          const down = e.key === 'ArrowDown';
+          highlight(highlighted ? (down ? highlighted.nextElementSibling : highlighted.previousElementSibling) || highlighted
+            : down ? options.firstElementChild : options.lastElementChild);
+          return;
+        }
+        if (e.key === 'Enter' || (e.key === 'Tab' && !e.shiftKey && highlighted)) {
+          e.preventDefault();
+          if (panel.hidden) openList();
+          if (highlighted) highlighted.click();
+          else if (x[2]) amount.focus();
+          else highlight(options.firstElementChild);
+          return;
+        }
+      }
       if (e.key === 'Escape' && !panel.hidden) {
         e.preventDefault();
         pick.focus();
@@ -633,10 +727,17 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     if (daily) q('#save').disabled = !all.length;
     q('#save').textContent = daily ? '儲存當日全部帳目' : all.length ? '儲存全部帳目' : '儲存帳目';
     q('[role=alert]').textContent = '';
-    const kept = Object.fromEntries(Object.entries(drafts).filter(([, v]) => itemsFor(v).length));
     if (!daily) {
-      if (Object.keys(kept).length) storage.set(pendingKey(day), kept);
-      else storage.remove(pendingKey(day));
+      const key = pendingKey(day);
+      const kept = Object.fromEntries(Object.entries(drafts).filter(([, v]) =>
+        itemsFor(v).length || v.f.some(x => x[5] || String(x[1]) !== String(x[3] === 'income' ? '' : x[4]))));
+      if (Object.keys(kept).length) {
+        unsavedKeys.add(key);
+        storage.set(key, kept);
+      } else {
+        unsavedKeys.delete(key);
+        storage.remove(key);
+      }
     }
   }
   async function save() {
@@ -678,10 +779,15 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       q('[role=alert]').textContent = e.message;
       q('[role=alert]').scrollIntoView({ block: 'center' });
     } finally {
-      host.inert = false;
+      if (button.isConnected) host.inert = false;
       button.disabled = false;
       button.textContent = label;
     }
   }
-  return { render, clearSaved, dispose: () => { closeMenu?.(); resize?.disconnect(); } };
+  return { render, clearSaved, hasChanges: () => unsavedKeys.size > 0, discard,
+    dispose: () => {
+      closeMenu?.();
+      resize?.disconnect();
+      window.visualViewport?.removeEventListener('resize', revealAmount);
+    } };
 }

@@ -282,6 +282,10 @@ svg {
 .options button:hover {
   background: #f6f6f8;
 }
+.options button[aria-selected="true"] {
+  background: #f2eef8;
+  box-shadow: inset 3px 0 var(--purple);
+}
 .sum {
   margin-bottom: 9px;
 }

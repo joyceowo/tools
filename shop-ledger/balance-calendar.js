@@ -90,7 +90,7 @@ export function createBalanceCalendar({today,onPeriod,onDayOpen}){
   const date=button.dataset.date;
   if(lastTap?.date===date&&e.timeStamp-lastTap.time<400){
    lastTap=null;
-   onDayOpen?.(date);
+   if(rows.some(row=>row.date===date))onDayOpen?.(date);
    return;
   }
   lastTap={date,time:e.timeStamp};

@@ -84,3 +84,38 @@ button:active:not(:disabled),.mobile-nav a:active{filter:brightness(.96)}
  .entry-type [data-type]{background:ButtonFace;color:ButtonText;border-color:ButtonText}
  .entry-type [data-type].selected{background:Canvas;color:Highlight;border-color:Highlight;outline:2px solid Highlight;outline-offset:2px}
 }
+
+#write-status:not([hidden]) {
+  position: fixed;
+  z-index: 180;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(460px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  color: white;
+  background: #30213f;
+  font-size: 14px;
+  border-radius: 16px;
+  box-shadow: 0 3px 14px #30213f24;
+  pointer-events: none;
+}
+#write-status.problem:not([hidden]) {
+  pointer-events: auto;
+  flex-wrap: wrap;
+  padding-block: 6px;
+}
+#write-status button {
+  background: transparent;
+  color: white;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  text-decoration: underline;
+}
+#write-message { overflow-wrap: anywhere; max-height: 25dvh; overflow-y: auto; }

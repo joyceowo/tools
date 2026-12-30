@@ -1,3 +1,4 @@
+import {project,statusOf,reconcile} from './background-write.js';
 import {setupGroupedRecords} from './grouped-records.js';
 import {setupCatalogSort} from './catalog-sort.js';
 import {setupMobileShell} from './mobile-shell.js';
@@ -72,9 +73,7 @@ function byStore(selection){
  return (a,b)=>(order.get(a.store)??order.size)-(order.get(b.store)??order.size);
 }
 function openCalendarDay(date){
- const hasRows=reportData().rows.some(r=>r.date===date);
- if(!hasRows&&date>today){toast('尚未到日期');return;}
- openRecords(hasRows?monthRange(date.slice(0,7)):{start:date,end:date});
+ openRecords(monthRange(date.slice(0,7)));
  const heading=$('groups').querySelector('[data-date="'+date+'"] .gHeading');
  if(!heading)return;
  heading.focus({preventScroll:true});
@@ -135,13 +134,22 @@ function draftKey() { return 'jelly-draft-v1-' + (demo ? 'demo' : config?.sheet)
 function getDraft() { return {date:$('entry-date').value,type:entryType,category:$('entry-category').value,amount:$('entry-amount').value,note:$('entry-note').value,store:$('entry-store').value,id:pendingId,editing}; }
 function entryValues(){const {id,editing,...values}=getDraft();return values;}
 function entryHasChanges(){
- if(!editing)return false;
+ if(!editing)return Boolean($('entry-amount').value||$('entry-note').value||quick.hasChanges());
  const original=editing.expectedRecord;
  const initial=editing.initialValues||(original?{date:original.date,type:original.type,category:resolveName(catalog,'categories',original.category,original.type),amount:String(original.amount),note:original.note||'',store:resolveName(catalog,'stores',original.store||'')}:null);
  return !initial||JSON.stringify(entryValues())!==JSON.stringify(initial);
 }
 function discardEntryEdit(onDiscard){
- if(!editing)return true;
+ if(!editing){
+  if(!entryHasChanges())return true;
+  confirmDiscard('帳目',()=>{
+   quick.discard();
+   storage.remove(draftKey());
+   resetEntry(true);
+   onDiscard();
+  });
+  return false;
+ }
  if(busy||refreshBusy)return false;
  if(entryHasChanges()){
   confirmDiscard('記錄',()=>{storage.remove(draftKey());resetEntry();onDiscard();});return false;
@@ -180,8 +188,8 @@ function updateDateBounds(){
  $('entry-date-note').hidden=!editing;$('entry-date-note').textContent=editing?(year===null?'請重新開啟明細，確認原年度。':'日期限原年度 '+year+' 年內修改。'):'';
  for(const id of ['range-start','range-end']){$(id).min=annualCoverage.startYear+'-01-01';$(id).max=today;}
 }
-function updateEntryAction(){$('save-button').textContent=busy?'正在確認儲存…':editing?'✓ 儲存修改':entryType==='income'?'儲存收入':'儲存支出';}
-function setBusy(value) { updateDateBounds();busy=value; $('entry-form').querySelectorAll('button,input,select,textarea').forEach(el=>el.disabled=value || (!demo&&(!ready||refreshBusy))); $('cancel-edit').disabled=value||refreshBusy;updateEntryAction();syncEntryHeading(); }
+function updateEntryAction(){$('save-button').textContent=pendingWrite?'同步中…':busy?'正在確認儲存…':editing?'✓ 儲存修改':entryType==='income'?'儲存收入':'儲存支出';}
+function setBusy(value) { updateDateBounds();busy=Boolean(value||pendingWrite); $('entry-form').querySelectorAll('button,input,select,textarea').forEach(el=>el.disabled=busy || (!demo&&(!ready||refreshBusy))); $('cancel-edit').disabled=busy||refreshBusy;updateEntryAction();syncEntryHeading(); }
 let quickMode=true;
 const quick=setupQuickEntry($('quick-content'),storage,saveQuick);
 $('quick-open').onclick=()=>{quickMode=true;syncQuick();};
@@ -220,34 +228,134 @@ async function saveQuick(date,groups,batch){
  await commitRecords(records);
 }
 
-async function commitRecords(records,edit=null){
- if(busy||refreshBusy||!ready||catalogBusy)throw Error('請等待帳本同步完成。');
- const oldIds=new Set(edit?.expectedRecords.map(r=>r.id));
- const next=ensureCatalog(catalog,records);
+let pendingWrite=null,writeMode='';
+const journalKey=()=> 'ledger-write-v1:'+(demo?'demo':config.sheet);
+const localPreview=['127.0.0.1','localhost'].includes(location.hostname);
+let simulateFailure=localPreview && new URLSearchParams(location.search).get('sync')==='fail';
+
+function showWriteState(message,mode='pending'){
+ const panel=$('write-status');
+ writeMode=mode;
+ if(pendingWrite)renderSyncState();
+ panel.hidden=!message;
+ panel.classList.toggle('problem',mode!=='pending');
+ $('write-message').textContent=message;
+ $('write-retry').hidden=!['unchanged','unknown'].includes(mode);
+ $('write-retry').textContent=mode==='unknown'?'重新核對':'重試';
+ $('write-dismiss').hidden=mode==='pending'||mode==='unknown';
+ $('write-dismiss').textContent=mode==='conflict'?'知道了':'放棄重試';
+}
+window.addEventListener('beforeunload',event=>{
+ if(!pendingWrite)return;
+ event.preventDefault();
+ event.returnValue=true;
+});
+function saveJournal(job){
+ try{sessionStorage.setItem(journalKey(),JSON.stringify(job));}
+ catch{throw Error('無法保留待同步帳目，請確認瀏覽器儲存空間。');}
+}
+function releaseWrite(){
+ try{sessionStorage.removeItem(journalKey());}catch{ /* Reload verifies the same IDs again. */ }
+ pendingWrite=null;
+ showWriteState('');
+ setBusy(false);
+ render();
+}
+function beginWrite(job,checkOnly=false){
+ if(pendingWrite||busy||refreshBusy||catalogBusy||!ready)throw Error('請等待帳本同步完成。');
+ if(!demo&&!checkOnly&&syncFailed)throw Error('請到管理頁按「立即同步」後再操作。');
+ const state=statusOf(rows,job);
+ if(!checkOnly&&state==='conflict')throw Error('帳目已變更，請重新整理後再試。');
+ const proposed=checkOnly||state==='confirmed'?rows:project(rows,job);
+ const nextCatalog=ensureCatalog(catalog,proposed);
+ if(demo&&!localStorage.getItem('jelly-demo-records-v3'))localStorage.setItem('jelly-demo-records-v3',JSON.stringify(rows));
+ saveJournal(job);
+ pendingWrite=job;
+ const previous={catalog};
+ if(!checkOnly&&job.action==='batch')quick.clearSaved();
+ rows=proposed;catalog=nextCatalog;
  setBusy(true);
- const finish=edit?()=>{}:window.appLoading.start('正在儲存收支…');
+ render();
+ void syncWrite(job,previous,checkOnly);
+}
+
+async function syncWrite(job,previous,checkOnly){
+ const deleting=job.action==='delete'||job.payload.deleteDay;
+ const verb=deleting?'刪除':job.action==='update'||job.action==='dayUpdate'?'修改':'儲存';
+ const demoKey='jelly-demo-records-v3';
+ const readDemo=()=>{
+   const data=JSON.parse(localStorage.getItem(demoKey));
+   if(!Array.isArray(data))throw Error('找不到示範帳本。');
+   return data;
+ };
+ clearTimeout(toastTimer);
+ $('toast').hidden=true;
+ showWriteState(checkOnly?'正在核對帳目…':(demo?'示範同步中…':'正在同步帳本…'));
+ async function write(){
+   if(!demo)return request(config,job.action,job.payload);
+   if(localPreview)await new Promise(resolve=>setTimeout(resolve,2000));
+   if(simulateFailure){simulateFailure=false;throw Error('模擬同步失敗');}
+   const current=readDemo();
+   if(statusOf(current,job)!=='unchanged')return current;
+   const saved=project(current,job);
+   localStorage.setItem(demoKey,JSON.stringify(saved));
+   return saved;
+ }
+ const result=await reconcile(job,checkOnly?null:write,()=>{
+   showWriteState('正在核對帳目…');
+   return demo?readDemo():request(config,'list');
+ });
+ if(result.state==='unknown'){
+   if(!demo)syncFailed=true;
+   showWriteState('無法確認'+verb+'結果，請連線後核對。','unknown');
+   return;
+ }
+ rows=result.rows;
+ if(demo){
+   catalog=ensureCatalog(previous.catalog,rows);
+   storage.set(catalogKey(),catalog);
+ }else{lastSync=Date.now();syncFailed=false;}
+ if(result.state==='confirmed'){
+   releaseWrite();
+   toast('已'+verb+'帳目'+(demo?'（示範帳本）':''));
+   return;
+ }
+ render();
+ const conflict=result.state==='conflict';
+ const reason=result.reason?.message||'';
+ const error=job.payload.deleteDay&&reason.includes('缺少當日帳目')?'請先更新 Code.gs。':reason;
+ showWriteState(conflict?'帳目已變更，已載入最新資料，請核對。':verb+'未完成，已還原。'+error,result.state);
+}
+
+$('write-retry').onclick=()=>{
+ const job=pendingWrite;
+ if(!job||!['unknown','unchanged'].includes(writeMode))return;
+ if(writeMode==='unknown'){
+   void syncWrite(job,{catalog},true);
+ }else{
+   const previous={catalog};
+   rows=project(rows,job);
+   catalog=ensureCatalog(catalog,rows);
+   render();
+   void syncWrite(job,previous,false);
+ }
+};
+$('write-dismiss').onclick=()=>{if(pendingWrite&&['conflict','unchanged'].includes(writeMode))releaseWrite();};
+window.addEventListener('online',()=>{
+ if(pendingWrite&&writeMode==='unknown'&&!$('write-retry').hidden)$('write-retry').click();
+});
+function resumeWrite(){
+ if(!ready||pendingWrite)return;
  try{
-  if(demo){
-   const saved=rows.filter(r=>!oldIds.has(r.id));
-   saved.splice(edit?rows.findIndex(r=>oldIds.has(r.id)):saved.length,0,...records);
-   try{localStorage.setItem('jelly-demo-records-v3',JSON.stringify(saved))}catch{throw Error('裝置儲存空間不足，未儲存帳目。')}
-   rows=saved;catalog=next;storage.set(catalogKey(),catalog);
-  }else{
-   const result=await request(config,edit?'dayUpdate':'batch',{records,expectedRevision:catalogRevision,...edit});
-   const byId=new Map(result.map(r=>[r.id,r]));
-   const fields=['date','store','category','amount','type','note'];
-   if(!records.every(r=>fields.every(k=>byId.get(r.id)?.[k]===r[k]))||
-      [...oldIds].some(id=>!records.some(r=>r.id===id)&&byId.has(id)))throw Error('未收到全部記錄的確認，請重新整理確認。');
-   rows=result;lastSync=Date.now();syncFailed=false;
-  }
-  if(!edit)quick.clearSaved();
-  render();
-  toast((edit?(records.length?'已更新 ':'已刪除 ')+(records[0]?.date||edit.originalDate).slice(5).replace('-','/')+' 當日帳目':'已儲存 '+new Set(records.map(r=>r.store)).size+' 間門市')+(demo?'（示範帳本）':''));
- }catch(error){
-  if(edit?.deleteDay&&/缺少當日帳目/.test(error.message))throw Error('請更新並重新部署 Code.gs 後再刪除整日帳目。');
-  if(/不支援的操作|同門市、同日期/.test(error.message))throw Error('請先更新 Google 試算表連接程式 Code.gs，保留原 ID、密碼並部署新版本。');
-  throw error;
- }finally{finish();setBusy(false);}
+   const saved=sessionStorage.getItem(journalKey());
+   if(saved){
+     const job=JSON.parse(saved);
+     if(['batch','dayUpdate','create','update','delete'].includes(job.action))beginWrite(job,true);
+   }
+ }catch{toast('無法讀取待同步帳目，請核對明細。');}
+}
+function commitRecords(records,edit=null){
+ beginWrite({action:edit?'dayUpdate':'batch',payload:{records,expectedRevision:catalogRevision,...edit}});
 }
 function syncEntryHeading(){
  syncQuick();
@@ -256,10 +364,11 @@ function syncEntryHeading(){
  if(inEntry)$('page-title').textContent=editing?'修改記錄':pageTitles['entry-panel'];
 }
 function renderSyncState(){
+  $('refresh-button').disabled=Boolean(pendingWrite||refreshBusy);
   $('mode-badge').classList.toggle('sync-warning',!demo&&(!ready||refreshBusy||syncFailed));
   $('mode-badge').textContent=demo?'示範帳本':refreshBusy?'同步中':syncFailed?'同步失敗':ready?'已連接':'尚未連接';
   $('app-status').textContent=appStatusMessage({demo,ready,syncFailed:syncFailed&&!refreshBusy});$('app-status').hidden=!$('app-status').textContent;
-  $('sync-label').textContent=demo?'示範帳本僅保存在此裝置':refreshBusy?'同步中':syncFailed?'上次更新失敗':lastSync?'已同步':'尚未同步';
+  $('sync-label').textContent=pendingWrite?(writeMode==='pending'?'同步中':'同步待處理'):demo?'示範帳本僅保存在此裝置':refreshBusy?'同步中':syncFailed?'上次更新失敗':lastSync?'已同步':'尚未同步';
 }
 function render() {
   updateDateBounds();
@@ -368,7 +477,7 @@ async function refresh({background=false}={}) {
     if(!demo)syncFailed=true;
     render();showError('refresh-error','更新失敗：'+e.message);if(!background)toast('更新失敗，保留原有資料。');
   }finally{
-    refreshBusy=false;button.disabled=false;button.textContent=label;renderSyncState();setBusy(false);renderManagement();finishLoading();
+    refreshBusy=false;button.disabled=false;button.textContent=label;renderSyncState();setBusy(false);renderManagement();finishLoading();resumeWrite();
   }
 }
 function openSettings() {
@@ -377,15 +486,9 @@ function openSettings() {
   const values=config?.api?config:(draft&&(!config?.sheet||draft.sheet===config.sheet)?draft:config);
   $('settings-share-link').value='';$('settings-sheet').value=values?.sheet||'';$('settings-api').value=values?.api||'';$('settings-key').value=values?.key||'';showError('settings-error','');$('share-result').hidden=true;$('share-url').value='';$('share-local-note').hidden=!isLocalShareLink(location.href);updateProbeLink();$('settings-dialog').showModal();
 }
-async function mutate(action, record, expectedUpdatedAt, originalYear, expectedRecord) {
-  if(demo){
-    const stamp=new Date().toISOString();
-    if(action==='create'){if(!rows.some(r=>r.id===record.id))rows.push({...record,updatedAt:stamp});}
-    if(action==='update')rows=rows.map(r=>r.id===record.id?{...record,updatedAt:stamp}:r);
-    if(action==='delete')rows=rows.filter(r=>r.id!==record.id);
-    rows=rows.slice();storage.set('jelly-demo-records-v3',rows);
-  }else{rows=await request(config,action,{record,expectedUpdatedAt,originalYear,expectedRecord});lastSync=Date.now();syncFailed=false;}
-  render();
+function mutate(action,record,expectedUpdatedAt,originalYear,expectedRecord){
+ if(action!=='delete')record=validateRow({...record,updatedAt:new Date().toISOString()});
+ beginWrite({action,payload:{record,expectedUpdatedAt,originalYear,expectedRecord}});
 }
 document.querySelectorAll('.settings-trigger').forEach(b=>b.addEventListener('click',openSettings));
 $('close-settings').onclick=()=>$('settings-dialog').close();
@@ -429,9 +532,9 @@ window.addEventListener('popstate',()=>{
   if(!closeCatalogEditor())history.pushState({...history.state,catalogEditor:true},'',location.href);
   return;
  }
- if(activeDestination==='entry-panel'&&editing&&location.hash!=='#entry-panel'&&!discardEntryEdit(()=>history.back())){
+ if(activeDestination==='entry-panel'&&location.hash!=='#entry-panel'&&!discardEntryEdit(()=>history.back())){
   // Keep the edit entry and its parent while the discard decision is pending.
-  history.pushState({recordEdit:true},'','#entry-panel');return;
+  history.pushState(editing?{recordEdit:true}:{},'','#entry-panel');return;
  }
  activateDestination(location.hash,{fromHistory:true});
 });
@@ -450,7 +553,7 @@ $('refresh-button').onclick=refresh;
 $('entry-form').addEventListener('input',e=>{if(e.target===$('quick-content'))return;pendingId=null;storeDraft();});
 $('entry-form').addEventListener('submit',async e=>{
   e.preventDefault();if(quickMode&&!editing||busy||refreshBusy||(!demo&&!ready))return;
-  let finishLoading=()=>{},saving=false;
+  let saving=false;
   try{
     if(taipeiDay().slice(0,4)!==today.slice(0,4))throw Error('年度已切換，請先重新整理帳本；輸入內容已保留。');
     assertEntryDate($('entry-date').value,annualCoverage,editing?.originalYear??null);
@@ -458,13 +561,11 @@ $('entry-form').addEventListener('submit',async e=>{
     const record={id:editing?.id||pendingId||crypto.randomUUID(),date:$('entry-date').value,type:entryType,category:$('entry-category').value,amount:cents($('entry-amount').value)/100,note:$('entry-note').value.trim(),store:storeName($('entry-store').value)};
     if(!record.store)throw Error('請選擇門市；尚無啟用門市時，請先到管理新增或啟用。');
     if(!editing&&(!catalog.stores.some(x=>x.name===record.store&&x.active)||!catalog.categories.some(x=>x.name===record.category&&x.type===record.type&&x.active)))throw Error('請選擇啟用中的門市與分類。');
-    pendingId=record.id;storeDraft();showError('save-error','');setBusy(true);saving=true;
-    finishLoading=window.appLoading.start('正在儲存記錄…');
-    await feedbackPaint();
-    await mutate(editing?'update':'create',record,editing?.updatedAt,editing?.originalYear,editing?.expectedRecord);
+    pendingId=record.id;storeDraft();showError('save-error','');saving=true;
+    mutate(editing?'update':'create',record,editing?.updatedAt,editing?.originalYear,editing?.expectedRecord);
     const returnToRecords=Boolean(editing);
-    storage.remove(draftKey());resetEntry();if(returnToRecords)returnFromEntry();toast(demo?'已儲存（示範帳本）':'記錄已儲存');
-  }catch(err){showError('save-error',(saving?'儲存未完成：':'')+err.message);if(saving)toast('儲存未完成，輸入內容已保留。');}finally{setBusy(false);finishLoading();}
+    storage.remove(draftKey());resetEntry();if(returnToRecords)returnFromEntry();
+  }catch(err){showError('save-error',(saving?'儲存未完成：':'')+err.message);if(saving)toast('儲存未完成，輸入內容已保留。');}finally{setBusy(false);}
 });
 $('cancel-edit').onclick=returnFromEntry;
 $('records-body').addEventListener('click',e=>{
@@ -488,9 +589,9 @@ function openDelete(id){
 $('entry-delete').onclick=()=>{if(editing&&!busy&&!refreshBusy)openDelete(editing.id);};
 $('cancel-delete').onclick=()=>$('delete-dialog').close();
 $('confirm-delete').onclick=async()=>{
-  if(busy||!pendingDelete)return;setBusy(true);$('confirm-delete').disabled=true;$('cancel-delete').disabled=true;
+  if(busy||!pendingDelete)return;$('confirm-delete').disabled=true;$('cancel-delete').disabled=true;
   const preventClose=e=>e.preventDefault();$('delete-dialog').addEventListener('cancel',preventClose);
-  try{await mutate('delete',{id:pendingDelete.id},pendingDelete.updatedAt,Number(pendingDelete.date.slice(0,4)),pendingDelete);if(editing?.id===pendingDelete.id){storage.remove(draftKey());resetEntry();}$('delete-dialog').close();if(location.hash==='#entry-panel')navigate('#transactions');toast(demo?'已刪除示範記錄':'Google 試算表已確認刪除');}catch(e){showError('delete-error',e.message);}finally{setBusy(false);$('confirm-delete').disabled=false;$('cancel-delete').disabled=false;$('delete-dialog').removeEventListener('cancel',preventClose);}
+  try{mutate('delete',{id:pendingDelete.id},pendingDelete.updatedAt,Number(pendingDelete.date.slice(0,4)),pendingDelete);if(editing?.id===pendingDelete.id){storage.remove(draftKey());resetEntry();}$('delete-dialog').close();if(location.hash==='#entry-panel')navigate('#transactions');}catch(e){showError('delete-error',e.message);}finally{setBusy(false);$('confirm-delete').disabled=false;$('cancel-delete').disabled=false;$('delete-dialog').removeEventListener('cancel',preventClose);}
 };
 function download(content,name,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 const diagnosticsPanel=document.createElement('section');
@@ -617,6 +718,7 @@ async function init(){
   else catalog=ensureCatalog(null,[]);
   resetEntry(true);render();
   activateDestination(location.hash,{fromHistory:true});
+  if(demo)resumeWrite();
   if(initialError){openSettings();showError('settings-error',initialError);}
   else if(!demo){
    if(config.api&&config.key){
