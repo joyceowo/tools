@@ -1,0 +1,314 @@
+// Sandboxed examples use fixed fixtures and capability flags only.
+export function openTips(options,backToManagement){
+const host=document.createElement('div');
+host.id='ledger-guide';
+const root=host.attachShadow({mode:'open'});
+root.innerHTML='<link rel="stylesheet" href="./usage-tips.css"><dialog aria-label="使用技巧"><div id="app"><header><button type="button" id="back" autofocus></button><h1>使用技巧</h1></header><main id="tips"><p>以下皆為示範資料，練習不會寫入帳本。</p></main></div></dialog>';
+const screen=root.querySelector('dialog');
+const controller=new AbortController();
+const {signal}=controller;
+screen.oncancel=e=>{e.preventDefault();backToManagement()};
+const icons={
+ back:'M15 5l-7 7 7 7',down:'M5 9l7 7 7-7',right:'M9 5l7 7-7 7',
+ calendar:'M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2 M7 3v4m10-4v4M3 10h18M7 14h1m4 0h1m4 0h.1M7 17h1m4 0h1',
+ enter:'M20 5v8a2 2 0 01-2 2H4m5-5-5 5 5 5',
+ search:'M17 10a7 7 0 11-14 0 7 7 0 1114 0M15 15l6 6M7 10h6m-3-3v6',
+ history:'M3 11a9 9 0 119 10 9 9 0 01-7-3M3 5v6h6m3-4v5l3 2',
+ mic:'M9 5a3 3 0 016 0v7a3 3 0 01-6 0zM5 10v2a7 7 0 0014 0v-2M12 19v3m-4 0h8',
+ store:'M3 10l2-6h14l2 6a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0M4 13v8h16v-8M10 21v-5h4v5',
+ edit:'M14 5l5 5M4 20l5-1L21 7a2 2 0 000-3l-1-1a2 2 0 00-3 0L5 15zM14 20h7',
+ wave:'M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4',
+ play:'M21 12a9 9 0 11-18 0 9 9 0 1118 0M10 8.5l5 3.5-5 3.5z',
+ pause:'M8 5v14m8-14v14',again:'M3 11a9 9 0 119 10 9 9 0 01-7-3M3 5v6h6',
+ check:'M4 12l5 5L20 6',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'
+};
+const icon=(name,cls='')=>'<svg class="'+cls+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[name]+'"/></svg>';
+const $=s=>root.querySelector(s);
+const badge=income=>'<span class="badge '+(income?'in':'')+'">'+(income?'收入':'支出')+'</span>';
+const item=(label,amount,shop='')=>'<div class="item">'+(shop?'<span class="shop">'+shop+'</span>':badge(amount.startsWith('+')))+label+'<strong>'+amount+'</strong></div>';
+const paper=s=>'<div class="paper">'+s+'</div>';
+const quote=s=>'<div class="quote">「'+s+'」</div>';
+const topLine=(a,b)=>'<div class="top"><strong>'+a+'</strong>'+b+'</div>';
+function typing(text){
+ return '<span class="typing">'+[...text].map((v,n)=>'<i style="animation-delay:'+(.1+n*.16)+'s">'+v+'</i>').join('')+'</span>';
+}
+Object.assign(icons,{
+ overview:'M3 3h18v18H3zM3 10h18M10 10v11',
+ list:'M4 6h.1M4 12h.1M4 18h.1M9 6h11M9 12h11M9 18h11',
+ add:'M22 12a10 10 0 11-20 0 10 10 0 1120 0M7 12h10m-5-5v10',
+ report:'M4 20v-8m5 8V4m6 16V7m5 13V10',
+ gear:'M9 3l1-1h4l1 3 3-1 2 3-1 3 3 1v3l-3 1 1 3-3 2-3-1-1 3h-3l-1-3-3 1-2-3 1-3-3-1v-3l3-1-1-3 3-2 2 1zM15 12a3 3 0 11-6 0 3 3 0 116 0',
+ bolt:'M14 2L4 14h7l-1 8 10-12h-7z'
+});
+const topics=[
+ ['calendar','連點日期，快速補帳',['總覽','每日結餘月曆'],'<strong>快速點同一天兩下</strong>，就會開啟「記一筆」並帶入日期。限今天或之前。'],
+ ['history','沿用上次收支',['記一筆','快速記帳','上次收支'],'勾選要沿用的項目，再改成這次的金額。上次的帳目不會變。'],
+ ['store','一次記錄多間門市',['記一筆','快速記帳','門市'],'記完一間就切換門市，<strong>原本的草稿會保留</strong>。最後按「儲存全部帳目」一次儲存。'],
+ ['enter','用 Enter 連續記帳',['記一筆','快速記帳','選擇收支分類'],'按 <strong>Enter</strong> 確認分類，輸入金額後再按一次，就會移到下一欄。'],
+ ['mic','一次說完多筆帳目',['記一筆','日期右側麥克風','開始'],'看到「聆聽中」就能連續說。按「完成」回到草稿，核對後再儲存。']
+];
+const labels={
+ store:['在市集輸入兩筆支出','切換到後龍，保留市集草稿','輸入後龍的租金','切回市集，原來的兩筆還在','最後兩間一起儲存','兩間門市共 3 筆，示範完成'],
+ calendar:['點底部的「總覽」','找到「每日結餘」月曆','快速連點 6 日兩下','已帶入 1 月 6 日'],
+ enter:['點底部的「記一筆」','選「快速記帳」','在上次收支下方輸入分類','按 Enter 移到金額欄','輸入金額 2000','再按 Enter 移到下一筆','接著輸入下一個分類'],
+ mic:['點底部的「記一筆」','點日期右側的麥克風','按「開始」並允許收音','說「租金兩千」','接著說「油費五百」','點「完成」帶回草稿','核對兩筆後再儲存']
+};
+const timing={store:[2000,1850,1800,1950,1750],calendar:[2100,2000,1700],enter:[1600,1400,1450,1150,1350,1100],mic:[1500,1400,1600,1650,1650,1350]};
+const touch='<i class="pulse"></i>';
+const focus=on=>on?' target':'';
+function tray(selected,point){
+ return '<div class="tray">'+['總覽','明細','記一筆','報表','管理'].map((name,n)=>
+ '<span class="'+(selected===n?'selected'+focus(point):'')+'">'+icon(['overview','list','add','report','gear'][n])+name+(point&&n===selected?touch:'')+'</span>').join('')+'</div>';
+}
+function entryTop(mark){
+ return '<div class="switch"><span class="wide on'+focus(mark==='quick')+'">'+icon('bolt')+'快速記帳'+(mark==='quick'?touch:'')+'</span><span>↗ 支出</span><span>↙ 收入</span></div>'+
+ '<div class="space"><strong>門市</strong><span class="datefield'+focus(mark==='date')+'">2027/01/06'+icon('calendar')+'</span>'+((mark==='mic'||['live','demo'].includes(options.voice))?'<span class="mic'+focus(mark==='mic')+'">'+icon('mic')+(mark==='mic'?touch:'')+'</span>':'')+'</div>'+
+ '<div class="chips"><span>市集</span>'+(options.multiple?'<span>後龍</span>':'')+(options.shared?'<span>共同支出</span>':'')+'</div>';
+}
+function shell(html,n=2,point=false){
+ return '<div class="screen"><div class="content">'+html+'</div>'+tray(n,point)+'</div>';
+}
+const historyTitle='<div class="top"><strong>上次收支</strong><span>01/05</span><b style="color:var(--purple)">備註　全選</b></div>';
+const empty='<div class="cells"><div class="cell" style="justify-content:space-between">選擇收支分類 '+icon('down','arrow')+'</div><div class="cell">金額</div></div>';
+function month(i){
+ const nums=['520','−300','1,200','','800','450','960','600','300','−150','900','750','980','380'];
+ const days=nums.map((v,n)=>'<b class="'+(v.startsWith('−')?'loss':!v?'empty':'')+(n===2&&i===2?' focusDay':'')+'">'+(n+4)+'<i>'+v+'</i>'+(n===2&&i===2?'<i class="double pulse"></i>':'')+'</b>').join('');
+ return shell('<div class="month">'+icon('back')+'2027 年 1 月'+icon('right')+'</div>'+
+ '<div class="switch monthly"><span class="on'+focus(i===1)+'">每日結餘</span><span>去年差異</span></div>'+
+ '<div class="week">'+[...'一二三四五六日'].map(v=>'<small>'+v+'</small>').join('')+days+'</div>',0,i===0);
+}
+function keyboard(i){
+ const key='<kbd class="'+([3,5].includes(i)?'press':'')+'">Enter '+icon('enter')+'</kbd>';
+ const cells=[i>=3?badge(false)+'租金':typing('租金'),i>=5?'2,000':i===4?typing('2000'):i===3?'':'金額',i===6?'油':i===5?'':'選擇收支分類','金額'];
+ return '<div class="screen"><div class="content">'+historyTitle+'<div class="mini">'+item('油','500')+'</div>'+
+ '<div class="top"><strong>新增收支</strong>'+key+'</div><div class="cells">'+cells.map((v,j)=>'<div class="cell '+(j===[0,0,0,1,1,2,2][i]?'active':'')+'">'+v+'</div>').join('')+'</div></div></div>';
+}
+function voice(i){
+ const wave='<div class="wave">'+Array.from({length:9},(_,j)=>'<i style="animation-delay:-'+(j*.17)+'s"></i>').join('')+'　聆聽中</div>';
+ const start=i===2,first=i===3;
+ const content=start&&options.voice==='demo'?'<b>模擬語音</b><small>自動示範，不會收音</small>':start?'<b>Gemini 語音記帳</b><small>按開始後使用麥克風</small>':
+  wave+'<div class="quote">'+(i===5?'油費五百':typing(first?'租金兩千':'油費五百'))+'</div><div>'+badge(false)+' <b>'+(first?'租金':'油')+'</b></div><div class="voiceAmount">'+(first?'$2,000':'$500')+'</div>';
+ return '<div class="voiceBody"><div class="voiceHead"><small>關閉</small>語音記帳<span class="liveflag">'+(options.voice==='demo'?'模擬':'Live')+'</span></div>'+
+ '<div class="top"><small>2027/01/06</small><strong>市集</strong><small>'+(start?0:first?1:2)+' 筆</small></div><div class="content">'+content+'</div>'+
+ '<div class="actions">'+(start&&options.voice!=='demo'?'<span class="purple target">開始'+touch+'</span>':'<span class="ghost">暫停</span><span class="purple'+focus(i===5)+'">✓ 完成'+(i===5?touch:'')+'</span>')+'</div></div>';
+}
+function frame(id,i){
+ if(id==='store')return branchFrame(i);
+ if(id==='calendar')return i<3?month(i):shell(entryTop('date')+empty);
+ if(i<2)return shell(entryTop(i===1?id==='mic'?'mic':'quick':'')+historyTitle+empty,2,i===0);
+ if(id==='enter')return keyboard(i);
+ if(i<6)return voice(i);
+ return shell('<div class="top"><strong>快速記帳</strong>市集 · 2 筆草稿</div><div class="mini">'+item('租金','2,000')+item('油','500')+'</div><div class="purple">儲存帳目</div>');
+}
+function historyDemo(){
+ const row=(name,value,on)=>'<section class="oldrow"><button data-action="check" aria-pressed="'+on+'"><span class="check">'+icon('check')+'</span>'+badge(false)+name+'</button><input inputmode="numeric" maxlength="7" aria-label="'+name+'金額" value="'+value+'" '+(on?'':'disabled')+'></section>';
+ return '<div class="practice"><div class="top"><strong>上次收支　12/27</strong><span class="try">試著勾選、改金額</span></div>'+
+   row('租金','2000',true)+row('油','500',false)+
+   '<div class="summary"><output aria-live="polite"></output><button data-action="restore">重設</button></div></div>';
+}
+function updateTotal(){
+ const inputs=[...root.querySelectorAll('.practice input:enabled')];
+ const sum=inputs.reduce((n,input)=>n+Number(input.value),0);
+ $('.practice output').textContent='已勾選 '+inputs.length+' 筆 · 支出 '+sum.toLocaleString('en-US')+' 元';
+}
+function voiceExamples(){
+
+ const phrases=[['一次記多筆','租金兩千，油費五百']];
+ if(options.multiple)phrases.push(['記不同門市','市集租金兩千，後龍租金一千']);
+ phrases.push(['修改草稿','租金改成一千五百']);
+ if(options.shared)phrases.push(['共同支出','共同支出油費五百']);
+ return '<div class="examples"><h3>你可以這樣說</h3><dl>'+phrases.map(([label,text])=>'<div><dt>'+label+'</dt><dd>'+text+'</dd></div>').join('')+
+ '</dl><p>請換成帳本裡的門市與分類。這裡只播放示範，不會開啟麥克風。</p></div>';
+}
+
+function branchFrame(step){
+ if(step===5)return '<div class="saved"><span class="tick">'+icon('check')+'</span><strong>示範完成 · 支出 3,500 元</strong><small>市集 2,500 元＋後龍 1,000 元</small></div>';
+ const shop=step===1||step===2?1:0;
+ const tabs=['市集','後龍'].map((name,n)=>{
+  const point=n===shop && (step===1||step===3);
+  const cls=(n===shop?' current':'')+(n===0||step>=2?' has-draft':'')+focus(point);
+  return '<span class="branch'+cls+'">'+name+(point?touch:'')+'</span>';
+ }).join('');
+ const first=item('租金','2,000')+item('油','500');
+ const next=step===1?empty:item('租金',typing('1,000'));
+ return '<div class="branches"><div class="top"><strong>門市</strong><span>紫點表示有草稿</span></div>'+
+ '<div class="branch-tabs">'+tabs+'</div><div class="branch-list">'+(shop?next:first)+'</div>'+
+ '<div class="branch-foot"><span>全部合計 · '+(step<2?2:3)+' 筆</span><strong>支出 '+(step<2?'2,500':'3,500')+'</strong></div>'+
+ '<div class="purple'+focus(step===4)+'">'+(step<2?'儲存帳目':'儲存全部帳目')+(step===4?touch:'')+'</div></div>';
+}
+const tips=$('#tips'),back=$('#back');
+back.onclick=backToManagement;
+back.innerHTML=icon('back')+'<span>管理</span>';
+const header=$('header');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function build([id,title,path,intro]){
+
+ if(id==='mic'){
+  if(options.voice==='demo'){
+   path=path.slice(0,2);
+   intro='示範帳本會自動模擬語音，不會收音。正式帳本可連續口述，按「完成」後核對草稿。';
+   labels.mic[2]='自動播放模擬語音';
+  }else{
+   labels.mic[2]='按「開始」並允許收音';
+   if(options.voice==='quota')intro='<strong>語音額度已用完，目前無法收音。</strong>'+intro;
+  }
+ }
+ const route='<ol class="path" aria-label="操作路徑">'+path.map((part,i)=>'<li>'+(i?icon('right'):'')+part+'</li>').join('')+'</ol>';
+ const tag=id==='enter'?'<span class="device">實體鍵盤</span>':'<span class="device">'+(id==='history'?'試操作':'示範')+'</span>';
+ const demo='<div class="demo" data-id="'+id+'"><div class="stage"'+' aria-hidden="true"'+'></div><div class="track" aria-hidden="true"></div><div class="control"><b></b><button data-action="play"></button></div></div>';
+ return '<article id="'+id+'"><h2><span class="icon">'+icon(id)+'</span>'+title+tag+'</h2>'+route+'<p>'+intro+'</p>'+
+  (id==='history'?historyDemo():demo)+(id==='mic'?voiceExamples():'')+'</article>';
+
+}
+let players=[];
+function configure(next){
+ if(players.length && next.voice===options.voice && next.multiple===options.multiple && next.shared===options.shared)return;
+ options=next;
+ const keep=$('#history');
+ for(const [id,...rest] of topics){
+  const old=$('#'+id);
+  if(id==='history' && keep)continue;
+  if((id==='store'&&!options.multiple)||(id==='mic'&&options.voice==='hidden')){
+   old?.remove();
+   continue;
+  }
+  if(old && id!=='mic')continue;
+  const html=build([id,...rest]);
+  if(old)old.outerHTML=html;
+  else if(id==='store' && $('#enter'))$('#enter').insertAdjacentHTML('beforebegin',html);
+  else tips.insertAdjacentHTML('beforeend',html);
+ }
+ if(active&&!tips.contains(active.box))pause(active,false);
+ players=[...tips.querySelectorAll('.demo')].map(box=>{
+  const player=players.find(p=>p.box===box)||{box,id:box.dataset.id,step:0,state:'idle',remaining:0,auto:true};
+  draw(player);
+  return player;
+ });
+ updateTotal();
+ schedule();
+}
+let active=null,timer=0,settle=0,raf=0;
+function draw(p,keep=false){
+ const {box,id,step,state}=p,steps=labels[id];
+ box.dataset.state=state;
+ box.classList.toggle('freeze',state==='paused');
+ if(!keep)box.querySelector('.stage').innerHTML=frame(id,step);
+ box.querySelector('.track').innerHTML=steps.map((_,n)=>'<i class="'+(n<=step?'lit':'')+'"></i>').join('');
+ box.querySelector('.control b').textContent=steps[step];
+ const b=box.querySelector('[data-action=play]');
+ b.innerHTML=state==='done'?icon('again')+'重播':state==='playing'?icon('pause')+'暫停':icon('play')+(state==='paused'?'繼續':'播放');
+ b.setAttribute('aria-label',b.textContent+box.closest('article').querySelector('h2').textContent+'示範');
+}
+function pause(p,auto){
+ if(!p)return;
+ clearTimeout(timer);active=null;
+ p.remaining=Math.max(1,p.deadline-performance.now());
+ p.state='paused';p.auto=auto;draw(p,true);
+}
+function play(p){
+ if(active && active!==p)pause(active,false);
+ const resume=p.state==='paused';
+ if(p.state==='done')p.step=0;
+ active=p;p.state='playing';
+ draw(p,resume);
+ const ms=p.remaining||timing[p.id][p.step];
+ p.remaining=0;p.deadline=performance.now()+ms;
+ timer=setTimeout(()=>{
+   p.step++;
+   if(p.step===labels[p.id].length-1){
+     active=null;p.state='done';p.auto=false;draw(p);
+     // Deliberately do not advance to another lesson.
+   }else play(p);
+ },ms);
+}
+// Use the top half of the reading area as the focus point, not mere visibility.
+function focusPlayer(){
+ const top=header.getBoundingClientRect().bottom,h=Math.min(screen.clientHeight-top,940);
+ if(h<=0)return null;
+ // On tall screens the final lesson cannot scroll any higher at the end.
+ const bottom=Math.ceil(screen.scrollTop+screen.clientHeight)>=screen.scrollHeight-1;
+ const center=bottom && screen.clientHeight>980 ? top+(screen.clientHeight-top)*.56 : top+h*.44;
+ let best=null,distance=Infinity;
+ for(const p of players){
+   const box=p.box.getBoundingClientRect();
+   const shown=Math.min(box.bottom,screen.clientHeight)-Math.max(box.top,top);
+   const d=Math.abs((box.top+box.bottom)/2-center);
+   const lastOnScreen=bottom && p===players.at(-1) && shown>=box.height-1;
+   if(shown>=.66*Math.min(box.height,h) && (lastOnScreen || d<=Math.max(122,h*.24)) && d<distance){
+     best=p;distance=d;
+   }
+ }
+ return best;
+}
+function queue(){
+ clearTimeout(settle);
+ if(active || document.hidden || tips.hidden || reduce.matches)return;
+ const candidate=focusPlayer();
+ if(!candidate?.auto)return;
+ settle=setTimeout(()=>{
+   if(!active && !document.hidden && !tips.hidden && !reduce.matches &&
+     candidate.auto && candidate===focusPlayer())play(candidate);
+ },500);
+}
+function update(){
+ raf=0;
+ if(tips.hidden)return;
+ if(active){
+  const box=active.box.getBoundingClientRect(),top=header.getBoundingClientRect().bottom;
+  const visible=Math.min(screen.clientHeight,box.bottom)-Math.max(top,box.top);
+  if(visible<Math.min(box.height,screen.clientHeight-top)*.58 ||
+     (focusPlayer() && focusPlayer()!==active))pause(active,true);
+ }
+ queue();
+}
+function schedule(){if(!raf)raf=requestAnimationFrame(update)}
+
+tips.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const action=b.dataset.action;
+ if(action==='play'){
+   const p=players.find(v=>v.box.contains(b));
+   clearTimeout(settle);
+   if(p===active)pause(p,false);else play(p);
+ }else if(action==='check'){
+   const selected=b.getAttribute('aria-pressed')!=='true';
+   b.setAttribute('aria-pressed',String(selected));
+   b.nextElementSibling.disabled=!selected;
+   updateTotal();
+ }else if(action==='restore'){
+   root.querySelectorAll('.oldrow').forEach((row,n)=>{
+     row.querySelector('button').setAttribute('aria-pressed',String(!n));
+     const field=row.querySelector('input');field.value=field.defaultValue;field.disabled=!!n;
+   });
+   updateTotal();
+ }
+});
+configure(options);
+$('.practice').addEventListener('input',e=>{
+ e.target.value=e.target.value.replace(/[^0-9]/g,'');updateTotal();
+});
+$('.practice').addEventListener('focusin',e=>{if(e.target.matches('input'))e.target.select()});
+
+screen.addEventListener('scroll',schedule,{passive:true,signal});
+window.addEventListener('resize',schedule,{signal});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(active,true);else schedule()},{signal});
+reduce.addEventListener('change',()=>{if(reduce.matches)pause(active,false);schedule()},{signal});
+const link=$('link');
+screen.style.visibility='hidden';
+link.onload=link.onerror=()=>{screen.style.visibility='';back.focus({preventScroll:true});schedule()};
+document.body.append(host);
+screen.showModal();
+return {
+ update:configure,
+ close(){
+  link.onload=link.onerror=null;
+  controller.abort();
+  clearTimeout(timer);
+  clearTimeout(settle);
+  cancelAnimationFrame(raf);
+  screen.close();
+  host.remove();
+ }
+};
+}

@@ -149,3 +149,6 @@ button:active:not(:disabled),.mobile-nav a:active{filter:brightness(.96)}
   text-decoration: underline;
 }
 #write-message { overflow-wrap: anywhere; max-height: 25dvh; overflow-y: auto; }
+
+#open-tips:not([hidden]){display:inline-flex;align-items:center;gap:5px;white-space:nowrap;margin-left:auto;min-height:44px;padding:0 3px;color:var(--purple,#593696);font-size:15px}
+body:has(#ledger-guide){overflow:hidden}

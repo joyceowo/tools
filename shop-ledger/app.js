@@ -202,6 +202,32 @@ function setBusy(value) { updateDateBounds();busy=Boolean(value||pendingWrite); 
 let quickMode=true;
 const quick=setupQuickEntry($('quick-content'),storage,saveQuick);
 $('quick-open').onclick=()=>{quickMode=true;syncQuick();};
+// Only capability flags cross into the tutorial. No catalog, account or draft data.
+let guide=null,guideLoading=false;
+function guideOptions(){
+ const stores=ready ? catalog?.stores||[] : [];
+ const active=stores.filter(s=>s.active);
+ return {
+  multiple:active.filter(s=>s.name!=='共同支出').length>1,
+  shared:active.some(s=>s.name==='共同支出') || (active.length>0 && !stores.some(s=>s.name==='共同支出'||s.aliases.includes('共同支出'))),
+  voice:ready ? quick.voiceMode() : 'hidden'
+ };
+}
+async function openGuide(fromHistory=false){
+ if(guide||guideLoading||activeDestination!=='management')return;
+ guideLoading=true;
+ try{
+  const {openTips}=await import('./usage-tips.js');
+  if(activeDestination!=='management'||(fromHistory&&!history.state?.ledgerGuide))return;
+  guide=openTips(guideOptions(),()=>history.back());
+  if(!history.state?.ledgerGuide)history.pushState({...history.state,ledgerGuide:true},'',location.href);
+ }catch(err){
+  console.error(err);
+  toast('無法開啟使用技巧，請稍後再試。');
+ }finally{guideLoading=false;}
+}
+$('open-tips').onclick=()=>openGuide();
+$('quick-content').addEventListener('voice-mode',()=>guide?.update(guideOptions()));
 function syncQuick(){
  const entering=location.hash==='#entry-panel'&&!editing;
  const active=entering&&quickMode;
@@ -526,6 +552,7 @@ function activateDestination(hash,{fromHistory=false,resetScroll=false}={}){
  if(activeScrollKey)pageScroll.set(activeScrollKey,window.scrollY);
  catalogSorter.cancel();transactionTools.close();transactionPeriod.close();
  $('transaction-tools').hidden=destination!=='transactions';
+ $('open-tips').hidden=destination!=='management';
  if(destination==='annual'&&fromHistory)reports.restoreView(history.state?.reportView||null);
  if(destination==='entry-panel'&&activeDestination!==destination&&!editing){
   calendarEntryDate=history.state?.calendarDate||null;
@@ -550,6 +577,17 @@ function activateDestination(hash,{fromHistory=false,resetScroll=false}={}){
 }
 window.addEventListener('hashchange',()=>{if(activeDestination!==location.hash.slice(1))activateDestination(location.hash,{fromHistory:true});});
 window.addEventListener('popstate',()=>{
+ if(guide){
+  guide.close();
+  guide=null;
+  if(location.hash==='#management'){
+   $('open-tips').focus({preventScroll:true});
+   return;
+  }
+ }
+ if(history.state?.ledgerGuide && location.hash==='#management'){
+  openGuide(true);return;
+ }
  if(catalogReturn){catalogReturn=false;restoreCatalogScroll();return;}
  if($('catalog-dialog').open){
   if(!closeCatalogEditor())history.pushState({...history.state,catalogEditor:true},'',location.href);
@@ -763,6 +801,7 @@ function catalogFiltered(){
  return managementKind==='categories'&&(categoryKind!=='all'||!!catalogSearch());
 }
 function renderManagement(){
+ guide?.update(guideOptions());
  const locked=catalogBusy||busy||refreshBusy;
  $('catalog-status').textContent=!demo&&!catalogSupported?'管理門市與分類前，請先更新連接程式。':'';$('catalog-status').hidden=!$('catalog-status').textContent;
  $('catalog-add-button').textContent=managementKind==='stores'?'＋ 新增門市':'＋ 新增分類';

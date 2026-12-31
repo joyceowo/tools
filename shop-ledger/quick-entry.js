@@ -48,7 +48,12 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     q = (s) => root.querySelector(s);
   let closeMenu, closeVoice;
   let voiceAccount=null, voiceAllowed=false, voiceGeneration=0, voiceCheckedAt=0, checking=false;
-  function showVoice() {
+  let voiceMode='hidden';
+  function showVoice(mode=voiceMode) {
+    if(mode!==voiceMode){
+      voiceMode=mode;
+      host.dispatchEvent(new Event('voice-mode'));
+    }
     const button=q('#voice');
     if (!button || daily) return;
     button.hidden=!voiceAllowed;
@@ -68,23 +73,26 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       voiceCheckedAt=0;
       checking=false;
       voiceGeneration++;
-      showVoice();
+      showVoice(voiceAllowed?'demo':'hidden');
     }
     if (!connection || connection==='demo' || checking || closeVoice) return;
     if (!refresh && Date.now()-voiceCheckedAt<60000) return;
     const generation=++voiceGeneration;
+    let mode='hidden';
     checking=true;
     try {
       const {data}=await sendGoogle(connection,'voiceStatus');
       if (generation!==voiceGeneration) return;
       voiceAllowed=data.ok===true && data.available===true;
+      if(voiceAllowed)mode='live';
+      else if(data.code==='QUOTA_EXCEEDED' || (data.ok && (data.quota?.dayRemaining===0 || data.quota?.monthRemaining===0)))mode='quota';
     } catch {
       if (generation===voiceGeneration) voiceAllowed=false;
     } finally {
       if (generation===voiceGeneration) {
         checking=false;
         voiceCheckedAt=Date.now();
-        showVoice();
+        showVoice(mode);
       }
     }
   }
@@ -293,7 +301,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
         if (!data.ok || data.quota?.dayRemaining===0 || data.quota?.monthRemaining===0) {
           voiceAllowed=false;
           voiceCheckedAt=0;
-          showVoice();
+          showVoice(data.ok || data.code==='QUOTA_EXCEEDED'?'quota':'hidden');
         }
         return data;
       },
@@ -1033,7 +1041,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       button.textContent = label;
     }
   }
-  return { start, render, setVoice, clearSaved, hasChanges: () => unsavedKeys.size > 0, discard,
+  return { start, render, setVoice, voiceMode:()=>voiceMode, clearSaved, hasChanges: () => unsavedKeys.size > 0, discard,
     dispose: () => {
       closeMenu?.();
       resize?.disconnect();
