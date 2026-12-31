@@ -126,3 +126,10 @@ input,select{display:block;width:100%;background:white;color:inherit;font:inheri
 @media(max-width:360px){.actions button{gap:3px;padding-inline:3px}.context time{max-width:76px}}
 .review-flag{font-size:14px;line-height:1.5;color:var(--purple);font-weight:600;white-space:nowrap}
 .row:disabled:has(.review-flag){opacity:1;color:var(--ink);cursor:default}
+
+#leave{width:min(90%,340px);border:0;border-radius:20px;background:white;color:var(--ink);text-align:center;padding:22px 16px 8px}
+#leave::backdrop{background:#28243360}
+#leave h2{display:block;color:inherit;font-size:19px;font-weight:700;margin:0}
+#leave p{color:var(--muted);font-size:15px;margin:10px 0 18px}
+#leave button{width:100%;color:var(--purple);border-top:1px solid var(--line);border-radius:0}
+#leave #discard{color:#a44029}

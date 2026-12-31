@@ -77,6 +77,12 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
   <div class="actions"><button type="button" id="cancel">取消</button><button id="apply">套用修改</button></div>
  </form>
 </dialog>
+<dialog id="leave" aria-labelledby="leave-title" aria-describedby="leave-info">
+ <h2 id="leave-title">要捨棄這次語音記錄嗎？</h2>
+ <p id="leave-info">這次新增和修改的內容將不會保留。</p>
+ <button id="stay" autofocus>繼續記帳</button>
+ <button id="discard">捨棄記錄</button>
+</dialog>
 </dialog>`;
   const $ = selector => root.querySelector(selector);
   const screen = $('#screen');
@@ -117,11 +123,29 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
     return row.amount>0 ? el('span','收入','type income') : el('span','支出','type');
   }
   const proposals=[];
+  // This timer changes the label only. Audio and parsing continue independently.
+  let statusTimer, recognizing=false;
+  function waitForResult(){
+    if(statusTimer || recognizing)return;
+    statusTimer=setTimeout(()=>{
+      statusTimer=null;
+      recognizing=true;
+      controls();
+    },500);
+  }
+  function resultReady(){
+    clearTimeout(statusTimer);
+    statusTimer=null;
+    if(recognizing){
+      recognizing=false;
+      controls();
+    }
+  }
   function controls() {
     if (issue) {
       $('main').classList.toggle('paused',!playing);
       $('#count').textContent = drafts.size+' 筆';
-      $('#state').textContent = {idle:'尚未收音',connecting:'準備麥克風',buffering:playing?'聆聽中':'已暫停',ready:playing?'聆聽中':'已暫停',error:'已停止'}[phase];
+      $('#state').textContent = {idle:'尚未收音',connecting:'準備麥克風',buffering:playing?'聆聽中':'已暫停',ready:playing?(recognizing?'辨識中…':'聆聽中'):'已暫停',error:'已停止'}[phase];
       $('#toggle').hidden = phase==='error';
       $('#toggle').disabled = phase==='connecting';
       $('#toggle span').textContent = (phase==='ready'||phase==='buffering')?(playing?'暫停':'繼續'):'開始';
@@ -255,6 +279,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
     const phrase=transcript.trim().replace(/[，。,.！!]+$/,'');
     const answer=/^[\d零一二兩三四五六七八九十百千萬]/.test(phrase) && awaitingAmount;
     const commands=transcriptCommands((answer||'')+phrase,{stores,categories,store:turnStore,drafts,review:true,proposals});
+    if(commands.length)resultReady();
     for (const [i,line] of commands.entries()) {
       const prior=parsed[i];
       if (prior) {
@@ -303,6 +328,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
     }
   }
   function endSpeech() {
+    resultReady();
     readSpeech(true);
     transcript=missing='';
     parsed=[];
@@ -333,6 +359,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
       onText(content){
         if (content.inputTranscription?.text) {
           if (!transcript) turnStore=store;
+          waitForResult();
           transcript=speechText(transcript+content.inputTranscription.text);
           controls();
           $('#phrase').textContent=transcript.slice(-64);
@@ -358,6 +385,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
         }
         const line=voiceCommand(args,{stores,categories,store,drafts});
         if (!line || dialog.open || !screen.open) return {ok:false,error:'未套用，請詢問使用者確認資料'};
+        resultReady();
         if (transcript) readSpeech();
         const local=parsed.find(t=>t && !t.paired && sameLine(t,line) && t.amount===line.amount);
         const uncertain=!local && line.id && parsed.find(t=>t?.review && !t.paired && t.store===line.store &&
@@ -466,11 +494,41 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
   };
   $('#next').onclick = ()=>advance(true);
   $('#manual').onclick = ()=>edit(pending);
-  $('#close').onclick = ()=>close();
+  const leave=$('#leave');
+  let resumeOnStay=false;
+  function requestClose(){
+    if(leave.open || dialog.open)return;
+    const changed=drafts.size!==existing.length || existing.some(original=>{
+      const current=drafts.get(original.id);
+      return !current || ['store','item','amount','note'].some(key=>current[key]!==original[key]);
+    });
+    if(!changed && !pending && !statusTimer && !recognizing)return close();
+    resumeOnStay=playing;
+    if(playing){
+      playing=false;
+      session?.pause(true);
+      controls();
+    }
+    leave.showModal();
+  }
+  function stay(){
+    leave.close();
+    if(resumeOnStay && !document.hidden && phase!=='error'){
+      playing=true;
+      session?.pause(false);
+      controls();
+    }
+    resumeOnStay=false;
+  }
+  $('#close').onclick=requestClose;
+  screen.oncancel=event=>{event.preventDefault();requestClose();};
+  leave.oncancel=event=>{event.preventDefault();event.stopPropagation();stay();};
+  $('#stay').onclick=stay;
+  $('#discard').onclick=()=>close();
   const timer = issue ? null : setInterval(()=>{
     if (playing && !dialog.open && !document.hidden) advance();
   },200);
-  const close = ()=>{session?.stop();dialog.close();screen.close()};
+  const close = ()=>{clearTimeout(statusTimer);session?.stop();leave.close();dialog.close();screen.close()};
   const background = ()=>{
     if (document.hidden && issue && playing) $('#toggle').click();
     if (document.hidden && phase==='connecting') close();
@@ -483,6 +541,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
     document.removeEventListener('visibilitychange',background);
     window.removeEventListener('pagehide',close);
     clearInterval(timer);
+    clearTimeout(statusTimer);
     clearTimeout(settle);
     window.removeEventListener('hashchange',close);
     host.remove();

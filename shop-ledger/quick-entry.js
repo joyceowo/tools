@@ -581,6 +581,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
         const button=document.createElement('button');
         button.type='button';
         button.textContent=label;
+        button.className='review-kind';
         button.onclick=()=>{ x[2]=kind; x[5]=null; close(); changed(); };
         kinds.push(button);
         review.append(button);
@@ -593,7 +594,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       const proposed=x[5].newCategory && !!x[0] && !x[2];
       for(const button of kinds)button.hidden=!proposed;
       resolve.hidden=!!proposed;
-      reason.textContent=proposed?'待確認・新分類':'待確認 · '+x[5].raw;
+      reason.textContent=proposed?'新分類':'待確認 · '+x[5].raw;
       if(proposed && !x[5].raw.includes(x[0])){
         const heard=document.createElement('span');
         heard.textContent='聽到「'+x[5].raw+'」';
@@ -842,7 +843,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     root.querySelectorAll('#extras .new').forEach((row, index) => {
       const item = d.extra[index];
       const started = !!(item[0].trim() || item[1] !== '' || item[3] || item[4]);
-      markRequired(row.querySelector('.pick'), started && !item[2]);
+      markRequired(row.querySelector('.pick'), started && !item[2] && !item[5]);
       const amount = row.querySelector('.amt');
       markRequired(amount, started && !(Number(item[1]) > 0));
       amount.placeholder = started ? '填金額' : '金額';
@@ -859,6 +860,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       all = list.flatMap(([, items]) => items),
       here = itemsFor(d);
     const showAll = list.length > 1;
+    const flagged=all.filter(item=>item[5]).length;
     root.querySelectorAll('.pills button').forEach((btn, i) => {
       const lines = itemsFor(drafts[shops[i]]),
         badge = btn.querySelector('.count');
@@ -893,9 +895,9 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       ? '<div class="storeTotals">' + list.map(([name, items]) => line(name || '未指定', items)).join('') + '</div>'
       : line(list[0]?.[0] || shops[active] || '未指定', list[0]?.[1] || here);
     area.innerHTML =
-      '<div class="compactLabels"><span>門市</span><span>收入</span><span>支出</span><span>結餘</span></div>' +
+      '<div class="compactLabels"><span>'+(flagged && !showAll?'已確認合計':'門市')+'</span><span>收入</span><span>支出</span><span>結餘</span></div>' +
       subtotals +
-      (showAll ? line('全部合計', all) : '');
+      (showAll ? line(flagged?'已確認合計':'全部合計', all) : '');
     if (area.parentElement !== q('.quick-actions')) q('.quick-actions').prepend(area);
     const longest = Math.max(...[...area.querySelectorAll('b')].map(el => el.textContent.length));
     area.classList.toggle('dense', longest > 7);
@@ -903,6 +905,10 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     area.classList.toggle('many', list.length > 3);
     area.classList.toggle('stacked', [...area.querySelectorAll('strong')].some(el=>el.textContent.length > 5) ||
       longest > 6);
+    // Stacked totals hide the store column heading.
+    if(flagged && !showAll && area.classList.contains('stacked')){
+      area.querySelector('.compactLine strong').textContent+=' · 已確認合計';
+    }
     if (showAll) {
       const scroller = area.querySelector('.storeTotals');
       scroller.scrollTop = scrollTop;
@@ -918,7 +924,6 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     if (daily) q('#save').disabled = !all.length;
     q('#save').textContent = daily ? '儲存當日帳目' : all.length ? '儲存全部帳目' : '儲存帳目';
     q('[role=alert]').textContent = '';
-    const flagged=all.filter(item=>item[5]).length;
     const pending = all.filter(item => !complete(item)).length;
     if (flagged) q('#save').textContent='核對語音草稿（'+flagged+' 筆待確認）';
     else if (pending) q('#save').textContent += '（' + pending + ' 筆待填）';
@@ -981,7 +986,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       entry(shops.indexOf(flagged[0]));
       const target=q('.review-line:not([hidden])');
       target?.scrollIntoView({block:'center'});
-      target?.querySelector('button').focus({preventScroll:true});
+      target?.querySelector('button:not([hidden])')?.focus({preventScroll:true});
       return;
     }
     for (const [store, items] of list) {
