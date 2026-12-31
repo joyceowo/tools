@@ -693,3 +693,31 @@ section .line:not(:has(input:checked)) .notes,
 @media (max-height: 650px) and (max-width: 760px) {
   :host(#quick-content) .quick-actions .totals .storeTotals { max-height: 64px; }
 }
+
+.review-line {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  color: #554e60;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.review-line button { flex: none; font-size: 15px; }
+.category-confirm {
+  width: min(90%, 360px);
+  max-height: 80dvh;
+  padding: 20px;
+  background: white;
+  color: inherit;
+  border: 0;
+  border-radius: 20px;
+}
+.category-confirm::backdrop { background: #28243360; }
+.category-confirm h2 { margin: 0; font-size: 19px; }
+.category-confirm ul { list-style: none; padding: 0; overflow-wrap: anywhere; }
+.category-confirm li { padding: 8px 0; border-bottom: 1px solid var(--edge); }
+.category-confirm div { display: flex; gap: 8px; }
+.category-confirm button { flex: 1; border-radius: 12px; }
+.category-confirm button:last-child { background: var(--purple); color: white; }

@@ -267,13 +267,14 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       const [item, value] = source;
       const type = source[previous ? 3 : 2];
       const note = source[previous ? 5 : 4];
-      if (!complete([item, value, type])) {
+      const review=previous?null:source[5];
+      if (!complete([item, value, type]) && !(review && Number(value)>0)) {
         if (previous || source.some(Boolean)) incomplete++;
         return;
       }
       const order = existing.length;
-      existing.push({id:'manual-'+order, order, store, item, note, source, previous, origin:store,
-        amount:Number(value) * (type === 'income' ? 1 : -1)});
+      existing.push({id:'manual-'+order, order, store, item, note, review, source, previous, origin:store,
+        amount:Number(value) * (type === 'expense' ? -1 : 1)});
     }
     for (const store of shops) {
       const draft = drafts[store];
@@ -286,7 +287,6 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       categories:{income:[...incomeNames], expense:[...names],
         spoken:settings.categories.filter(c=>c.active&&c.voiceAliases?.length)
           .map(({type,name,voiceAliases})=>({type,name,voiceAliases}))},
-      unavailable:settings.categories.flatMap(c=>c.active?c.aliases:[c.name,...c.aliases]),
       issue:connection==='demo'?null:async()=>{
         const {data}=await sendGoogle(connection,'voiceToken',{requestId:crypto.randomUUID()});
         if (connection!==voiceAccount) throw Error('帳本已變更');
@@ -312,9 +312,11 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
             original[1] = value;
             continue;
           }
-          const next = [row.item, value, row.amount > 0 ? 'income' : 'expense', undefined, row.note || ''];
+          // The sixth slot is local review metadata. The batch serializer sends only slots 0–4.
+          const kind=row.review?.level==='low'?'':row.amount>0?'income':'expense';
+          const next = [row.item, value, kind, undefined, row.note || '', row.review||null];
           if (original && !row.previous && target.extra.includes(original)) {
-            Object.assign(original, {0:row.item, 1:value});
+            Object.assign(original, {0:row.item, 1:value, 2:kind, 5:row.review||null});
             continue;
           }
           if (original) {
@@ -327,8 +329,13 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
           if (target.extra.at(-1)?.every(x => !x)) target.extra.pop();
           target.extra.push(next);
         }
-        entry(shops.indexOf(current));
-        requestAnimationFrame(()=>q('#voice')?.focus({preventScroll:true}));
+        const first=rows.find(row=>row.review && row.store===current)||rows.find(row=>row.review);
+        entry(shops.indexOf(first?.store||current));
+        requestAnimationFrame(()=>{
+          const flagged=q('.review-line:not([hidden])');
+          if(flagged)flagged.scrollIntoView({block:'center'});
+          else q('#voice')?.focus({preventScroll:true});
+        });
         return true;
       },
     });
@@ -544,7 +551,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
   }
   function ensureBlank() {
     const last = d.extra.at(-1);
-    if (last && (!last[2] || !Number(last[1]))) return;
+    if (last && !last[5] && (!last[2] || !Number(last[1]))) return;
     const blank = ['', '', ''];
     d.extra.push(blank);
     addRow(blank);
@@ -562,6 +569,23 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     options.id = 'choices-' + crypto.randomUUID();
     pick.setAttribute('aria-controls', options.id);
     pick.enterKeyHint = 'next';
+    const review=document.createElement('div');
+    review.className='review-line';
+    const reason=document.createElement('span'), resolve=document.createElement('button');
+    resolve.type='button';
+    review.append(reason,resolve);
+    el.append(review);
+    function showReview(){
+      review.hidden=!x[5];
+      if(!x[5])return;
+      reason.textContent='待確認 · '+x[5].raw;
+      resolve.textContent=x[2]?'確認分類':'選擇分類';
+    }
+    resolve.onclick=()=>{
+      if(!x[2]){pick.focus();pick.select();return;}
+      x[5]=null;
+      changed();
+    };
     let highlighted;
     function highlight(option) {
       highlighted?.removeAttribute('aria-selected');
@@ -635,6 +659,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
         b.onclick = () => {
           x[2] = key;
           x[0] = item;
+          if(x[5])x[5]=null;
           close();
           changed();
           amount.focus();
@@ -685,6 +710,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     pick.oninput = () => {
       x[2] = '';
       x[0] = pick.value;
+      showReview();
       pick.dataset.tone = '';
       amount.dataset.tone = '';
       wrap.querySelector('.kind')?.remove();
@@ -723,6 +749,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     });
     amount.addEventListener('focus', close);
     function sync() {
+      showReview();
       amount.dataset.tone = x[2];
       pick.dataset.tone = x[2];
       wrap.querySelector('.kind')?.remove();
@@ -778,13 +805,13 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       ? draft.f
           .filter((x) => x[2])
           .map((x) => [x[0], x[1], x[3], undefined, x[5]])
-          .concat(draft.extra.filter((x) => x[0].trim() || x[1] !== '' || x[3] || x[4]))
+          .concat(draft.extra.filter((x) => x[0].trim() || x[1] !== '' || x[3] || x[4] || x[5]))
       : [];
   const groups = () => shops.map((name) => [name, itemsFor(drafts[name])]).filter(([, items]) => items.length);
   const complete = ([name, amount, type]) =>
     !!(name.trim() && type && Number(amount) > 0 && Number(amount) <= 999999999);
   function amounts(items) {
-    return summary(...['income', 'expense'].map((type) => sum(items.filter((x) => x[2] === type))));
+    return summary(...['income', 'expense'].map((type) => sum(items.filter((x) => x[2] === type && !x[5]))));
   }
   function markRequired(field, missing) {
     if (missing) field.setAttribute('aria-invalid', 'true');
@@ -818,11 +845,11 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       badge.title = daily ? '當日有收支' : '有未儲存的收支';
       badge.classList.toggle(
         'missing',
-        lines.some((r) => !complete(r)),
+        lines.some((r) => r[5] || !complete(r)),
       );
       btn.setAttribute(
         'aria-label',
-        shops[i] + (lines.length ? (daily ? '，當日有收支' : '，有未儲存的收支') : ''),
+        shops[i] + (lines.some(r=>r[5])?'，語音待確認':'') + (lines.length ? (daily ? '，當日有收支' : '，有未儲存的收支') : ''),
       );
     });
     let area = q('.totals');
@@ -870,8 +897,10 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     if (daily) q('#save').disabled = !all.length;
     q('#save').textContent = daily ? '儲存當日帳目' : all.length ? '儲存全部帳目' : '儲存帳目';
     q('[role=alert]').textContent = '';
+    const flagged=all.filter(item=>item[5]).length;
     const pending = all.filter(item => !complete(item)).length;
-    if (pending) q('#save').textContent += '（' + pending + ' 筆待填）';
+    if (flagged) q('#save').textContent='核對語音草稿（'+flagged+' 筆待確認）';
+    else if (pending) q('#save').textContent += '（' + pending + ' 筆待填）';
     if (!daily) {
       const key = pendingKey(day);
       const kept = Object.fromEntries(Object.entries(drafts).filter(([, v]) =>
@@ -885,6 +914,40 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       }
     }
   }
+  async function confirmCategories(list) {
+    if(daily)return true;
+    const newNames=new Set();
+    for(const [,items] of list)for(const [value,,type] of items){
+      const name=value.trim();
+      if(settings.categories.some(c=>c.type===type && (c.name===name || c.aliases.includes(name))))continue;
+      newNames.add((type==='income'?'收入':'支出')+' · '+name);
+    }
+    if(!newNames.size)return true;
+    const modal=document.createElement('dialog');
+    modal.className='category-confirm';
+    modal.setAttribute('aria-labelledby','new-category-title');
+    modal.innerHTML='<h2 id="new-category-title">新增分類並儲存帳目？</h2><ul></ul><div><button type="button" autofocus>返回修改</button><button type="button">新增並儲存</button></div>';
+    for(const name of newNames){
+      const li=document.createElement('li');
+      li.textContent=name;
+      modal.querySelector('ul').append(li);
+    }
+    const [back,accept]=modal.querySelectorAll('button');
+    back.onclick=()=>modal.close();
+    accept.onclick=()=>modal.close('save');
+    shadow.append(modal);
+    const closeOnLeave=()=>modal.close();
+    window.addEventListener('hashchange',closeOnLeave);
+    try{
+      return await new Promise(resolve=>{
+        modal.onclose=()=>resolve(modal.returnValue==='save');
+        modal.showModal();
+      });
+    }finally{
+      window.removeEventListener('hashchange',closeOnLeave);
+      modal.remove();
+    }
+  }
   async function save() {
     const list = groups();
     if (!list.length) {
@@ -892,6 +955,14 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       return;
     }
     if (!q('#quick-date').reportValidity()) return;
+    const flagged=list.find(([,items])=>items.some(item=>item[5]));
+    if(flagged){
+      entry(shops.indexOf(flagged[0]));
+      const target=q('.review-line:not([hidden])');
+      target?.scrollIntoView({block:'center'});
+      target?.querySelector('button').focus({preventScroll:true});
+      return;
+    }
     for (const [store, items] of list) {
       const bad = items.find((r) => !complete(r));
       if (bad) {
@@ -907,6 +978,9 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       }
     }
     const fingerprint = JSON.stringify([day, list]);
+    const before=drafts, catalog=settings;
+    if(!await confirmCategories(list))return;
+    if(before!==drafts || settings!==catalog || fingerprint!==JSON.stringify([day,groups()]) || host.inert || host.hidden)return;
     const key = pendingKey(day) + ':retry';
     const old = daily ? daily.retry : storage.get(key);
     const retry = old?.fingerprint === fingerprint ? old : { fingerprint, id: 'quick-' + crypto.randomUUID() };

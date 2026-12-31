@@ -124,9 +124,5 @@ input,select{display:block;width:100%;background:white;color:inherit;font:inheri
 .actions button{white-space:nowrap}
 #message{line-height:1.35}
 @media(max-width:360px){.actions button{gap:3px;padding-inline:3px}.context time{max-width:76px}}
-
-.voice-review{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin:8px 0;overflow-wrap:anywhere}
-.voice-review label{margin:0 0 12px;font-weight:600}
-.voice-review select{font-size:16px;min-height:44px}
-.voice-review button:last-child{color:white;background:var(--purple);font-size:16px;white-space:normal}
-.voice-review button:disabled{opacity:.5}
+.review-flag{font-size:14px;line-height:1.5;color:var(--purple);font-weight:600;white-space:nowrap}
+.row:disabled:has(.review-flag){opacity:1;color:var(--ink);cursor:default}

@@ -1,4 +1,4 @@
-import {connectLive, voiceCommand, voiceCategory, suggestions, transcriptCommands} from './voice-live.js';
+import {connectLive, voiceCommand, voiceCategory, transcriptCommands} from './voice-live.js';
 
 import {speechText} from './voice-traditional.js';
 
@@ -30,7 +30,7 @@ function scenario(first, stores, categories) {
   return lines;
 }
 
-export function openVoiceEntry({date, initial, stores, categories, unavailable=[], existing, incomplete, issue, apply, onClose}) {
+export function openVoiceEntry({date, initial, stores, categories, existing, incomplete, issue, apply, onClose}) {
   const host = document.createElement('div');
   const root = host.attachShadow({mode:'open'});
   root.innerHTML = `<link rel="stylesheet" href="voice-entry.css">
@@ -47,7 +47,6 @@ export function openVoiceEntry({date, initial, stores, categories, unavailable=[
    <div class="status"><div id="wave" aria-hidden="true"></div><span id="state"></span></div>
    <p id="phrase"></p>
   </div>
-  <div id="reviews" aria-live="polite"></div>
   <div id="focus" role="status" aria-atomic="true">
    <div id="shop"></div>
    <div id="name"></div>
@@ -110,67 +109,14 @@ export function openVoiceEntry({date, initial, stores, categories, unavailable=[
     return node;
   }
   function display(row) {
+    if(row.review)return row.item||'未分類';
     return row.note && !row.source && row.note!==row.item ? row.item+'・'+row.note : row.item;
   }
   function tag(row) {
+    if(row.review)return el('span','待確認','review-flag');
     return row.amount>0 ? el('span','收入','type income') : el('span','支出','type');
   }
-  const reviews=[];
-  function askCategory(line) {
-    const block=el('div','','voice-review');
-    const label=el('label',line.store+' · '+line.item+' $'+money(line.amount)+' 要記在哪一類？');
-    const select=el('select','');
-    const choices=[];
-    function option(text,choice) {
-      const opt=el('option',text);
-      opt.value=String(choices.length);
-      choices.push(choice);
-      select.append(opt);
-    }
-    option('請選擇分類',null);
-    const matches=suggestions(line.item,categories);
-    const identical=(a,b)=>speechText(a).replace(/\s/g,'').toLowerCase()===speechText(b).replace(/\s/g,'').toLowerCase();
-    for (const type of ['expense','income']) {
-      if (type==='income' && line.store===shared) continue;
-      const title=type==='income'?'收入':'支出';
-      const sorted=[...matches.filter(m=>m.type===type).map(m=>m.name),...categories[type]];
-      for(const name of new Set(sorted)) {
-        const hint=matches.some(m=>m.name===name&&m.type===type)?'建議 · ':'';
-        option(hint+title+' · '+name,{type,name});
-      }
-      if (!unavailable.some(n=>identical(n,line.item)) && !categories[type].some(n=>identical(n,line.item)) &&
-          !categories.spoken?.some(c=>c.voiceAliases.some(n=>identical(n,line.item))))
-        option('新增'+title+'分類「'+line.item+'」',{type,name:line.item,create:true});
-    }
-    const actions=el('div','','actions'), skip=el('button','略過'), accept=el('button','加入草稿');
-    accept.disabled=true;
-    select.onchange=()=>{
-      const choice=choices[select.value];
-      accept.disabled=!choice;
-      accept.textContent=choice?.create?'確認新增並加入草稿':'加入草稿';
-    };
-    function remove(){
-      block.remove();
-      reviews.splice(reviews.indexOf(line),1);
-      controls();
-    }
-    skip.onclick=remove;
-    accept.onclick=()=>{
-      const choice=choices[select.value];
-      if(!choice)return;
-      if(choice.create&&!categories[choice.type].includes(choice.name))categories[choice.type].push(choice.name);
-      remove();
-      commit({id:crypto.randomUUID(),store:line.store,item:choice.name,
-        amount:choice.type==='income'?line.amount:-line.amount,note:''});
-    };
-    label.append(select);
-    actions.append(skip,accept);
-    block.append(label,actions);
-    reviews.push(line);
-    $('#reviews').append(block);
-    controls();
-    block.scrollIntoView({block:'nearest'});
-  }
+  const proposals=[];
   function controls() {
     if (issue) {
       $('main').classList.toggle('paused',!playing);
@@ -181,7 +127,7 @@ export function openVoiceEntry({date, initial, stores, categories, unavailable=[
       $('#toggle span').textContent = (phase==='ready'||phase==='buffering')?(playing?'暫停':'繼續'):'開始';
       $('#symbol').setAttribute('d',playing?'M8 5v14M16 5v14':'M7 4l12 8-12 8Z');
       $('#next').hidden = true;
-      $('#finish').disabled = !!reviews.length || !drafts.size;
+      $('#finish').disabled = !drafts.size && !transcript;
       return;
     }
     const ended = index===lines.length;
@@ -204,8 +150,11 @@ export function openVoiceEntry({date, initial, stores, categories, unavailable=[
     $('#history').hidden = !drafts.size;
     for (const row of [...drafts.values()].sort((a,b)=>b.order-a.order)) {
       const line = el('button','','row');
-      line.append(el('small',row.store),display(row),el('strong',(row.amount>0?'+':'')+money(row.amount)));
-      line.disabled = !!pending;
+      const neutral=row.review?.level==='low';
+      line.append(el('small',row.store),display(row));
+      if(row.review) line.append(tag(row));
+      line.append(el('strong',neutral?money(Math.abs(row.amount)):(row.amount>0?'+':'')+money(row.amount)));
+      line.disabled = !!pending || !!row.review;
       line.onclick = ()=>edit(row);
       groups.append(line);
     }
@@ -223,7 +172,7 @@ export function openVoiceEntry({date, initial, stores, categories, unavailable=[
     if (!latest) return;
     const other = latest.store!==store;
     card(other?latest.store:'',[tag(latest),display(latest)],latest.amount,
-      [other?'僅此筆 · 下一筆仍記在'+store:'✓ 已加入草稿']);
+      [latest.review?'已留在草稿，完成後到「記一筆」核對':other?'僅此筆 · 下一筆仍記在'+store:'✓ 已加入草稿']);
   }
   function commit(line) {
     latest = null;
@@ -305,28 +254,31 @@ export function openVoiceEntry({date, initial, stores, categories, unavailable=[
     if (!transcript || dialog.open || !screen.open) return;
     const phrase=transcript.trim().replace(/[，。,.！!]+$/,'');
     const answer=/^[\d零一二兩三四五六七八九十百千萬]/.test(phrase) && awaitingAmount;
-    const commands=transcriptCommands((answer||'')+phrase,{stores,categories,store:turnStore,drafts,review:true});
-    const unpaired=tools.filter(t=>!t.paired);
+    const commands=transcriptCommands((answer||'')+phrase,{stores,categories,store:turnStore,drafts,review:true,proposals});
     for (const [i,line] of commands.entries()) {
-      if (line.review) {
-        if (final) {
-          const index=unpaired.findIndex(t=>t.store===line.store && Math.abs(t.amount)===line.amount);
-          if(index<0) askCategory(line);
-          else unpaired.splice(index,1);
-        }
-        continue;
-      }
       const prior=parsed[i];
       if (prior) {
         // A later fragment may finish a number, e.g. "2" followed by "000".
         const row=drafts.get(prior.edit||prior.id);
-        if (sameLine(prior,line) && row && !row.changed && row.amount===prior.amount && prior.amount!==line.amount) {
+        if(prior.review && row && !row.changed && !prior.paired){
+          Object.assign(prior,{item:line.item,amount:line.amount,review:line.review});
+          Object.assign(row,{item:line.item,amount:line.amount,review:line.review});
+          if(latest===row)showLatest();
+          renderRows();
+        } else if (sameLine(prior,line) && row && !row.changed && row.amount===prior.amount && prior.amount!==line.amount) {
           prior.amount=line.amount;
           commit({edit:row.id,amount:line.amount});
         }
         continue;
       }
-      const fromTool=tools.find(t=>!t.paired && sameLine(t,line) && t.amount===line.amount);
+      const fromTool=tools.find(t=>!t.paired && ((sameLine(t,line) && t.amount===line.amount) ||
+        (line.review && t.id && t.store===line.store && Math.abs(t.amount)===Math.abs(line.amount) &&
+          !commands.some(other=>other!==line && !other.review && sameLine(other,t) && other.amount===t.amount))));
+      if (fromTool && line.review) {
+        fromTool.review={level:'medium',raw:line.review.raw};
+        const row=drafts.get(fromTool.id);
+        if(row){row.review=fromTool.review; if(latest===row)showLatest();renderRows();}
+      }
       if (fromTool) {
         fromTool.paired=true;
         parsed[i]=fromTool;
@@ -355,6 +307,8 @@ export function openVoiceEntry({date, initial, stores, categories, unavailable=[
     transcript=missing='';
     parsed=[];
     tools=[];
+    proposals.length=0;
+    controls();
   }
   function startLive() {
     phase='connecting';
@@ -380,6 +334,7 @@ export function openVoiceEntry({date, initial, stores, categories, unavailable=[
         if (content.inputTranscription?.text) {
           if (!transcript) turnStore=store;
           transcript=speechText(transcript+content.inputTranscription.text);
+          controls();
           $('#phrase').textContent=transcript.slice(-64);
           $('#message').hidden=true;
           clearTimeout(settle);
@@ -396,12 +351,32 @@ export function openVoiceEntry({date, initial, stores, categories, unavailable=[
         controls();
       },
       onCommand(args){
-        if (args.operation==='clarify') { missing=args.missing; return {ok:true}; }
+        if (args.operation==='clarify') {
+          missing=args.missing;
+          if(missing==='category' && args.itemName)proposals.push(args);
+          return {ok:true};
+        }
         const line=voiceCommand(args,{stores,categories,store,drafts});
         if (!line || dialog.open || !screen.open) return {ok:false,error:'未套用，請詢問使用者確認資料'};
         if (transcript) readSpeech();
         const local=parsed.find(t=>t && !t.paired && sameLine(t,line) && t.amount===line.amount);
+        const uncertain=!local && line.id && parsed.find(t=>t?.review && !t.paired && t.store===line.store &&
+          Math.abs(t.amount)===Math.abs(line.amount));
+        if(uncertain){
+          const row=drafts.get(uncertain.id);
+          uncertain.paired=true;
+          Object.assign(row,{item:line.item,amount:line.amount,review:{level:'medium',raw:uncertain.review.raw}});
+          if(latest===row)showLatest();
+          renderRows();
+          return {ok:true,store,id:row.id};
+        }
         if (local) {
+          if(line.review && local.id){
+            const row=drafts.get(local.id);
+            row.review={level:'medium',raw:transcript||line.item};
+            if(latest===row)showLatest();
+            renderRows();
+          }
           local.paired=true;
           return {ok:true,store,id:local.id||local.edit};
         }
@@ -480,7 +455,7 @@ export function openVoiceEntry({date, initial, stores, categories, unavailable=[
   };
   $('#finish').onclick = ()=>{
     if (issue) endSpeech();
-    if (reviews.length) return;
+    if (!drafts.size) {controls();return;}
     playing = false;
     controls();
     if (apply([...drafts.values()],store)) close();
