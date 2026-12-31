@@ -574,11 +574,31 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     const reason=document.createElement('span'), resolve=document.createElement('button');
     resolve.type='button';
     review.append(reason,resolve);
+    const kinds=[];
+    if(x[5]?.newCategory){
+      for(const [kind,label] of [['expense','支出'],['income','收入']]){
+        if(kind==='income' && shops[active]==='共同支出')continue;
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent=label;
+        button.onclick=()=>{ x[2]=kind; x[5]=null; close(); changed(); };
+        kinds.push(button);
+        review.append(button);
+      }
+    }
     el.append(review);
     function showReview(){
       review.hidden=!x[5];
       if(!x[5])return;
-      reason.textContent='待確認 · '+x[5].raw;
+      const proposed=x[5].newCategory && !!x[0] && !x[2];
+      for(const button of kinds)button.hidden=!proposed;
+      resolve.hidden=!!proposed;
+      reason.textContent=proposed?'待確認・新分類':'待確認 · '+x[5].raw;
+      if(proposed && !x[5].raw.includes(x[0])){
+        const heard=document.createElement('span');
+        heard.textContent='聽到「'+x[5].raw+'」';
+        reason.append(document.createElement('br'),heard);
+      }
       resolve.textContent=x[2]?'確認分類':'選擇分類';
     }
     resolve.onclick=()=>{
@@ -710,6 +730,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     pick.oninput = () => {
       x[2] = '';
       x[0] = pick.value;
+      if(x[5])delete x[5].newCategory;
       showReview();
       pick.dataset.tone = '';
       amount.dataset.tone = '';

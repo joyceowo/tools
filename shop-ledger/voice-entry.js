@@ -113,7 +113,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
     return row.note && !row.source && row.note!==row.item ? row.item+'・'+row.note : row.item;
   }
   function tag(row) {
-    if(row.review)return el('span','待確認','review-flag');
+    if(row.review)return el('span',row.review.newCategory?'待確認・新分類':'待確認','review-flag');
     return row.amount>0 ? el('span','收入','type income') : el('span','支出','type');
   }
   const proposals=[];
@@ -172,7 +172,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
     if (!latest) return;
     const other = latest.store!==store;
     card(other?latest.store:'',[tag(latest),display(latest)],latest.amount,
-      [latest.review?'已留在草稿，完成後到「記一筆」核對':other?'僅此筆 · 下一筆仍記在'+store:'✓ 已加入草稿']);
+      [latest.review?.newCategory?'完成後選擇收支，儲存時再確認新增分類':latest.review?'已留在草稿，完成後到「記一筆」核對':other?'僅此筆 · 下一筆仍記在'+store:'✓ 已加入草稿']);
   }
   function commit(line) {
     latest = null;

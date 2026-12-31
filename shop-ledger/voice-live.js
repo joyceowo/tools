@@ -81,12 +81,16 @@ export function suggestions(value,categories) {
   }).filter(c=>c.score<4).sort((a,b)=>a.score-b.score);
 }
 
-// A number following arbitrary text does not establish a new category.
+// A short label can prefill a draft even if Live never sends a clarification.
 function recognizedItem(item,amount,store,proposals=[]) {
   const stem=withoutFee(compact(item));
   if (!/[\p{L}]/u.test(stem) || /^(?:我|你|他|有|沒有|這個|那個|這筆|那筆|就是|還有|然後|可以|應該|好像|收入|支出|買了|付了|費用|嗯|啊|呃)+$/.test(stem)) return false;
-  return proposals.some(p=>typeof p.itemName==='string' && p.amount===amount &&
-    (!p.store || p.store===store) && compact(p.itemName)===compact(item));
+  if (!/^[\p{L}\p{M}·・]+$/u.test(item) || incomeWords.test(item)) return false;
+  if (proposals.some(p=>typeof p.itemName==='string' && p.amount===amount &&
+    (!p.store || p.store===store) && compact(p.itemName)===compact(item))) return true;
+  // Reject incomplete speech, not unfamiliar vocabulary. Single characters
+  // require a model suggestion or a configured name/alias.
+  return [...stem].length>=2 && !/^(?:這個|那個|這筆|那筆|好像|可以|應該|幫我|我是|我要|請問|嗯|呃)|(?:可以|應該|還有|然後|了|的|嗎|呢|啊|吧)$/.test(stem);
 }
 
 export function voiceCommand(args, {stores,categories,store,drafts}) {
@@ -185,15 +189,15 @@ export function transcriptCommands(text, context) {
         const item=label.replace(/^(?:支出|收入|付了|支付|買了)/,'').replace(/花了$/,'')||label;
         if (!context.review ||
             !Number.isFinite(amount) || amount<=0 || amount>999999999) return [];
-        // Keep the spoken phrase separate from the editable category. Never assign
-        // a direction to an unknown amount or treat transcript text as a new name.
+        // New names stay unsigned until the user selects income or expense.
         const candidates=suggestions(item,categories).filter(c=>target!=='共同支出'||c.type==='expense');
         const best=candidates.filter(c=>c.score<=2 && c.score===candidates[0].score);
         const guess=best.length===1?best[0]:null;
-        const noun=item.length<=40 && !/^[=+@-]/.test(item) && recognizedItem(item,amount,target,context.proposals);
-        lines.push({id:crypto.randomUUID(),store:target,item:guess?.name||(noun?item:''),
+        const name=item.replace(/的費用$/,'');
+        const noun=!best.length && !types.length && name.length<=40 && recognizedItem(name,amount,target,context.proposals);
+        lines.push({id:crypto.randomUUID(),store:target,item:guess?.name||(noun?name:''),
           amount:guess?.type==='expense'?-amount:amount,note:'',
-          review:{level:guess?'medium':'low',raw:match[0].slice(0,160)}});
+          review:{level:guess?'medium':'low',raw:match[0].slice(0,160),...(noun?{newCategory:true}:{})}});
         rest=rest.slice(match[0].length);
         trim();
         continue;
