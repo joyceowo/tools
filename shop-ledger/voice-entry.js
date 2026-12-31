@@ -77,9 +77,8 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
   <div class="actions"><button type="button" id="cancel">取消</button><button id="apply">套用修改</button></div>
  </form>
 </dialog>
-<dialog id="leave" aria-labelledby="leave-title" aria-describedby="leave-info">
- <h2 id="leave-title">要捨棄這次語音記錄嗎？</h2>
- <p id="leave-info">這次新增和修改的內容將不會保留。</p>
+<dialog id="leave" aria-labelledby="leave-title">
+ <h2 id="leave-title">要捨棄這次的記帳變更嗎？</h2>
  <button id="stay" autofocus>繼續記帳</button>
  <button id="discard">捨棄記錄</button>
 </dialog>
@@ -278,11 +277,16 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
     if (!transcript || dialog.open || !screen.open) return;
     const phrase=transcript.trim().replace(/[，。,.！!]+$/,'');
     const answer=/^[\d零一二兩三四五六七八九十百千萬]/.test(phrase) && awaitingAmount;
-    const commands=transcriptCommands((answer||'')+phrase,{stores,categories,store:turnStore,drafts,review:true,proposals});
+    let unfinished;
+    const commands=transcriptCommands((answer||'')+phrase,{
+      stores,categories,store:turnStore,drafts,review:true,proposals,
+      onMissingAmount:(target,item)=>{unfinished={target,item};}
+    });
     if(commands.length)resultReady();
     for (const [i,line] of commands.entries()) {
       const prior=parsed[i];
-      if (prior) {
+      // A bare store can turn into the first entry when the next packet arrives.
+      if (prior && !(prior.switchTo && !line.switchTo)) {
         // A later fragment may finish a number, e.g. "2" followed by "000".
         const row=drafts.get(prior.edit||prior.id);
         if(prior.review && row && !row.changed && !prior.paired){
@@ -315,6 +319,12 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
     if (!final) return;
     const category=voiceCategory(phrase,categories);
     awaitingAmount='';
+    if(unfinished && !tools.some(t=>t.store===unfinished.target && t.item===unfinished.item && !t.paired)){
+      awaitingAmount=unfinished.target+unfinished.item;
+      $('#message').textContent=unfinished.target+'的'+unfinished.item+'金額是多少？';
+      $('#message').hidden=false;
+      return;
+    }
     if (!commands.length && !tools.length && !parsed.length) {
       if (categories.expense.includes(category) || categories.income.includes(category)) {
         awaitingAmount=category;
@@ -387,7 +397,10 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
         if (!line || dialog.open || !screen.open) return {ok:false,error:'未套用，請詢問使用者確認資料'};
         resultReady();
         if (transcript) readSpeech();
-        const local=parsed.find(t=>t && !t.paired && sameLine(t,line) && t.amount===line.amount);
+        // An add without a store can refer to an earlier store in this turn.
+        // Pair in speech order, without moving a draft to the last active store.
+        const local=parsed.find(t=>t && !t.paired && t.amount===line.amount &&
+          (sameLine(t,line) || (line.id && !args.store && t.id && t.item===line.item)));
         const uncertain=!local && line.id && parsed.find(t=>t?.review && !t.paired && t.store===line.store &&
           Math.abs(t.amount)===Math.abs(line.amount));
         if(uncertain){
@@ -406,7 +419,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
             renderRows();
           }
           local.paired=true;
-          return {ok:true,store,id:local.id||local.edit};
+          return {ok:true,store:local.store||store,id:local.id||local.edit};
         }
         if (line.edit && transcript && !/改|修正|更正|調整|變成|換成/.test(transcript))
           return {ok:false,error:'修改金額需要明確的修改指示'};
@@ -498,11 +511,14 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
   let resumeOnStay=false;
   function requestClose(){
     if(leave.open || dialog.open)return;
-    const changed=drafts.size!==existing.length || existing.some(original=>{
+    const added=drafts.size-existing.length;
+    const edited=existing.some(original=>{
       const current=drafts.get(original.id);
       return !current || ['store','item','amount','note'].some(key=>current[key]!==original[key]);
     });
-    if(!changed && !pending && !statusTimer && !recognizing)return close();
+    if(!added && !edited && !pending && !statusTimer && !recognizing)return close();
+    $('#leave-title').textContent=added>0 && !edited && !pending && !statusTimer && !recognizing
+      ? '要捨棄這次新增的 '+added+' 筆記錄嗎？' : '要捨棄這次的記帳變更嗎？';
     resumeOnStay=playing;
     if(playing){
       playing=false;
