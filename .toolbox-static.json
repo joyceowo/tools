@@ -118,7 +118,7 @@
     "shop-ledger/analytics.js": "4607b074b6c62f5532da930ef27bdc559aeceec71e41a97fe30dc0650202c595",
     "shop-ledger/annual-window.js": "69778883d73da6b9b7e0a6863d78094823afebc510c5bf77458536d189b33f3d",
     "shop-ledger/app-shell.css": "73f2d666fd4614d30d1c48010a5d9df4014e9b258f4486cf113d64b91a50ff9a",
-    "shop-ledger/app.js": "45a74354f6cadd100f64449e294426b85407c2116d56b90f2756b3dc8365db5c",
+    "shop-ledger/app.js": "f1bb1531c06807357d0759fcb615dc80d2d5f6c8daff0434c05d47aba1cb9066",
     "shop-ledger/background-write.js": "a0f39d60128d9f77480ad5bd76a5c12a2cfee4fe40d9d7f8e4113306b229accc",
     "shop-ledger/balance-calendar.js": "9fec33b9c7387852899f7cc68f5e3ee03a935ebeaaa9113f457d5771119418f2",
     "shop-ledger/calendar-data.js": "7d6b1f6ea1aedc4c1c86afb20a494a9e97531c99c7bcc66a9d67c7453619f600",
@@ -161,8 +161,8 @@
     "shop-ledger/period-display.js": "b9a43956bece6da47ed676452c29a1e22963a73c62cb5c9b15661560ecfe6488",
     "shop-ledger/pwa.css": "9b8b081887e5c73f06cc2c575793c1bbf3820da5b7bab29f69b912c50b02e576",
     "shop-ledger/pwa.js": "96a8fccc3da2d51c45f915f1de0c4c8b348779dab869d3bf6e147aa00d219dfe",
-    "shop-ledger/quick-entry.css": "42c8c6d8fd9e81ca252725f836883211ef1048ae9546d57b3d5e0515a672e7c4",
-    "shop-ledger/quick-entry.js": "6472ebdeed95bccbad015973f6046dde51cc95931a2c2a52ca4d98da345feaee",
+    "shop-ledger/quick-entry.css": "702dcc4945251f5c670fe7e93cb9949ab305a0803ac4acb7b4dc4297322ee4df",
+    "shop-ledger/quick-entry.js": "d6a1c9892530efd9e1a798b2b5377513eeb480ef815abc2f3f1d9d1aeb5dc6a4",
     "shop-ledger/record-swipe.js": "292d01b43c0615d8efed4ef0dc91403aa16753e3f77ea06a7ad5b280954bad3e",
     "shop-ledger/report-period.css": "fdea30a5468e7406ef77e27d80e1abf8e71f92e5afc04531af730a71452a09b1",
     "shop-ledger/report-period.js": "ec9e98c02b62ae56b40350fd912eba8d3e0b6e3663e6b8863c0206e1bd4f0c54",
@@ -180,15 +180,15 @@
     "shop-ledger/transaction-tools.js": "9b7ac912c60564b1400acd0ba22f0e2f768107b674af6dbedc33301e21c971ac",
     "shop-ledger/transactions.css": "14e329324246693d4a31bac81f0b461edffa0cd350b274a02fdb5ea0c0cadee8",
     "shop-ledger/voice-entry.css": "5690483e8d4e87ce9448e6b8c790588052f9d1e5d76ea86cb3a9b8d63be4598b",
-    "shop-ledger/voice-entry.js": "c57087a0aceac379f756992b57807da7efacf018ec8d758396c2f35190cfa82e",
-    "shop-ledger/voice-live.js": "cf01dbe3413c82a77b2cd6dee651e0a5100bfce76ff3e0c1bb95b0127f8e39da",
+    "shop-ledger/voice-entry.js": "c01b22c0cf561d9b0c41b0ad5191cd3e3fd890746ca10df943c914e097de6d48",
+    "shop-ledger/voice-live.js": "ffc146ebfb2d9046d7a967524b5df265e0adfad8f0b6ed5638af576ddd48c870",
     "shop-ledger/voice-pcm.js": "97f3724980e7746f3ca31831fc66c2af4c145394200c9a59f7702a0e8f870eb2",
     "shop-ledger/year-chart.js": "76107630f48f054de1db5024bd4f35031fde45e4ea08bbb30d8bfd3caa9885b5"
   },
   "source_revisions": {
     "attendance": "80d0f99d0ccda2df557763cb14c81dabb5167865",
     "food-map": "80d0f99d0ccda2df557763cb14c81dabb5167865",
-    "shop-ledger": "c3809115fd4f48b963e3b2b829eca84d9d4df88c",
+    "shop-ledger": "6736ee8e382755fbec0de430f9a474955826290a",
     "tricount": "80d0f99d0ccda2df557763cb14c81dabb5167865",
     "group-calendar": "2efe431c70465ffa4fe617c27b4358bd319039d0"
   }

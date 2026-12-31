@@ -88,12 +88,13 @@ label,
   display:flex;
   align-items:center;
   gap:9px;
-  margin:6px 0 0 auto;
+  margin:0;
+  flex:none;
   border-radius:24px;
 }
 #voice svg {
-  width:46px;
-  height:46px;
+  width:44px;
+  height:44px;
   padding:10px;
   background:var(--purple);
   border-radius:50%;
@@ -660,6 +661,13 @@ section .line:not(:has(input:checked)) .notes,
 }
 
 .row:has(.rail-toggle) {gap: 4px;}
+:host(#quick-content) #quick-date {margin-left:auto; flex:0 1 155px;}
+@container (max-width: 339px) {
+  #voice small {display:none;}
+}
+@container (max-width: 294px) {
+  .row:has(.rail-toggle:not([hidden])):has(#voice:not([hidden])) > b {display:none;}
+}
 .row:has(.rail-toggle) > b {white-space: nowrap;}
 .rail-toggle {
   margin-right: auto;

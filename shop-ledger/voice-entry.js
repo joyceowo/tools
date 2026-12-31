@@ -1,4 +1,4 @@
-import {connectLive, voiceCommand} from './voice-live.js';
+import {connectLive, voiceCommand, transcriptCommands} from './voice-live.js';
 
 const shared = '共同支出';
 
@@ -97,7 +97,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
     $('#wave').append(bar);
   }
 
-  let session, phase='idle', transcript='', reply='';
+  let session, phase='idle', transcript='', wrote=false, missing='', awaitingAmount='';
   const money = n => n.toLocaleString('en-US');
   const dialog = $('dialog.editor');
   let store, index, tick, playing, pending, editing, latest, order;
@@ -250,15 +250,32 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
       },
       onText(content){
         if (content.inputTranscription?.text) {
-          transcript=(transcript+content.inputTranscription.text).slice(-64);
-          $('#phrase').textContent=transcript;
+          transcript+=content.inputTranscription.text;
+          $('#phrase').textContent=transcript.slice(-64);
+          $('#message').hidden=true;
         }
-        if (content.outputTranscription?.text) {
-          reply=(reply+content.outputTranscription.text).slice(-90);
-          $('#message').hidden=false;
-          $('#message').textContent=reply;
+        if (!content.turnComplete && !content.interrupted) return;
+        if (!wrote && transcript && !content.interrupted && !dialog.open && screen.open) {
+          const phrase=transcript.trim().replace(/[，。,.！!]+$/,'');
+          const answer=/^[\d零一二兩三四五六七八九十百千萬]/.test(phrase) && awaitingAmount;
+          const commands=transcriptCommands((answer||'')+phrase,{stores,categories,store,drafts});
+          awaitingAmount='';
+          for (const line of commands) commit(line);
+          if (!commands.length) {
+            if (categories.expense.includes(phrase) || categories.income.includes(phrase)) {
+              awaitingAmount=phrase;
+              missing='amount';
+            }
+            const questions={amount:awaitingAmount?awaitingAmount+'的金額是多少？':'請再說一次分類與金額。',category:'請說出收支分類與金額。',
+              store:'要記在哪間門市？',entry:'請說明要修改哪一筆及新金額。'};
+            const hint=Object.hasOwn(questions,missing)?questions[missing]:'請再說一次分類和金額，例如「租金一千」。';
+            $('#message').textContent='未加入草稿。'+hint;
+            $('#message').hidden=false;
+          }
         }
-        if (content.turnComplete || content.interrupted) transcript=reply='';
+        if (wrote || content.interrupted) awaitingAmount='';
+        transcript=missing='';
+        wrote=false;
       },
       onError(reason){
         phase='error';
@@ -267,9 +284,13 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
         controls();
       },
       onCommand(args){
+        if (args.operation==='clarify') { missing=args.missing; return {ok:true}; }
         const line=voiceCommand(args,{stores,categories,store,drafts});
         if (!line || dialog.open || !screen.open) return {ok:false,error:'未套用，請詢問使用者確認資料'};
         commit(line);
+        awaitingAmount='';
+        if (!line.switchTo) wrote=true;
+        $('#message').hidden=true;
         return {ok:true,store,id:latest?.id};
       }
     });

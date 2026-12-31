@@ -47,7 +47,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
   const root = shadow.querySelector('#quick'),
     q = (s) => root.querySelector(s);
   let closeMenu, closeVoice;
-  let voiceAccount=null, voiceAllowed=false, voiceGeneration=0;
+  let voiceAccount=null, voiceAllowed=false, voiceGeneration=0, voiceCheckedAt=0, checking=false;
   function showVoice() {
     const button=q('#voice');
     if (!button || daily) return;
@@ -59,19 +59,34 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     button.onclick=voice;
   }
   async function setVoice(connection, refresh=false) {
-    if (daily || (!refresh && connection===voiceAccount)) return;
+    if (daily) return;
+    // Keep only the status in memory. Each new session still needs a fresh grant.
+    if (connection!==voiceAccount) {
+      closeVoice?.();
+      voiceAccount=connection;
+      voiceAllowed=connection==='demo';
+      voiceCheckedAt=0;
+      checking=false;
+      voiceGeneration++;
+      showVoice();
+    }
+    if (!connection || connection==='demo' || checking || closeVoice) return;
+    if (!refresh && Date.now()-voiceCheckedAt<60000) return;
     const generation=++voiceGeneration;
-    if (connection!==voiceAccount) closeVoice?.();
-    voiceAccount=connection;
-    voiceAllowed=connection==='demo';
-    showVoice();
-    if (!connection || voiceAllowed) return;
+    checking=true;
     try {
       const {data}=await sendGoogle(connection,'voiceStatus');
       if (generation!==voiceGeneration) return;
       voiceAllowed=data.ok===true && data.available===true;
-      showVoice();
-    } catch { /* Older or unreachable deployments keep manual entry available. */ }
+    } catch {
+      if (generation===voiceGeneration) voiceAllowed=false;
+    } finally {
+      if (generation===voiceGeneration) {
+        checking=false;
+        voiceCheckedAt=Date.now();
+        showVoice();
+      }
+    }
   }
   // Keep focus on the input so the software keyboard stays open between rows.
   function revealAmount() {
@@ -139,9 +154,9 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
   }
   function bar() {
     return (
-      (daily ? '' : '<div class="row"><label for="quick-date"><b>日期</b></label>' + dateField() + '</div>') +
       '<div class="row"><b>門市</b><button type="button" class="rail-toggle" aria-expanded="false" aria-controls="shop-pills" hidden>展開</button>' +
-      (daily ? dateField() : '<button type="button" id="voice" aria-label="語音記帳（模擬）" title="語音記帳（模擬）" aria-haspopup="dialog"><small>模擬</small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/></svg></button>') +
+      dateField() +
+      (daily ? '' : '<button type="button" hidden id="voice" aria-label="語音記帳（模擬）" title="語音記帳（模擬）" aria-haspopup="dialog"><small>模擬</small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/></svg></button>') +
       '</div>' +
       '<div id="shop-pills" class="pills" aria-label="選擇門市">' +
       shops
@@ -272,6 +287,11 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       issue:connection==='demo'?null:async()=>{
         const {data}=await sendGoogle(connection,'voiceToken',{requestId:crypto.randomUUID()});
         if (connection!==voiceAccount) throw Error('帳本已變更');
+        if (!data.ok || data.quota?.dayRemaining===0 || data.quota?.monthRemaining===0) {
+          voiceAllowed=false;
+          voiceCheckedAt=0;
+          showVoice();
+        }
         return data;
       },
       onClose:()=>{

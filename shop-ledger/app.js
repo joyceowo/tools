@@ -217,7 +217,7 @@ function syncQuick(){
   b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected));
  });
  if(active&&catalog)quick.render(catalogKey(),catalog,displayRows(),today,annualCoverage);
- quick.setVoice(!active || !ready || refreshBusy || busy ? null : demo ? 'demo' : config);
+ quick.setVoice(!ready ? null : demo ? 'demo' : config);
 }
 
 const grouped=setupGroupedRecords({$,escapeHtml,money,confirmDiscard,commit:commitRecords,
