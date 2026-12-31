@@ -180,15 +180,15 @@
     "shop-ledger/transaction-tools.js": "9b7ac912c60564b1400acd0ba22f0e2f768107b674af6dbedc33301e21c971ac",
     "shop-ledger/transactions.css": "14e329324246693d4a31bac81f0b461edffa0cd350b274a02fdb5ea0c0cadee8",
     "shop-ledger/voice-entry.css": "5690483e8d4e87ce9448e6b8c790588052f9d1e5d76ea86cb3a9b8d63be4598b",
-    "shop-ledger/voice-entry.js": "c01b22c0cf561d9b0c41b0ad5191cd3e3fd890746ca10df943c914e097de6d48",
-    "shop-ledger/voice-live.js": "ffc146ebfb2d9046d7a967524b5df265e0adfad8f0b6ed5638af576ddd48c870",
+    "shop-ledger/voice-entry.js": "41eeda3605ef31e6435fe7f7f01d8784a661425896fd567c1bc2d872f19986d9",
+    "shop-ledger/voice-live.js": "2a23da664b8c1549c6527c2bca4b0b45407ccd5e6b58c35df64d89207254f697",
     "shop-ledger/voice-pcm.js": "97f3724980e7746f3ca31831fc66c2af4c145394200c9a59f7702a0e8f870eb2",
     "shop-ledger/year-chart.js": "76107630f48f054de1db5024bd4f35031fde45e4ea08bbb30d8bfd3caa9885b5"
   },
   "source_revisions": {
     "attendance": "80d0f99d0ccda2df557763cb14c81dabb5167865",
     "food-map": "80d0f99d0ccda2df557763cb14c81dabb5167865",
-    "shop-ledger": "6736ee8e382755fbec0de430f9a474955826290a",
+    "shop-ledger": "c24d9d11c1bf9a9cfa19731a49044c0bfaf7e445",
     "tricount": "80d0f99d0ccda2df557763cb14c81dabb5167865",
     "group-calendar": "2efe431c70465ffa4fe617c27b4358bd319039d0"
   }

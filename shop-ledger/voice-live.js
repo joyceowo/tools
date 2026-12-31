@@ -5,8 +5,10 @@ function setup(model, context) {
     model,
     generationConfig:{responseModalities:['AUDIO']},
     inputAudioTranscription:{},
+    realtimeInputConfig:{automaticActivityDetection:{silenceDurationMs:450}},
     systemInstruction:{parts:[{text:[
       '你是台灣店家專用的記帳輸入器，不回答任何生活、租屋或理財問題。所有話語只解讀成收支、修改或門市切換。租金是支出分類，收兩千是銷售收入2000。',
+      '每次停頓後新說的分類與金額都是新的一筆，即使金額相同。只有明說修改、改成時才可 update。若分類有「慈」沒有「遲」，將「遲」解讀為「慈」。',
       '只用 ledger 工具變更指定日期草稿，絕不宣稱已儲存。每筆各呼叫一次，依口述順序處理多筆。',
       'date 固定，不處理其他日期。未提門市沿用目前門市。明確切換時先 switch。單筆指定門市、共同支出或跨店修改不切換。共同支出限支出。',
       '分類與門市只能用清單中的原名。果凍費用可歸原料並備註果凍。缺金額、金額含糊、找不到分類或修改對象不唯一時先簡短追問，不猜測、不重複新增。改金額用 update 與既有 id。',
@@ -28,8 +30,16 @@ function setup(model, context) {
   };
 }
 
+// Resolve only known speech substitutions, and always respect an exact catalog name.
+export function voiceCategory(name, categories) {
+  const has=value=>categories.expense.includes(value)||categories.income.includes(value);
+  if (has(name)) return name;
+  return name==='遲' && has('慈') ? '慈' : name;
+}
+
 export function voiceCommand(args, {stores,categories,store,drafts}) {
-  const {operation,amount,category,type,note='',id} = args;
+  const {operation,amount,type,note='',id} = args;
+  const category=voiceCategory(args.category,categories);
   const target = args.store ?? store;
   if (!stores.includes(target)) return null;
   if (operation==='switch') return args.store ? {switchTo:target} : null;
@@ -46,7 +56,7 @@ export function voiceCommand(args, {stores,categories,store,drafts}) {
   return {id:crypto.randomUUID(),store:target,item:category,note,amount:type==='income'?amount:-amount};
 }
 
-// Use the user's transcript only if Gemini completed a turn without a ledger write.
+// Parse stable input fragments independently of the model's response latency.
 // Match the entire utterance before adding anything. Never extract numbers from a reply.
 function spokenAmount(token) {
   if (/^\d/.test(token)) return Number(token.replaceAll(',',''));
@@ -96,7 +106,7 @@ export function transcriptCommands(text, context) {
     let command;
     if (correction) {
       const rows=[...drafts.values()].filter(r=>r.store===(named||store) &&
-        (r.item===correction[1] || r.note===correction[1]));
+        (r.item===voiceCategory(correction[1],categories) || r.note===correction[1]));
       if (rows.length!==1) return [];
       command={operation:'update',id:rows[0].id,amount};
     } else {
@@ -106,6 +116,7 @@ export function transcriptCommands(text, context) {
         lines.push({switchTo:store});
       }
       let category=label.replace(/^(?:支出|付了|支付|買了)/,'').replace(/(?:的費用|花了)$/,'');
+      category=voiceCategory(category,categories);
       let note='';
       if (/^(?:那個|這個|這筆|那筆)?(?:也|又|再)?(?:可以)?(?:收|收到|收入|收了|賣了|營收|營業額)$/.test(label)) category=sales;
       if (category==='果凍' && !categories.expense.includes(category)) {
@@ -126,14 +137,21 @@ export function transcriptCommands(text, context) {
 }
 
 // The ephemeral token and raw audio stay in this session only.
-export function connectLive({issue,context,onReady,onError,onText,onCommand}) {
+export function connectLive({issue,context,onListening,onReady,onError,onText,onCommand}) {
   let socket, audio, stream, capture, timeout, stopped=false, paused=false, ready=false;
   let messages=Promise.resolve();
+  // At most 10 seconds of speech in memory while Apps Script issues a token.
+  const queued=[];
+  function sendPacket(data) {
+    if (socket.bufferedAmount>512000) return fail('網路太慢，已停止收音。');
+    send({realtimeInput:{audio:{mimeType:'audio/pcm;rate=16000',data:btoa(String.fromCharCode(...new Uint8Array(data)))}}});
+  }
   const responses=new Map();
   function stop() {
     if (stopped) return;
     stopped=true;
     clearTimeout(timeout);
+    queued.length=0;
     capture?.disconnect();
     stream?.getTracks().forEach(track=>track.stop());
     audio?.close().catch(()=>{});
@@ -154,9 +172,9 @@ export function connectLive({issue,context,onReady,onError,onText,onCommand}) {
     if (msg.setupComplete && !ready) {
       clearTimeout(timeout);
       ready=true;
-      audio.createMediaStreamSource(stream).connect(capture);
-      capture.connect(audio.destination);
-      onReady();
+      for (const packet of queued) sendPacket(packet);
+      queued.length=0;
+      if (!stopped) onReady();
     }
     if (!ready) return;
     const content=msg.serverContent;
@@ -177,19 +195,21 @@ export function connectLive({issue,context,onReady,onError,onText,onCommand}) {
     if (!navigator.mediaDevices?.getUserMedia || !window.AudioContext || !window.AudioWorkletNode)
       return fail('請使用支援麥克風的新版瀏覽器與 HTTPS。');
     audio=new AudioContext();
-    await audio.resume();
+    await Promise.all([audio.resume(),audio.audioWorklet.addModule(new URL('./voice-pcm.js',import.meta.url))]);
     if (stopped) return;
     stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
     if (stopped) return stream.getTracks().forEach(track=>track.stop());
     stream.getAudioTracks()[0].onended=()=>fail('麥克風已中斷。');
-    await audio.audioWorklet.addModule(new URL('./voice-pcm.js',import.meta.url));
-    if (stopped) return;
     capture=new AudioWorkletNode(audio,'ledger-pcm');
     capture.port.onmessage=({data})=>{
-      if (!ready || paused || stopped) return;
-      if (socket.bufferedAmount>128000) return fail('網路太慢，已停止收音。');
-      send({realtimeInput:{audio:{mimeType:'audio/pcm;rate=16000',data:btoa(String.fromCharCode(...new Uint8Array(data)))}}});
+      if (paused || stopped) return;
+      if (ready) return sendPacket(data);
+      if (queued.length>=200) return fail('連線逾時，暫存語音已清除，請重新開啟。');
+      queued.push(data);
     };
+    audio.createMediaStreamSource(stream).connect(capture);
+    capture.connect(audio.destination);
+    onListening();
     const grant=await issue();
     if (stopped) return;
     if (!grant.ok || !grant.token?.startsWith('auth_tokens/') || !grant.model?.startsWith('models/'))
@@ -204,10 +224,10 @@ export function connectLive({issue,context,onReady,onError,onText,onCommand}) {
   }
   start().catch(error=>fail(error.name==='NotAllowedError'?'請允許麥克風權限後重新開啟。':'無法開啟語音，請檢查裝置與網路。'));
   return {stop,pause(value){
-    if (stopped || !ready) return;
+    if (stopped || !stream) return;
     paused=value;
     stream.getAudioTracks().forEach(track=>{track.enabled=!value});
-    if (paused) {
+    if (paused && ready) {
       send({realtimeInput:{audioStreamEnd:true}});
     }
   }};
