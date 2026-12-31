@@ -1,3 +1,6 @@
+import {openVoiceEntry} from './voice-entry.js';
+import {sendGoogle} from './connection.js';
+
 // Quick entries share an ID prefix. Legacy records are grouped by store and date.
 export function lastEntries(rows) {
   const latest = new Map();
@@ -43,7 +46,33 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
   shadow.innerHTML = '<link rel="stylesheet" href="quick-entry.css"><div id="quick"></div>';
   const root = shadow.querySelector('#quick'),
     q = (s) => root.querySelector(s);
-  let closeMenu;
+  let closeMenu, closeVoice;
+  let voiceAccount=null, voiceAllowed=false, voiceGeneration=0;
+  function showVoice() {
+    const button=q('#voice');
+    if (!button || daily) return;
+    button.hidden=!voiceAllowed;
+    const demo=voiceAccount==='demo';
+    button.querySelector('small').hidden=!demo;
+    button.title=demo?'語音記帳（模擬）':'語音記帳';
+    button.setAttribute('aria-label',button.title);
+    button.onclick=voice;
+  }
+  async function setVoice(connection, refresh=false) {
+    if (daily || (!refresh && connection===voiceAccount)) return;
+    const generation=++voiceGeneration;
+    if (connection!==voiceAccount) closeVoice?.();
+    voiceAccount=connection;
+    voiceAllowed=connection==='demo';
+    showVoice();
+    if (!connection || voiceAllowed) return;
+    try {
+      const {data}=await sendGoogle(connection,'voiceStatus');
+      if (generation!==voiceGeneration) return;
+      voiceAllowed=data.ok===true && data.available===true;
+      showVoice();
+    } catch { /* Older or unreachable deployments keep manual entry available. */ }
+  }
   // Keep focus on the input so the software keyboard stays open between rows.
   function revealAmount() {
     const field = shadow.activeElement;
@@ -110,8 +139,9 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
   }
   function bar() {
     return (
+      (daily ? '' : '<div class="row"><label for="quick-date"><b>日期</b></label>' + dateField() + '</div>') +
       '<div class="row"><b>門市</b><button type="button" class="rail-toggle" aria-expanded="false" aria-controls="shop-pills" hidden>展開</button>' +
-      dateField() +
+      (daily ? dateField() : '<button type="button" id="voice" aria-label="語音記帳（模擬）" title="語音記帳（模擬）" aria-haspopup="dialog"><small>模擬</small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/></svg></button>') +
       '</div>' +
       '<div id="shop-pills" class="pills" aria-label="選擇門市">' +
       shops
@@ -187,6 +217,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     source = null;
   }
   function discard() {
+    closeVoice?.();
     closeMenu?.();
     for (const key of unsavedKeys) {
       storage.remove(key);
@@ -201,18 +232,91 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
   function mark(type) {
     return '<span class="kind ' + type + '">' + (type === 'income' ? '收入' : '支出') + '</span>';
   }
+  function draftFor(i) {
+    const prev = records[i];
+    return drafts[shops[i]] ??= {
+      day: prev.day,
+      f: prev.f.map(([name, amount, type]) => [name, type === 'income' ? '' : amount, false, type, amount]),
+      extra: [],
+    };
+  }
+
+  function voice() {
+    if (!voiceAllowed || closeVoice) return;
+    const connection=voiceAccount;
+    const snapshot = drafts;
+    const existing = [];
+    let incomplete = 0;
+    // Keep references to original rows so identical manual entries remain distinct.
+    function collect(store, source, previous) {
+      const [item, value] = source;
+      const type = source[previous ? 3 : 2];
+      const note = source[previous ? 5 : 4];
+      if (!complete([item, value, type])) {
+        if (previous || source.some(Boolean)) incomplete++;
+        return;
+      }
+      const order = existing.length;
+      existing.push({id:'manual-'+order, order, store, item, note, source, previous, origin:store,
+        amount:Number(value) * (type === 'income' ? 1 : -1)});
+    }
+    for (const store of shops) {
+      const draft = drafts[store];
+      if (!draft) continue;
+      for (const row of draft.f) if (row[2]) collect(store, row, true);
+      for (const row of draft.extra) collect(store, row, false);
+    }
+    closeVoice = openVoiceEntry({
+      date:day, initial:shops[active], stores:shops, existing, incomplete,
+      categories:{income:incomeNames, expense:[...names]},
+      issue:connection==='demo'?null:async()=>{
+        const {data}=await sendGoogle(connection,'voiceToken',{requestId:crypto.randomUUID()});
+        if (connection!==voiceAccount) throw Error('帳本已變更');
+        return data;
+      },
+      onClose:()=>{
+        closeVoice=null;
+        if (connection!=='demo' && connection===voiceAccount) setVoice(connection,true);
+      },
+      apply(rows, current) {
+        if (drafts !== snapshot || host.inert || host.hidden) return false;
+        for (const row of rows) {
+          const original = row.source;
+          if (original && !row.changed) continue;
+          const target = draftFor(shops.indexOf(row.store));
+          const value = Math.abs(row.amount);
+          if (original && row.previous && target.f.includes(original) && row.item === original[0]) {
+            original[1] = value;
+            continue;
+          }
+          const next = [row.item, value, row.amount > 0 ? 'income' : 'expense', undefined, row.note || ''];
+          if (original && !row.previous && target.extra.includes(original)) {
+            Object.assign(original, {0:row.item, 1:value});
+            continue;
+          }
+          if (original) {
+            if (row.previous) original[2] = false;
+            else {
+              const list = drafts[row.origin].extra;
+              list.splice(list.indexOf(original), 1);
+            }
+          }
+          if (target.extra.at(-1)?.every(x => !x)) target.extra.pop();
+          target.extra.push(next);
+        }
+        entry(shops.indexOf(current));
+        requestAnimationFrame(()=>q('#voice')?.focus({preventScroll:true}));
+        return true;
+      },
+    });
+  }
   function entry(i) {
     closeMenu?.();
     const prevLeft = q('.pills')?.scrollLeft;
     const fromKey = shadow.activeElement?.matches('.pills button:focus-visible');
     active = i;
     if (!daily && shops[i] !== '共同支出') storage.set('quick-store-' + account, shops[i]);
-    const prev = records[i];
-    d = drafts[shops[i]] ??= {
-      day: prev.day,
-      f: prev.f.map(([name, amount, type]) => [name, type === 'income' ? '' : amount, false, type, amount]),
-      extra: [],
-    };
+    d = draftFor(i);
     root.innerHTML =
       bar() +
       '<main><section><div class="row line entryHeading"><h2>' +
@@ -235,6 +339,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       (daily || d.f.length ? '' : '<div class="line left"><small>尚無收支紀錄</small></div>') +
       '</section><div id="extras"></div></main><footer><div class="row sum" aria-live="polite"></div><div role="alert"></div><div class="quick-actions"><button class="action" id="save">儲存帳目</button></div></footer>';
     setupNotesToggle(host, q('#showNotes'));
+    if (!daily) showVoice();
     q('#quick-date').onchange = (e) => {
       if (!e.target.value || !e.target.checkValidity()) {
         e.target.value = day;
@@ -805,7 +910,7 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
       button.textContent = label;
     }
   }
-  return { start, render, clearSaved, hasChanges: () => unsavedKeys.size > 0, discard,
+  return { start, render, setVoice, clearSaved, hasChanges: () => unsavedKeys.size > 0, discard,
     dispose: () => {
       closeMenu?.();
       resize?.disconnect();

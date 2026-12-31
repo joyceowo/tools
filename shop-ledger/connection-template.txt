@@ -19,6 +19,10 @@ function doPost(e) {
     if (LEDGER_SHEET_ID.startsWith('__') || LEDGER_ACCESS_KEY.startsWith('__') || !/^[\w-]{24,128}$/.test(LEDGER_ACCESS_KEY)) throw ledgerError_('NOT_CONFIGURED','請先設定試算表 ID 與連接密碼。');
     if (body.key !== LEDGER_ACCESS_KEY) throw ledgerError_('KEY_MISMATCH','連接密碼與已部署程式不同。');
     if (body.sheet !== LEDGER_SHEET_ID) throw ledgerError_('SHEET_MISMATCH','試算表 ID 與已部署程式不同。');
+    if (body.action === 'voiceStatus' || body.action === 'voiceToken') {
+      if (typeof ledgerVoice_ !== 'function') return ledgerReply_({ok:false,code:'VOICE_NOT_CONFIGURED'});
+      return ledgerVoice_(body);
+    }
     if (['diagnose','list','create','batch','dayUpdate','update','delete','catalog'].indexOf(body.action) < 0) throw new Error('不支援的操作。');
     lock = LockService.getScriptLock();
     if (!lock.tryLock(15000)) throw new Error('帳本正忙碌，請稍後重試。');
