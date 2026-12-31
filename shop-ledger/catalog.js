@@ -1,6 +1,14 @@
 import {categories,storeName} from './ledger.js';
 export const defaultCategories={income:[...categories.income],expense:[...categories.expense,'人事','運費','平台費']};
 export function categoryName(value){if(typeof value!=='string'||!value.trim()||value.trim().length>40||/[\u0000-\u001f]/.test(value))throw Error('分類名稱需為 1–40 字。');return value.trim();}
+export function checkVoiceAliases(items){
+  const key=value=>value.normalize('NFKC').replace(/\s/g,'').toLowerCase();
+  const used=new Set(items.map(item=>key(item.name)));
+  for(const item of items)for(const alias of item.voiceAliases||[]){
+    if(used.has(key(alias)))throw Error('語音別名「'+alias+'」與分類名稱或其他別名重複。');
+    used.add(key(alias));
+  }
+}
 export function validateCatalog(input){
   if(!input||!Array.isArray(input.stores)||!Array.isArray(input.categories)||input.stores.length>80||input.categories.length>120)throw Error('管理清單格式不正確或數量過多。');
   const ids=new Set(),names=new Set();
@@ -11,9 +19,19 @@ export function validateCatalog(input){
     const name=check(item.name),aliases=[...new Set(item.aliases.map(check))].filter(n=>n!==name);
     for(const n of [name,...aliases]){const key=type+'\0'+n;if(names.has(key))throw Error('名稱已被使用，包含歷史名稱，請使用其他名稱。');names.add(key);}
     if(kind==='store'&&item.hiddenFromReports!==undefined&&typeof item.hiddenFromReports!=='boolean')throw Error('門市報表隱藏設定必須為布林值。');
-    return {id:item.id,name,aliases,active:item.active,...(kind==='category'?{type}:{hiddenFromReports:item.hiddenFromReports??false})};
+    const voice={};
+    if(kind==='category'&&item.voiceAliases!==undefined){
+      if(!Array.isArray(item.voiceAliases)||item.voiceAliases.length>10)throw Error('每個分類最多設定 10 個語音別名。');
+      voice.voiceAliases=item.voiceAliases.map(value=>{
+        const text=categoryName(value);
+        if(/[,，、;；]/.test(text))throw Error('語音別名不可含分隔符號。');
+        return text;
+      });
+    }
+    return {id:item.id,name,aliases,active:item.active,...voice,...(kind==='category'?{type}:{hiddenFromReports:item.hiddenFromReports??false})};
   };
   const result={stores:input.stores.map(x=>clean(x,'store')),categories:input.categories.map(x=>clean(x,'category')),defaultStore:input.defaultStore||''};
+  checkVoiceAliases(result.categories);
   if(result.defaultStore&&!result.stores.some(s=>s.id===result.defaultStore&&s.active))throw Error('預設門市必須為啟用中的門市。');
   if(JSON.stringify(result).length>18000)throw Error('管理清單過大，請減少項目。');return result;
 }
@@ -66,7 +84,7 @@ export function moveCatalogItem(catalog,kind,id,position){
   const [item]=list.splice(index,1);list.splice(position,0,item);next[kind]=list;
   return validateCatalog(next);
 }
-export function editCatalog(catalog,{kind,id,name,active,makeDefault,hiddenFromReports,move}){
+export function editCatalog(catalog,{kind,id,name,active,makeDefault,hiddenFromReports,voiceAliases,move}){
   const next=structuredClone(catalog),list=next[kind];if(!list)throw Error('項目類型不正確。');
   const item=list.find(x=>x.id===id);if(!item)throw Error('找不到項目。');
   if(move!==undefined){
@@ -75,6 +93,7 @@ export function editCatalog(catalog,{kind,id,name,active,makeDefault,hiddenFromR
     if(target>=0&&target<list.length)[list[index],list[target]]=[list[target],list[index]];
   }
   if(name!==undefined&&name.trim()!==item.name){const old=item.name;item.name=name.trim();item.aliases=[...new Set([...item.aliases,old])].filter(x=>x!==item.name);}
+  if(kind==='categories'&&voiceAliases!==undefined)item.voiceAliases=voiceAliases;
   if(active!==undefined)item.active=active;
   if(kind==='stores'&&hiddenFromReports!==undefined)item.hiddenFromReports=hiddenFromReports;
   if(kind==='stores'){if(makeDefault)next.defaultStore=id;if(!item.active&&next.defaultStore===id)next.defaultStore='';}

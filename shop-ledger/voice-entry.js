@@ -1,19 +1,20 @@
-import {connectLive, voiceCommand, voiceCategory, transcriptCommands} from './voice-live.js';
+import {connectLive, voiceCommand, voiceCategory, suggestions, transcriptCommands} from './voice-live.js';
+
+import {speechText} from './voice-traditional.js';
 
 const shared = '共同支出';
 
 // Simulate utterances using only available stores and categories.
 function scenario(first, stores, categories) {
   const second = stores.find(name => name !== first && name !== shared);
-  const expense = (name) => categories.expense.includes(name) ? name :
-    categories.expense.includes('其他') ? '其他' : categories.expense[0];
-  const sales = categories.income.includes('銷售收入') ? '銷售收入' : categories.income[0];
+  const expense = index=>categories.expense[index%categories.expense.length];
+  const sales = categories.income[0];
   const lines = [];
   if (first !== shared && sales)
     lines.push({words:first+'收入八千', id:'sales1', item:sales, amount:8000});
   if (categories.expense.length) {
-    lines.push({words:'租金一千', id:'rent', item:expense('租金'), amount:-1000},
-      {words:'果凍五百', id:'jelly', item:expense('原料'), note:'果凍', amount:-500});
+    lines.push({words:expense(0)+'一千', id:'rent', item:expense(0), amount:-1000},
+      {words:expense(1)+'五百', id:'jelly', item:expense(1), note:'第二筆', amount:-500});
   }
   if (second) {
     lines.push({words:'接下來記'+second, switchTo:second});
@@ -21,15 +22,15 @@ function scenario(first, stores, categories) {
   }
   if (categories.expense.length) {
     lines.push({edit:'jelly', amount:-600},
-      {words:'還有包材', id:'bags', item:expense('包材'), note:'包材'},
+      {words:'還有'+expense(2), id:'bags', item:expense(2)},
       {words:'三百元', answer:300});
     if (stores.includes(shared))
-      lines.push({words:'油錢六百，這筆算共同支出', id:'gas', item:expense('油錢'), note:'油錢', amount:-600, store:shared});
+      lines.push({words:expense(3)+'六百，這筆算共同支出', id:'gas', item:expense(3), amount:-600, store:shared});
   }
   return lines;
 }
 
-export function openVoiceEntry({date, initial, stores, categories, existing, incomplete, issue, apply, onClose}) {
+export function openVoiceEntry({date, initial, stores, categories, unavailable=[], existing, incomplete, issue, apply, onClose}) {
   const host = document.createElement('div');
   const root = host.attachShadow({mode:'open'});
   root.innerHTML = `<link rel="stylesheet" href="voice-entry.css">
@@ -46,6 +47,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
    <div class="status"><div id="wave" aria-hidden="true"></div><span id="state"></span></div>
    <p id="phrase"></p>
   </div>
+  <div id="reviews" aria-live="polite"></div>
   <div id="focus" role="status" aria-atomic="true">
    <div id="shop"></div>
    <div id="name"></div>
@@ -83,7 +85,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
   const originalLength = lines.length;
   const extra = stores.includes(shared) && categories.expense.length ?
     [{words:'接下來記共同支出',switchTo:shared},
-     {words:'包材兩百元',id:'extra',item:categories.expense.includes('包材')?'包材':categories.expense[0],amount:-200},
+     {words:categories.expense[0]+'兩百元',id:'extra',item:categories.expense[0],amount:-200},
      {words:'回到'+initial,switchTo:initial}] : [];
   const drafts = new Map(existing.map(row => [row.id, {...row}]));
   const warning = incomplete ? '另有 '+incomplete+' 筆待填，保留在手動頁。' : '';
@@ -113,6 +115,62 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
   function tag(row) {
     return row.amount>0 ? el('span','收入','type income') : el('span','支出','type');
   }
+  const reviews=[];
+  function askCategory(line) {
+    const block=el('div','','voice-review');
+    const label=el('label',line.store+' · '+line.item+' $'+money(line.amount)+' 要記在哪一類？');
+    const select=el('select','');
+    const choices=[];
+    function option(text,choice) {
+      const opt=el('option',text);
+      opt.value=String(choices.length);
+      choices.push(choice);
+      select.append(opt);
+    }
+    option('請選擇分類',null);
+    const matches=suggestions(line.item,categories);
+    const identical=(a,b)=>speechText(a).replace(/\s/g,'').toLowerCase()===speechText(b).replace(/\s/g,'').toLowerCase();
+    for (const type of ['expense','income']) {
+      if (type==='income' && line.store===shared) continue;
+      const title=type==='income'?'收入':'支出';
+      const sorted=[...matches.filter(m=>m.type===type).map(m=>m.name),...categories[type]];
+      for(const name of new Set(sorted)) {
+        const hint=matches.some(m=>m.name===name&&m.type===type)?'建議 · ':'';
+        option(hint+title+' · '+name,{type,name});
+      }
+      if (!unavailable.some(n=>identical(n,line.item)) && !categories[type].some(n=>identical(n,line.item)) &&
+          !categories.spoken?.some(c=>c.voiceAliases.some(n=>identical(n,line.item))))
+        option('新增'+title+'分類「'+line.item+'」',{type,name:line.item,create:true});
+    }
+    const actions=el('div','','actions'), skip=el('button','略過'), accept=el('button','加入草稿');
+    accept.disabled=true;
+    select.onchange=()=>{
+      const choice=choices[select.value];
+      accept.disabled=!choice;
+      accept.textContent=choice?.create?'確認新增並加入草稿':'加入草稿';
+    };
+    function remove(){
+      block.remove();
+      reviews.splice(reviews.indexOf(line),1);
+      controls();
+    }
+    skip.onclick=remove;
+    accept.onclick=()=>{
+      const choice=choices[select.value];
+      if(!choice)return;
+      if(choice.create&&!categories[choice.type].includes(choice.name))categories[choice.type].push(choice.name);
+      remove();
+      commit({id:crypto.randomUUID(),store:line.store,item:choice.name,
+        amount:choice.type==='income'?line.amount:-line.amount,note:''});
+    };
+    label.append(select);
+    actions.append(skip,accept);
+    block.append(label,actions);
+    reviews.push(line);
+    $('#reviews').append(block);
+    controls();
+    block.scrollIntoView({block:'nearest'});
+  }
   function controls() {
     if (issue) {
       $('main').classList.toggle('paused',!playing);
@@ -123,7 +181,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
       $('#toggle span').textContent = (phase==='ready'||phase==='buffering')?(playing?'暫停':'繼續'):'開始';
       $('#symbol').setAttribute('d',playing?'M8 5v14M16 5v14':'M7 4l12 8-12 8Z');
       $('#next').hidden = true;
-      $('#finish').disabled = !drafts.size;
+      $('#finish').disabled = !!reviews.length || !drafts.size;
       return;
     }
     const ended = index===lines.length;
@@ -183,7 +241,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
         [el('del','$'+money(Math.abs(old))),'已修改 · 下一筆仍記在'+store]);
     } else if (line.id && line.amount==null) {
       pending = {...line,store};
-      card('待補金額',[tag(pending),display(pending)],null,['這筆包材花了多少錢？']);
+      card('待補金額',[tag(pending),display(pending)],null,[pending.item+'花了多少錢？']);
     } else {
       const data = line.answer ? {...pending,amount:-line.answer} : line;
       pending = null;
@@ -223,7 +281,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
       screen.setAttribute('aria-label','語音記帳');
       $('.badge').textContent='Live';
       $('#phrase').textContent='按開始後使用麥克風';
-      card('', ['Gemini 語音記帳'],null,['將傳送語音、日期、門市、分類與本次草稿至 Google，並使用一次語音額度。']);
+      card('', ['Gemini 語音記帳'],null,['將傳送語音、日期、門市、分類、語音別名與本次草稿至 Google，並使用一次語音額度。']);
       $('#message').hidden=!warning;
       $('#message').textContent=warning;
       renderRows();
@@ -247,11 +305,17 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
     if (!transcript || dialog.open || !screen.open) return;
     const phrase=transcript.trim().replace(/[，。,.！!]+$/,'');
     const answer=/^[\d零一二兩三四五六七八九十百千萬]/.test(phrase) && awaitingAmount;
-    const commands=transcriptCommands((answer||'')+phrase,{stores,categories,store:turnStore,drafts});
-    if (commands.some(line=>line.item==='慈') && voiceCategory('遲',categories)==='慈') {
-      $('#phrase').textContent=transcript.replace(/遲(?=\s*(?:的費用|花了)?\s*[\d零一二兩三四五六七八九十百千萬])/g,'慈').slice(-64);
-    }
+    const commands=transcriptCommands((answer||'')+phrase,{stores,categories,store:turnStore,drafts,review:true});
+    const unpaired=tools.filter(t=>!t.paired);
     for (const [i,line] of commands.entries()) {
+      if (line.review) {
+        if (final) {
+          const index=unpaired.findIndex(t=>t.store===line.store && Math.abs(t.amount)===line.amount);
+          if(index<0) askCategory(line);
+          else unpaired.splice(index,1);
+        }
+        continue;
+      }
       const prior=parsed[i];
       if (prior) {
         // A later fragment may finish a number, e.g. "2" followed by "000".
@@ -265,10 +329,10 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
       const fromTool=tools.find(t=>!t.paired && sameLine(t,line) && t.amount===line.amount);
       if (fromTool) {
         fromTool.paired=true;
-        parsed.push(fromTool);
+        parsed[i]=fromTool;
       } else {
         commit(line);
-        parsed.push(line);
+        parsed[i]=line;
       }
     }
     if (!final) return;
@@ -281,7 +345,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
       }
       const questions={amount:awaitingAmount?awaitingAmount+'的金額是多少？':'請再說一次分類與金額。',category:'請說出收支分類與金額。',
         store:'要記在哪間門市？',entry:'請說明要修改哪一筆及新金額。'};
-      const hint=Object.hasOwn(questions,missing)?questions[missing]:'請再說一次分類和金額，例如「租金一千」。';
+      const hint=Object.hasOwn(questions,missing)?questions[missing]:'請再說一次分類和金額。';
       $('#message').textContent='未加入草稿。'+hint;
       $('#message').hidden=false;
     }
@@ -315,11 +379,12 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
       onText(content){
         if (content.inputTranscription?.text) {
           if (!transcript) turnStore=store;
-          transcript+=content.inputTranscription.text;
+          transcript=speechText(transcript+content.inputTranscription.text);
           $('#phrase').textContent=transcript.slice(-64);
           $('#message').hidden=true;
           clearTimeout(settle);
-          settle=setTimeout(readSpeech,400);
+          if (/[。!]\s*$/.test(transcript)) readSpeech();
+          else settle=setTimeout(readSpeech,400);
         }
         if (content.turnComplete || content.interrupted) endSpeech();
       },
@@ -335,13 +400,15 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
         const line=voiceCommand(args,{stores,categories,store,drafts});
         if (!line || dialog.open || !screen.open) return {ok:false,error:'未套用，請詢問使用者確認資料'};
         if (transcript) readSpeech();
-        const local=parsed.find(t=>!t.paired && sameLine(t,line) && t.amount===line.amount);
+        const local=parsed.find(t=>t && !t.paired && sameLine(t,line) && t.amount===line.amount);
         if (local) {
           local.paired=true;
           return {ok:true,store,id:local.id||local.edit};
         }
         if (line.edit && transcript && !/改|修正|更正|調整|變成|換成/.test(transcript))
           return {ok:false,error:'修改金額需要明確的修改指示'};
+        if (line.id && parsed.some(t=>t?.id && t.store===line.store && Math.abs(t.amount)===Math.abs(line.amount) && t.item!==line.item))
+          return {ok:false,error:'本機已依帳本名稱或語音別名辨識，請勿重複新增'};
         commit(line);
         tools.push(line);
         awaitingAmount='';
@@ -357,7 +424,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
       controls();
     }
     editing = row;
-    $('#title').textContent = pending?'包材花了多少錢？':'修改'+(row.amount>0?'收入':'支出');
+    $('#title').textContent = pending?pending.item+'花了多少錢？':'修改'+(row.amount>0?'收入':'支出');
     $('#location').hidden = $('#category').hidden = !!pending;
     $('#target').replaceChildren(...stores.filter(s=>s!==shared || row.amount<0).map(s=>el('option',s)));
     $('#target').value = row.store;
@@ -413,6 +480,7 @@ export function openVoiceEntry({date, initial, stores, categories, existing, inc
   };
   $('#finish').onclick = ()=>{
     if (issue) endSpeech();
+    if (reviews.length) return;
     playing = false;
     controls();
     if (apply([...drafts.values()],store)) close();

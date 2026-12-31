@@ -666,6 +666,7 @@ $('diagnose-button').onclick=async()=>{
       for(const item of data.window.years)diagnosticLine(item.year+' 年：'+(item.status==='ready'?'連線正常。':'尚無記錄。'),'ok');
       diagnosticLine(Number(data.version)>=3&&data.diagnostic.stores===true?'多門市記帳：支援 v3 門市欄。':'目前為舊版連接程式，可讀取既有帳本；帶門市記帳前請下載 Code.gs v4 並部署新版本。',Number(data.version)>=3?'ok':'info');
       diagnosticLine(Number(data.version)>=4?'門市／分類管理：支援 v4 同步。':'門市與分類管理需更新至 Code.gs v4。',Number(data.version)>=4?'ok':'info');
+      diagnosticLine(data.voiceAliases===true?'語音別名可同步。':'如需同步語音別名，請更新帳本 Code.gs 並部署新版本。',data.voiceAliases===true?'ok':'info');
       diagnosticLine('年度分頁 v5：僅讀近三年；舊帳由使用者手動整理，本次檢查未寫入。','ok');
       diagnosticLine('檢查完成，可以按「連接並載入帳本」。','ok');
     }
@@ -676,7 +677,7 @@ $('copy-diagnostic').onclick=async()=>{try{await navigator.clipboard.writeText(s
 $('download-script').onclick=async()=>{
   try{
     const id=sheetId($('settings-sheet').value);let key=$('settings-key').value.trim();if(!/^[\w-]{24,128}$/.test(key))key=crypto.randomUUID()+crypto.randomUUID().slice(0,8);$('settings-key').value=key;
-    const response=await fetch('connection-template.txt');if(!response.ok)throw new Error('無法下載連接程式，請重新整理後再試。');
+    const response=await fetch('connection-template.txt',{cache:'no-store'});if(!response.ok)throw new Error('無法下載連接程式，請重新整理後再試。');
     download((await response.text()).replaceAll('__SHEET_ID__',id).replaceAll('__ACCESS_KEY__',key),'Code.gs','text/plain;charset=utf-8');rememberConnectionDraft();showError('settings-error','');toast('連接程式已下載，連接密碼已保存在此裝置。');
   }catch(e){showError('settings-error',e.message);}
 };
@@ -771,12 +772,12 @@ function renderManagement(){
  $('category-tools').hidden=!categories;
  $('category-types').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===categoryKind)));
  const items=catalogItems(pendingCatalog||catalog,managementKind).filter(item=>
-  !categories||((categoryKind==='all'||item.type===categoryKind)&&item.name.toLocaleLowerCase().includes(query)));
+  !categories||((categoryKind==='all'||item.type===categoryKind)&&[item.name,...(item.voiceAliases||[])].some(value=>value.toLocaleLowerCase().includes(query))));
  const enabled=items.filter(item=>item.active),disabled=items.filter(item=>!item.active);
  const showDisabled=!!query||list.querySelector('details')?.open;
  function row(item){
   const sortable=item.active&&!catalogFiltered();
-  const status=[catalog.defaultStore===item.id?'預設記帳':'',item.hiddenFromReports?'報表預設排除':''].filter(Boolean).join(' · ');
+  const status=[item.voiceAliases?.length?'語音別名 '+item.voiceAliases.length+' 個':'',catalog.defaultStore===item.id?'預設記帳':'',item.hiddenFromReports?'報表預設排除':''].filter(Boolean).join(' · ');
   const label=categories?`<span class="type-tag ${item.type==='expense'?'expense-tag':''}">${item.type==='income'?'收入':'支出'}</span>`:'';
   const handle=sortable?`<button type="button" class="catalog-sort-handle" data-sort-handle="${item.id}" aria-label="拖拉排序${escapeHtml(item.name)}，亦可使用上下方向鍵"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg></button>`:'';
   return `<article class="catalog-row" ${sortable?'data-sort-id="'+item.id+'" data-sort-group="'+(categories?item.type:'stores')+'"':''}>
@@ -820,6 +821,12 @@ async function saveCatalog(next,{optimistic=false,message='管理設定已儲存
  try{
   if(demo){storage.set(catalogKey(),clean);catalog=clean;}
   else{
+   const spoken=c=>JSON.stringify(c?.voiceAliases||[]);
+   if(clean.categories.some(item=>spoken(item)!==spoken(catalog.categories.find(old=>old.id===item.id)))){
+     const {data}=await sendGoogle(config,'diagnose');
+     assertGoogleReply(data);
+     if(data.voiceAliases!==true)throw Error('語音別名需要更新這份帳本的 Code.gs 並重新部署。請保留原本的連接設定。');
+   }
    const visibilityChanged=clean.stores.some(s=>s.hiddenFromReports!==Boolean(catalog.stores.find(old=>old.id===s.id)?.hiddenFromReports));
    if(visibilityChanged&&!reportVisibilitySupported){const {data}=await sendGoogle(config,'diagnose');assertGoogleReply(data);if(data.reportVisibility!==true)throw Error('門市報表隱藏需要更新連接程式。請到「試算表連接設定」保留原 ID 與密碼，下載最新 Code.gs 並部署新版本，再重新整理帳本。');reportVisibilitySupported=true;}
    if(!catalogSupported){const {data}=await sendGoogle(config,'diagnose');assertGoogleReply(data);if(Number(data.version)<4)throw Error('門市與分類管理需要 Code.gs v4。請到「試算表連接設定」保留原 ID 與密碼，重新下載並部署新版本。');}
@@ -827,6 +834,7 @@ async function saveCatalog(next,{optimistic=false,message='管理設定已儲存
    const confirmed=validateCatalog(data.catalog);
    if(['stores','categories'].some(kind=>clean[kind].map(item=>item.id).join(',')!==confirmed[kind].map(item=>item.id).join(',')))throw Error('連接程式未確認管理排序，請重新整理帳本後再試。');
    if(clean.stores.some(s=>confirmed.stores.find(next=>next.id===s.id)?.hiddenFromReports!==s.hiddenFromReports))throw Error('連接程式未確認門市報表隱藏設定，請更新 Code.gs 並重新整理帳本。');
+   if(clean.categories.some((item,i)=>spoken(item)!==spoken(confirmed.categories[i])))throw Error('語音別名未儲存，請更新帳本 Code.gs 後重新整理。');
    catalog=confirmed;catalogRevision=data.catalogRevision;catalogSupported=true;lastSync=Date.now();storage.set(catalogKey(),catalog);
    await ledgerCache.write(config,{rows,window:annualCoverage,catalog,catalogRevision,catalogSupported,reportVisibilitySupported});
   }
@@ -836,13 +844,15 @@ async function saveCatalog(next,{optimistic=false,message='管理設定已儲存
 $('management-tabs').onclick=e=>{const b=e.target.closest('[data-manage]');if(b&&!catalogBusy&&!busy&&!refreshBusy){catalogSorter.cancel();if(managementKind!==b.dataset.manage){
   $('catalog-query').value='';categoryKind='all';$('catalog-list').replaceChildren();
  }managementKind=b.dataset.manage;showError('catalog-error','');renderManagement();}};
-function catalogEditorValues(){return {name:$('catalog-edit-name').value,type:$('catalog-edit-type').value,active:$('catalog-edit-active').checked,makeDefault:$('catalog-edit-default').checked,hiddenFromReports:$('catalog-edit-hidden').checked};}
+function catalogEditorValues(){return {voiceAliases:$('catalog-voice').value.split(/[,，、;；]/).map(x=>x.trim()).filter(Boolean),name:$('catalog-edit-name').value,type:$('catalog-edit-type').value,active:$('catalog-edit-active').checked,makeDefault:$('catalog-edit-default').checked,hiddenFromReports:$('catalog-edit-hidden').checked};}
 function openCatalogEditor(id=null){
  if(busy||refreshBusy||catalogBusy)return;
  const item=id?catalog[managementKind].find(item=>item.id===id):null;
  catalogEditing={kind:managementKind,id};
  $('catalog-editor-title').textContent=(id?'':'新增')+(managementKind==='stores'?'門市':'分類')+(id?'設定':'');
  $('catalog-edit-name').value=item?.name||'';
+ $('catalog-voice-field').hidden=managementKind!=='categories';
+ $('catalog-voice').value=(item?.voiceAliases||[]).join('、');
  $('catalog-edit-name').placeholder=managementKind==='stores'?'例如：台南店':'例如：人事';
  $('catalog-edit-type-field').hidden=managementKind!=='categories';
  $('catalog-edit-type').value=item?.type||(categoryKind==='income'?'income':'expense');
@@ -881,11 +891,11 @@ $('catalog-edit-form').onsubmit=async e=>{
  try{
   let next;
   if(id){
-   next=editCatalog(catalog,{kind,id,name:values.name,active:values.active,makeDefault:values.makeDefault,hiddenFromReports:values.hiddenFromReports});
+   next=editCatalog(catalog,{kind,id,voiceAliases:values.voiceAliases,name:values.name,active:values.active,makeDefault:values.makeDefault,hiddenFromReports:values.hiddenFromReports});
    if(kind==='stores'&&!values.makeDefault&&next.defaultStore===id)next.defaultStore='';
   }else{
    next=structuredClone(catalog);const newId=crypto.randomUUID();
-   next[kind].push({id:newId,name:values.name.trim(),aliases:[],active:values.active,...(kind==='categories'?{type:values.type}:{hiddenFromReports:values.hiddenFromReports})});
+   next[kind].push({id:newId,name:values.name.trim(),aliases:[],active:values.active,...(kind==='categories'?{type:values.type,voiceAliases:values.voiceAliases}:{hiddenFromReports:values.hiddenFromReports})});
    if(kind==='stores'&&values.makeDefault&&values.active)next.defaultStore=newId;
   }
   await saveCatalog(next);catalogSnapshot=JSON.stringify(catalogEditorValues());$('catalog-dialog').close();

@@ -66,3 +66,6 @@
 .management-panel .catalog-identity small {flex-basis:auto;font-size:13px}
 .inactive-items summary {cursor:pointer;color:var(--muted);padding-block:16px;font-weight:600}
 .inactive-items .catalog-item {color:var(--muted)}
+
+#catalog-voice-field[hidden]{display:none}
+#voice-alias-hint{font-size:14px;font-weight:400;color:var(--muted);line-height:1.5}

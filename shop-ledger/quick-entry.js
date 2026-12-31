@@ -283,7 +283,10 @@ export function setupQuickEntry(host, storage, submit, daily = null) {
     }
     closeVoice = openVoiceEntry({
       date:day, initial:shops[active], stores:shops, existing, incomplete,
-      categories:{income:incomeNames, expense:[...names]},
+      categories:{income:[...incomeNames], expense:[...names],
+        spoken:settings.categories.filter(c=>c.active&&c.voiceAliases?.length)
+          .map(({type,name,voiceAliases})=>({type,name,voiceAliases}))},
+      unavailable:settings.categories.flatMap(c=>c.active?c.aliases:[c.name,...c.aliases]),
       issue:connection==='demo'?null:async()=>{
         const {data}=await sendGoogle(connection,'voiceToken',{requestId:crypto.randomUUID()});
         if (connection!==voiceAccount) throw Error('帳本已變更');

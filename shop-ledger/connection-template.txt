@@ -34,6 +34,13 @@ function doPost(e) {
       if(settings.catalog&&body.catalog&&Array.isArray(body.catalog.stores))body.catalog.stores.forEach(function(item){
         if(item&&item.hiddenFromReports===undefined){const old=settings.catalog.stores.find(function(s){return s.id===item.id;});if(old)item.hiddenFromReports=old.hiddenFromReports;}
       });
+      // Missing means an older client. Only an explicit [] clears spoken aliases.
+      if(settings.catalog&&body.catalog&&Array.isArray(body.catalog.categories))body.catalog.categories.forEach(function(item){
+        if(item&&item.voiceAliases===undefined){
+          const old=settings.catalog.categories.find(function(c){return c.id===item.id;});
+          if(old&&old.voiceAliases)item.voiceAliases=old.voiceAliases;
+        }
+      });
       const next=ledgerCatalogValidate_(body.catalog),text=JSON.stringify(next);
       if(settings.catalog&&JSON.stringify(settings.catalog)===text)return ledgerReply_({ok:true,catalog:settings.catalog,catalogRevision:settings.revision});
       if(body.expectedRevision!==settings.revision)throw ledgerError_('CATALOG_CONFLICT','門市或分類已在其他裝置更新，請重新整理後再修改。');
@@ -129,7 +136,7 @@ function doPost(e) {
     return ledgerReply_({ok:false,code:error.code || 'SCRIPT_ERROR',error:message.indexOf('permission') >= 0 || message.indexOf('權限') >= 0 ? '程式沒有試算表權限，請由表格擁有者重新授權及部署。' : message});
   } finally {if(lock && lock.hasLock())lock.releaseLock();}
 }
-function ledgerReply_(payload) {if(payload.ok){payload.version=5;payload.annualSheets=true;payload.reportVisibility=true;}return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(ContentService.MimeType.JSON);}
+function ledgerReply_(payload) {if(payload.ok){payload.version=5;payload.annualSheets=true;payload.reportVisibility=true;payload.voiceAliases=true;}return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(ContentService.MimeType.JSON);}
 function ledgerInitialize_(book,tab){
   if(!tab.sheet)tab.sheet=book.insertSheet(tab.name);
   const sheet=tab.sheet;
@@ -314,9 +321,26 @@ function ledgerCatalogValidate_(input){
   const current=name(item.name,kind==='store'),aliases=[...new Set(item.aliases.map(function(v){return name(v,kind==='store');}))].filter(function(v){return v!==current;});
   [current].concat(aliases).forEach(function(n){const key='$'+type+'|'+n;if(names[key])throw new Error('名稱包含歷史名稱不得重複。');names[key]=true;});
   if(kind==='store'&&item.hiddenFromReports!==undefined&&typeof item.hiddenFromReports!=='boolean')throw new Error('門市報表隱藏設定必須為布林值。');
-  const result={id:item.id,name:current,aliases:aliases,active:item.active};if(kind==='category')result.type=type;else result.hiddenFromReports=item.hiddenFromReports===true;return result;
+  const result={id:item.id,name:current,aliases:aliases,active:item.active};if(kind==='category'){
+    result.type=type;
+    if(item.voiceAliases!==undefined){
+      if(!Array.isArray(item.voiceAliases)||item.voiceAliases.length>10)throw new Error('每個分類最多設定 10 個語音別名。');
+      result.voiceAliases=item.voiceAliases.map(function(v){
+        const alias=name(v,false);
+        if(/[,，、;；]/.test(alias))throw new Error('語音別名不可含分隔符號。');
+        return alias;
+      });
+    }
+  }else result.hiddenFromReports=item.hiddenFromReports===true;return result;
  };
  const result={stores:input.stores.map(function(i){return clean(i,'store');}),categories:input.categories.map(function(i){return clean(i,'category');}),defaultStore:input.defaultStore||''};
+ const spokenKey=function(value){return value.normalize('NFKC').replace(/\s/g,'').toLowerCase();};
+ const used=new Set(result.categories.map(function(c){return spokenKey(c.name);}));
+ result.categories.forEach(function(c){(c.voiceAliases||[]).forEach(function(alias){
+   const key=spokenKey(alias);
+   if(used.has(key))throw new Error('語音別名與分類名稱或其他別名重複。');
+   used.add(key);
+ });});
  if(result.defaultStore&&!result.stores.some(function(s){return s.id===result.defaultStore&&s.active;}))throw new Error('預設門市必須啟用。');
  if(JSON.stringify(result).length>18000)throw new Error('管理清單過大。');return result;
 }
