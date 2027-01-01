@@ -56,7 +56,8 @@ article p strong{color:var(--ink);font-weight:650}
 .active:after{content:'';width:2px;height:17px;background:var(--purple);animation:blink 1s step-end 2}
 @keyframes blink{50%{opacity:.2}}
 kbd{display:inline-flex;align-items:center;gap:3px;color:var(--purple);font:600 13px system-ui;padding:3px 7px;border:1px solid #cfc4e0;border-bottom-width:3px;background:white;border-radius:7px}
-kbd.press{background:var(--purple);color:white;transform:translateY(2px)}
+@keyframes keypress{to{background:var(--purple);color:white;transform:translateY(2px)}}
+.demo:not([data-state=idle]) kbd.press{animation:keypress .15s 1.55s forwards}
 kbd svg{width:15px;height:15px}
 .mic{position:relative;display:grid;place-items:center;height:42px;width:42px;background:var(--purple);color:white;border-radius:50%}
 .wave{height:25px;color:var(--purple);display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px}
@@ -114,12 +115,12 @@ article p{margin:7px 0 12px;font-size:15px;line-height:1.55}
 .tray .selected:after{content:"";display:block;width:16px;height:2px;margin:1px auto 0;background:currentColor;border-radius:1px}
 .target{position:relative;isolation:isolate;box-shadow:0 0 0 2px var(--purple),0 0 0 5px #e6dff4!important;border-radius:8px}
 .tray .selected.target{background:var(--tint);box-shadow:0 0 0 1.5px var(--purple)!important}
-.pulse{position:absolute;z-index:1;top:50%;left:50%;width:32px;height:32px;border-radius:50%;transform:translate(-50%,-50%);background:#8054c133;border:2px solid #7650b5;pointer-events:none}
+.pulse{opacity:0;position:absolute;z-index:1;top:50%;left:50%;width:32px;height:32px;border-radius:50%;transform:translate(-50%,-50%);background:#8054c133;border:2px solid #7650b5;pointer-events:none}
 .pulse{background:transparent;box-shadow:0 0 0 3px #8054c11a}
 .tray .pulse{top:30%;height:24px;width:24px}
 .demo[data-state=idle] .pulse{display:none}
-[data-state=playing] .pulse{animation:touch 1.45s ease both}
-[data-state=playing] .pulse.double{animation:touch .34s ease 2 both}
+.demo:not([data-state=idle]) .pulse{animation:touch .85s ease .95s forwards}
+.demo:not([data-state=idle]) .pulse.double{animation:touch .4s ease .8s 2 forwards}
 @keyframes touch{0%{opacity:.9;transform:translate(-50%,-50%) scale(.85)}50%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
 .month,.voiceHead{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:650}
 .month svg{width:17px}
@@ -220,9 +221,9 @@ article{scroll-margin-top:70px}
 .branch-foot strong{font-size:15px}
 .branches .purple{width:100%;font-size:15px}
 .branches .purple:disabled{opacity:.5}
-.saved{min-height:254px;display:flex;flex-direction:column;text-align:center;justify-content:center;align-items:center;gap:8px}
-.saved .tick{border-radius:50%;color:var(--green);background:#e4f2ed;display:grid;place-items:center;width:40px;height:40px}
-.saved small{color:var(--muted)}
+
+
+
 .examples{margin:14px 1px 0}
 .examples h3{font-size:15px;margin:0 0 6px}
 .examples dl{margin:0}
@@ -243,5 +244,18 @@ dialog::backdrop{background:#ebe9f0}
 .branch.has-draft:after{content:"";position:absolute;right:6px;top:5px;background:var(--purple);width:7px;height:7px;border-radius:50%}
 .branch-list .cells{width:100%}
 .chips,h2,.space{flex-wrap:wrap}
-#store .saved{min-height:246px}
+
 #app main>p{color:var(--muted);font-size:14px;margin:0 4px 10px}
+
+
+.stage{cursor:pointer;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.stage *{pointer-events:none}
+.cue{color:var(--purple);font-weight:650;font-size:14px;line-height:1.45;text-align:center}
+.cue.left{text-align:left;padding-left:6px}
+.cue.right{text-align:right;padding-right:6px}
+.cue.day{width:71%;position:relative;padding-bottom:6px}
+.cue.day:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);border:5px solid transparent;border-bottom:none;border-top-color:var(--purple)}
+#store .stage .branches{padding-bottom:15px}
+#calendar .stage>.screen{min-height:280px}
+#mic .stage>.screen,#mic .stage>.voiceBody{min-height:270px}
+.demo[data-state=done] .active:after{animation:none}
