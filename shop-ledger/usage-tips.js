@@ -46,10 +46,11 @@ const topics=[
  ['store','切換門市，草稿也會保留',['記一筆','快速記帳','門市'],'紫點代表已有草稿，最後可一次儲存所有門市的帳目。']
 ];
 // Cues are shown first. Pulses and keystrokes start later within each step.
+const spoken=['收入 3,000','租金 500'];
 const labels={
  calendar:['在月曆找到要補帳的日期','連點同一天，開啟「記一筆」','已帶入 1 月 6 日'],
  store:['市集已有兩筆支出','後龍從空白欄位開始','後龍新增一筆租金','兩間門市都有草稿','原來的兩筆還在','儲存前，先核對各店明細'],
- mic:['從「記一筆」開啟語音','按「開始」並允許收音','說「租金兩千」','接著說「油費五百」','兩筆都說完了','已帶回兩筆草稿'],
+ mic:['從「記一筆」開啟語音','按「開始」並允許收音','說　'+spoken[0],'接著說　'+spoken[1],'兩筆都說完了','已帶回兩筆草稿'],
  enter:['先選「租金」','分類已選好','租金 2,000 元','接著輸入「油」']
 };
 const timing={calendar:[1900,2300],store:[2300,2300,2100,2200,2300],mic:[2400,2200,2200,2300,2400],enter:[2600,1800,2600]};
@@ -88,11 +89,18 @@ function keyboard(i){
  '<div class="cells">'+cells.map((v,j)=>'<div class="cell '+(j===[0,1,1,2][i]?'active':'')+'">'+v+'</div>').join('')+'</div>'+
  (i===3?cue(prompts[i],'left'):'')+'</div></div>';
 }
+function spokenItems(count){
+ return item('銷售收入','+3,000')+(count===2?item('租金','-500'):'');
+}
+function spokenDraft(i){
+ const words=i===2?typing(spoken[0]):spoken[0]+'，'+(i===3?typing(spoken[1]):spoken[1]);
+ return '<div class="quote">'+words+'</div><div class="mini">'+spokenItems(i===2?1:2)+'</div>';
+}
 function voice(i){
  const wave='<div class="wave">'+Array.from({length:9},(_,j)=>'<i style="animation-delay:-'+(j*.17)+'s"></i>').join('')+'　聆聽中</div>';
  const start=i===1,first=i===2;
  const content=start&&options.voice==='demo'?'<b>模擬語音</b><small>自動示範，不會收音</small>':start?'<b>Gemini 語音記帳</b><small>按開始後使用麥克風</small>':
-  wave+'<div class="quote">'+(i===4?'油費五百':typing(first?'租金兩千':'油費五百'))+'</div><div>'+badge(false)+' <b>'+(first?'租金':'油')+'</b></div><div class="voiceAmount">'+(first?'$2,000':'$500')+'</div>';
+  wave+spokenDraft(i);
  return '<div class="voiceBody"><div class="voiceHead"><small>關閉</small>語音記帳<span class="liveflag">'+(options.voice==='demo'?'模擬':'Live')+'</span></div>'+
  '<div class="top"><small>2027/01/06</small><strong>市集</strong><small>'+(start?0:first?1:2)+' 筆</small></div><div class="content">'+content+'</div>'+
  (i===4?cue('帶回「記一筆」 ↓','right'):start&&options.voice!=='demo'?cue('開始收音 ↓'):'')+
@@ -104,18 +112,20 @@ function frame(id,i){
  if(id==='enter')return keyboard(i);
  if(i===0)return shell(entryTop('mic')+empty);
  if(i<5)return voice(i);
- return shell('<div class="top"><strong>快速記帳</strong>市集 · 2 筆草稿</div><div class="mini">'+item('租金','2,000')+item('油','500')+'</div>'+cue('確認無誤再儲存 ↓')+'<div class="purple">儲存帳目</div>');
+ const rows=spokenItems(2);
+ return shell('<div class="top"><strong>快速記帳</strong>市集 · 2 筆草稿</div><div class="mini">'+rows+'</div>'+cue('確認無誤再儲存 ↓')+'<div class="purple">儲存帳目</div>');
 }
 function voiceExamples(){
-
- const phrases=[['一次記多筆','租金兩千，油費五百']];
- if(options.multiple)phrases.push(['記不同門市','市集租金兩千，後龍租金一千']);
- phrases.push(['修改草稿','租金改成一千五百']);
- if(options.shared)phrases.push(['共同支出','共同支出油費五百']);
- return '<div class="examples"><h3>你可以這樣說</h3><dl>'+phrases.map(([label,text])=>'<div><dt>'+label+'</dt><dd>'+text+'</dd></div>').join('')+
- '</dl><p>請換成帳本裡的門市與分類。這裡只播放示範，不會開啟麥克風。</p></div>';
+ const phrases=[];
+ if(options.multiple)phrases.push(['跨門市','市集租金 2,000，後龍租金 1,000']);
+ phrases.push(['改金額','租金改成 1,500']);
+ if(options.shared)phrases.push(['共同支出','共同支出，油費 500']);
+ const rows=phrases.map(([label,text])=>{
+  const quote=text.replace('，','，</span><wbr><span>');
+  return '<div><dt>'+label+'</dt><dd><span>'+quote+'</span></dd></div>';
+ });
+ return '<div class="examples"><h3>還可以這樣說</h3><dl>'+rows.join('')+'</dl></div>';
 }
-
 function branchFrame(step){
  const shop=step>=1&&step<=3?1:0;
  const prompts=['切換到後龍 ↓','↓ 紫點表示草稿還在','輸入租金 1,000 元','切回市集 ↓','↓ 市集草稿已保留','兩間門市一起儲存 ↓'];
@@ -150,7 +160,7 @@ function build([id,title,path,intro]){
   }
  }
  const route='<ol class="path" aria-label="操作路徑">'+path.map((part,i)=>'<li>'+(i?icon('right'):'')+part+'</li>').join('')+'</ol>';
- const tag=id==='enter'?'<span class="device">實體鍵盤</span>':'<span class="device">示範</span>';
+ const tag=id==='enter'?'<span class="device">實體鍵盤</span>':'';
  const demo='<div class="demo" data-id="'+id+'"><div class="stage" aria-hidden="true"></div><div class="track" aria-hidden="true"></div><div class="control"><b></b><button data-action="play"></button></div></div>';
  return '<article id="'+id+'"><h2><span class="icon">'+icon(id)+'</span>'+title+tag+'</h2>'+route+'<p>'+intro+'</p>'+
   demo+(id==='mic'?voiceExamples():'')+'</article>';
@@ -184,14 +194,119 @@ function configure(next){
  schedule();
 }
 let active=null,timer=0,settle=0,raf=0;
+const targets={
+ calendar:[['.focusDay','選擇 6 日'],['.focusDay','快速連點兩下'],['.datefield','日期已帶入',true]],
+ enter:[['.active','選好分類，按 Enter'],['.active','輸入金額'],['.active','再按 Enter'],['.active','接著記下一筆',true]],
+ mic:[['.mic','點麥克風'],['.actions .purple','開始收音'],null,null,['.actions .purple','帶回草稿'],['.purple','核對後儲存']],
+ store:[['.branch:last-child','切換到後龍'],['.has-draft','紫點代表有草稿'],['.branch.current','輸入租金 1,000 元'],['.branch:first-child','切回市集'],['.branch.current','兩筆都還在'],['.purple','一起儲存']]
+};
+function rect(stage,selector){
+ const n=stage.querySelector(selector);
+ if(!n)return;
+ const a=n.getBoundingClientRect(),b=stage.getBoundingClientRect();
+ return {left:a.left-b.left,top:a.top-b.top,width:a.width,height:a.height};
+}
+const px=v=>v+'px';
+function move(el,frames,duration=320,delay=0){
+ if(!el?.animate||reduce.matches)return;
+ return el.animate(frames,{duration,delay,easing:'cubic-bezier(.22,.8,.32,1)',fill:'backwards'});
+}
+function decorate(p,stage,prior,animate){
+ const {id,step:i}=p;
+ stage.querySelectorAll('.float,.halo').forEach(node=>node.remove());
+ if(!stage.offsetWidth)return;
+ const target=id==='mic'&&i===1&&options.voice==='demo'?null:targets[id][i];
+ if(target){
+  const [selector,copy,below]=target,anchor=rect(stage,selector),slot=rect(stage,'.cue');
+  const tip=document.createElement('span');
+  tip.className='float'+(below?' below':'');
+  tip.textContent=copy;
+  stage.append(tip);
+  const x=anchor.left+(id==='store'&&i===1?anchor.width-10:anchor.width/2);
+  const left=Math.max(6,Math.min(x-tip.offsetWidth/2,stage.clientWidth-tip.offsetWidth-6));
+  const y=slot ? slot.top+(slot.height-tip.offsetHeight)/2 : anchor.top-tip.offsetHeight-8;
+  tip.style.left=px(left);tip.style.top=px(Math.max(3,y));
+  tip.style.setProperty('--tip',px(Math.min(tip.offsetWidth-12,Math.max(12,x-left))));
+  if(animate)move(tip,[{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],240,160);
+ }
+ const current=rect(stage,'.cell.active,.branch.current');
+ if(current){
+  const halo=document.createElement('div');halo.className='halo';stage.append(halo);
+  const coords=r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k,px(v)]));
+  Object.assign(halo.style,coords(current));
+  if(animate&&prior)move(halo,[coords(prior),coords(current)],360);
+ }
+}
+// Keep the outgoing layer until its replacement has started moving.
+function outgoing(stage,id,i){
+ if(reduce.matches || !stage.offsetWidth || !i)return;
+ let selector;
+ if((id==='calendar'&&i===2)||(id==='mic'&&(i===1||i===5)))selector='.screen,.voiceBody';
+ if(id==='store'&&(i===1||i===4))selector='.branch-list';
+ if(!selector)return;
+ const el=stage.querySelector(selector);
+ if(!el)return;
+ const r=rect(stage,selector);
+ const old=el.cloneNode(true);
+ old.classList.add('depart');
+ Object.assign(old.style,{left:px(r.left),top:px(r.top),width:px(r.width),height:px(r.height)});
+ return old;
+}
+function transition(p,stage,old){
+ if(old){
+  stage.append(old);
+  const dx=p.id==='store'&&p.step===4?16:-16;
+  const a=move(old,[{opacity:1,transform:'none'},{opacity:0,transform:'translateX('+dx+'px)'}],225);
+  if(a)a.onfinish=()=>old.remove();else old.remove();
+ }
+ const {step:i,id}=p;
+ const enter=(selector,dx=0,dy=8,delay=0,duration=340)=>move(stage.querySelector(selector),[
+  {opacity:0,transform:'translate('+dx+'px,'+dy+'px)'},{opacity:1,transform:'none'}],duration,delay);
+ if(id==='calendar'&&i===2||id==='mic'&&(i===1||i===5)){
+  enter('.screen,.voiceBody',18,0);
+  if(id==='calendar')move(stage.querySelector('.datefield'),[{background:'#e6daf9'},{background:'white'}],650,240);
+  else if(i===5){enter('.item',0,9,130);enter('.item+.item',0,9,260)}
+ }else if(id==='mic'&&(i===2||i===3)){
+  enter('.quote',0,6);enter('.mini .item:last-child',0,10,700);
+ }else if(id==='enter'&&i===3){
+  move(stage.querySelector('.cells'),[{transform:'translateY(28px)'},{transform:'none'}]);
+ }else if(id==='store'){
+  if(i===1||i===4)enter('.branch-list',i===1?16:-16,0,40);
+  if(i===2){
+   enter('.item',0,8);enter('.branch-foot strong',0,6,420);
+   move(stage.querySelector('.branch.current'),[{background:'#e8defa'},{background:'white'}],520);
+  }
+  if(i===5){
+   for(const selector of ['.branch-tabs','.branch-list','.branch-foot'])enter(selector,0,28,0,340);
+  }
+ }
+}
 function draw(p,keep=false){
- const {box,id,step,state}=p,steps=labels[id];
+ const {box,id,step,state}=p;
+ const stage=box.querySelector('.stage'),track=box.querySelector('.track');
  box.dataset.state=state;
  box.classList.toggle('freeze',state==='paused');
- if(!keep)box.querySelector('.stage').innerHTML=frame(id,step);
- box.querySelector('.track').innerHTML=steps.map((_,n)=>'<i class="'+(n<=step?'lit':'')+'"></i>').join('');
- box.querySelector('.control b').textContent=steps[step];
- const b=box.querySelector('[data-action=play]');
+ if(!keep){
+  const prior=rect(stage,'.cell.active,.branch.current');
+  const old=outgoing(stage,id,step);
+  stage.innerHTML=frame(id,step);
+  decorate(p,stage,prior,state!=='idle');
+  transition(p,stage,old);
+  track.style.setProperty('--ms',(timing[id][step]||0)+'ms');
+  track.innerHTML=timing[id].map((_,n)=>{
+   const cls=n<step?'lit':n===step&&state==='playing'?'now':'';
+   return '<i class="'+cls+'"></i>';
+  }).join('');
+ }else{
+  // CSS keyframes are paused by .freeze. Keep scripted transitions in sync too.
+  for(const a of stage.getAnimations?.({subtree:true})||[]){
+   if('animationName' in a)continue;
+   if(state==='paused'&&a.playState==='running')a.pause();
+   else if(state==='playing'&&a.playState==='paused')a.play();
+  }
+ }
+ box.querySelector('.control b').textContent=labels[id][step];
+ const b=box.querySelector('button');
  b.innerHTML=state==='done'?icon('again')+'重播':state==='playing'?icon('pause')+'暫停':icon('play')+(state==='paused'?'繼續':'播放');
  b.setAttribute('aria-label',b.textContent+topics.find(t=>t[0]===id)[1]+'示範');
 }
@@ -281,16 +396,19 @@ tips.addEventListener('click',e=>{
    if(p===active)pause(p,false);else play(p);
  }
 });
-configure(options);
-
 screen.addEventListener('scroll',schedule,{passive:true,signal});
-window.addEventListener('resize',schedule,{signal});
+function layout(){
+ for(const p of players)decorate(p,p.box.querySelector('.stage'),null,false);
+ schedule();
+}
+window.addEventListener('resize',layout,{signal});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(active,true);else schedule()},{signal});
 reduce.addEventListener('change',()=>{if(reduce.matches)pause(active,false);schedule()},{signal});
 const link=$('link');
 screen.style.visibility='hidden';
-link.onload=link.onerror=()=>{screen.style.visibility='';back.focus({preventScroll:true});schedule()};
+link.onload=link.onerror=()=>{screen.style.visibility='';back.focus({preventScroll:true});layout()};
 document.body.append(host);
+configure(options);
 screen.showModal();
 return {
  update:configure,
