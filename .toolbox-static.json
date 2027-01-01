@@ -179,8 +179,8 @@
     "shop-ledger/transaction-period.js": "19c7749af4b3f2996a77a598ebdfa8d9c0e367d07c5aa518dd76ed4a54406c1d",
     "shop-ledger/transaction-tools.js": "9b7ac912c60564b1400acd0ba22f0e2f768107b674af6dbedc33301e21c971ac",
     "shop-ledger/transactions.css": "14e329324246693d4a31bac81f0b461edffa0cd350b274a02fdb5ea0c0cadee8",
-    "shop-ledger/usage-tips.css": "55f3decfbd21ae9c74f4a1f1d70c3d0ed94eeb2512a681f5212f27834808967c",
-    "shop-ledger/usage-tips.js": "af72e9d1d9323aea4a26f94073ba6be861d97046bad0371febc95d0ea6a9ef31",
+    "shop-ledger/usage-tips.css": "2bb0a046dd7071a3670d100fbf6da6fa227672bc67184058b30e2fcc478c283b",
+    "shop-ledger/usage-tips.js": "5501d4eefa07ea1dce38a132bdbdc385b956dbc85a18ec2ac5e000e4f7c27abf",
     "shop-ledger/voice-entry.css": "1d25a3c8d41f69a396111d8daf7db6a4edd3d83ea4a50ecc3afc10c1eb1be9e1",
     "shop-ledger/voice-entry.js": "fb8961d481f4b5bdf1f21bd6f4a35c514a7f1db33e2fff48eea15ba143d5f816",
     "shop-ledger/voice-live.js": "95040deb63493b036a872562c5d07a4c44b44b3010e400153543fb494911f87b",
@@ -192,7 +192,7 @@
   "source_revisions": {
     "attendance": "80d0f99d0ccda2df557763cb14c81dabb5167865",
     "food-map": "80d0f99d0ccda2df557763cb14c81dabb5167865",
-    "shop-ledger": "55bc301fc639a8d914697955d5c108c0480f7be2",
+    "shop-ledger": "ee49db68c0d317a849c3345a1834ee291d54173f",
     "tricount": "80d0f99d0ccda2df557763cb14c81dabb5167865",
     "group-calendar": "2efe431c70465ffa4fe617c27b4358bd319039d0"
   }
